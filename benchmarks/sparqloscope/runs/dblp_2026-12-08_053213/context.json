@@ -1,0 +1,176 @@
+{
+  "machine": {
+    "cpu": "Apple M5",
+    "memory_bytes": "17179869184",
+    "power": [
+      "Now drawing from 'AC Power'"
+    ]
+  },
+  "load_average": "{ 1.98 4.01 4.07 }",
+  "benchmark": "/Users/pascalkessler/dev-builds/sparqloscope/benchmarks/dblp.benchmark.tsv",
+  "data_dir": "/Users/pascalkessler/dev-builds/data/dblp-medium",
+  "benchmark_sha256": "272129197e8a153e9723bb8535b44fb3eb1895c3ac1365b26499c317db586c5e",
+  "timeout": "180s",
+  "rounds": 3,
+  "setup": "docker 14g, queries 12G, purge VM, no workaround",
+  "note": "P0 variants on d002d306: split (p0-base, same image as split), splitp0, splitpa, splita2 (static compareThreeWayWithLocalVocab by value)",
+  "cpus": "4",
+  "index_memory": null,
+  "stxxl_memory": null,
+  "memory_for_queries": "12G",
+  "targets": {
+    "legacy": {
+      "dir": "/Users/pascalkessler/dev-builds/qlever/checkouts/clean",
+      "image": "qlever-bench-legacy:a5a0a61d7d30-legacy",
+      "volume": "qlsq-dblp-medium-dblp-legacy",
+      "build": "legacy d002d306"
+    },
+    "split": {
+      "dir": "/Users/pascalkessler/dev-builds/qlever/checkouts/p0-base",
+      "image": "qlever-bench-split:a5a0a61d7d30-split",
+      "volume": "qlsq-dblp-medium-dblp-split",
+      "build": "split d002d306+dirty"
+    },
+    "splitp0": {
+      "dir": "/Users/pascalkessler/dev-builds/qlever/checkouts/p0",
+      "image": "qlever-bench-splitp0:315b39b8f206-split",
+      "volume": "qlsq-dblp-medium-dblp-splitp0",
+      "build": "split d002d306+dirty"
+    },
+    "splitpa": {
+      "dir": "/Users/pascalkessler/dev-builds/qlever/checkouts/pA",
+      "image": "qlever-bench-splitpa:bd40f912935a-split",
+      "volume": "qlsq-dblp-medium-dblp-splitpa",
+      "build": "split d002d306+dirty"
+    },
+    "splita2": {
+      "dir": "/Users/pascalkessler/dev-builds/qlever/checkouts/a2",
+      "image": "qlever-bench-splita2:93b0621ebbd8-split",
+      "volume": "qlsq-dblp-medium-dblp-splita2",
+      "build": "split d002d306+dirty",
+      "index_s": 1244.139423458022
+    }
+  },
+  "rounds_state": [
+    {
+      "round": 1,
+      "target": "legacy",
+      "start_ms": 1796706791564,
+      "end_ms": 1796708014211,
+      "status_after_queries": "running",
+      "oom_killed": false
+    },
+    {
+      "round": 1,
+      "target": "split",
+      "start_ms": 1796708014989,
+      "end_ms": 1796708837517,
+      "status_after_queries": "running",
+      "oom_killed": false
+    },
+    {
+      "round": 1,
+      "target": "splitp0",
+      "start_ms": 1796708838229,
+      "end_ms": 1796709227363,
+      "status_after_queries": "running",
+      "oom_killed": false
+    },
+    {
+      "round": 1,
+      "target": "splitpa",
+      "start_ms": 1796709228025,
+      "end_ms": 1796710027055,
+      "status_after_queries": "running",
+      "oom_killed": false
+    },
+    {
+      "round": 1,
+      "target": "splita2",
+      "start_ms": 1796710027716,
+      "end_ms": 1796710832088,
+      "status_after_queries": "running",
+      "oom_killed": false
+    },
+    {
+      "round": 2,
+      "target": "split",
+      "start_ms": 1796710832779,
+      "end_ms": 1796711648713,
+      "status_after_queries": "running",
+      "oom_killed": false
+    },
+    {
+      "round": 2,
+      "target": "splitp0",
+      "start_ms": 1796711649372,
+      "end_ms": 1796712491357,
+      "status_after_queries": "running",
+      "oom_killed": false
+    },
+    {
+      "round": 2,
+      "target": "splitpa",
+      "start_ms": 1796712492002,
+      "end_ms": 1796713289566,
+      "status_after_queries": "running",
+      "oom_killed": false
+    },
+    {
+      "round": 2,
+      "target": "splita2",
+      "start_ms": 1796713290271,
+      "end_ms": 1796714090296,
+      "status_after_queries": "running",
+      "oom_killed": false
+    },
+    {
+      "round": 2,
+      "target": "legacy",
+      "start_ms": 1796714091044,
+      "end_ms": 1796714408325,
+      "status_after_queries": "running",
+      "oom_killed": false
+    },
+    {
+      "round": 3,
+      "target": "splitp0",
+      "start_ms": 1796714408934,
+      "end_ms": 1796714794929,
+      "status_after_queries": "running",
+      "oom_killed": false
+    },
+    {
+      "round": 3,
+      "target": "splitpa",
+      "start_ms": 1796714795596,
+      "end_ms": 1796715624527,
+      "status_after_queries": "running",
+      "oom_killed": false
+    },
+    {
+      "round": 3,
+      "target": "splita2",
+      "start_ms": 1796715625309,
+      "end_ms": 1796716504776,
+      "status_after_queries": "running",
+      "oom_killed": false
+    },
+    {
+      "round": 3,
+      "target": "legacy",
+      "start_ms": 1796716505586,
+      "end_ms": 1796716842192,
+      "status_after_queries": "running",
+      "oom_killed": false
+    },
+    {
+      "round": 3,
+      "target": "split",
+      "start_ms": 1796716842953,
+      "end_ms": 1796717710374,
+      "status_after_queries": "running",
+      "oom_killed": false
+    }
+  ]
+}

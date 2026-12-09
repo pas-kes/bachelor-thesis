@@ -1,0 +1,115 @@
+{
+  "machine": {
+    "cpu": "Apple M5",
+    "memory_bytes": "17179869184",
+    "power": [
+      "Now drawing from 'AC Power'"
+    ]
+  },
+  "load_average": "{ 2.58 2.46 2.44 }",
+  "benchmark": "/Users/pascalkessler/dev-builds/sparqloscope/benchmarks/dblp.benchmark.tsv",
+  "data_dir": "/Users/pascalkessler/dev-builds/data/dblp-medium",
+  "benchmark_sha256": "272129197e8a153e9723bb8535b44fb3eb1895c3ac1365b26499c317db586c5e",
+  "timeout": "180s",
+  "rounds": 3,
+  "setup": "docker 14g, queries 12G, purge VM, no workaround",
+  "note": "legacy, split and split16 in one run on clean d002d306; split16 = split layout without split columns (IdTable stores the 16-byte SplitLayoutId)",
+  "cpus": "4",
+  "index_memory": null,
+  "stxxl_memory": null,
+  "memory_for_queries": "12G",
+  "targets": {
+    "legacy": {
+      "dir": "/Users/pascalkessler/dev-builds/qlever/checkouts/clean",
+      "image": "qlever-bench-legacy:a5a0a61d7d30-legacy",
+      "volume": "qlsq-dblp-medium-dblp-legacy",
+      "build": "legacy d002d306"
+    },
+    "split": {
+      "dir": "/Users/pascalkessler/dev-builds/qlever/checkouts/clean",
+      "image": "qlever-bench-split:a5a0a61d7d30-split",
+      "volume": "qlsq-dblp-medium-dblp-split",
+      "build": "split d002d306"
+    },
+    "split16": {
+      "dir": "/Users/pascalkessler/dev-builds/qlever/checkouts/split16",
+      "image": "qlever-bench-split16:c308fdd9f654-split",
+      "volume": "qlsq-dblp-medium-dblp-split16",
+      "build": "split d002d306+dirty"
+    }
+  },
+  "rounds_state": [
+    {
+      "round": 1,
+      "target": "legacy",
+      "start_ms": 1796689250469,
+      "end_ms": 1796689564792,
+      "status_after_queries": "running",
+      "oom_killed": false
+    },
+    {
+      "round": 1,
+      "target": "split",
+      "start_ms": 1796689565399,
+      "end_ms": 1796690385863,
+      "status_after_queries": "running",
+      "oom_killed": false
+    },
+    {
+      "round": 1,
+      "target": "split16",
+      "start_ms": 1796690386467,
+      "end_ms": 1796690727110,
+      "status_after_queries": "running",
+      "oom_killed": false
+    },
+    {
+      "round": 2,
+      "target": "split",
+      "start_ms": 1796690727688,
+      "end_ms": 1796691550854,
+      "status_after_queries": "running",
+      "oom_killed": false
+    },
+    {
+      "round": 2,
+      "target": "split16",
+      "start_ms": 1796691551468,
+      "end_ms": 1796691891829,
+      "status_after_queries": "running",
+      "oom_killed": false
+    },
+    {
+      "round": 2,
+      "target": "legacy",
+      "start_ms": 1796691892426,
+      "end_ms": 1796692210883,
+      "status_after_queries": "running",
+      "oom_killed": false
+    },
+    {
+      "round": 3,
+      "target": "split16",
+      "start_ms": 1796692211475,
+      "end_ms": 1796692553155,
+      "status_after_queries": "running",
+      "oom_killed": false
+    },
+    {
+      "round": 3,
+      "target": "legacy",
+      "start_ms": 1796692553754,
+      "end_ms": 1796692873672,
+      "status_after_queries": "running",
+      "oom_killed": false
+    },
+    {
+      "round": 3,
+      "target": "split",
+      "start_ms": 1796692874259,
+      "end_ms": 1796693701474,
+      "status_after_queries": "running",
+      "oom_killed": false
+    }
+  ]
+}

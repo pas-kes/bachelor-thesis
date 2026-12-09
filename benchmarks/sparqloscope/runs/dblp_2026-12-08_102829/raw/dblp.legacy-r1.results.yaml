@@ -1,0 +1,1965 @@
+name: Dblp
+description: Dblp benchmark ran using qlever benchmark-queries
+queries:
+- name: join-2-small-large [JOIN of a small and a large predicate]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:formerStreamTitle ?o1 .
+      ?s rdf:type ?o2 .
+    }
+  runtime_info:
+    client_time: 0.05305910110473633
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: join-2-large-small [JOIN of a large and a small predicate]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s rdf:type ?o1 .
+      ?s dblp:formerStreamTitle ?o2 .
+    }
+  runtime_info:
+    client_time: 0.012312889099121094
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: join-2-large-large [JOIN of two large predicates]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s rdf:type ?o1 .
+      ?s dblp:hasSignature ?o2 .
+    }
+  runtime_info:
+    client_time: 0.08746981620788574
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"12706232"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: join-2-largest-result [JOIN of two predicates with the largest possible result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:hasSignature ?o1 .
+      ?s dblp:createdBy ?o2 .
+    }
+  runtime_info:
+    client_time: 0.05858302116394043
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"33092151"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: join-2-large-large-with-large-result [JOIN of two large predicates with a
+    reasonably large result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:hasSignature ?o1 .
+      ?s dblp:createdBy ?o2 .
+    }
+  runtime_info:
+    client_time: 0.05834221839904785
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"33092151"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: join-2-large-large-with-small-result [JOIN of two large predicates with a
+    small result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:publishedAsPartOf ?o1 .
+      ?s dblp:publishedInJournalVolume ?o2 .
+    }
+  runtime_info:
+    client_time: 0.01876997947692871
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: join-3-star-largest-sum-of-join-sizes [JOIN star of three large predicates
+    with the largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:signatureOrdinal ?o1 .
+      ?s rdf:type ?o2 .
+      ?s dblp:signatureDblpName ?o3 .
+    }
+  runtime_info:
+    client_time: 0.1937119960784912
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"12706232"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: join-3-chain-largest-sum-of-join-sizes [JOIN chain of three large predicates
+    with the largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?a dblp:signaturePublication ?b .
+      ?b rdf:type ?c .
+      ?c rdfs:subClassOf ?d .
+    }
+  runtime_info:
+    client_time: 0.011028051376342773
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: join-xlarge-star-on-small-predicates [JOIN star of many small predicates]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:formerStreamTitle ?o0 .
+      ?s dblp:awardWebpage ?o1 .
+      ?s dblp:successorStream ?o2 .
+      ?s dblp:predeccessorStream ?o3 .
+      ?s rdfs:comment ?o4 .
+      ?s rdfs:domain ?o5 .
+      ?s rdfs:range ?o6 .
+      ?s rdfs:subPropertyOf ?o7 .
+      ?s owl:equivalentProperty ?o8 .
+      ?s rdfs:subClassOf ?o9 .
+      ?s owl:equivalentClass ?o10 .
+      ?s owl:inverseOf ?o11 .
+      ?s dblp:publishersAddress ?o12 .
+      ?s dblp:publishedInBookChapter ?o13 .
+      ?s terms:creator ?o14 .
+      ?s terms:abstract ?o15 .
+      ?s terms:title ?o16 .
+      ?s owl:priorVersion ?o17 .
+      ?s owl:versionInfo ?o18 .
+      ?s owl:versionIRI ?o19 .
+      ?s terms:modified ?o20 .
+      ?s terms:license ?o21 .
+      ?s terms:description ?o22 .
+    }
+  runtime_info:
+    client_time: 0.02015209197998047
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: join-xlarge-chain-on-small-predicates [JOIN chain of many small predicates]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?v0 dblp:formerStreamTitle ?v1 .
+      ?v1 dblp:awardWebpage ?v2 .
+      ?v2 dblp:successorStream ?v3 .
+      ?v3 dblp:predeccessorStream ?v4 .
+      ?v4 rdfs:comment ?v5 .
+      ?v5 rdfs:domain ?v6 .
+      ?v6 rdfs:range ?v7 .
+      ?v7 rdfs:subPropertyOf ?v8 .
+      ?v8 owl:equivalentProperty ?v9 .
+      ?v9 rdfs:subClassOf ?v10 .
+      ?v10 owl:equivalentClass ?v11 .
+      ?v11 owl:inverseOf ?v12 .
+      ?v12 dblp:publishersAddress ?v13 .
+      ?v13 dblp:publishedInBookChapter ?v14 .
+      ?v14 terms:creator ?v15 .
+      ?v15 terms:abstract ?v16 .
+      ?v16 terms:title ?v17 .
+      ?v17 owl:priorVersion ?v18 .
+      ?v18 owl:versionInfo ?v19 .
+      ?v19 owl:versionIRI ?v20 .
+      ?v20 terms:modified ?v21 .
+      ?v21 terms:license ?v22 .
+      ?v22 terms:description ?v23 .
+    }
+  runtime_info:
+    client_time: 0.46950793266296387
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: optional-join-small-large [OPTIONAL JOIN of a small and a large predicate]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:formerStreamTitle ?o1 .
+      OPTIONAL {
+        ?s rdf:type ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.013522148132324219
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: optional-join-large-small [OPTIONAL JOIN of a large and a small predicate]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s rdf:type ?o1 .
+      OPTIONAL {
+        ?s dblp:formerStreamTitle ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.06439018249511719
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"23541121"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: optional-join-large-large [OPTIONAL JOIN of two large predicates]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s rdf:type ?o1 .
+      OPTIONAL {
+        ?s dblp:hasSignature ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.14738821983337402
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"32576651"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: optional-join-2-large-large-with-large-result [OPTIONAL JOIN of two large
+    predicates with a reasonably large join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:hasSignature ?o1 .
+      OPTIONAL {
+        ?s dblp:createdBy ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.15294289588928223
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"33092151"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: optional-join-2-large-large-with-small-join-result-1 [OPTIONAL JOIN of two
+    large predicates with a small join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:publishedAsPartOf ?o1 .
+      OPTIONAL {
+        ?s dblp:publishedInJournalVolume ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.023298978805541992
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"1791602"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: optional-join-2-large-large-with-small-join-result-2 [OPTIONAL JOIN of two
+    large predicates with a small join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:publishedInJournalVolume ?o1 .
+      OPTIONAL {
+        ?s dblp:publishedAsPartOf ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.015068769454956055
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"113"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: optional-join-3-star-1 [OPTIONAL JOIN star of three large predicates with
+    the largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:signatureOrdinal ?o1 .
+      ?s rdf:type ?o2 .
+      OPTIONAL {
+        ?s dblp:signatureDblpName ?o3 .
+      }
+    }
+  runtime_info:
+    client_time: 0.2665889263153076
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"12706232"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: optional-join-3-star-2 [OPTIONAL JOIN star of three large predicates with
+    the largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:signatureOrdinal ?o1 .
+      OPTIONAL {
+        ?s rdf:type ?o2 .
+        ?s dblp:signatureDblpName ?o3 .
+      }
+    }
+  runtime_info:
+    client_time: 0.19787311553955078
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"12706232"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: optional-join-3-chain-1 [OPTIONAL JOIN chain of three large predicates with
+    the largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?a dblp:signaturePublication ?b .
+      ?b rdf:type ?c .
+      OPTIONAL {
+        ?c rdfs:subClassOf ?d .
+      }
+    }
+  runtime_info:
+    client_time: 0.5174226760864258
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"12706232"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: optional-join-3-chain-2 [OPTIONAL JOIN chain of three large predicates with
+    the largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?a dblp:signaturePublication ?b .
+      OPTIONAL {
+        ?b rdf:type ?c .
+        ?c rdfs:subClassOf ?d .
+      }
+    }
+  runtime_info:
+    client_time: 0.028788089752197266
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"6353116"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: minus-join-small-large [MINUS JOIN of a small and a large predicate]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:formerStreamTitle ?o1 .
+      MINUS {
+        ?s rdf:type ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.01227712631225586
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: minus-join-large-small [MINUS JOIN of a large and a small predicate]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s rdf:type ?o1 .
+      MINUS {
+        ?s dblp:formerStreamTitle ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.08058810234069824
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"23541121"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: minus-join-large-large [MINUS JOIN of two large predicates]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s rdf:type ?o1 .
+      MINUS {
+        ?s dblp:hasSignature ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.10506486892700195
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"19870419"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: minus-join-2-large-large-with-large-result [MINUS JOIN of two large predicates
+    with a reasonably large join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:hasSignature ?o1 .
+      MINUS {
+        ?s dblp:createdBy ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.0613551139831543
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: minus-join-2-large-large-with-small-join-result-1 [MINUS JOIN of two large
+    predicates with a small join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:publishedAsPartOf ?o1 .
+      MINUS {
+        ?s dblp:publishedInJournalVolume ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.0215301513671875
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"1791602"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: minus-join-2-large-large-with-small-join-result-2 [MINUS JOIN of two large
+    predicates with a small join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:publishedInJournalVolume ?o1 .
+      MINUS {
+        ?s dblp:publishedAsPartOf ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.013176918029785156
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"113"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: minus-join-3-star-1 [MINUS JOIN star of three large predicates with the largest
+    sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:signatureOrdinal ?o1 .
+      ?s rdf:type ?o2 .
+      MINUS {
+        ?s dblp:signatureDblpName ?o3 .
+      }
+    }
+  runtime_info:
+    client_time: 0.19008803367614746
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: minus-join-3-star-2 [MINUS JOIN star of three large predicates with the largest
+    sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:signatureOrdinal ?o1 .
+      MINUS {
+        ?s rdf:type ?o2 .
+        ?s dblp:signatureDblpName ?o3 .
+      }
+    }
+  runtime_info:
+    client_time: 0.17132210731506348
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: minus-join-3-chain-1 [MINUS JOIN chain of three large predicates with the
+    largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?a dblp:signaturePublication ?b .
+      ?b rdf:type ?c .
+      MINUS {
+        ?c rdfs:subClassOf ?d .
+      }
+    }
+  runtime_info:
+    client_time: 0.12070727348327637
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"12706232"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: minus-join-3-chain-2 [MINUS JOIN chain of three large predicates with the
+    largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?a dblp:signaturePublication ?b .
+      MINUS {
+        ?b rdf:type ?c .
+        ?c rdfs:subClassOf ?d .
+      }
+    }
+  runtime_info:
+    client_time: 0.03220510482788086
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"6353116"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: exists-join-small-large [EXISTS JOIN of a small and a large predicate]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:formerStreamTitle ?o1 .
+      FILTER EXISTS {
+        ?s rdf:type ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.012517929077148438
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: exists-join-large-small [EXISTS JOIN of a large and a small predicate]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s rdf:type ?o1 .
+      FILTER EXISTS {
+        ?s dblp:formerStreamTitle ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.06471395492553711
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: exists-join-large-large [EXISTS JOIN of two large predicates]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s rdf:type ?o1 .
+      FILTER EXISTS {
+        ?s dblp:hasSignature ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.10818791389465332
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"3670702"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: exists-join-2-large-large-with-large-result [EXISTS JOIN of two large predicates
+    with a reasonably large join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:hasSignature ?o1 .
+      FILTER EXISTS {
+        ?s dblp:createdBy ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.09667205810546875
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"6353116"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: exists-join-2-large-large-with-small-join-result-1 [EXISTS JOIN of two large
+    predicates with a small join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:publishedAsPartOf ?o1 .
+      FILTER EXISTS {
+        ?s dblp:publishedInJournalVolume ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.02312016487121582
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: exists-join-2-large-large-with-small-join-result-2 [EXISTS JOIN of two large
+    predicates with a small join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:publishedInJournalVolume ?o1 .
+      FILTER EXISTS {
+        ?s dblp:publishedAsPartOf ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.018360137939453125
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: exists-join-3-star-1 [EXISTS JOIN star of three large predicates with the
+    largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:signatureOrdinal ?o1 .
+      ?s rdf:type ?o2 .
+      FILTER EXISTS {
+        ?s dblp:signatureDblpName ?o3 .
+      }
+    }
+  runtime_info:
+    client_time: 0.27576398849487305
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"12706232"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: exists-join-3-star-2 [EXISTS JOIN star of three large predicates with the
+    largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:signatureOrdinal ?o1 .
+      FILTER EXISTS {
+        ?s rdf:type ?o2 .
+        ?s dblp:signatureDblpName ?o3 .
+      }
+    }
+  runtime_info:
+    client_time: 0.24851608276367188
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"6353116"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: exists-join-3-chain-1 [EXISTS JOIN chain of three large predicates with the
+    largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?a dblp:signaturePublication ?b .
+      ?b rdf:type ?c .
+      FILTER EXISTS {
+        ?c rdfs:subClassOf ?d .
+      }
+    }
+  runtime_info:
+    client_time: 0.16483116149902344
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: exists-join-3-chain-2 [EXISTS JOIN chain of three large predicates with the
+    largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?a dblp:signaturePublication ?b .
+      FILTER EXISTS {
+        ?b rdf:type ?c .
+        ?c rdfs:subClassOf ?d .
+      }
+    }
+  runtime_info:
+    client_time: 0.029892683029174805
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: union-no-constraint [UNION of two large predicates, no constraint]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      {
+        ?s rdf:type ?o .
+      }
+      UNION
+      {
+        ?s dblp:hasSignature ?o .
+      }
+    }
+  runtime_info:
+    client_time: 0.014760971069335938
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"29894237"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: union-constraint-from-star [UNION of two large predicates, constrained by
+    a large predicate known to have join partners]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      {
+        ?s dblp:signatureOrdinal ?o1 .
+      }
+      UNION
+      {
+        ?s rdf:type ?o1 .
+      }
+      ?s dblp:signatureDblpName ?o2 .
+    }
+  runtime_info:
+    client_time: 0.13755011558532715
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"19059348"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: union-constraint-small-join [UNION of two large predicates, constrained by
+    a join with a small result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      {
+        ?s dblp:publishedAsPartOf ?o1 .
+      }
+      UNION
+      {
+        ?s dblp:publishedInStream ?o1 .
+      }
+      ?s dblp:publishedInJournalVolume ?o2 .
+    }
+  runtime_info:
+    client_time: 0.020231962203979492
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"225"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: union-constraint-large-join [UNION of two large predicates, constrained by
+    a join with a large result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      {
+        ?s dblp:hasSignature ?o1 .
+      }
+      UNION
+      {
+        ?s rdf:type ?o1 .
+      }
+      ?s dblp:createdBy ?o2 .
+    }
+  runtime_info:
+    client_time: 0.09502887725830078
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"45798207"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: union-constraint-filter-restrictive [UNION of two large predicates, constraint
+    by restrictive FILTER]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      {
+        ?s rdf:type ?o .
+      }
+      UNION
+      {
+        ?s dblp:hasSignature ?o .
+      }
+      FILTER (?s = ?o)
+    }
+  runtime_info:
+    client_time: 0.14961576461791992
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: multicolumn-join-small [Multicolumn JOIN small]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:subStream ?o .
+      ?s dblp:relatedStream ?o .
+    }
+  runtime_info:
+    client_time: 0.010500192642211914
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: multicolumn-join-large [Multicolumn JOIN large]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:createdBy ?o .
+      ?s dblp:authoredBy ?o .
+    }
+  runtime_info:
+    client_time: 0.4602680206298828
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"6280557"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: group-by-count-object-high-multiplicity [GROUP BY with COUNT, for object with
+    high multiplicity]
+  description: ''
+  query: |-
+    SELECT ?object (COUNT(?subject) AS ?count)
+    WHERE {
+      ?subject rdf:type ?object .
+    }
+    GROUP BY ?object
+    ORDER BY DESC(?count)
+    LIMIT 10
+  runtime_info:
+    client_time: 0.013449907302856445
+  server_restarted: false
+  result_size: 10
+  headers:
+  - object
+  - count
+  results:
+  - - <https://dblp.org/rdf/schema#Signature>
+    - '"6353116"^^<http://www.w3.org/2001/XMLSchema#int>'
+  - - <https://dblp.org/rdf/schema#AuthorSignature>
+    - '"6280645"^^<http://www.w3.org/2001/XMLSchema#int>'
+  - - <http://purl.org/spar/datacite/Identifier>
+    - '"3595109"^^<http://www.w3.org/2001/XMLSchema#int>'
+  - - <http://purl.org/spar/datacite/ResourceIdentifier>
+    - '"3512618"^^<http://www.w3.org/2001/XMLSchema#int>'
+  - - <https://dblp.org/rdf/schema#Publication>
+    - '"1858511"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: group-by-count-object-low-multiplicity [GROUP BY with COUNT, for object with
+    low multiplicity]
+  description: ''
+  query: |-
+    SELECT ?object (COUNT(?subject) AS ?count)
+    WHERE {
+      ?subject dblp:hasSignature ?object .
+    }
+    GROUP BY ?object
+    ORDER BY DESC(?count)
+    LIMIT 10
+  runtime_info:
+    client_time: 0.05631899833679199
+  server_restarted: false
+  result_size: 10
+  headers:
+  - object
+  - count
+  results:
+  - - '"bn3"'
+    - '"1"^^<http://www.w3.org/2001/XMLSchema#int>'
+  - - '"bn5"'
+    - '"1"^^<http://www.w3.org/2001/XMLSchema#int>'
+  - - '"bn6"'
+    - '"1"^^<http://www.w3.org/2001/XMLSchema#int>'
+  - - '"bn7"'
+    - '"1"^^<http://www.w3.org/2001/XMLSchema#int>'
+  - - '"bn8"'
+    - '"1"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: group-by-count-object-wrong-sort-order [GROUP BY with COUNT, for object but
+    not sorted by object]
+  description: ''
+  query: |-
+    SELECT ?o1 (COUNT(?s) AS ?count)
+    WHERE {
+      ?s dblp:bibtexType ?o1 .
+      ?s dblp:hasSignature ?o2 .
+    }
+    GROUP BY ?o1
+    ORDER BY DESC(?count)
+    LIMIT 10
+  runtime_info:
+    client_time: 0.11928200721740723
+  server_restarted: false
+  result_size: 8
+  headers:
+  - o1
+  - count
+  results:
+  - - <http://purl.org/net/nknouf/ns/bibtex#Inproceedings>
+    - '"6059677"^^<http://www.w3.org/2001/XMLSchema#int>'
+  - - <http://purl.org/net/nknouf/ns/bibtex#Misc>
+    - '"133925"^^<http://www.w3.org/2001/XMLSchema#int>'
+  - - <http://purl.org/net/nknouf/ns/bibtex#Incollection>
+    - '"78715"^^<http://www.w3.org/2001/XMLSchema#int>'
+  - - <http://purl.org/net/nknouf/ns/bibtex#Proceedings>
+    - '"69281"^^<http://www.w3.org/2001/XMLSchema#int>'
+  - - <http://purl.org/net/nknouf/ns/bibtex#Book>
+    - '"11053"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: group-by-complex-aggregate [GROUP BY with COUNT and MIN and MAX and SAMPLE]
+  description: ''
+  query: |-
+    SELECT ?o1 (COUNT(?s) AS ?count) (MIN(?s) AS ?min) (MAX(?s) AS ?max) (SAMPLE(?s) AS ?sample)
+    WHERE {
+      ?s dblp:bibtexType ?o1 .
+      ?s dblp:hasSignature ?o2 .
+    }
+    GROUP BY ?o1
+    ORDER BY DESC(?count)
+    LIMIT 10
+  runtime_info:
+    client_time: 0.1605091094970703
+  server_restarted: false
+  result_size: 8
+  headers:
+  - o1
+  - count
+  - min
+  - max
+  - sample
+  results:
+  - - <http://purl.org/net/nknouf/ns/bibtex#Inproceedings>
+    - '"6059677"^^<http://www.w3.org/2001/XMLSchema#int>'
+    - <https://dblp.org/rec/conf/3dgis/AbdallaAT06>
+    - <https://dblp.org/rec/series/sci/ZighedAB13>
+    - <https://dblp.org/rec/conf/ismis/KesslerBMRE09>
+  - - <http://purl.org/net/nknouf/ns/bibtex#Misc>
+    - '"133925"^^<http://www.w3.org/2001/XMLSchema#int>'
+    - <https://dblp.org/rec/data/10/90623>
+    - <https://dblp.org/rec/data/13/ZouXZWZZ26>
+    - <https://dblp.org/rec/data/11/UrchsDAJBP24h>
+  - - <http://purl.org/net/nknouf/ns/bibtex#Incollection>
+    - '"78715"^^<http://www.w3.org/2001/XMLSchema#int>'
+    - <https://dblp.org/rec/conf/cad/Bo80>
+    - <https://dblp.org/rec/series/xmedia/WieserS09>
+    - <https://dblp.org/rec/series/cogtech/ValentiSGC08>
+  - - <http://purl.org/net/nknouf/ns/bibtex#Proceedings>
+    - '"69281"^^<http://www.w3.org/2001/XMLSchema#int>'
+    - <https://dblp.org/rec/conf/3dgis/2006>
+    - <https://dblp.org/rec/series/ssw/49>
+    - <https://dblp.org/rec/conf/new2an/2021>
+  - - <http://purl.org/net/nknouf/ns/bibtex#Book>
+    - '"11053"^^<http://www.w3.org/2001/XMLSchema#int>'
+    - <https://dblp.org/rec/conf/cad/1980>
+    - <https://dblp.org/rec/series/xpert/WietzkeT05>
+    - <https://dblp.org/rec/conf/RelMiCS/2006tarski>
+- name: group-by-implicit-numeric-baseline [Implicit GROUP BY with COUNT on numeric
+    predicate as baseline]
+  description: ''
+  query: |-
+    SELECT (COUNT(?o) AS ?count)
+    WHERE {
+      ?s dblp:numberOfCreators ?o .
+    }
+  runtime_info:
+    client_time: 0.010947227478027344
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"1858511"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: group-by-implicit-numeric-sum [Implicit GROUP BY with SUM on numeric predicate]
+  description: ''
+  query: |-
+    SELECT (sum(?o) AS ?sum)
+    WHERE {
+      ?s dblp:numberOfCreators ?o .
+    }
+  runtime_info:
+    client_time: 0.03091883659362793
+  server_restarted: false
+  result_size: 1
+  headers:
+  - sum
+  results:
+  - - '"6353116"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: group-by-implicit-numeric-min [Implicit GROUP BY with MIN on numeric predicate]
+  description: ''
+  query: |-
+    SELECT (MIN(?o) AS ?min)
+    WHERE {
+      ?s dblp:numberOfCreators ?o .
+    }
+  runtime_info:
+    client_time: 0.019628047943115234
+  server_restarted: false
+  result_size: 1
+  headers:
+  - min
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: group-by-implicit-numeric-max [Implicit GROUP BY with MAX on numeric predicate]
+  description: ''
+  query: |-
+    SELECT (MAX(?o) AS ?max)
+    WHERE {
+      ?s dblp:numberOfCreators ?o .
+    }
+  runtime_info:
+    client_time: 0.020702838897705078
+  server_restarted: false
+  result_size: 1
+  headers:
+  - max
+  results:
+  - - '"400"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: group-by-implicit-numeric-avg [Implicit GROUP BY with AVG on numeric predicate]
+  description: ''
+  query: |-
+    SELECT (AVG(?o) AS ?avg)
+    WHERE {
+      ?s dblp:numberOfCreators ?o .
+    }
+  runtime_info:
+    client_time: 0.03139495849609375
+  server_restarted: false
+  result_size: 1
+  headers:
+  - avg
+  results:
+  - - '"3.418390313536"^^<http://www.w3.org/2001/XMLSchema#decimal>'
+- name: group-by-implicit-string-baseline [Implicit GROUP BY with COUNT on string
+    predicate as baseline]
+  description: ''
+  query: |-
+    SELECT (COUNT(?o) AS ?count)
+    WHERE {
+      ?s dblp:signatureDblpName ?o .
+    }
+  runtime_info:
+    client_time: 0.011498212814331055
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"6353116"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: group-by-implicit-string-min [Implicit GROUP BY with MIN on string predicate]
+  description: ''
+  query: |-
+    SELECT (MIN(?o) AS ?min)
+    WHERE {
+      ?s dblp:signatureDblpName ?o .
+    }
+  runtime_info:
+    client_time: 0.043682098388671875
+  server_restarted: false
+  result_size: 1
+  headers:
+  - min
+  results:
+  - - '"''Anau Mesui"'
+- name: group-by-implicit-string-max [Implicit GROUP BY with MAX on string predicate]
+  description: ''
+  query: |-
+    SELECT (MAX(?o) AS ?max)
+    WHERE {
+      ?s dblp:signatureDblpName ?o .
+    }
+  runtime_info:
+    client_time: 0.04499101638793945
+  server_restarted: false
+  result_size: 1
+  headers:
+  - max
+  results:
+  - - '"Þórir Harðarson"'
+- name: group-by-string-groupconcat [GROUP BY with GROUP_CONCAT on string predicate
+    with high subject multiplicity]
+  description: ''
+  query: |-
+    SELECT (sum(STRLEN(?cat)) AS ?sum)
+    WHERE {
+      {
+        SELECT (GROUP_CONCAT(?o; SEPARATOR = " ") AS ?cat)
+        WHERE {
+          ?s dblp:signatureDblpName ?o .
+        }
+        GROUP BY ?s
+      }
+    }
+  runtime_info:
+    client_time: 7.4048850536346436
+  server_restarted: false
+  result_size: 1
+  headers:
+  - sum
+  results:
+  - - '"91353017"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: distinct-count-object-high-multiplicity [COUNT DISTINCT, for object with high
+    multiplicity]
+  description: ''
+  query: |-
+    SELECT (COUNT(DISTINCT ?object) AS ?count)
+    WHERE {
+      ?subject rdf:type ?object .
+    }
+  runtime_info:
+    client_time: 0.07437992095947266
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"16"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: distinct-count-object-low-multiplicity [COUNT DISTINCT, for object with low
+    multiplicity]
+  description: ''
+  query: |-
+    SELECT (COUNT(DISTINCT ?object) AS ?count)
+    WHERE {
+      ?subject dblp:hasSignature ?object .
+    }
+  runtime_info:
+    client_time: 0.1656949520111084
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"6353116"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: distinct-count-object-wrong-sort-order [COUNT DISTINCT, for object but not
+    sorted by object]
+  description: ''
+  query: |-
+    SELECT (COUNT(DISTINCT ?o1) AS ?count)
+    WHERE {
+      ?s dblp:bibtexType ?o1 .
+      ?s dblp:hasSignature ?o2 .
+    }
+  runtime_info:
+    client_time: 0.07903099060058594
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"8"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: transitive-path-plus [Transitive path with plus]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:relatedStream+ ?o .
+    }
+  runtime_info:
+    client_time: 0.01094818115234375
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: transitive-path-plus-fixed-subject [Transitive path with plus and a fixed
+    subject]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      <https://dblp.org/streams/conf/damp> dblp:relatedStream+ ?o .
+    }
+  runtime_info:
+    client_time: 0.011721134185791016
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: transitive-path-large-join-and-plus [Transitive path with a large join and
+    plus]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:publishedInStream/dblp:relatedStream+ ?o .
+    }
+  runtime_info:
+    client_time: 0.01192617416381836
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: transitive-path-small-join-and-plus [Transitive path with a small join and
+    plus]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:subStream/dblp:relatedStream+ ?o .
+    }
+  runtime_info:
+    client_time: 0.010580062866210938
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: regex-3-contains [CONTAINS filter with fixed string of length 3]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s rdfs:label ?o .
+      FILTER CONTAINS(?o, "com")
+    }
+  runtime_info:
+    client_time: 1.5995981693267822
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"89619"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: regex-3-fixed [REGEX filter with fixed string of length 3]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s rdfs:label ?o .
+      FILTER regex(?o, "com")
+    }
+  runtime_info:
+    client_time: 1.5382270812988281
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"89619"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: regex-3 [REGEX filter with expression of length 3]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s rdfs:label ?o .
+      FILTER regex(?o, "c.m")
+    }
+  runtime_info:
+    client_time: 1.5119659900665283
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"150331"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: regex-prefix-1 [REGEX filter with prefix of length 1]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s rdfs:label ?o .
+      FILTER regex(?o, "^C")
+    }
+  runtime_info:
+    client_time: 0.014727115631103516
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"89591"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: regex-prefix-2 [REGEX filter with prefix of length 2]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s rdfs:label ?object .
+      FILTER regex(?object, "^Co")
+    }
+  runtime_info:
+    client_time: 0.011290788650512695
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"6067"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: regex-prefix-3 [REGEX filter with prefix of length 3]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s rdfs:label ?object .
+      FILTER regex(?object, "^Com")
+    }
+  runtime_info:
+    client_time: 0.01112818717956543
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"240"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: strlen [String length for large string predicate]
+  description: ''
+  query: |-
+    SELECT (sum(STRLEN(?o)) AS ?checksum)
+    WHERE {
+      ?s rdfs:label ?o .
+    }
+  runtime_info:
+    client_time: 1.5249431133270264
+  server_restarted: false
+  result_size: 1
+  headers:
+  - checksum
+  results:
+  - - '"202963283"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: strbefore [STRBEFORE string function]
+  description: ''
+  query: |-
+    SELECT (sum(STRLEN(STRBEFORE(?o, "a"))) AS ?checksum)
+    WHERE {
+      ?s rdfs:label ?o .
+    }
+  runtime_info:
+    client_time: 1.5881037712097168
+  server_restarted: false
+  result_size: 1
+  headers:
+  - checksum
+  results:
+  - - '"12757472"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: strafter [STRAFTER string function]
+  description: ''
+  query: |-
+    SELECT (sum(STRLEN(STRAFTER(?o, "a"))) AS ?checksum)
+    WHERE {
+      ?s rdfs:label ?o .
+    }
+  runtime_info:
+    client_time: 1.6983869075775146
+  server_restarted: false
+  result_size: 1
+  headers:
+  - checksum
+  results:
+  - - '"188193496"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: strstarts [STRSTARTS string function]
+  description: ''
+  query: |-
+    SELECT (sum(xsd:integer(STRSTARTS(?o, "a"))) AS ?count)
+    WHERE {
+      ?s rdfs:label ?o .
+    }
+  runtime_info:
+    client_time: 1.416003942489624
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"32"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: strends [STRENDS string function]
+  description: ''
+  query: |-
+    SELECT (sum(xsd:integer(STRENDS(?o, "a"))) AS ?count)
+    WHERE {
+      ?s rdfs:label ?o .
+    }
+  runtime_info:
+    client_time: 1.41451096534729
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: result-size-tiny [Export 10 tuples]
+  description: ''
+  query: |-
+    SELECT ?s ?o
+    WHERE {
+      ?s rdf:type ?o .
+    }
+    LIMIT 10
+  runtime_info:
+    client_time: 0.011421918869018555
+  server_restarted: false
+  result_size: 10
+  headers:
+  - s
+  - o
+  results:
+  - - <https://dblp.org/rec/conf/3dgis/2006>
+    - <https://dblp.org/rdf/schema#Editorship>
+  - - <https://dblp.org/rec/conf/3dgis/2006>
+    - <https://dblp.org/rdf/schema#Publication>
+  - - <https://dblp.org/rec/conf/3dgis/AbdallaAT06>
+    - <https://dblp.org/rdf/schema#Inproceedings>
+  - - <https://dblp.org/rec/conf/3dgis/AbdallaAT06>
+    - <https://dblp.org/rdf/schema#Publication>
+  - - <https://dblp.org/rec/conf/3dgis/AchilleF06>
+    - <https://dblp.org/rdf/schema#Inproceedings>
+- name: result-size-small [Export 1000 tuples]
+  description: ''
+  query: |-
+    SELECT ?s ?o
+    WHERE {
+      ?s rdf:type ?o .
+    }
+    LIMIT 1000
+  runtime_info:
+    client_time: 0.01619720458984375
+  server_restarted: false
+  result_size: 1000
+  headers:
+  - s
+  - o
+  results:
+  - - <https://dblp.org/rec/conf/3dgis/2006>
+    - <https://dblp.org/rdf/schema#Editorship>
+  - - <https://dblp.org/rec/conf/3dgis/2006>
+    - <https://dblp.org/rdf/schema#Publication>
+  - - <https://dblp.org/rec/conf/3dgis/AbdallaAT06>
+    - <https://dblp.org/rdf/schema#Inproceedings>
+  - - <https://dblp.org/rec/conf/3dgis/AbdallaAT06>
+    - <https://dblp.org/rdf/schema#Publication>
+  - - <https://dblp.org/rec/conf/3dgis/AchilleF06>
+    - <https://dblp.org/rdf/schema#Inproceedings>
+- name: result-size-medium [Export 100K tuples]
+  description: ''
+  query: |-
+    SELECT ?s ?o
+    WHERE {
+      ?s rdf:type ?o .
+    }
+    LIMIT 100000
+  runtime_info:
+    client_time: 0.2157611846923828
+  server_restarted: false
+  result_size: 100000
+  headers:
+  - s
+  - o
+  results:
+  - - <https://dblp.org/rec/conf/3dgis/2006>
+    - <https://dblp.org/rdf/schema#Editorship>
+  - - <https://dblp.org/rec/conf/3dgis/2006>
+    - <https://dblp.org/rdf/schema#Publication>
+  - - <https://dblp.org/rec/conf/3dgis/AbdallaAT06>
+    - <https://dblp.org/rdf/schema#Inproceedings>
+  - - <https://dblp.org/rec/conf/3dgis/AbdallaAT06>
+    - <https://dblp.org/rdf/schema#Publication>
+  - - <https://dblp.org/rec/conf/3dgis/AchilleF06>
+    - <https://dblp.org/rdf/schema#Inproceedings>
+- name: result-size-large [Export 1M tuples]
+  description: ''
+  query: |-
+    SELECT ?s ?o
+    WHERE {
+      ?s rdf:type ?o .
+    }
+    LIMIT 1000000
+  runtime_info:
+    client_time: 1.9728610515594482
+  server_restarted: false
+  result_size: 1000000
+  headers:
+  - s
+  - o
+  results:
+  - - <https://dblp.org/rec/conf/3dgis/2006>
+    - <https://dblp.org/rdf/schema#Editorship>
+  - - <https://dblp.org/rec/conf/3dgis/2006>
+    - <https://dblp.org/rdf/schema#Publication>
+  - - <https://dblp.org/rec/conf/3dgis/AbdallaAT06>
+    - <https://dblp.org/rdf/schema#Inproceedings>
+  - - <https://dblp.org/rec/conf/3dgis/AbdallaAT06>
+    - <https://dblp.org/rdf/schema#Publication>
+  - - <https://dblp.org/rec/conf/3dgis/AchilleF06>
+    - <https://dblp.org/rdf/schema#Inproceedings>
+- name: result-size-xlarge [Export 10M tuples]
+  description: ''
+  query: |-
+    SELECT ?s ?o
+    WHERE {
+      ?s rdf:type ?o .
+    }
+    LIMIT 10000000
+  runtime_info:
+    client_time: 15.82427978515625
+  server_restarted: false
+  result_size: 10000000
+  headers:
+  - s
+  - o
+  results:
+  - - <https://dblp.org/rec/conf/3dgis/2006>
+    - <https://dblp.org/rdf/schema#Editorship>
+  - - <https://dblp.org/rec/conf/3dgis/2006>
+    - <https://dblp.org/rdf/schema#Publication>
+  - - <https://dblp.org/rec/conf/3dgis/AbdallaAT06>
+    - <https://dblp.org/rdf/schema#Inproceedings>
+  - - <https://dblp.org/rec/conf/3dgis/AbdallaAT06>
+    - <https://dblp.org/rdf/schema#Publication>
+  - - <https://dblp.org/rec/conf/3dgis/AchilleF06>
+    - <https://dblp.org/rdf/schema#Inproceedings>
+- name: numeric-baseline [Baseline for numeric queries]
+  description: ''
+  query: |-
+    SELECT (sum(?o) AS ?sum)
+    WHERE {
+      ?s dblp:numberOfCreators ?o .
+    }
+  runtime_info:
+    client_time: 0.05116677284240723
+  server_restarted: false
+  result_size: 1
+  headers:
+  - sum
+  results:
+  - - '"6353116"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: numeric-abs [ABS function]
+  description: ''
+  query: |-
+    SELECT (sum(abs(?o)) AS ?sum)
+    WHERE {
+      ?s dblp:numberOfCreators ?o .
+    }
+  runtime_info:
+    client_time: 0.03181195259094238
+  server_restarted: false
+  result_size: 1
+  headers:
+  - sum
+  results:
+  - - '"6353116"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: numeric-ceil [CEIL function]
+  description: ''
+  query: |-
+    SELECT (sum(ceil(?o)) AS ?sum)
+    WHERE {
+      ?s dblp:numberOfCreators ?o .
+    }
+  runtime_info:
+    client_time: 0.031748056411743164
+  server_restarted: false
+  result_size: 1
+  headers:
+  - sum
+  results:
+  - - '"6353116"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: numeric-floor [FLOOR function]
+  description: ''
+  query: |-
+    SELECT (sum(floor(?o)) AS ?sum)
+    WHERE {
+      ?s dblp:numberOfCreators ?o .
+    }
+  runtime_info:
+    client_time: 0.03320908546447754
+  server_restarted: false
+  result_size: 1
+  headers:
+  - sum
+  results:
+  - - '"6353116"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: numeric-round [ROUND function]
+  description: ''
+  query: |-
+    SELECT (sum(round(?o)) AS ?sum)
+    WHERE {
+      ?s dblp:numberOfCreators ?o .
+    }
+  runtime_info:
+    client_time: 0.02902984619140625
+  server_restarted: false
+  result_size: 1
+  headers:
+  - sum
+  results:
+  - - '"6353116"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: numeric-add [Addition]
+  description: ''
+  query: |-
+    SELECT (sum(?o + ?o) AS ?sum)
+    WHERE {
+      ?s dblp:numberOfCreators ?o .
+    }
+  runtime_info:
+    client_time: 0.03265380859375
+  server_restarted: false
+  result_size: 1
+  headers:
+  - sum
+  results:
+  - - '"12706232"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: numeric-greater [Greater than]
+  description: ''
+  query: |-
+    SELECT (sum(?o > 0) AS ?sum)
+    WHERE {
+      ?s dblp:numberOfCreators ?o .
+    }
+  runtime_info:
+    client_time: 0.03653097152709961
+  server_restarted: false
+  result_size: 1
+  headers:
+  - sum
+  results:
+  - - '"1835351"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: numeric-filter-bin-search-fifty-fifty [Numeric FILTER that filters out 50
+    percent of the values]
+  description: ''
+  query: |-
+    SELECT (COUNT(?s) AS ?count)
+    WHERE {
+      ?s dblp:numberOfCreators ?o .
+      FILTER (?o >= 2)
+    }
+  runtime_info:
+    client_time: 0.0220949649810791
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"1640163"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: numeric-filter-bin-search-seventy-thirty [Numeric FILTER that filters out
+    70 percent of the values]
+  description: ''
+  query: |-
+    SELECT (COUNT(?s) AS ?count)
+    WHERE {
+      ?s dblp:numberOfCreators ?o .
+      FILTER (?o >= 3)
+    }
+  runtime_info:
+    client_time: 0.0215911865234375
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"1196112"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: numeric-filter-bin-search-ninetyfive-five [Numeric FILTER that filters out
+    95 percent of the values]
+  description: ''
+  query: |-
+    SELECT (COUNT(?s) AS ?count)
+    WHERE {
+      ?s dblp:numberOfCreators ?o .
+      FILTER (?o >= 7)
+    }
+  runtime_info:
+    client_time: 0.013133049011230469
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"111820"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: filter-few-results [FILTER that filters out most rows and has few results]
+  description: ''
+  query: |-
+    SELECT (COUNT(?s) AS ?count)
+    WHERE {
+      ?s rdf:type ?o .
+      FILTER (?s = ?o)
+    }
+  runtime_info:
+    client_time: 0.12362098693847656
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: filter-many-results [FILTER that filters out few rows and has many results]
+  description: ''
+  query: |-
+    SELECT (COUNT(?s) AS ?count)
+    WHERE {
+      ?s rdf:type ?o .
+      FILTER (?s != ?o)
+    }
+  runtime_info:
+    client_time: 0.14584112167358398
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"3717022"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: filter-language-en [FILTER on string predicate for only English literals]
+  description: ''
+  query: |-
+    SELECT (COUNT(?s) AS ?count)
+    WHERE {
+      ?s dblp:signatureDblpName ?o .
+      FILTER (lang(?o) = "en")
+    }
+  runtime_info:
+    client_time: 0.010804891586303711
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: date-year [YEAR function]
+  description: ''
+  query: |-
+    SELECT (sum(year(?o)) AS ?sum)
+    WHERE {
+      ?s dblp:yearOfPublication ?o .
+    }
+  runtime_info:
+    client_time: 0.04047989845275879
+  server_restarted: false
+  result_size: 1
+  headers:
+  - sum
+  results:
+  - - '"3734389106"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: date-month [MONTH function]
+  description: ''
+  query: |-
+    SELECT (sum(month(?o)) AS ?sum)
+    WHERE {
+      ?s dblp:yearOfPublication ?o .
+    }
+  runtime_info:
+    client_time: 0.03475785255432129
+  server_restarted: false
+  result_size: 1
+  headers:
+  - sum
+  results:
+  - []
+- name: date-day [DAY function]
+  description: ''
+  query: |-
+    SELECT (sum(day(?o)) AS ?sum)
+    WHERE {
+      ?s dblp:yearOfPublication ?o .
+    }
+  runtime_info:
+    client_time: 0.03553009033203125
+  server_restarted: false
+  result_size: 1
+  headers:
+  - sum
+  results:
+  - []
+- name: number-of-triples [Total number of triples]
+  description: ''
+  query: |-
+    SELECT (COUNT(?s) AS ?count)
+    WHERE {
+      ?s ?p ?o .
+    }
+  runtime_info:
+    client_time: 0.010045289993286133
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"116426680"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: number-of-subjects [Total number of distinct subjects]
+  description: ''
+  query: |-
+    SELECT (COUNT(DISTINCT ?s) AS ?count)
+    WHERE {
+      ?s ?p ?o .
+    }
+  runtime_info:
+    client_time: 0.0100250244140625
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"11816876"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: number-of-predicates [Total number of distinct predicates]
+  description: ''
+  query: |-
+    SELECT (COUNT(DISTINCT ?p) AS ?count)
+    WHERE {
+      ?s ?p ?o .
+    }
+  runtime_info:
+    client_time: 0.010178804397583008
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"50"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: number-of-objects [Total number of distinct objects]
+  description: ''
+  query: |-
+    SELECT (COUNT(DISTINCT ?o) AS ?count)
+    WHERE {
+      ?s ?p ?o .
+    }
+  runtime_info:
+    client_time: 0.00994420051574707
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"26780346"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: number-of-literals [Total number of literals]
+  description: ''
+  query: |-
+    SELECT (COUNT(?o) AS ?count)
+    WHERE {
+      ?s ?p ?o .
+      FILTER isLiteral(?o)
+    }
+  runtime_info:
+    client_time: 0.24743413925170898
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"30926153"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: number-of-blank-nodes [Total number of blank nodes]
+  description: ''
+  query: |-
+    SELECT (COUNT(?s) AS ?count)
+    WHERE {
+      ?s ?p ?o .
+      FILTER isBlank(?s)
+    }
+  runtime_info:
+    client_time: 0.22557497024536133
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"58807574"^^<http://www.w3.org/2001/XMLSchema#int>'
+timeout: 180
+index_time: null
+index_size: null

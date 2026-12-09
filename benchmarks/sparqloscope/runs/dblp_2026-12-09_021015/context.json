@@ -1,0 +1,55 @@
+{
+  "machine": {
+    "cpu": "Apple M5",
+    "memory_bytes": "17179869184",
+    "power": [
+      "Now drawing from 'AC Power'"
+    ]
+  },
+  "load_average": "{ 3.99 6.34 5.87 }",
+  "benchmark": "/Users/pascalkessler/dev-builds/sparqloscope/benchmarks/dblp.benchmark.tsv",
+  "data_dir": "/Users/pascalkessler/dev-builds/data/dblp-medium",
+  "benchmark_sha256": "272129197e8a153e9723bb8535b44fb3eb1895c3ac1365b26499c317db586c5e",
+  "timeout": "180s",
+  "rounds": 3,
+  "setup": "docker 14g, queries 12G, purge VM, no workaround",
+  "note": "splitcmpnoinl = ae818e0d without AD_ALWAYS_INLINE on IdRef::operator Id and toId; split index; compare with legacy and splitcmp of run dblp_2026-12-08_210803",
+  "cpus": "4",
+  "index_memory": null,
+  "stxxl_memory": null,
+  "memory_for_queries": "12G",
+  "targets": {
+    "splitcmpnoinl": {
+      "dir": "/Users/pascalkessler/dev-builds/qlever/checkouts/sq-cmpnoinl",
+      "image": "qlever-bench-splitcmpnoinl:3c70e177891d-split",
+      "volume": "qlsq-dblp-medium-dblp-split",
+      "build": "split 42f3bde6"
+    }
+  },
+  "rounds_state": [
+    {
+      "round": 1,
+      "target": "splitcmpnoinl",
+      "start_ms": 1796778616424,
+      "end_ms": 1796778995714,
+      "status_after_queries": "running",
+      "oom_killed": false
+    },
+    {
+      "round": 2,
+      "target": "splitcmpnoinl",
+      "start_ms": 1796778996481,
+      "end_ms": 1796779371051,
+      "status_after_queries": "running",
+      "oom_killed": false
+    },
+    {
+      "round": 3,
+      "target": "splitcmpnoinl",
+      "start_ms": 1796779371669,
+      "end_ms": 1796779747271,
+      "status_after_queries": "running",
+      "oom_killed": false
+    }
+  ]
+}

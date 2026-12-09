@@ -1,0 +1,175 @@
+{
+  "machine": {
+    "cpu": "Apple M5",
+    "memory_bytes": "17179869184",
+    "power": [
+      "Now drawing from 'AC Power'"
+    ]
+  },
+  "load_average": "{ 6.27 5.82 5.72 }",
+  "benchmark": "/Users/pascalkessler/dev-builds/sparqloscope/benchmarks/dblp.benchmark.tsv",
+  "data_dir": "/Users/pascalkessler/dev-builds/data/dblp-medium",
+  "benchmark_sha256": "272129197e8a153e9723bb8535b44fb3eb1895c3ac1365b26499c317db586c5e",
+  "timeout": "180s",
+  "rounds": 3,
+  "setup": "docker 14g, queries 12G, purge VM, no workaround",
+  "note": "master a1c08a60; splitcmp = IdRef comparisons ae818e0d, splitmixin = IdReadMixin aba5cf8a, splitmerged = both merged without toId 380e41cc; split targets share the split index",
+  "cpus": "4",
+  "index_memory": null,
+  "stxxl_memory": null,
+  "memory_for_queries": "12G",
+  "targets": {
+    "legacy": {
+      "dir": "/Users/pascalkessler/dev-builds/qlever/checkouts/sq-master",
+      "image": "qlever-bench-legacy:8c46ebdae179-legacy",
+      "volume": "qlsq-dblp-medium-dblp-legacy",
+      "build": "legacy a1c08a60"
+    },
+    "split": {
+      "dir": "/Users/pascalkessler/dev-builds/qlever/checkouts/sq-master",
+      "image": "qlever-bench-split:8c46ebdae179-split",
+      "volume": "qlsq-dblp-medium-dblp-split",
+      "build": "split a1c08a60"
+    },
+    "splitcmp": {
+      "dir": "/Users/pascalkessler/dev-builds/qlever/checkouts/sq-cmp",
+      "image": "qlever-bench-splitcmp:d6c23f854a57-split",
+      "volume": "qlsq-dblp-medium-dblp-split",
+      "build": "split ae818e0d"
+    },
+    "splitmixin": {
+      "dir": "/Users/pascalkessler/dev-builds/qlever/checkouts/sq-mixin",
+      "image": "qlever-bench-splitmixin:cdb07fcc0057-split",
+      "volume": "qlsq-dblp-medium-dblp-split",
+      "build": "split aba5cf8a"
+    },
+    "splitmerged": {
+      "dir": "/Users/pascalkessler/dev-builds/qlever/checkouts/sq-merged",
+      "image": "qlever-bench-splitmerged:8c2e89da0a2e-split",
+      "volume": "qlsq-dblp-medium-dblp-split",
+      "build": "split 380e41cc"
+    }
+  },
+  "rounds_state": [
+    {
+      "round": 1,
+      "target": "legacy",
+      "start_ms": 1796767177420,
+      "end_ms": 1796767505999,
+      "status_after_queries": "running",
+      "oom_killed": false
+    },
+    {
+      "round": 1,
+      "target": "split",
+      "start_ms": 1796767506747,
+      "end_ms": 1796768401400,
+      "status_after_queries": "running",
+      "oom_killed": false
+    },
+    {
+      "round": 1,
+      "target": "splitcmp",
+      "start_ms": 1796768402097,
+      "end_ms": 1796768785242,
+      "status_after_queries": "running",
+      "oom_killed": false
+    },
+    {
+      "round": 1,
+      "target": "splitmixin",
+      "start_ms": 1796768785885,
+      "end_ms": 1796769657473,
+      "status_after_queries": "running",
+      "oom_killed": false
+    },
+    {
+      "round": 1,
+      "target": "splitmerged",
+      "start_ms": 1796769658116,
+      "end_ms": 1796770034888,
+      "status_after_queries": "running",
+      "oom_killed": false
+    },
+    {
+      "round": 2,
+      "target": "split",
+      "start_ms": 1796770035500,
+      "end_ms": 1796770919317,
+      "status_after_queries": "running",
+      "oom_killed": false
+    },
+    {
+      "round": 2,
+      "target": "splitcmp",
+      "start_ms": 1796770919944,
+      "end_ms": 1796771296017,
+      "status_after_queries": "running",
+      "oom_killed": false
+    },
+    {
+      "round": 2,
+      "target": "splitmixin",
+      "start_ms": 1796771296623,
+      "end_ms": 1796772168917,
+      "status_after_queries": "running",
+      "oom_killed": false
+    },
+    {
+      "round": 2,
+      "target": "splitmerged",
+      "start_ms": 1796772169541,
+      "end_ms": 1796772544205,
+      "status_after_queries": "running",
+      "oom_killed": false
+    },
+    {
+      "round": 2,
+      "target": "legacy",
+      "start_ms": 1796772544813,
+      "end_ms": 1796772868497,
+      "status_after_queries": "running",
+      "oom_killed": false
+    },
+    {
+      "round": 3,
+      "target": "splitcmp",
+      "start_ms": 1796772869108,
+      "end_ms": 1796773249682,
+      "status_after_queries": "running",
+      "oom_killed": false
+    },
+    {
+      "round": 3,
+      "target": "splitmixin",
+      "start_ms": 1796773250289,
+      "end_ms": 1796774128581,
+      "status_after_queries": "running",
+      "oom_killed": false
+    },
+    {
+      "round": 3,
+      "target": "splitmerged",
+      "start_ms": 1796775045210,
+      "end_ms": 1796775433542,
+      "status_after_queries": "running",
+      "oom_killed": false
+    },
+    {
+      "round": 3,
+      "target": "legacy",
+      "start_ms": 1796775434244,
+      "end_ms": 1796775767043,
+      "status_after_queries": "running",
+      "oom_killed": false
+    },
+    {
+      "round": 3,
+      "target": "split",
+      "start_ms": 1796776402492,
+      "end_ms": 1796777283684,
+      "status_after_queries": "running",
+      "oom_killed": false
+    }
+  ]
+}
