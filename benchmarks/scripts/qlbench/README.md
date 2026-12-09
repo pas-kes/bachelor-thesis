@@ -36,6 +36,7 @@ A job looks like this, only `targets` and one of `datasets` and `micro` are requ
 - A split build that does not have `QLEVER_USE_SPLIT_LAYOUT` in its flags stops the build (otherwise an old commit would silently give a legacy build).
 - Index build, server and micro benchmarks run on the second core cluster (CPUs 6, 8, 10 with its own L3), the system, the Docker daemon and the query client on the first one. Without boost and SMT (`bench-cpu quiet`) the scripts refuse to measure.
 - The page cache is emptied before every round and every index build.
+- Index build and server run without the seccomp profile of Docker, which blocks io_uring, so QLever reads the vocabulary like outside of Docker. A round in which the server reports that io_uring is unavailable makes the run invalid.
 - Every split result has two ratios, against the base in the split layout and against the base in the legacy layout.
 - If a query gives a different number of results in two builds, the report says so at the top.
 - An upload never runs during a measurement.

@@ -40,6 +40,12 @@ CLIENT_CPUS = "0,2,4"
 MEMORY = "13g"
 MEMORY_FOR_QUERIES = "11G"
 PORT = 7099
+# The seccomp profile of Docker blocks io_uring, then QLever reads the
+# vocabulary with plain pread. The index and server containers run without
+# it, so QLever uses io_uring like outside of Docker. Rootless Docker still
+# limits the container through the user namespace.
+WITH_IO_URING = ["--security-opt", "seccomp=unconfined"]
+NO_IO_URING = "io_uring is compiled in but unavailable"
 
 # The `qlever` tool (`pipx install qlever`), also when PATH lacks ~/.local/bin.
 QLEVER = shutil.which("qlever") or str(Path.home() / ".local/bin/qlever")

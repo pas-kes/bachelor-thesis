@@ -86,7 +86,8 @@ def evaluate_dataset(data):
             "names": names, "times": dict(zip(names, times)), "failed": failed,
             "geomean": c.geomean(times),
             "valid": all(r["dropped_caches"] and not r.get("server_died")
-                         and not r.get("oom") for r in rounds),
+                         and not r.get("oom") and r.get("io_uring")
+                         for r in rounds),
             "load_min": min(r["load_before"] for r in rounds),
             "load_max": max(r["load_before"] for r in rounds),
             "server_peak_mb": max((r.get("peak_rss_mb") or 0) for r in rounds),

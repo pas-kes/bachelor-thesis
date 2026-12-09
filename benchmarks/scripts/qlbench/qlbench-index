@@ -87,7 +87,7 @@ def main():
     start = time.time()
     code = c.run(["docker", "run", "--name", name,
                   "--cpuset-cpus", c.MEASURE_CPUS, "--memory", c.MEMORY,
-                  "--memory-swap", c.MEMORY,
+                  "--memory-swap", c.MEMORY, *c.WITH_IO_URING,
                   "-v", f"{binaries}:/qlever/bin:ro", "-v", f"{data}:/data:ro",
                   "-v", f"{tmp}:/index", "-w", "/index", info["image"],
                   "bash", "-c", script], log, check=False)

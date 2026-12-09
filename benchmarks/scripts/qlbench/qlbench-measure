@@ -94,7 +94,8 @@ def one_round(dataset, key, layout, rnd, data, args, out, log):
             (work / f.name).symlink_to(f"/index/{f.name}")
     c.run(["docker", "run", "-d", "--name", name,
            "--cpuset-cpus", c.MEASURE_CPUS, "--memory", c.MEMORY,
-           "--memory-swap", c.MEMORY, "-p", f"127.0.0.1:{c.PORT}:{c.PORT}",
+           "--memory-swap", c.MEMORY, *c.WITH_IO_URING,
+           "-p", f"127.0.0.1:{c.PORT}:{c.PORT}",
            "-v", f"{c.bin_dir(key, layout)}:/qlever/bin:ro",
            "-v", f"{c.index_dir(dataset, key, layout)}:/index:ro",
            "-v", f"{work.resolve()}:/work", "-w", "/work",
@@ -119,9 +120,10 @@ def one_round(dataset, key, layout, rnd, data, args, out, log):
         result["server_died"] = not running
         result["oom"] = c.container_oom(name)
     finally:
-        subprocess.run(["docker", "logs", name], stdout=open(
-            out / "raw" / f"{dataset}.{label}-r{rnd}.server-log.txt", "w"),
-            stderr=subprocess.STDOUT)
+        server_log = out / "raw" / f"{dataset}.{label}-r{rnd}.server-log.txt"
+        subprocess.run(["docker", "logs", name], stdout=open(server_log, "w"),
+                       stderr=subprocess.STDOUT)
+        result["io_uring"] = c.NO_IO_URING not in server_log.read_text()
         c.docker_rm(name)
     result["queries"] = read_results(out / "raw" / f"{stem}.results.yaml")
     return result
