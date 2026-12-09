@@ -12,6 +12,8 @@ Only the ratio new/old from the same session says something. The absolute times 
 
 The method (how often, which noise I accept) is in `BENCHMARK_PLAN_split_layout_id.md`. A change of less than about 5 % is noise.
 
+For runs on a real Linux machine instead of Docker on the Mac I set up my old desktop PC next to its Windows, it is woken by Home Assistant over Tailscale (`GUIDE_linux_benchmark_machine.md`).
+
 ## Data
 
 - The Qleverfiles of all data sets are in `sparqloscope/qleverfiles/`. The big data sets (Olympics, the part of DBLP, `dblp-medium`, `dblp-large`) are in `~/dev-builds/data/`, the Sparqloscope benchmark of DBLP in `~/dev-builds/sparqloscope/benchmarks/`, the ones of scientists and Olympics in `sparqloscope/generated/`.
