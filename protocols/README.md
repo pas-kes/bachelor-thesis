@@ -8,3 +8,4 @@ The protocols of the project are listed in its [readme](https://github.com/pas-k
 
 | Date | Protocol | Question | Short answer |
 |---|---|---|---|
+| 2026-12-09 | [PROTOCOL_count_distinct_inline_2026-12-09.md](PROTOCOL_count_distinct_inline_2026-12-09.md) | Why did COUNT DISTINCT get 2 times slower with P0? | Because of `AD_ALWAYS_INLINE` on `IdRef::operator Id()`, now removed. Underneath, the split `Id` is built on the stack from 5 small stores because of `padding_`. |
