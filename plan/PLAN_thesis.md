@@ -19,7 +19,7 @@ The order comes from the Sparqloscope profiles of 2026-12-04 (`../baseline/PROFI
 
 | Order | Step | Status | Sparqloscope groups | Document |
 |---|---|---|---|---|
-| 1 | P0 comparison of proxies | experiment | A, B, G | OPT_03 |
+| 1 | P0 comparison of proxies | open (#4142) | A, B, G | OPT_03 |
 | 2 | P1 `clone` with `memcpy` | todo | | OPT_01 |
 | 3 | P2 sort comparator and `UNDEF` check | todo | C | OPT_02 |
 | 4 | P6 and P4 expressions and filters | todo | D | OPT_04, OPT_06 |
@@ -29,7 +29,10 @@ The order comes from the Sparqloscope profiles of 2026-12-04 (`../baseline/PROFI
 
 ### 3.1 P0: comparison of proxies (TODO 1.9, 1.10 groups A, B, G, `OPT_03`)
 
-- Status: the experiment in the project (patch on `d002d306`, run `dblp_2026-12-07_053913`) brought dblp-medium from 2.87 to 1.62 and the queries above 2 from 52 to 32. A 10.9 to 1.36, B 26.1 to 1.41, G 10.3 to 2.43, the `exists-join-*` queries are still at 3.7 to 5. For the thesis it becomes a real PR on current master with tests.
+- Status: PR #4142 (branch `create_64bit_id_improve_id_ref_comparators`) on master `a1c08a60`, with `isUndefined` on the bits and `IdRefCompareBenchmark`. Sparqloscope on dblp-medium (runs `dblp_2026-12-08_210803` and `dblp_2026-12-09_021015`): 2.88 to 1.48, queries above 1.5 from 65 to 35, `minus-join-3-chain-2` from 40.9 to 1.20, `optional-join-3-chain-2` from 26.5 to 1.28, `exists-join-3-chain-2` from 18.5 to 1.32. In `IdRefCompareBenchmark` with GCC 13 the zipper join takes 0.11 of master, the binary search 0.37 to 0.57, the sort 0.28. With Apple Clang 0.83 to 0.88.
+- An `AD_ALWAYS_INLINE` on `IdRef::operator Id()` made COUNT DISTINCT 2 times slower and the filter queries 13 % faster, it only moved stack copies around and is removed again (`../protocols/PROTOCOL_count_distinct_inline_2026-12-09.md`).
+- The mixin for the read functions of `IdRef` (PR #4141) is neutral alone (2.82) and together with P0 (0.995 of P0). `exists-join-*` got 10 to 34 % slower with the mixin alone, and with P0 `minus-join-3-chain-2` 15 % and `exists-join-3-chain-2` 10 %. The cause is not checked yet.
+- The first experiment in the project (patch on `d002d306`, run `dblp_2026-12-07_053913`) had 2.87 to 1.62.
 - 28 queries, 466 of the 527 s of extra time, 58 % of the geometric mean ratio. If they reached legacy, the geometric mean would go from 2.88 to about 1.56.
 - The proxy `operator<=>` (`IdRef.h:287` to `297`) is not inlined by GCC in `zipperJoinWithUndef`, and `IndexNestedLoopJoin::matchLeft` builds every operand as a 16-byte `Id` on the stack (`minus-join-3-chain-2` 26 times as slow).
 - Change: compare datatype byte and payload directly from the two arrays, convert the search value of `equal_range` once, `AD_ALWAYS_INLINE` on the proxy operators, keep the `LocalVocabIndex` check.
@@ -63,6 +66,7 @@ The order comes from the Sparqloscope profiles of 2026-12-04 (`../baseline/PROFI
 
 - Groups E and F: `COUNT(DISTINCT)` and `TransitivePath`, hash lookup 1.88 times as slow with 16-byte keys.
 - `distinct-count-object-high-multiplicity` needs 8.6 GB instead of 4.6 GB on dblp-large, `group-by-string-groupconcat` more than 4 GB. Find the place with a memory trace. Until then the runs need `--memory-for-queries 12G`.
+- `COUNT(DISTINCT ?x)` directly on the two arrays of a split column, without an `Id` per element and with 8-byte keys: `OPT_06`, status of 2026-12-09. Only after the `padding_` point of `TODO_thesis.md`, which helps every path.
 
 ### 3.7 P5: index build (TODO 1.12, 2.1, 2.2, `OPT_05`)
 

@@ -4,10 +4,10 @@ In my bachelor project ([pas-kes/bachelor-project](https://github.com/pas-kes/ba
 
 This repository builds on the project. It takes over the results of the project as its baseline and continues the main table, the plan and the open points from there.
 
-## Status (2026-12-07)
+## Status (2026-12-09)
 
 - Starting point: on dblp-medium split is 2.87 times as slow as legacy in Sparqloscope, the index build 2.0 times. Without the proxies of the split columns (split16) it is only 1.25, so most of the cost is in the proxies. All numbers of the baseline are in `baseline/README.md`.
-- First step P0 (comparison of proxies): as an experiment in the project it brought dblp-medium from 2.87 to 1.62. Next is a real PR on master.
+- First step P0 (comparison of proxies) is PR #4142 on master `a1c08a60`: dblp-medium from 2.88 to 1.48 (65 queries above 1.5 before, 35 after). The read functions of `IdRef` in the mixin of PR #4141 change almost nothing (2.82). On the way I found that the split `Id` is built on the stack from 5 small stores because of its `padding_`, which slows down every path that turns an element of a split column into an `Id` (`protocols/PROTOCOL_count_distinct_inline_2026-12-09.md`).
 - Open PRs from the project that the thesis needs: #4069 (layout as a flag in the index format version) and E2 #4020 (single `Id`s with 9 bytes on disk).
 
 ## What to read

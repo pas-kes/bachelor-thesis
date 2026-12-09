@@ -62,3 +62,17 @@ This is the hardest point, because it touches many places and has no single fix.
 - Apache Arrow columnar format: https://arrow.apache.org/docs/format/Columnar.html
 - ClickHouse `Variant` storage: https://clickhouse.com/blog/a-new-powerful-json-data-type-for-clickhouse
 - DuckDB, "Parallel Grouped Aggregation in DuckDB": https://duckdb.org/2022/03/07/aggregate-hashtable.html
+
+## Status (2026-12-09): `COUNT(DISTINCT ?x)` on a split column
+
+The operand of `COUNT(DISTINCT ?o)` is a column of the input table, so the data is already split into the two arrays. But the expression framework works element by element: `makeGenerator` turns every kind of operand (constant, vector, `SetOfIntervals`, column) into a range of single elements, the value getters take one element, and `getUniqueElements` (`AggregateExpression.h`) puts every element into a hash set of `Id`s, reserved with the input size. For a split column `resultGeneratorImpl` (`SparqlExpressionGenerators.h`) converts every element to an `Id`, because the proxy converts to both `ValueId` and `IdOrLocalVocabEntry` and the call of a value getter would be ambiguous otherwise. With the legacy `Id` this costs nothing, with the split `Id` every element is built on the stack and the keys have 16 bytes.
+
+Idea, only for COUNT, which needs no values, only the number of distinct defined ones:
+
+1. Sorted input (`EvaluationContext::getSortedColumnOrNullopt`): count the changes between neighbours directly on the two arrays, no hash set and no memory. First check whether such a path already exists, because `distinct-count-object-wrong-sort-order` (0.61 s) is much faster than `-low-multiplicity` (3.15 s) and `-high-multiplicity` (1.98 s).
+2. Unsorted input: one hash set per datatype with the payload as 8-byte key, read from the two arrays. A column usually has one to three datatypes, and the keys are as big as in legacy. This may also fix the 8.6 instead of 4.6 GB of `distinct-count-object-high-multiplicity` on dblp-large.
+3. `UNDEF` only needs the datatype byte (`IsValidValueGetter` is `id != Id::makeUndefined()`).
+
+A `LocalVocabIndex` must not be compared or hashed by its bits: the hash of `Id` uses the position of the entry in the vocabulary (`AbslHashValue` in `IdBase.h`), and two entries with the same content are equal. So for this datatype the path uses the same rule or falls back to the current code. `SUM(DISTINCT)`, `GROUP_CONCAT(DISTINCT)` and the others need the values and stay as they are.
+
+Order: after the `padding_` point (`../plan/TODO_thesis.md`, section 1a), because it makes every element-wise path cheaper and this one only helps COUNT. Check with the `CountExpression` probe of `../protocols/PROTOCOL_count_distinct_inline_2026-12-09.md`, Sparqloscope `distinct-count-object-*` (time, and memory on dblp-large), and tests with `UNDEF`, mixed datatypes, local vocab entries with the same content, sorted and unsorted input, and the C++17 build.
