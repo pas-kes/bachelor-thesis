@@ -3,7 +3,9 @@
 
 Uses the image and the index volume of a `sparqloscope_ab.py` run. Per query: one warm run, then the query repeated for about --seconds
 under `perf record`, the runtime tree of QLever and the flat and inclusive
-perf reports (with --callers also callers and annotate). Output per query in
+perf reports (with --callers also callers and annotate, with --stacks the
+full stacks of `perf script`, which the Firefox Profiler can open, the viewer
+of samply). Output per query in
 <out-dir>/<query>/<build>-{tree.json,flat.txt,inclusive.txt}.
 """
 import argparse
@@ -105,6 +107,10 @@ def profile_query(name, pid, build, query, sparql, args):
             "--max-stack 12"))
         (out / f"{build}-annotate.txt").write_text(perf_report(
             name, "annotate -i perf.data --stdio | head -400"))
+    if args.stacks:
+        perf_report(name, "script -i perf.data | gzip > /tmp/stacks.txt.gz")
+        sh(f"docker cp {name}:/tmp/stacks.txt.gz "
+           f"'{out / f'{build}-perf-script.txt.gz'}'")
     return min(times), reps
 
 
@@ -132,6 +138,9 @@ def main():
                         help="profiled time per query")
     parser.add_argument("--callers", action="store_true",
                         help="also the callers and the annotated assembly")
+    parser.add_argument("--stacks", action="store_true",
+                        help="also the full stacks (`perf script`, gzipped), "
+                        "for a flame graph or the Firefox Profiler")
     parser.add_argument("--memory", default="14g")
     parser.add_argument("--cpus", default="4")
     parser.add_argument("--memory-for-queries", default="12G")
