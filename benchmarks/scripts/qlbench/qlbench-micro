@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""Run micro benchmarks (QLever's `benchmark/`) of several builds.
+
+    qlbench-micro <key>:<layout>... --benchmarks <name>... --out <dir> [--reps 5] [--force]
+
+Every benchmark runs --reps times per build, on CPUs 6, 8 and 10, in an
+order that is rotated in every repetition. A build that has no binary of a
+benchmark (its commit does not define it) is skipped for that benchmark.
+The benchmark writes its JSON (`-w`), the median over the repetitions of
+every measurement goes to <dir>/micro.json, the raw files to <dir>/raw/.
+Without quiet CPUs the script stops, unless --force is given.
+"""
+import argparse
+import sys
+from pathlib import Path
+
+import qlbench_common as c
+
+
+def flatten(path):
+    """{measurement: seconds} of one JSON file of a benchmark. The name of a
+    measurement is `<class> / <group or table> / <entry>`. In a table every
+    float cell counts, named after the first cell of its row and its column."""
+    values = {}
+    for cls in c.read_json(path):
+        prefix = cls.get("name", "")
+        m = cls.get("measurements", {})
+        for e in m.get("single-measurements", []):
+            values[f"{prefix} / {e['descriptor']}"] = e["measured-time"]
+        for g in m.get("result-groups", []):
+            for e in g.get("result-entries", []):
+                values[f"{prefix} / {g['descriptor']} / {e['descriptor']}"] = \
+                    e["measured-time"]
+            for t in g.get("result-tables", []):
+                values.update(table(f"{prefix} / {g['descriptor']}", t))
+        for t in m.get("result-tables", []):
+            values.update(table(prefix, t))
+    return values
+
+
+def table(prefix, t):
+    values = {}
+    columns = t.get("column-names", [])
+    for row in t.get("entries", []):
+        name = str(row[0]) if row else ""
+        for col, cell in zip(columns, row):
+            if isinstance(cell, float):
+                values[f"{prefix} / {t['descriptor']} / {name} / {col}"] = cell
+    return values
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("entries", nargs="+", metavar="key:layout")
+    parser.add_argument("--benchmarks", nargs="+", required=True)
+    parser.add_argument("--out", required=True)
+    parser.add_argument("--reps", type=int, default=5)
+    parser.add_argument("--force", action="store_true",
+                        help="measure even if the CPU is not quiet")
+    parser.add_argument("--log", help="append the output to this file")
+    args = parser.parse_args()
+
+    entries = [c.parse_entry(e) for e in args.entries]
+    for b in args.benchmarks:
+        if not c.NAME_RE.match(b):
+            sys.exit(f"invalid benchmark name: {b}")
+    out = Path(args.out)
+    (out / "raw").mkdir(parents=True, exist_ok=True)
+    log = args.log or out / "micro.log"
+    state = c.require_quiet(args.force)
+
+    loads = []
+    raw = {}  # label -> benchmark -> measurement -> [seconds per rep]
+    for rep in range(1, args.reps + 1):
+        shift = (rep - 1) % len(entries)
+        for key, layout in entries[shift:] + entries[:shift]:
+            label = c.entry_label(key, layout)
+            binaries = c.bin_dir(key, layout)
+            for b in args.benchmarks:
+                if not (binaries / b).exists():
+                    continue
+                c.say(f"{b} rep {rep}/{args.reps}: {key}:{layout}", log)
+                loads.append(c.load_average())
+                name = f"{b}.{label}.r{rep}.json"
+                c.docker_rm("qlbench-micro")
+                c.run(["docker", "run", "--rm", "--name", "qlbench-micro",
+                       "--cpuset-cpus", c.MEASURE_CPUS, "--memory", c.MEMORY,
+                       "--memory-swap", c.MEMORY,
+                       "-v", f"{binaries}:/qlever/bin:ro",
+                       "-v", f"{(out / 'raw').resolve()}:/out",
+                       c.build_info(key, layout)["image"],
+                       f"/qlever/bin/{b}", "-w", f"/out/{name}"], log)
+                for m, seconds in flatten(out / "raw" / name).items():
+                    raw.setdefault(label, {}).setdefault(b, {}) \
+                       .setdefault(m, []).append(seconds)
+
+    result = {"reps": args.reps, "cpus": c.MEASURE_CPUS, "memory": c.MEMORY,
+              "cpu_state": state, "quiet": c.is_quiet(state),
+              "load_min": min(loads, default=None),
+              "load_max": max(loads, default=None),
+              "environment": c.environment(), "entries": {}}
+    for key, layout in entries:
+        label = c.entry_label(key, layout)
+        result["entries"][label] = {
+            "key": key, "layout": layout,
+            "benchmarks": {b: {m: c.median(v) for m, v in ms.items()}
+                           for b, ms in raw.get(label, {}).items()}}
+    c.write_json(out / "micro.json", result)
+    c.say(f"results in {out / 'micro.json'}", log)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,186 @@
+#!/usr/bin/env python3
+"""Run the Sparqloscope queries of a dataset against several builds.
+
+    qlbench-measure <dataset> <key>:<layout>... --out <dir> [--rounds 3] [--force]
+
+For every round and build (the order is rotated in every round): empty the
+page cache, start the server of the build on its index (CPUs 6, 8 and 10, 3
+threads, memory limit), run `qlever benchmark-queries` on CPUs 0, 2 and 4,
+which clears the cache of the server before every query, read the peak
+memory of the server (VmHWM) and stop it.
+
+Everything goes to <dir>/sparqloscope-<dataset>.json, the raw result files of
+`qlever benchmark-queries` to <dir>/raw/. The ratios are computed by
+qlbench-worker. Without quiet CPUs the script stops, unless --force is given.
+"""
+import argparse
+import json
+import shlex
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+
+import qlbench_common as c
+
+# The result file of `qlever benchmark-queries` is YAML. PyYAML is not in the
+# standard library, but the Python of the `qlever` tool has it.
+READ_YAML = r"""
+import json, sys, yaml
+out = []
+for q in yaml.safe_load(open(sys.argv[1]))["queries"]:
+    info = q.get("runtime_info") or {}
+    out.append({"name": q["name"], "client_s": info.get("client_time"),
+                "size": q.get("result_size"), "error": q.get("error")})
+print(json.dumps(out))
+"""
+
+
+def read_results(path):
+    first_line = open(c.QLEVER).readline().strip()
+    python = first_line[2:] if first_line.startswith("#!") else sys.executable
+    return json.loads(c.output([python, "-c", READ_YAML, path]))
+
+
+def server_args(data, dataset, timeout):
+    """The arguments that `qlever start` would pass to `qlever-server`."""
+    commands = c.qlever_show(["start", "--name", dataset, "--server-binary",
+                              "/qlever/bin/qlever-server", "--port",
+                              str(c.PORT), "--memory-for-queries",
+                              c.MEMORY_FOR_QUERIES, "--num-threads",
+                              str(c.MEASURE_THREADS), "--timeout", timeout],
+                             data)
+    for line in commands:
+        words = shlex.split(line)
+        if "/qlever/bin/qlever-server" in words:
+            args = words[words.index("/qlever/bin/qlever-server") + 1:]
+            return args[:args.index(">")] if ">" in args else args
+    sys.exit(f"no qlever-server in the commands of `qlever start`: {commands}")
+
+
+def wait_for_server(name):
+    """Any HTTP answer means that the server has loaded the index."""
+    for _ in range(900):
+        try:
+            urllib.request.urlopen(f"http://localhost:{c.PORT}/", timeout=1)
+            return True
+        except urllib.error.HTTPError:
+            return True
+        except OSError:
+            pass
+        if c.output(["docker", "inspect", "-f", "{{.State.Running}}", name],
+                    check=False) != "true":
+            return False
+        time.sleep(1)
+    return False
+
+
+def one_round(dataset, key, layout, rnd, data, args, out, log):
+    label = c.entry_label(key, layout)
+    info = c.build_info(key, layout)
+    name = "qlbench-server"
+    c.docker_rm(name)
+    load = c.load_average()
+    dropped = c.drop_caches(log)
+    # The index is mounted read-only under /index, so no round can change it.
+    # The server writes logs next to its index (`<name>.metrics-log.jsonl`),
+    # so it runs in a writable directory of the run with links to the index
+    # files (the links point to /index inside the container).
+    work = out / "raw" / f"{dataset}.{label}-r{rnd}.server"
+    work.mkdir(parents=True, exist_ok=True)
+    for f in c.index_dir(dataset, key, layout).iterdir():
+        if f.name.startswith(dataset + ".") and not (work / f.name).is_symlink():
+            (work / f.name).symlink_to(f"/index/{f.name}")
+    c.run(["docker", "run", "-d", "--name", name,
+           "--cpuset-cpus", c.MEASURE_CPUS, "--memory", c.MEMORY,
+           "--memory-swap", c.MEMORY, "-p", f"127.0.0.1:{c.PORT}:{c.PORT}",
+           "-v", f"{c.bin_dir(key, layout)}:/qlever/bin:ro",
+           "-v", f"{c.index_dir(dataset, key, layout)}:/index:ro",
+           "-v", f"{work.resolve()}:/work", "-w", "/work",
+           "--entrypoint", "/qlever/bin/qlever-server",
+           info["image"], *args.server], log)
+    result = {"round": rnd, "load_before": load, "dropped_caches": dropped}
+    try:
+        if not wait_for_server(name):
+            logs = c.output(["docker", "logs", "--tail", "20", name], check=False)
+            sys.exit(f"server {label} did not start:\n{logs}")
+        pid = c.output(["docker", "inspect", "-f", "{{.State.Pid}}", name])
+        stem = f"{dataset}.{label}-r{rnd}"
+        c.run(["taskset", "-c", c.CLIENT_CPUS, c.QLEVER, "benchmark-queries",
+               "--queries-tsv", data / f"{dataset}.benchmark.tsv",
+               "--clear-cache", "yes", "--host-name", "localhost",
+               "--port", str(c.PORT), "--timeout", args.timeout,
+               "--results-dir", out / "raw", "--result-file", stem],
+              log, cwd=data)
+        running = c.output(["docker", "inspect", "-f", "{{.State.Running}}",
+                            name], check=False) == "true"
+        result["peak_rss_mb"] = c.peak_rss_mb(pid) if running else None
+        result["server_died"] = not running
+        result["oom"] = c.container_oom(name)
+    finally:
+        subprocess.run(["docker", "logs", name], stdout=open(
+            out / "raw" / f"{dataset}.{label}-r{rnd}.server-log.txt", "w"),
+            stderr=subprocess.STDOUT)
+        c.docker_rm(name)
+    result["queries"] = read_results(out / "raw" / f"{stem}.results.yaml")
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("dataset", choices=c.DATASETS)
+    parser.add_argument("entries", nargs="+", metavar="key:layout")
+    parser.add_argument("--out", required=True)
+    parser.add_argument("--rounds", type=int, default=3)
+    parser.add_argument("--force", action="store_true",
+                        help="measure even if the CPU is not quiet")
+    parser.add_argument("--log", help="append the output to this file")
+    args = parser.parse_args()
+
+    entries = [c.parse_entry(e) for e in args.entries]
+    out = c.Path(args.out)
+    (out / "raw").mkdir(parents=True, exist_ok=True)
+    log = args.log or out / "measure.log"
+    state = c.require_quiet(args.force)
+    data = c.ROOT / "data" / args.dataset
+    for key, layout in entries:
+        index = c.index_dir(args.dataset, key, layout)
+        if not (index / "index-info.json").exists():
+            sys.exit(f"no index {index}, run qlbench-index first")
+        if not (c.bin_dir(key, layout) / "qlever-server").exists():
+            sys.exit(f"no qlever-server for {key}:{layout}, run qlbench-build")
+    args.timeout = None
+    for line in (data / "Qleverfile").read_text().splitlines():
+        if line.split("=")[0].strip() == "TIMEOUT":
+            args.timeout = line.split("=", 1)[1].strip()
+    if not args.timeout:
+        sys.exit("no TIMEOUT in the Qleverfile")
+    args.server = server_args(data, args.dataset, args.timeout)
+
+    result = {"dataset": args.dataset, "rounds": args.rounds,
+              "timeout": args.timeout, "server_args": args.server,
+              "cpus": c.MEASURE_CPUS, "client_cpus": c.CLIENT_CPUS,
+              "memory": c.MEMORY, "cpu_state": state, "quiet": c.is_quiet(state),
+              "environment": c.environment(), "entries": {}}
+    for key, layout in entries:
+        result["entries"][c.entry_label(key, layout)] = {
+            "key": key, "layout": layout,
+            "index": c.read_json(c.index_dir(args.dataset, key, layout)
+                                 / "index-info.json"),
+            "rounds": []}
+    path = out / f"sparqloscope-{args.dataset}.json"
+    for rnd in range(1, args.rounds + 1):
+        shift = (rnd - 1) % len(entries)
+        for key, layout in entries[shift:] + entries[:shift]:
+            c.say(f"{args.dataset} round {rnd}/{args.rounds}: {key}:{layout}", log)
+            r = one_round(args.dataset, key, layout, rnd, data, args, out, log)
+            result["entries"][c.entry_label(key, layout)]["rounds"].append(r)
+            # Saved after every round, a crash later keeps what is done.
+            c.write_json(path, result)
+    c.say(f"results in {path}", log)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,18 @@
+# systemd user service of the qlbench worker, for the account bench:
+#   cp qlbench-worker.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload && systemctl --user enable --now qlbench-worker
+#   journalctl --user -u qlbench-worker -f
+# With linger it starts after every boot without a login.
+[Unit]
+Description=qlbench worker (build, index and measure the jobs in ~/qlbench/queue)
+After=docker.service
+Wants=docker.service
+
+[Service]
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/python3 %h/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-worker
+Restart=on-failure
+RestartSec=60
+
+[Install]
+WantedBy=default.target

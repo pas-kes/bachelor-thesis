@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""Build the index of a dataset with one build, if it does not exist yet.
+
+    qlbench-index <key> <layout> <dataset> [--force]
+
+The index goes to ~/qlbench/index/<dataset>-<key>-<layout>/. It only counts
+as there if index-info.json exists, which is written at the very end, so a
+killed build is built again next time.
+
+The build runs under the same conditions as the measurements (`bench-cpu
+quiet`, empty page cache, CPUs 6, 8 and 10, memory limit), so its time and
+peak memory in index-info.json can be compared between commits. Without
+quiet CPUs the script stops, unless --force is given (index-info.json then
+says that the CPUs were not quiet).
+
+The commands are the ones of the `qlever` tool for the Qleverfile of the
+dataset (`qlever index --show`), run in the image of the build. `qlever-index`
+runs under GNU time, which gives its peak memory (max RSS) and its time.
+"""
+import argparse
+import shutil
+import sys
+import time
+from datetime import datetime
+
+import qlbench_common as c
+
+
+def qleverfile_value(qleverfile, key):
+    for line in qleverfile.read_text().splitlines():
+        if line.split("=")[0].strip() == key:
+            return line.split("=", 1)[1].strip()
+    return None
+
+
+def index_commands(data, dataset):
+    """The commands that `qlever index` would run, with `qlever-index` under
+    GNU time."""
+    commands = c.qlever_show(["index", "--name", dataset, "--index-binary",
+                              "/qlever/bin/qlever-index"], data)
+    binary = "/qlever/bin/qlever-index "
+    if sum(binary in line for line in commands) != 1:
+        sys.exit(f"unexpected commands of `qlever index`: {commands}")
+    timed = "/usr/bin/time -o /index/qlbench-time.txt -f '%M %e' " + binary
+    return [line.replace(binary, timed) for line in commands]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("key")
+    parser.add_argument("layout", choices=c.LAYOUTS)
+    parser.add_argument("dataset", choices=c.DATASETS)
+    parser.add_argument("--force", action="store_true",
+                        help="build even if the CPU is not quiet")
+    parser.add_argument("--log", help="append the output to this file")
+    args = parser.parse_args()
+
+    target = c.index_dir(args.dataset, args.key, args.layout)
+    log = args.log or (c.ROOT / "runs" / f"index-{target.name}.log")
+    if (target / "index-info.json").exists():
+        c.say(f"{target.name} exists", log)
+        return
+    info = c.build_info(args.key, args.layout)
+    binaries = c.bin_dir(args.key, args.layout)
+    if not info or not (binaries / "qlever-index").exists():
+        sys.exit(f"no qlever-index in {binaries}, run qlbench-build first")
+    state = c.require_quiet(args.force)
+    data = c.ROOT / "data" / args.dataset
+    if not (data / "Qleverfile").exists():
+        sys.exit(f"no Qleverfile in {data}")
+
+    commands = index_commands(data, args.dataset)
+    # The input files are mounted read-only under /data, the commands expect
+    # them next to the index.
+    inputs = (qleverfile_value(data / "Qleverfile", "INPUT_FILES") or "").split()
+    links = [f"ln -sfn /data/{f} {f}" for f in inputs]
+    script = " && ".join(["set -o pipefail", *links, *commands])
+
+    tmp = target.with_name(target.name + ".tmp")
+    shutil.rmtree(tmp, ignore_errors=True)
+    tmp.mkdir(parents=True)
+    name = "qlbench-index"
+    c.docker_rm(name)
+    load = c.load_average()
+    dropped = c.drop_caches(log)
+    start = time.time()
+    code = c.run(["docker", "run", "--name", name,
+                  "--cpuset-cpus", c.MEASURE_CPUS, "--memory", c.MEMORY,
+                  "--memory-swap", c.MEMORY,
+                  "-v", f"{binaries}:/qlever/bin:ro", "-v", f"{data}:/data:ro",
+                  "-v", f"{tmp}:/index", "-w", "/index", info["image"],
+                  "bash", "-c", script], log, check=False)
+    seconds = time.time() - start
+    oom = c.container_oom(name)
+    c.docker_rm(name)
+    index_log = tmp / f"{args.dataset}.index-log.txt"
+    completed = index_log.exists() and \
+        "Index build completed" in index_log.read_text()
+    if code != 0 or not completed:
+        reason = "ran out of memory" if oom else f"failed (exit code {code})"
+        sys.exit(f"index build {reason}, see {index_log} and {log}")
+
+    for f in inputs:
+        (tmp / f).unlink(missing_ok=True)
+    peak_kb, elapsed = (tmp / "qlbench-time.txt").read_text().split()[-2:]
+    c.write_json(tmp / "index-info.json", {
+        "dataset": args.dataset, "key": args.key, "layout": args.layout,
+        "date": f"{datetime.now():%Y-%m-%d %H:%M}",
+        "seconds": round(float(elapsed)), "wall_seconds": round(seconds),
+        "peak_rss_mb": round(int(peak_kb) / 1024),
+        "size_mb": round(sum(p.stat().st_size for p in tmp.iterdir()
+                             if p.is_file()) / 2**20),
+        "cpus": c.MEASURE_CPUS, "memory": c.MEMORY, "cpu_state": state,
+        "quiet": c.is_quiet(state), "dropped_caches": dropped,
+        "load_before": load})
+    tmp.rename(target)
+    c.say(f"{target.name}: built in {round(seconds)} s", log)
+
+
+if __name__ == "__main__":
+    main()

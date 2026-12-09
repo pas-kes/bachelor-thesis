@@ -1,0 +1,59 @@
+# qlbench: automated benchmarks on the Linux PC
+
+With these scripts I submit a benchmark job from my phone or the Mac. Home Assistant wakes the PC (see `../../GUIDE_linux_benchmark_machine.md`) and puts the job into a queue. The PC builds every commit, builds the indexes, measures Sparqloscope and micro benchmarks, writes a report and a row per result into `benchmarks/automated/` on the branch `automated-results` of this repo, pushes and powers off when the queue is empty.
+
+## The scripts
+
+Every script can also be run by hand, `--help` shows how.
+
+| Script | What it does |
+|---|---|
+| `qlbench-source` | sources of one commit into `~/qlbench/src/<key>/` |
+| `qlbench-build` | binaries of one commit and layout, `-j` 10, 8, 6 if the kernel kills a compiler |
+| `qlbench-index` | index of a dataset with one build, if it does not exist |
+| `qlbench-measure` | Sparqloscope rounds of a dataset over several builds |
+| `qlbench-micro` | micro benchmarks of several builds, 5 repetitions |
+| `qlbench-report` | report.md and history rows of a run |
+| `qlbench-worker` | works through the queue with the scripts above, then powers off |
+| `qlbench-enqueue` | checks a job from Home Assistant and puts it into the queue |
+| `qlbench-upload` | receives a local checkout from the Mac |
+| `qlbench-submit` | on the Mac: uploads local checkouts and submits a job through HA |
+| `qlbench-data` | on the Mac: copies a dataset to the PC (once) |
+
+A job looks like this, only `targets` and one of `datasets` and `micro` are required:
+
+```json
+{"priority": 5, "base": "master", "targets": ["my-branch", "local:<id>"],
+ "layouts": ["legacy", "split"], "datasets": ["scientists"],
+ "micro": ["IdCompareThreeWayBenchmark"], "rounds": 3, "reps": 5}
+```
+
+`master` and `upstream:<branch>` come from ad-freiburg/qlever, every other branch from my fork. The branches are resolved to their SHA when the job is submitted. Priority 1 is the highest.
+
+## What keeps the results correct
+
+- The build uses the toolchain and the cmake flags of the Dockerfile of the commit. If the cmake line of the Dockerfile changes, `qlbench-build` stops. ccache only saves time, and every build starts in an empty build directory.
+- A split build that does not have `QLEVER_USE_SPLIT_LAYOUT` in its flags stops the build (otherwise an old commit would silently give a legacy build).
+- Index build, server and micro benchmarks run on the second core cluster (CPUs 6, 8, 10 with its own L3), the system, the Docker daemon and the query client on the first one. Without boost and SMT (`bench-cpu quiet`) the scripts refuse to measure.
+- The page cache is emptied before every round and every index build.
+- Every split result has two ratios, against the base in the split layout and against the base in the legacy layout.
+- If a query gives a different number of results in two builds, the report says so at the top.
+- An upload never runs during a measurement.
+- Images, binaries and indexes are named after the commit, so a reused index always belongs to the commit that is measured.
+
+The load average before every round is in the history, it does not make a run invalid.
+
+## Setup
+
+The steps to set it up, in order, are in `SETUP.md`.
+
+## Use
+
+From the phone: run the script "qlbench: benchmark job" in Home Assistant and fill in the form. From the Mac:
+
+```bash
+benchmarks/scripts/qlbench/qlbench-submit --layouts legacy,split --datasets dblp-medium my-branch
+benchmarks/scripts/qlbench/qlbench-submit --micro IdCompareThreeWayBenchmark ~/dev-builds/qlever/qlever
+```
+
+`ssh qlbench` and then `~/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-enqueue status` shows the queue, `journalctl --user -u qlbench-worker -f` the worker, `~/qlbench/runs/<job>/worker.log` everything of one job. `touch ~/qlbench/no-poweroff` keeps the PC on.

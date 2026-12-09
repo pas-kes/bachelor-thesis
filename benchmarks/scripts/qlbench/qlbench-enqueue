@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""Check a job and put it into the queue (~/qlbench/queue/).
+
+    qlbench-enqueue <job as JSON or base64 of JSON>
+    qlbench-enqueue status
+
+Home Assistant calls this over SSH with a key that may only run this script
+(`command="..."` in authorized_keys), the job then comes in
+SSH_ORIGINAL_COMMAND. A job looks like this, only `targets` and one of
+`datasets` and `micro` are required:
+
+    {"priority": 5, "base": "master", "targets": ["my-branch", "local:<id>"],
+     "layouts": ["legacy", "split"], "datasets": ["scientists"],
+     "micro": ["IdCompareThreeWayBenchmark"], "rounds": 3, "reps": 5}
+
+Branches are resolved to their SHA now, so the job measures what was
+submitted, even if it waits in the queue for hours. Anything that does not
+fit the format is rejected with exit code 2.
+"""
+import base64
+import binascii
+import json
+import os
+import subprocess
+import sys
+import uuid
+from datetime import datetime
+
+import qlbench_common as c
+
+DEFAULTS = {"priority": 5, "base": "master", "layouts": ["legacy"],
+            "datasets": [], "micro": [], "rounds": 3, "reps": 5}
+ALLOWED = set(DEFAULTS) | {"targets"}
+
+
+def reject(message):
+    print(f"rejected: {message}", file=sys.stderr)
+    sys.exit(2)
+
+
+def parse(text):
+    text = text.strip()
+    if not text.startswith("{"):
+        try:
+            text = base64.b64decode(text, validate=True).decode()
+        except (binascii.Error, UnicodeDecodeError):
+            reject("neither JSON nor base64 of JSON")
+    try:
+        job = json.loads(text)
+    except json.JSONDecodeError as error:
+        reject(f"invalid JSON ({error})")
+    if not isinstance(job, dict):
+        reject("the job must be a JSON object")
+    return job
+
+
+def as_list(value, field):
+    """Home Assistant sends lists, a text field gives "a b" or "a, b"."""
+    if isinstance(value, str):
+        value = value.replace(",", " ").split()
+    if not isinstance(value, list) or not all(isinstance(v, str) for v in value):
+        reject(f"{field} must be a list of names")
+    return value
+
+
+def check(job):
+    unknown = set(job) - ALLOWED
+    if unknown:
+        reject(f"unknown fields {sorted(unknown)}")
+    job = {**DEFAULTS, **job}
+    for field in ("priority", "rounds", "reps"):
+        try:
+            job[field] = int(job[field])
+        except (TypeError, ValueError):
+            reject(f"{field} must be a number")
+    if not 1 <= job["priority"] <= 9:
+        reject("priority must be between 1 (highest) and 9")
+    if not 1 <= job["rounds"] <= 10 or not 1 <= job["reps"] <= 20:
+        reject("rounds must be 1 to 10, reps 1 to 20")
+    job["targets"] = as_list(job.get("targets", []), "targets")
+    for field in ("layouts", "datasets", "micro"):
+        job[field] = as_list(job[field], field)
+    if not job["targets"]:
+        reject("no targets")
+    if not job["layouts"] or set(job["layouts"]) - set(c.LAYOUTS):
+        reject(f"layouts must be some of {c.LAYOUTS}")
+    if set(job["datasets"]) - set(c.DATASETS):
+        reject(f"datasets must be some of {c.DATASETS}")
+    if not job["datasets"] and not job["micro"]:
+        reject("give datasets or micro benchmarks (or both)")
+    for name in job["micro"]:
+        if not c.NAME_RE.match(name):
+            reject(f"invalid benchmark name {name}")
+    if not isinstance(job["base"], str):
+        reject("base must be a branch")
+    return job
+
+
+def resolve(name):
+    """{"branch", "sha"} of a branch, or of an upload for `local:<id>`."""
+    if name.startswith("local:"):
+        upload = name[len("local:"):]
+        if not c.NAME_RE.match(upload.replace(".", "_")):
+            reject(f"invalid upload id {upload}")
+        info = c.source_dir("local-" + upload) / ".qlbench-source.json"
+        if not info.exists():
+            reject(f"no upload {upload} in ~/qlbench/incoming")
+        return {**c.read_json(info), "branch": f"local-{upload}",
+                "key": f"local-{upload}"}
+    if name == "master" or name.startswith("upstream:"):
+        url, branch = c.UPSTREAM, name.removeprefix("upstream:")
+    else:
+        url, branch = c.FORK, name
+    if not c.BRANCH_RE.match(branch) or ".." in branch:
+        reject(f"invalid branch name {name}")
+    out = subprocess.run(["git", "ls-remote", url, f"refs/heads/{branch}"],
+                         capture_output=True, text=True, timeout=60)
+    sha = out.stdout.split()[0] if out.returncode == 0 and out.stdout else ""
+    if not c.SHA_RE.match(sha):
+        reject(f"branch {name} not found in {url}")
+    return {"branch": name, "sha": sha, "key": sha[:12]}
+
+
+def status():
+    for folder in ("running", "queue"):
+        for path in sorted((c.ROOT / folder).glob("*.json")):
+            job = c.read_json(path)
+            print(f"{folder:8} {job['id']}  priority {job['priority']}  "
+                  f"{' '.join(t['branch'] for t in job['targets'])}")
+
+
+def main():
+    text = os.environ.get("SSH_ORIGINAL_COMMAND") or " ".join(sys.argv[1:]) \
+        or sys.stdin.read()
+    if text.strip() == "status":
+        status()
+        return
+    job = check(parse(text))
+    now = datetime.now()
+    job["id"] = f"{now:%Y%m%d-%H%M%S}-{uuid.uuid4().hex[:6]}"
+    job["submitted"] = now.isoformat(timespec="seconds")
+    job["base"] = resolve(job["base"])
+    job["targets"] = [resolve(t) for t in job["targets"]]
+    queue = c.ROOT / "queue"
+    queue.mkdir(parents=True, exist_ok=True)
+    # The worker takes the smallest file name first: priority, then time.
+    c.write_json(queue / f"{job['priority']}-{job['id']}.json", job)
+    print(f"queued {job['id']}")
+
+
+if __name__ == "__main__":
+    main()

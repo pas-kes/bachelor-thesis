@@ -1,0 +1,292 @@
+#!/usr/bin/env python3
+"""Write report.md and history.csv of a finished job from its run directory.
+
+    qlbench-report <run dir>
+
+Reads job.json, sparqloscope-<dataset>.json and micro.json of the run. Every
+build gets two ratios against the base: against the base in the same layout
+and against the base in the legacy layout. A query that failed counts with
+twice the timeout (like in sparqloscope_ab.py). A run is valid if the CPUs
+were quiet, the page cache was emptied before every round and no server died.
+The load average is only recorded, it does not make a run invalid.
+"""
+import argparse
+import csv
+from datetime import datetime
+from pathlib import Path
+
+import qlbench_common as c
+
+# One query per group of causes (point 1.10 of TODO_id_refactor_performance.md).
+REPRESENTATIVE = [("A", "join-2-large-large"),
+                  ("B", "minus-join-3-chain-2"),
+                  ("C", "join-3-chain-largest-sum-of-join-sizes"),
+                  ("D", "filter-few-results"),
+                  ("E", "distinct-count-object-low-multiplicity"),
+                  ("F", "transitive-path-plus"),
+                  ("G", "multicolumn-join-large")]
+
+
+def seconds_of(timeout):
+    for unit, factor in (("min", 60), ("ms", 0.001), ("s", 1), ("h", 3600)):
+        if timeout.endswith(unit):
+            return float(timeout[:-len(unit)]) * factor
+    return float(timeout)
+
+
+def fmt(value, digits=3):
+    return "" if value is None else f"{value:.{digits}f}"
+
+
+class Builds:
+    """Branch and commit of every build of the job, and which build is the
+    base of which."""
+
+    def __init__(self, job):
+        self.base = job["base"]
+        self.sources = {s["key"]: s for s in [job["base"], *job["targets"]]}
+
+    def branch(self, key):
+        return self.sources[key]["branch"]
+
+    def commit(self, key):
+        s = self.sources[key]
+        if key.startswith("local-"):
+            dirty = "+dirty" if s.get("dirty") else ""
+            return f"{s.get('head', '?')[:12]}{dirty} (local)"
+        return s["sha"][:12]
+
+    def base_label(self, layout):
+        return c.entry_label(self.base["key"], layout)
+
+
+# Sparqloscope
+
+def evaluate_dataset(data):
+    """Per build: the median time of every query over the rounds, the failed
+    queries, and over all builds the queries whose result size differs."""
+    penalty = 2 * seconds_of(data["timeout"])
+    out, sizes = {}, {}
+    for label, e in data["entries"].items():
+        names = [q["name"] for q in e["rounds"][0]["queries"]]
+        times, failed = [], set()
+        for i, name in enumerate(names):
+            values = []
+            for r in e["rounds"]:
+                q = r["queries"][i]
+                if q["size"] is None or q["client_s"] is None:
+                    values.append(penalty)
+                    failed.add(name)
+                else:
+                    values.append(q["client_s"])
+                    sizes.setdefault(name, set()).add(q["size"])
+            times.append(c.median(values))
+        rounds = e["rounds"]
+        out[label] = {
+            "names": names, "times": dict(zip(names, times)), "failed": failed,
+            "geomean": c.geomean(times),
+            "valid": all(r["dropped_caches"] and not r.get("server_died")
+                         and not r.get("oom") for r in rounds),
+            "load_min": min(r["load_before"] for r in rounds),
+            "load_max": max(r["load_before"] for r in rounds),
+            "server_peak_mb": max((r.get("peak_rss_mb") or 0) for r in rounds),
+            "died": [r["round"] for r in rounds
+                     if r.get("server_died") or r.get("oom")],
+            "index": e["index"], "key": e["key"], "layout": e["layout"]}
+    mismatch = sorted(n for n, s in sizes.items() if len(s) > 1)
+    return out, mismatch
+
+
+def query_ratios(a, b):
+    """Ratio per query of build `a` against build `b`, without the queries
+    that failed in one of them."""
+    return {n: a["times"][n] / max(b["times"][n], 1e-6) for n in a["names"]
+            if n in b["times"] and n not in a["failed"] and n not in b["failed"]}
+
+
+def sparqloscope_section(dataset, data, builds, quiet):
+    res, mismatch = evaluate_dataset(data)
+    lines = [f"## Sparqloscope {dataset}", "",
+             f"{data['rounds']} rounds, timeout {data['timeout']}, "
+             f"{len(next(iter(res.values()))['names'])} queries. Ratio = time "
+             "of the build / time of the base, below 1 is faster.", "",
+             "| Build | Layout | Commit | Failed | Geomean (s) | Ratio same "
+             "layout | Ratio vs legacy base | Median ratio | Min / max ratio | "
+             "Queries > 2 | Queries > 1.5 | Index (min) | Index peak (MB) | "
+             "Server peak (MB) | Load |", "|" + "---|" * 15]
+    rows, ratios_of = [], {}
+    for label, r in res.items():
+        same = res.get(builds.base_label(r["layout"]))
+        legacy = res.get(builds.base_label("legacy"))
+        ratios = query_ratios(r, same) if same else {}
+        ratios_of[label] = ratios
+        values = list(ratios.values())
+        row = {
+            "kind": "sparqloscope", "dataset": dataset, "measurement": "",
+            "target": builds.branch(r["key"]),
+            "target_commit": builds.commit(r["key"]), "layout": r["layout"],
+            "rounds": data["rounds"], "queries": len(r["names"]),
+            "failed": len(r["failed"]), "time_s": fmt(r["geomean"]),
+            "ratio_same_layout": fmt(r["geomean"] / same["geomean"]) if same else "",
+            "ratio_vs_legacy": fmt(r["geomean"] / legacy["geomean"]) if legacy else "",
+            "geomean_ratios": fmt(c.geomean(values)) if values else "",
+            "median_ratio": fmt(c.median(values)) if values else "",
+            "min_ratio": fmt(min(values), 2) if values else "",
+            "max_ratio": fmt(max(values), 2) if values else "",
+            "over_2": sum(v > 2 for v in values) if values else "",
+            "over_1_5": sum(v > 1.5 for v in values) if values else "",
+            "size_mismatch": len(mismatch),
+            "index_s": r["index"]["seconds"],
+            "index_peak_mb": r["index"]["peak_rss_mb"],
+            "server_peak_mb": r["server_peak_mb"],
+            "load_min": r["load_min"], "load_max": r["load_max"],
+            "valid": quiet and r["valid"],
+            "note": f"server died in round {r['died']}" if r["died"] else ""}
+        rows.append(row)
+        lines.append("| " + " | ".join(str(x) for x in [
+            row["target"], row["layout"], f"`{row['target_commit']}`",
+            row["failed"], row["time_s"], row["ratio_same_layout"],
+            row["ratio_vs_legacy"], row["median_ratio"],
+            f"{row['min_ratio']} / {row['max_ratio']}", row["over_2"],
+            row["over_1_5"], round(r["index"]["seconds"] / 60, 1),
+            row["index_peak_mb"], row["server_peak_mb"],
+            f"{r['load_min']:.2f} to {r['load_max']:.2f}"]) + " |")
+    if mismatch:
+        lines[2:2] = ["WARNING: the result size differs between the builds "
+                      f"for {len(mismatch)} queries: "
+                      + ", ".join(f"`{n}`" for n in mismatch), ""]
+    lines += ["", "Representative queries, ratio against the base in the same "
+              "layout:", "",
+              "| Build | Layout | " + " | ".join(g for g, _ in REPRESENTATIVE)
+              + " |", "|" + "---|" * (len(REPRESENTATIVE) + 2)]
+    for label, r in res.items():
+        if label == builds.base_label(r["layout"]):
+            continue
+        cells = []
+        for _, name in REPRESENTATIVE:
+            match = [v for n, v in ratios_of[label].items()
+                     if n.split(" [")[0] == name]
+            cells.append(fmt(match[0], 2) if match else "")
+        lines.append(f"| {builds.branch(r['key'])} | {r['layout']} | "
+                     + " | ".join(cells) + " |")
+    for label, r in res.items():
+        if label == builds.base_label(r["layout"]) or not ratios_of[label]:
+            continue
+        slowest = sorted(ratios_of[label].items(), key=lambda x: -x[1])[:5]
+        lines += ["", f"Slowest queries of {builds.branch(r['key'])} "
+                  f"({r['layout']}): " + ", ".join(
+                      f"`{n.split(' [')[0]}` {v:.2f}" for n, v in slowest)]
+    return lines, rows
+
+
+# Micro benchmarks
+
+def micro_section(data, builds, quiet):
+    lines, rows = ["## Micro benchmarks", "",
+                   f"Median of {data['reps']} repetitions in seconds, ratio "
+                   "against the base in the same layout. A benchmark that the "
+                   "base does not have has no ratio.", ""], []
+    entries = data["entries"]
+    names = sorted({b for e in entries.values() for b in e["benchmarks"]})
+    for b in names:
+        labels = [l for l, e in entries.items() if b in e["benchmarks"]]
+        lines += [f"### {b}", "", "| Measurement | " + " | ".join(
+            f"{builds.branch(entries[l]['key'])} {entries[l]['layout']}"
+            for l in labels) + " |", "|" + "---|" * (len(labels) + 1)]
+        measurements = sorted({m for l in labels
+                               for m in entries[l]["benchmarks"][b]})
+        for m in measurements:
+            cells = []
+            for l in labels:
+                e = entries[l]
+                value = e["benchmarks"][b].get(m)
+                base = entries.get(builds.base_label(e["layout"]), {}) \
+                    .get("benchmarks", {}).get(b, {}).get(m)
+                legacy = entries.get(builds.base_label("legacy"), {}) \
+                    .get("benchmarks", {}).get(b, {}).get(m)
+                ratio = value / base if value is not None and base else None
+                cells.append("" if value is None else
+                             f"{value:.4g}" + (f" ({ratio:.2f})" if ratio and
+                                               l != builds.base_label(e["layout"])
+                                               else ""))
+                if value is None:
+                    continue
+                rows.append({
+                    "kind": "micro", "dataset": b, "measurement": m,
+                    "target": builds.branch(e["key"]),
+                    "target_commit": builds.commit(e["key"]),
+                    "layout": e["layout"], "rounds": data["reps"],
+                    "time_s": f"{value:.6g}", "ratio_same_layout": fmt(ratio),
+                    "ratio_vs_legacy": fmt(value / legacy) if legacy else "",
+                    "load_min": data["load_min"], "load_max": data["load_max"],
+                    "valid": quiet})
+            lines.append(f"| {m} | " + " | ".join(cells) + " |")
+        lines.append("")
+    return lines, rows
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("run_dir")
+    args = parser.parse_args()
+    run = Path(args.run_dir)
+    job = c.read_json(run / "job.json")
+    builds = Builds(job)
+    scripts = c.output(["git", "-C", c.SCRIPTS, "rev-parse", "--short=12",
+                        "HEAD"], check=False) or "?"
+    if c.output(["git", "-C", c.SCRIPTS, "status", "--porcelain", "."],
+                check=False):
+        scripts += "+dirty"
+
+    results = sorted(run.glob("sparqloscope-*.json"))
+    micro = run / "micro.json"
+    first = c.read_json(results[0]) if results else c.read_json(micro)
+    quiet = first["quiet"]
+    env = first["environment"]
+    lines = [f"# Automated benchmark {job['id']}", "",
+             f"Submitted {job['submitted']}, finished "
+             f"{datetime.now():%Y-%m-%d %H:%M}, priority {job['priority']}. "
+             f"Base `{builds.branch(job['base']['key'])}` at "
+             f"`{builds.commit(job['base']['key'])}`.", "",
+             "| Build | Commit |", "|---|---|"]
+    for key in builds.sources:
+        lines.append(f"| {builds.branch(key)} | `{builds.commit(key)}` |")
+    lines += ["", f"Machine: {env['cpu']}, kernel {env['kernel']}, Docker "
+              f"{env['docker']}. Measured on CPUs {c.MEASURE_CPUS} with "
+              f"{c.MEASURE_THREADS} server threads and a memory limit of "
+              f"{c.MEMORY}, boost {first['cpu_state']['boost']}, SMT "
+              f"{first['cpu_state']['smt']}, governor "
+              f"{first['cpu_state']['governor']}"
+              + ("" if quiet else ", NOT QUIET, the results are not valid")
+              + f". Scripts at `{scripts}`.", ""]
+
+    rows = []
+    for path in results:
+        dataset = path.stem[len("sparqloscope-"):]
+        section, r = sparqloscope_section(dataset, c.read_json(path), builds,
+                                          quiet)
+        lines += section + [""]
+        rows += r
+    if micro.exists():
+        section, r = micro_section(c.read_json(micro), builds, quiet)
+        lines += section
+        rows += r
+
+    (run / "report.md").write_text("\n".join(lines).rstrip() + "\n")
+    report_name = f"{job['id']}.md"
+    with open(run / "history.csv", "w", newline="") as f:
+        writer = csv.DictWriter(f, c.HISTORY_COLUMNS)
+        for row in rows:
+            writer.writerow({**{k: "" for k in c.HISTORY_COLUMNS}, **row,
+                             "date": f"{job['id'][:4]}-{job['id'][4:6]}-"
+                                     f"{job['id'][6:8]}",
+                             "job": job["id"],
+                             "base": builds.branch(job["base"]["key"]),
+                             "base_commit": builds.commit(job["base"]["key"]),
+                             "report": report_name})
+    print(run / "report.md")
+
+
+if __name__ == "__main__":
+    main()

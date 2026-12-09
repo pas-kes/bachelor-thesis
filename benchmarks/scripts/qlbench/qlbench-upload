@@ -1,0 +1,45 @@
+#!/bin/bash
+# Receive a local checkout from the Mac as a tar stream on stdin.
+#
+#   tar -c ... | ssh qlbench-upload <id>
+#
+# The upload key may only run this script (`command="..."` in
+# authorized_keys), the id then comes in SSH_ORIGINAL_COMMAND. The files go
+# to ~/qlbench/incoming/<id>/, which must not exist yet. GNU tar strips a
+# leading / and skips members with `..`, so nothing lands outside.
+#
+# An upload never runs during a measurement: it waits while the worker holds
+# ~/qlbench/measuring.lock, and it marks itself with incoming/.uploading-<pid>,
+# so the worker waits for it before it takes the lock.
+set -euo pipefail
+
+root="$HOME/qlbench"
+id="${SSH_ORIGINAL_COMMAND:-${1:-}}"
+if [[ ! "$id" =~ ^[A-Za-z0-9_][A-Za-z0-9_.-]{0,99}$ ]]; then
+  echo "invalid upload id: $id" >&2
+  exit 2
+fi
+target="$root/incoming/$id"
+if [[ -e "$target" ]]; then
+  echo "upload $id exists already" >&2
+  exit 2
+fi
+mkdir -p "$root/incoming"
+
+marker="$root/incoming/.uploading-$$"
+trap 'rm -f "$marker"; rm -rf "$target.tmp"' EXIT
+while true; do
+  while [[ -e "$root/measuring.lock" ]]; do sleep 10; done
+  touch "$marker"
+  [[ -e "$root/measuring.lock" ]] || break
+  rm -f "$marker"
+done
+
+mkdir "$target.tmp"
+nice -n 19 ionice -c 3 tar -x --no-same-owner --no-same-permissions -C "$target.tmp"
+if [[ ! -f "$target.tmp/CMakeLists.txt" || ! -f "$target.tmp/.qlbench-source.json" ]]; then
+  echo "the upload has no CMakeLists.txt or .qlbench-source.json" >&2
+  exit 2
+fi
+mv "$target.tmp" "$target"
+echo "uploaded $id"

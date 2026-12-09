@@ -1,0 +1,84 @@
+# Home Assistant: a form that wakes the benchmark PC and hands it a job.
+# Goes into configuration.yaml (or a package). The key /config/.ssh/qlbench_ha
+# may only run qlbench-enqueue on the PC, see README.md.
+#
+# The job is sent as base64 of its JSON, so no quote or space of a field can
+# change the ssh command. qlbench-enqueue on the PC checks every field.
+# Exit code 255 is ssh itself (PC not up yet), then it tries again.
+
+shell_command:
+  qlbench_enqueue: >-
+    ssh -i /config/.ssh/qlbench_ha -o UserKnownHostsFile=/config/.ssh/known_hosts
+    -o BatchMode=yes -o ConnectTimeout=10 bench@192.168.86.250 {{ job }}
+
+script:
+  qlbench_submit:
+    alias: "qlbench: benchmark job"
+    mode: queued
+    fields:
+      targets:
+        name: Branches (space separated, local:<id> for an upload)
+        required: true
+        selector:
+          text:
+      base:
+        name: Base
+        default: master
+        selector:
+          text:
+      layouts:
+        name: Layouts
+        default: [legacy]
+        selector:
+          select:
+            multiple: true
+            options: [legacy, split]
+      datasets:
+        name: Datasets (Sparqloscope)
+        default: []
+        selector:
+          select:
+            multiple: true
+            options: [dblp-medium, dblp-part, olympics, scientists]
+      micro:
+        name: Micro benchmarks (space separated)
+        default: ""
+        selector:
+          text:
+      priority:
+        name: Priority (1 is the highest)
+        default: 5
+        selector:
+          number: {min: 1, max: 9, mode: box}
+      rounds:
+        name: Sparqloscope rounds
+        default: 3
+        selector:
+          number: {min: 1, max: 10, mode: box}
+      reps:
+        name: Micro benchmark repetitions
+        default: 5
+        selector:
+          number: {min: 1, max: 20, mode: box}
+    sequence:
+      - action: button.press
+        target:
+          entity_id: button.buro_wake_on_lan_00_d8_61_2e_e1_d2
+      - repeat:
+          sequence:
+            - delay: 10
+            - action: shell_command.qlbench_enqueue
+              continue_on_error: true
+              data:
+                job: >-
+                  {{ {"base": base, "targets": targets, "layouts": layouts,
+                      "datasets": datasets, "micro": micro,
+                      "priority": priority | int, "rounds": rounds | int,
+                      "reps": reps | int} | to_json | base64_encode }}
+              response_variable: result
+          until: "{{ result.returncode != 255 or repeat.index >= 30 }}"
+      - action: persistent_notification.create
+        data:
+          title: qlbench
+          message: >-
+            {{ result.stdout }} {{ result.stderr }} (exit code {{ result.returncode }})

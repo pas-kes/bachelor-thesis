@@ -1,0 +1,273 @@
+#!/usr/bin/env python3
+"""Work through the queue of jobs, one after the other, then power off.
+
+    qlbench-worker [--once] [--no-poweroff]
+
+Runs as the systemd user service qlbench-worker. The next job is the one
+with the smallest file name in ~/qlbench/queue/ (priority 1 first, then the
+oldest). A running job is never interrupted. Per job:
+
+1. qlbench-source for the base and every target.
+2. qlbench-build for every build (normal CPUs, all threads). The builds are
+   every layout of the job for the base and the targets, and the base in the
+   legacy layout for the second ratio. Sparqloscope needs qlever-index and
+   qlever-server, micro benchmarks only those that the commit defines.
+3. Lock file, wait for running uploads, `sudo bench-cpu quiet`.
+4. qlbench-index for every dataset and build, qlbench-measure per dataset,
+   qlbench-micro.
+5. `sudo bench-cpu normal`, lock file away.
+6. qlbench-report, then report and history rows to the branch
+   automated-results of the thesis repo, commit and push. If the push fails,
+   the commit stays and goes out with the next job.
+
+When the queue was empty for 10 minutes, nobody is connected over SSH, no
+tmux runs and ~/qlbench/no-poweroff does not exist, it runs `sudo poweroff`.
+"""
+import argparse
+import os
+import shutil
+import subprocess
+import sys
+import time
+import traceback
+from datetime import datetime
+
+import qlbench_common as c
+
+IDLE_SECONDS = 600
+MIN_FREE_GB = 60
+LOCK = c.ROOT / "measuring.lock"
+
+
+class JobFailed(Exception):
+    pass
+
+
+def script(name, *args, log, capture=False):
+    """Run one of the qlbench scripts. Its output goes to the log of the job."""
+    cmd = [sys.executable, str(c.SCRIPTS / name), *map(str, args)]
+    c.say("$ " + " ".join(cmd[1:]), log)
+    with open(log, "a") as f:
+        result = subprocess.run(cmd, stdout=subprocess.PIPE if capture else f,
+                                stderr=f, text=True)
+    if result.returncode != 0:
+        raise JobFailed(f"{name} {' '.join(map(str, args))} failed "
+                        f"(exit code {result.returncode})")
+    return result.stdout.strip() if capture else None
+
+
+def touch(path):
+    """Mark a build, index or source as used, for the clean-up."""
+    if path.exists():
+        os.utime(path)
+
+
+def free_gb():
+    return shutil.disk_usage(c.ROOT).free / 2**30
+
+
+def clean_up(log):
+    """Delete the least recently used indexes, binaries and sources until
+    MIN_FREE_GB are free. What a job in the queue needs stays."""
+    if free_gb() >= MIN_FREE_GB:
+        return
+    needed = set()
+    for path in list((c.ROOT / "queue").glob("*.json")):
+        job = c.read_json(path)
+        needed |= {s["key"] for s in [job["base"], *job["targets"]]}
+    candidates = [p for folder in ("index", "bin", "src")
+                  for p in (c.ROOT / folder).glob("*") if p.is_dir()]
+    candidates = [p for p in candidates
+                  if not any(key in p.name for key in needed)]
+    for path in sorted(candidates, key=lambda p: p.stat().st_mtime):
+        if free_gb() >= MIN_FREE_GB:
+            break
+        c.say(f"clean-up: deleting {path}", log)
+        shutil.rmtree(path)
+
+
+def wait_for_uploads(log):
+    """`qlbench-upload` marks a running upload with a file in incoming/."""
+    while list((c.ROOT / "incoming").glob(".uploading-*")):
+        c.say("waiting for an upload to finish", log)
+        time.sleep(10)
+
+
+def run_job(job, run, log):
+    sources = [job["base"], *job["targets"]]
+    for s in sources:
+        sha = [s["sha"]] if not s["key"].startswith("local-") else []
+        key = script("qlbench-source", s["branch"] if sha else s["key"], *sha,
+                     log=log, capture=True).splitlines()[-1]
+        if key != s["key"]:
+            raise JobFailed(f"qlbench-source gave {key}, expected {s['key']}")
+        touch(c.source_dir(key))
+
+    base = job["base"]["key"]
+    entries = [(base, layout) for layout in job["layouts"]]
+    if "split" in job["layouts"] and (base, "legacy") not in entries:
+        entries.append((base, "legacy"))
+    for t in job["targets"]:
+        entries += [(t["key"], layout) for layout in job["layouts"]]
+    entries = list(dict.fromkeys(entries))
+
+    micro = {key: [b for b in job["micro"] if b in c.benchmarks_of(key)]
+             for key in {k for k, _ in entries}}
+    for key, layout in entries:
+        targets = (["qlever-index", "qlever-server"] if job["datasets"] else []) \
+            + micro[key]
+        if targets:
+            script("qlbench-build", key, layout, *targets, "--log", log, log=log)
+        touch(c.bin_dir(key, layout))
+
+    LOCK.touch()
+    try:
+        wait_for_uploads(log)
+        if c.run(["sudo", "/usr/local/sbin/bench-cpu", "quiet"], log,
+                 check=False) != 0:
+            raise JobFailed("sudo bench-cpu quiet failed")
+        for dataset in job["datasets"]:
+            for key, layout in entries:
+                script("qlbench-index", key, layout, dataset, "--log", log,
+                       log=log)
+                touch(c.index_dir(dataset, key, layout))
+        labels = [f"{key}:{layout}" for key, layout in entries]
+        for dataset in job["datasets"]:
+            script("qlbench-measure", dataset, *labels, "--out", run,
+                   "--rounds", job["rounds"], "--log", log, log=log)
+        wanted = sorted({b for bs in micro.values() for b in bs})
+        if wanted:
+            script("qlbench-micro", *labels, "--benchmarks", *wanted,
+                   "--out", run, "--reps", job["reps"], "--log", log, log=log)
+    finally:
+        c.run(["sudo", "/usr/local/sbin/bench-cpu", "normal"], log, check=False)
+        LOCK.unlink(missing_ok=True)
+    script("qlbench-report", run, log=log, capture=True)
+
+
+def results_worktree(log):
+    """~/qlbench/results, the branch automated-results of the thesis repo."""
+    results = c.ROOT / "results"
+    thesis = c.ROOT / "thesis"
+    if not results.exists():
+        c.run(["git", "-C", thesis, "fetch", "origin"], log)
+        has_remote = subprocess.run(
+            ["git", "-C", str(thesis), "rev-parse", "--verify", "-q",
+             "origin/automated-results"], capture_output=True).returncode == 0
+        if has_remote:
+            c.run(["git", "-C", thesis, "worktree", "add", results,
+                   "automated-results"], log)
+        else:
+            c.run(["git", "-C", thesis, "worktree", "add", "-b",
+                   "automated-results", results, "origin/master"], log)
+    return results
+
+
+def publish(job, run, log, failed):
+    """Report (and on success the history rows) to automated-results, commit
+    and push. A failed push is logged, the commit goes out next time."""
+    results = results_worktree(log)
+    folder = results / "benchmarks" / "automated"
+    folder.mkdir(parents=True, exist_ok=True)
+    shutil.copy(run / "report.md", folder / f"{job['id']}.md")
+    if not failed:
+        history = folder / "automated-history.csv"
+        if not history.exists():
+            history.write_text(",".join(c.HISTORY_COLUMNS) + "\n")
+        with open(history, "a") as f:
+            f.write((run / "history.csv").read_text())
+    git = ["git", "-C", results]
+    c.run([*git, "add", "benchmarks/automated"], log)
+    c.run([*git, "-c", "user.name=qlbench", "-c", "user.email=qlbench@localhost",
+           "commit", "-q", "-m", f"Add automated benchmark {job['id']}"
+           + (" (failed)" if failed else "")], log, check=False)
+    if c.run([*git, "pull", "-q", "--rebase", "origin", "automated-results"],
+             log, check=False) != 0:
+        c.run([*git, "rebase", "--abort"], log, check=False)
+    if c.run([*git, "push", "-q", "-u", "origin", "automated-results"], log,
+             check=False) != 0:
+        c.say("push failed, the commit goes out with the next job", log)
+
+
+def failure_report(job, run, error):
+    log = run / "worker.log"
+    tail = log.read_text().splitlines()[-40:] if log.exists() else []
+    (run / "report.md").write_text(
+        f"# Automated benchmark {job['id']} (failed)\n\n"
+        f"Submitted {job['submitted']}, failed {datetime.now():%Y-%m-%d %H:%M}"
+        f".\n\n{error}\n\nEnd of the log:\n\n```\n" + "\n".join(tail)
+        + "\n```\n")
+
+
+def next_job():
+    jobs = sorted((c.ROOT / "queue").glob("*.json"))
+    return jobs[0] if jobs else None
+
+
+def busy():
+    """Somebody may still be working on the machine."""
+    ssh = c.output(["ss", "-Htn", "state", "established", "( sport = :22 )"],
+                   check=False)
+    tmux = subprocess.run(["tmux", "ls"], capture_output=True).returncode == 0
+    return bool(ssh) or tmux or (c.ROOT / "no-poweroff").exists() \
+        or bool(list((c.ROOT / "incoming").glob(".uploading-*")))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--once", action="store_true",
+                        help="run the jobs in the queue, then stop")
+    parser.add_argument("--no-poweroff", action="store_true")
+    args = parser.parse_args()
+    for folder in ("queue", "running", "done", "failed", "runs", "incoming"):
+        (c.ROOT / folder).mkdir(parents=True, exist_ok=True)
+    # A job that was running when the machine went down starts again.
+    for path in (c.ROOT / "running").glob("*.json"):
+        path.rename(c.ROOT / "queue" / path.name)
+    LOCK.unlink(missing_ok=True)
+
+    idle_since = time.time()
+    while True:
+        path = next_job()
+        if path is None:
+            if args.once:
+                return
+            if (not args.no_poweroff and time.time() - idle_since > IDLE_SECONDS
+                    and not busy()):
+                c.say("queue empty, powering off")
+                c.run(["sudo", "/usr/sbin/poweroff"], check=False)
+                return
+            time.sleep(30)
+            continue
+        running = c.ROOT / "running" / path.name
+        path.rename(running)
+        job = c.read_json(running)
+        run = c.ROOT / "runs" / job["id"]
+        run.mkdir(parents=True, exist_ok=True)
+        log = run / "worker.log"
+        c.write_json(run / "job.json", job)
+        c.say(f"job {job['id']} started", log)
+        failed = False
+        try:
+            clean_up(log)
+            run_job(job, run, log)
+        # SystemExit too: the helpers of qlbench_common exit on a failed
+        # command, and a failed job must not stop the queue.
+        except (Exception, SystemExit) as error:
+            failed = True
+            c.say(f"job {job['id']} failed: {error}", log)
+            with open(log, "a") as f:
+                traceback.print_exc(file=f)
+            failure_report(job, run, error)
+        try:
+            publish(job, run, log, failed)
+        except (Exception, SystemExit) as error:
+            c.say(f"publishing failed: {error}", log)
+        running.rename(c.ROOT / ("failed" if failed else "done") / path.name)
+        c.say(f"job {job['id']} {'failed' if failed else 'done'}", log)
+        idle_since = time.time()
+
+
+if __name__ == "__main__":
+    main()

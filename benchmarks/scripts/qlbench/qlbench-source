@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Put the sources of one commit of QLever into ~/qlbench/src/<key>/.
+
+    qlbench-source <branch>|upstream:<branch> [<sha>]
+
+`master` and `upstream:<branch>` come from ad-freiburg/qlever, every other
+branch from my fork. With <sha> exactly this commit is taken (the job stores
+the SHA when it is submitted), otherwise the tip of the branch. The key (the
+first 12 characters of the SHA) is printed at the end. Sources that exist
+already are not touched. `local-<id>` (an upload in ~/qlbench/incoming) is
+only checked and printed.
+"""
+import argparse
+import shutil
+import subprocess
+import sys
+
+import qlbench_common as c
+
+
+def remote_of(branch):
+    if branch == "master":
+        return "upstream", "master"
+    if branch.startswith("upstream:"):
+        return "upstream", branch[len("upstream:"):]
+    return "fork", branch
+
+
+def ensure_mirror():
+    mirror = c.ROOT / "mirror.git"
+    if not mirror.exists():
+        c.run(["git", "init", "--bare", "-q", mirror])
+        c.run(["git", "-C", mirror, "remote", "add", "upstream", c.UPSTREAM])
+        c.run(["git", "-C", mirror, "remote", "add", "fork", c.FORK])
+    return mirror
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("branch")
+    parser.add_argument("sha", nargs="?")
+    args = parser.parse_args()
+
+    if args.branch.startswith("local-"):
+        if not (c.source_dir(args.branch) / "CMakeLists.txt").exists():
+            sys.exit(f"no upload {c.source_dir(args.branch)}")
+        print(args.branch)
+        return
+
+    remote, branch = remote_of(args.branch)
+    if not c.BRANCH_RE.match(branch) or ".." in branch:
+        sys.exit(f"invalid branch name: {branch}")
+    if args.sha and not c.SHA_RE.match(args.sha):
+        sys.exit(f"invalid SHA: {args.sha}")
+
+    mirror = ensure_mirror()
+    c.run(["git", "-C", mirror, "fetch", "-q", remote,
+           f"+refs/heads/{branch}:refs/remotes/{remote}/{branch}"])
+    sha = args.sha or c.output(["git", "-C", mirror, "rev-parse",
+                                f"refs/remotes/{remote}/{branch}"])
+    # The branch may have moved on since the job was submitted. The old commit
+    # is still there unless the branch was force-pushed.
+    if subprocess.run(["git", "-C", mirror, "cat-file", "-e", f"{sha}^{{commit}}"],
+                      capture_output=True).returncode != 0:
+        c.run(["git", "-C", mirror, "fetch", "-q", remote, sha])
+
+    key = sha[:12]
+    target = c.source_dir(key)
+    if not (target / "CMakeLists.txt").exists():
+        tmp = target.with_name(key + ".tmp")
+        shutil.rmtree(tmp, ignore_errors=True)
+        tmp.mkdir(parents=True)
+        archive = subprocess.Popen(["git", "-C", str(mirror), "archive", sha],
+                                   stdout=subprocess.PIPE)
+        subprocess.run(["tar", "-x", "-C", str(tmp)], stdin=archive.stdout,
+                       check=True)
+        if archive.wait() != 0:
+            sys.exit(f"git archive {sha} failed")
+        c.write_json(tmp / ".qlbench-source.json",
+                     {"branch": args.branch, "sha": sha})
+        tmp.rename(target)
+    print(key)
+
+
+if __name__ == "__main__":
+    main()

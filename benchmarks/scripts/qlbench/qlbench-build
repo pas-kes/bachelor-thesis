@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+"""Build binaries of one commit in one layout.
+
+    qlbench-build <key> <layout> <target>...
+
+<key> is printed by `qlbench-source`, <layout> is legacy or split, a target
+is qlever-index, qlever-server or a micro benchmark. Only the targets that are
+not yet in ~/qlbench/bin/<key>-<layout>/ are built, ninja then only compiles
+what they need.
+
+The build uses the toolchain of the Dockerfile of these sources (the stage
+`builder` up to its first COPY) and the same cmake flags as the Dockerfile.
+If the cmake line of the Dockerfile is not the one below, the script stops
+instead of building with other flags. The only additions are ccache (it does
+not change the compiler output) and USE_SPLIT_LAYOUT=ON for split.
+
+Every build starts in an empty build directory, so no cmake setting of an
+older commit can stay behind. ccache keeps that fast. If the kernel kills a
+compiler for lack of memory, the build goes on with fewer jobs (ninja keeps
+the files that are done).
+"""
+import argparse
+import hashlib
+import shutil
+import subprocess
+import sys
+import time
+from datetime import datetime
+
+import qlbench_common as c
+
+JOBS = [10, 8, 6]  # from `ci-local/remote/calibrate`, 12 was killed
+
+# The cmake line of the Dockerfile, and what this script passes instead.
+DOCKERFILE_CMAKE = (
+    'RUN cmake -DCMAKE_BUILD_TYPE=Release -DLOGLEVEL=INFO -D_NO_TIMING_TESTS=ON '
+    '-DCOMPILER_SUPPORTS_MARCH_NATIVE=FALSE -DQLEVER_ENABLE_LTO=${QLEVER_ENABLE_LTO} '
+    '-DCMAKE_EXE_LINKER_FLAGS="-fuse-ld=mold" -DCMAKE_SHARED_LINKER_FLAGS="-fuse-ld=mold" '
+    '-DCMAKE_GTEST_DISCOVER_TESTS_DISCOVERY_MODE=PRE_TEST -DCMAKE_CXX_FLAGS="-Wno-psabi" '
+    '-GNinja ..')
+CMAKE_ARGS = [
+    "-DCMAKE_BUILD_TYPE=Release", "-DLOGLEVEL=INFO", "-D_NO_TIMING_TESTS=ON",
+    "-DCOMPILER_SUPPORTS_MARCH_NATIVE=FALSE", "-DQLEVER_ENABLE_LTO=false",
+    "-DCMAKE_EXE_LINKER_FLAGS=-fuse-ld=mold",
+    "-DCMAKE_SHARED_LINKER_FLAGS=-fuse-ld=mold",
+    "-DCMAKE_GTEST_DISCOVER_TESTS_DISCOVERY_MODE=PRE_TEST",
+    "-DCMAKE_CXX_FLAGS=-Wno-psabi", "-GNinja"]
+CCACHE_ENV = ["-e", "CCACHE_DIR=/ccache", "-e", "CCACHE_MAXSIZE=40G",
+              "-e", "CCACHE_SLOPPINESS=pch_defines,time_macros,include_file_mtime,include_file_ctime"]
+
+
+def memory_limit_mb():
+    """Memory of the machine minus 1.5 GB, no swap (like `calibrate`)."""
+    for line in open("/proc/meminfo"):
+        if line.startswith("MemTotal:"):
+            return int(line.split()[1]) // 1024 - 1536
+    sys.exit("no MemTotal in /proc/meminfo")
+
+
+def builder_image(src, log):
+    """The image with the toolchain of the Dockerfile in `src`, plus ccache
+    and GNU time. It is named after a hash of its Dockerfile, so commits with
+    the same toolchain share it."""
+    lines = (src / "Dockerfile").read_text().splitlines()
+    if DOCKERFILE_CMAKE not in lines:
+        sys.exit("the cmake line of the Dockerfile is not the expected one, "
+                 "compare it with DOCKERFILE_CMAKE in qlbench-build")
+    if "FROM base AS builder" not in lines:
+        sys.exit("the Dockerfile has no stage `FROM base AS builder`")
+    stage = []
+    for line in lines:
+        if line.startswith("COPY ") and "FROM base AS builder" in stage:
+            break
+        stage.append(line)
+    stage.append("RUN apt-get update && apt-get install -y ccache time")
+    dockerfile = "\n".join(stage) + "\n"
+    image = "qlbench-builder:" + hashlib.sha256(dockerfile.encode()).hexdigest()[:12]
+    if subprocess.run(["docker", "image", "inspect", image],
+                      capture_output=True).returncode != 0:
+        c.say(f"building the image {image}", log)
+        c.say("$ docker build -t " + image + " - (Dockerfile on stdin)", log)
+        with open(log, "a") as f:
+            subprocess.run(["docker", "build", "-t", image, "-"],
+                           input=dockerfile.encode(), stdout=f,
+                           stderr=subprocess.STDOUT, check=True)
+    return image
+
+
+def in_container(name, image, src, build, args, log):
+    """Run `args` in the image with the sources, the build dir and the ccache
+    volume. Returns (exit code, number of processes the kernel killed for lack
+    of memory)."""
+    c.docker_rm(name)
+    limit = f"{memory_limit_mb()}m"
+    # The script runs the command and then reads the counter of OOM kills of
+    # its own cgroup, which is gone after the container ends.
+    script = '"$@"; s=$?; awk \'/oom_kill /{print $2}\' /sys/fs/cgroup/memory.events > /build/.oom_kills; exit $s'
+    code = c.run(["docker", "run", "--name", name, "--memory", limit,
+                  "--memory-swap", limit, "-v", f"{src}:/qlever:ro",
+                  "-v", f"{build}:/build", "-v", "qlbench-ccache:/ccache",
+                  *CCACHE_ENV, "-w", "/build", image, "bash", "-c", script, "_",
+                  *args], log, check=False)
+    kills = (build / ".oom_kills").read_text().strip() \
+        if (build / ".oom_kills").exists() else ""
+    killed = int(kills) if kills.isdigit() else 0
+    if c.container_oom(name):
+        killed = max(killed, 1)
+    c.docker_rm(name)
+    return code, killed
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("key")
+    parser.add_argument("layout", choices=c.LAYOUTS)
+    parser.add_argument("targets", nargs="+")
+    parser.add_argument("--log", help="append the output to this file")
+    args = parser.parse_args()
+    for t in args.targets:
+        if not c.NAME_RE.match(t):
+            sys.exit(f"invalid target: {t}")
+
+    src = c.source_dir(args.key)
+    if not (src / "CMakeLists.txt").exists():
+        sys.exit(f"no sources in {src}, run qlbench-source first")
+    out = c.bin_dir(args.key, args.layout)
+    log = args.log or (c.ROOT / "runs" / f"build-{args.key}-{args.layout}.log")
+    out.mkdir(parents=True, exist_ok=True)
+    (c.ROOT / "runs").mkdir(exist_ok=True)
+    missing = [t for t in args.targets if not (out / t).exists()]
+    if not missing:
+        c.say(f"{out.name}: all targets exist", log)
+        return
+
+    image = builder_image(src, log)
+    build = c.ROOT / "tmp" / f"build-{args.key}-{args.layout}"
+    shutil.rmtree(build, ignore_errors=True)
+    build.mkdir(parents=True)
+    name = f"qlbench-build-{args.key}-{args.layout}"
+    start = time.time()
+
+    split = ["-DUSE_SPLIT_LAYOUT=ON"] if args.layout == "split" else []
+    code, _ = in_container(name, image, src, build,
+                           ["cmake", *CMAKE_ARGS, *split,
+                            "-DCMAKE_CXX_COMPILER_LAUNCHER=ccache",
+                            "-DCMAKE_C_COMPILER_LAUNCHER=ccache",
+                            "-S", "/qlever", "-B", "/build"], log)
+    if code != 0:
+        sys.exit(f"cmake failed, see {log}")
+    # A commit without the option would silently build the legacy layout.
+    has_split = "QLEVER_USE_SPLIT_LAYOUT" in (build / "build.ninja").read_text()
+    if has_split != (args.layout == "split"):
+        sys.exit(f"the build is not the {args.layout} layout (does the commit "
+                 "have USE_SPLIT_LAYOUT?)")
+
+    for jobs in JOBS:
+        code, killed = in_container(name, image, src, build,
+                                    ["cmake", "--build", ".", "-j", str(jobs),
+                                     "--target", *missing], log)
+        if code == 0:
+            break
+        if not killed:
+            sys.exit(f"the build failed, see {log}")
+        c.say(f"the kernel killed {killed} process(es) with -j {jobs}", log)
+    else:
+        sys.exit(f"the build ran out of memory even with -j {JOBS[-1]}")
+
+    for t in missing:
+        found = list(build.glob(f"**/{t}"))
+        found = [p for p in found if p.is_file()]
+        if len(found) != 1:
+            sys.exit(f"expected one binary {t} in the build dir, found {found}")
+        shutil.copy2(found[0], out / t)
+    info = c.build_info(args.key, args.layout) or {"targets": {}}
+    gcc = c.output(["docker", "run", "--rm", image, "gcc", "-dumpfullversion"],
+                   check=False)
+    for t in missing:
+        info["targets"][t] = {"date": f"{datetime.now():%Y-%m-%d %H:%M}",
+                              "jobs": jobs,
+                              "seconds": round(time.time() - start)}
+    info.update({"key": args.key, "layout": args.layout, "image": image,
+                 "gcc": gcc, "cmake": CMAKE_ARGS + split})
+    c.write_json(out / "build-info.json", info)
+    shutil.rmtree(build, ignore_errors=True)
+    c.say(f"{out.name}: built {' '.join(missing)} in "
+          f"{round(time.time() - start)} s", log)
+
+
+if __name__ == "__main__":
+    main()

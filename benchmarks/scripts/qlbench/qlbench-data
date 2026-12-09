@@ -1,0 +1,33 @@
+#!/bin/bash
+# Copy a dataset from the Mac to the PC: input file, Qleverfile and the
+# Sparqloscope queries. Run once per dataset, on the Mac.
+#
+#   qlbench-data dblp-medium|dblp-part|olympics|scientists
+#
+# The data is already on the Mac (see sparqloscope/GUIDE_sparqloscope.md), so
+# the PC does not download anything. The Qleverfile is the one in
+# sparqloscope/qleverfiles/ of this repo.
+set -euo pipefail
+
+here="$(cd "$(dirname "$0")" && pwd)"
+sq="$here/../../sparqloscope"
+data="$HOME/dev-builds/data"
+dblp_queries="$HOME/dev-builds/sparqloscope/benchmarks/dblp.benchmark.tsv"
+
+case "${1:-}" in
+  dblp-medium) input="$data/dblp/dblp.ttl"; queries="$dblp_queries" ;;
+  dblp-part) input="$data/dblp/dblp-100M.ttl"; queries="$dblp_queries" ;;
+  olympics) input="$data/olympics/olympics.nt"; queries="$sq/generated/olympics.benchmark.tsv" ;;
+  scientists) input="$data/scientists/scientists.nt"; queries="$sq/generated/scientists.benchmark.tsv" ;;
+  *) echo "usage: qlbench-data dblp-medium|dblp-part|olympics|scientists" >&2; exit 2 ;;
+esac
+dataset="$1"
+for f in "$input" "$queries" "$sq/qleverfiles/$dataset.Qleverfile"; do
+  [[ -f "$f" ]] || { echo "missing $f" >&2; exit 1; }
+done
+
+ssh qlbench mkdir -p "qlbench/data/$dataset"
+rsync -a --progress "$input" "qlbench:qlbench/data/$dataset/"
+rsync -a "$sq/qleverfiles/$dataset.Qleverfile" "qlbench:qlbench/data/$dataset/Qleverfile"
+rsync -a "$queries" "qlbench:qlbench/data/$dataset/$dataset.benchmark.tsv"
+echo "copied $dataset"
