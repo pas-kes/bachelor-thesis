@@ -31,6 +31,7 @@ import os
 import shutil
 import subprocess
 import sys
+import threading
 import time
 import traceback
 from datetime import datetime
@@ -118,13 +119,28 @@ def run_job(job, run, log):
 
     micro = {key: [b for b in job["micro"] if b in c.benchmarks_of(key)]
              for key in {k for k, _ in entries}}
-    for i, (key, layout) in enumerate(entries, 1):
-        targets = (["qlever-index", "qlever-server"] if job["datasets"] else []) \
-            + micro[key]
-        if targets:
-            c.report_status(f"build {i}/{len(entries)}: "
-                            f"{c.entry_label(key, layout)}")
-            script("qlbench-build", key, layout, *targets, "--log", log, log=log)
+    builds = [(key, layout, (["qlever-index", "qlever-server"]
+                             if job["datasets"] else []) + micro[key])
+              for key, layout in entries]
+    builds = [b for b in builds if b[2]]
+    # Units of the progress in Home Assistant, see running_progress.
+    per_dataset = job["rounds"] * len(entries)
+    micro_units = job["reps"] * sum(len(micro[k]) for k, _ in entries)
+    progress = {"done": 0, "total": len(builds) + len(job["datasets"])
+                * len(entries) * (1 + job["rounds"]) + micro_units + 1}
+
+    def step(text, kind, units, dataset=""):
+        """Tell Home Assistant the step that starts now, then count its
+        units as done when it returns."""
+        c.report_status(text, kind=kind, dataset=dataset, **progress)
+        return units
+
+    for i, (key, layout, targets) in enumerate(builds, 1):
+        units = step(f"build {i}/{len(builds)}: {c.entry_label(key, layout)}",
+                     "build", 1)
+        script("qlbench-build", key, layout, *targets, "--log", log, log=log)
+        progress["done"] += units
+    for key, layout in entries:
         touch(c.bin_dir(key, layout))
 
     LOCK.touch()
@@ -135,21 +151,26 @@ def run_job(job, run, log):
             raise JobFailed("sudo bench-cpu quiet failed")
         for dataset in job["datasets"]:
             for key, layout in entries:
-                c.report_status(f"index {dataset}: "
-                                f"{c.entry_label(key, layout)}")
+                units = step(f"index {dataset}: {c.entry_label(key, layout)}",
+                             "index", 1)
                 script("qlbench-index", key, layout, dataset, "--log", log,
                        log=log)
+                progress["done"] += units
                 touch(c.index_dir(dataset, key, layout))
         labels = [f"{key}:{layout}" for key, layout in entries]
         for dataset in job["datasets"]:
-            c.report_status(f"Sparqloscope {dataset}, {job['rounds']} rounds")
+            units = step(f"Sparqloscope {dataset}, {job['rounds']} rounds",
+                         "measure", per_dataset, dataset)
             script("qlbench-measure", dataset, *labels, "--out", run,
                    "--rounds", job["rounds"], "--log", log, log=log)
+            progress["done"] += units
         wanted = sorted({b for bs in micro.values() for b in bs})
         if wanted:
-            c.report_status(f"micro benchmarks, {job['reps']} repetitions")
+            units = step(f"micro benchmarks, {job['reps']} repetitions",
+                         "micro", micro_units)
             script("qlbench-micro", *labels, "--benchmarks", *wanted,
                    "--out", run, "--reps", job["reps"], "--log", log, log=log)
+            progress["done"] += units
     finally:
         c.run(["sudo", "/usr/local/sbin/bench-cpu", "normal"], log, check=False)
         LOCK.unlink(missing_ok=True)
@@ -165,7 +186,7 @@ def run_job(job, run, log):
                 for f in ("index-info.json", f"{d}.index-log.txt")]:
             if src.exists():
                 shutil.copy(src, info / name)
-    c.report_status("report")
+    step("report", "report", 1)
     script("qlbench-report", run, log=log, capture=True)
 
 
@@ -212,8 +233,9 @@ def publish(job, run, log, failed):
             target = folder / f"automated-{name}"
             if not target.exists():
                 target.write_text(",".join(columns) + "\n")
+            # Without the header line of the job's file.
             with open(target, "a") as f:
-                f.write((run / name).read_text())
+                f.write((run / name).read_text().split("\n", 1)[1])
     git = ["git", "-C", results]
     # -f: the repo ignores *.log, the run has worker.log.
     c.run([*git, "add", "-f", "benchmarks/automated"], log)
@@ -236,6 +258,16 @@ def failure_report(job, run, error):
         f"Submitted {job['submitted']}, failed {datetime.now():%Y-%m-%d %H:%M}"
         f".\n\n{error}\n\nEnd of the log:\n\n```\n" + "\n".join(tail)
         + "\n```\n")
+
+
+def heartbeat(stop):
+    """Status to Home Assistant every 30 s while a job runs, for the
+    progress inside a step."""
+    while not stop.wait(30):
+        try:
+            c.report_status()
+        except Exception:  # a job file that moved just now, next time
+            pass
 
 
 def next_job():
@@ -284,12 +316,16 @@ def main():
         running = c.ROOT / "running" / path.name
         path.rename(running)
         job = c.read_json(running)
+        job["started"] = datetime.now().astimezone().isoformat(timespec="seconds")
+        c.write_json(running, job)
         run = c.ROOT / "runs" / job["id"]
         run.mkdir(parents=True, exist_ok=True)
         log = run / "worker.log"
         c.write_json(run / "job.json", job)
         c.say(f"job {job['id']} started", log)
         c.report_status("sources")
+        stop = threading.Event()
+        threading.Thread(target=heartbeat, args=(stop,), daemon=True).start()
         failed = False
         try:
             clean_up(log)
@@ -306,6 +342,7 @@ def main():
             publish(job, run, log, failed)
         except (Exception, SystemExit) as error:
             c.say(f"publishing failed: {error}", log)
+        stop.set()
         running.rename(c.ROOT / ("failed" if failed else "done") / path.name)
         c.say(f"job {job['id']} {'failed' if failed else 'done'}", log)
         c.report_status()

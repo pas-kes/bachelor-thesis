@@ -336,14 +336,15 @@ def main():
     common = {"date": f"{job['id'][:4]}-{job['id'][4:6]}-{job['id'][6:8]}",
               "job": job["id"], "base": builds.branch(job["base"]["key"]),
               "base_commit": builds.commit(job["base"]["key"])}
-    # Without a header, the worker appends them to the files of all jobs.
     with open(run / "history.csv", "w", newline="") as f:
         writer = csv.DictWriter(f, c.HISTORY_COLUMNS)
+        writer.writeheader()
         for row in rows:
             writer.writerow({**{k: "" for k in c.HISTORY_COLUMNS}, **row,
                              **common, "report": f"{job['id']}/report.md"})
     with open(run / "queries.csv", "w", newline="") as f:
         writer = csv.DictWriter(f, c.QUERY_COLUMNS)
+        writer.writeheader()
         for row in queries:
             writer.writerow({**row, **common})
     print(run / "report.md")

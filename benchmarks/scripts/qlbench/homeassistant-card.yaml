@@ -1,6 +1,8 @@
 # Dashboard card for qlbench, a list like the runs of GitHub Actions: the
-# running job, the queue and the last finished jobs with their ratios, with
-# buttons below. In a dashboard: Edit, Add card, Manual, paste this. Needs
+# running job with its step, progress and running time, the queue and the
+# last finished jobs with their ratios and duration, with buttons below. The
+# PC sends its state every 30 s while a job runs, the running time counts on
+# in Home Assistant. In a dashboard: Edit, Add card, Manual, paste this. Needs
 # sensor.qlbench and the scripts of homeassistant.yaml.
 #
 # Ratios: green below 0.95 (faster than the base), red above 1.05 (slower),
@@ -28,9 +30,15 @@ cards:
       {%- for j in a.running or [] %}
       <tr>
       <td width="32"><font color="{{ yellow }}"><ha-icon icon="mdi:progress-clock"></ha-icon></font></td>
+      {%- set secs = (now() - as_datetime(j.started)).total_seconds() | int if j.started else 0 %}
+      {%- set elapsed = (secs // 3600) ~ ' h ' ~ '%02d' | format(secs % 3600 // 60) ~ ' min' if secs >= 3600 else (secs // 60) ~ ' min' %}
+      {%- set filled = ((j.percent or 0) / 10) | int %}
       <td><b>{{ j.targets }}</b> <font color="{{ grey }}">vs {{ j.base }}</font><br>
+      <sub>{{ j.phase }}{{ ' · ' ~ j.detail if j.detail }}</sub><br>
       <sub><font color="{{ grey }}">{{ j.layouts }} · {{ j.datasets }} {{ j.micro }} · priority {{ j.priority }} · #{{ j.id }}</font></sub></td>
-      <td align="right"><sub><font color="{{ yellow }}">running</font><br><font color="{{ grey }}">{{ j.submitted }}</font></sub></td>
+      <td align="right"><sub><font color="{{ yellow }}">{{ '█' * filled }}{{ '░' * (10 - filled) }} {{ j.percent if j.percent is not none else '?' }} %</font><br>
+      <font color="{{ grey }}">running for {{ elapsed }}</font><br>
+      <font color="{{ grey }}">submitted {{ j.submitted }}</font></sub></td>
       </tr>
       {%- endfor %}
       {%- for j in a.queue or [] %}
@@ -51,7 +59,7 @@ cards:
       {%- for r in j.result %}{{ ' · ' if not loop.first }}{{ r.label }} <b><font color="{{ red if r.ratio | float(1) > 1.05 else green if r.ratio | float(1) < 0.95 else grey }}">{{ r.ratio }}</font></b>{% endfor %}
       {%- else %}<font color="{{ grey }}">{{ j.layouts }} · {{ j.datasets }} {{ j.micro }}</font>
       {%- endif %}</sub></td>
-      <td align="right"><sub><a href="{{ j.report }}">report</a><br><font color="{{ grey }}">{{ j.finished }}</font></sub></td>
+      <td align="right"><sub><a href="{{ j.report }}">report</a><br><font color="{{ grey }}">{{ j.finished }}{{ ' · took ' ~ j.duration if j.duration }}</font></sub></td>
       </tr>
       {%- endfor %}
       </table>

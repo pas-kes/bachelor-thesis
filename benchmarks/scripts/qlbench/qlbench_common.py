@@ -302,7 +302,7 @@ def job_result(job_id):
     if not path.exists():
         return []
     with open(path, newline="") as f:
-        rows = [r for r in csv.DictReader(f, HISTORY_COLUMNS)
+        rows = [r for r in csv.DictReader(f)
                 if r["kind"] == "sparqloscope"]
     result = []
     for r in rows:
@@ -315,15 +315,66 @@ def job_result(job_id):
     return result
 
 
-def report_status(step=None, state=None):
-    """Send the queue, the running job with its step and the last finished
-    jobs to Home Assistant. A failure is only logged, it never stops a job."""
-    step_file = ROOT / "step"
+def duration_text(seconds):
+    minutes = int(seconds) // 60
+    return f"{minutes // 60} h {minutes % 60:02d} min" if minutes >= 60 \
+        else f"{minutes} min"
+
+
+def running_progress(job, step):
+    """Progress of the running job. The worker counts the finished units
+    (one per build, index build, Sparqloscope round of a build, micro
+    benchmark repetition of a build) and gives the kind of the current step.
+    Inside a step the log tells how far it is: the last [n/m] of ninja, the
+    rounds and repetitions that qlbench-measure and qlbench-micro started."""
+    log = ROOT / "runs" / job["id"] / "worker.log"
+    text = ""
+    if log.exists():
+        with open(log, "rb") as f:
+            f.seek(max(0, log.stat().st_size - 4 * 2**20))
+            text = f.read().decode(errors="replace")
+    done, detail, kind = step.get("done", 0), "", step.get("kind")
+    if kind == "build":
+        # The ninja lines after the last start of a build container.
+        part = text[text.rfind("--name qlbench-build-"):]
+        found = re.findall(r"^\[(\d+)/(\d+)\] ", part, re.M)
+        if found:
+            n, m = map(int, found[-1])
+            done += n / m
+            detail = f"compiling {n}/{m}"
+        else:
+            detail = "configuring"
+    elif kind in ("measure", "micro"):
+        pattern = (rf"^\[[^\]]*\] {re.escape(step.get('dataset', ''))} round "
+                   r"(\d+/\d+): (\S+)$") if kind == "measure" else \
+            r"^\[[^\]]*\] (\S+) rep (\d+/\d+): (\S+)$"
+        started = list(dict.fromkeys(re.findall(pattern, text, re.M)))
+        if started:
+            done += len(started) - 1
+            last = started[-1]
+            detail = (f"round {last[0]}: {last[1]}" if kind == "measure"
+                      else f"{last[0]} rep {last[1]}: {last[2]}")
+    total = step.get("total", 0)
+    return {"phase": step.get("text", ""), "detail": detail,
+            "percent": int(100 * done / total) if total else None}
+
+
+def report_status(step=None, state=None, **progress):
+    """Send the queue, the running job with its progress and the last
+    finished jobs to Home Assistant. `step` and `progress` (done, total,
+    kind, dataset) describe the current step of the worker. A failure is
+    only logged, it never stops a job."""
+    step_file = ROOT / "step.json"
     if step is not None:
-        step_file.write_text(step)
+        write_json(step_file, {"text": step, **progress})
     if not HA_WEBHOOK.exists():
         return
-    running = [read_json(p) for p in sorted((ROOT / "running").glob("*.json"))]
+    current = read_json(step_file) if step_file.exists() else {}
+    running = []
+    for path in sorted((ROOT / "running").glob("*.json")):
+        job = read_json(path)
+        running.append({**job_summary(job), **running_progress(job, current),
+                        "started": job.get("started", "")})
     queue = [read_json(p) for p in sorted((ROOT / "queue").glob("*.json"))]
     finished = sorted([*(ROOT / "done").glob("*.json"),
                        *(ROOT / "failed").glob("*.json")],
@@ -331,15 +382,18 @@ def report_status(step=None, state=None):
     recent = []
     for path in finished:
         job = read_json(path)
+        end = datetime.fromtimestamp(path.stat().st_mtime).astimezone()
+        took = (duration_text((end - datetime.fromisoformat(job["started"]))
+                              .total_seconds()) if job.get("started") else "")
         recent.append({**job_summary(job), "ok": path.parent.name == "done",
-                       "finished": datetime.fromtimestamp(path.stat().st_mtime)
-                       .strftime("%m-%d %H:%M"),
+                       "finished": end.strftime("%m-%d %H:%M"),
+                       "duration": took,
                        "result": job_result(job["id"]),
                        "report": REPORT_URL.format(job["id"])})
     status = {
         "state": state or ("running" if running else "idle"),
-        "step": step_file.read_text() if running and step_file.exists() else "",
-        "running": [job_summary(j) for j in running],
+        "step": current.get("text", "") if running else "",
+        "running": running,
         "queue": [job_summary(j) for j in queue],
         "recent": recent,
         "updated": datetime.now().strftime("%Y-%m-%d %H:%M")}
