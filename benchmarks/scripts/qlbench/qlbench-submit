@@ -3,14 +3,14 @@
 #
 #   qlbench-submit [options] <target>...
 #
-# A target is a branch of my fork, `master`, `upstream:<branch>`, or the path
-# of a local checkout. A local checkout is uploaded first (the files that the
-# Dockerfile copies, without .git), together with its HEAD and a hash of its
-# uncommitted changes. Then Home Assistant wakes the PC and hands the job to
+# A target, like the base, is a branch of my fork, `master`,
+# `upstream:<branch>`, or the path of a local checkout. A local checkout is
+# uploaded first (the files that the Dockerfile copies, without .git),
+# together with its HEAD and a hash of its uncommitted changes. Then Home Assistant wakes the PC and hands the job to
 # qlbench-enqueue. The answer of the PC comes as a notification in HA.
 #
 # Options (defaults in brackets):
-#   --base <branch>        [master]
+#   --base <target>        [master]
 #   --layouts legacy,split [legacy]
 #   --datasets a,b         dblp-medium, dblp-part, olympics, scientists
 #   --micro A,B            micro benchmarks, e.g. IdCompareThreeWayBenchmark
@@ -48,17 +48,18 @@ ha() {  # ha <service path> <json>
     -H "Content-Type: application/json" -d "$2" "$HA_URL/api/services/$1" >/dev/null
 }
 
-# Upload the local checkouts.
-job_targets=()
+# Upload a local checkout and print its job name `local:<id>`, print any
+# other target unchanged.
 woken=no
-for t in "${targets[@]}"; do
+upload() {
+  local t="$1"
   if [[ ! -d "$t" ]]; then
-    job_targets+=("$t")
-    continue
+    echo "$t"
+    return
   fi
   if [[ "$woken" == no ]]; then
     ha button/press "{\"entity_id\": \"$WOL_BUTTON\"}"
-    echo "waking the PC ..."
+    echo "waking the PC ..." >&2
     until nc -z -G 5 qlbench 22 2>/dev/null; do sleep 5; done
     woken=yes
   fi
@@ -70,13 +71,24 @@ for t in "${targets[@]}"; do
   meta="$(mktemp -d)"
   python3 -c 'import json, sys; json.dump({"path": sys.argv[1], "head": sys.argv[2], "dirty": sys.argv[3] == "1", "diff_sha256": sys.argv[4]}, open(sys.argv[5], "w"))' \
     "$dir" "$head" "$([[ -n "$dirty" ]] && echo 1 || echo 0)" "$diff_sha" "$meta/.qlbench-source.json"
-  echo "uploading $dir as $id ..."
+  echo "uploading $dir as $id ..." >&2
   COPYFILE_DISABLE=1 tar -c --no-xattrs -C "$dir" Dockerfile CMakeLists.txt CompilationInfo.cmake \
       GitVersion.cmake src test e2e benchmark -C "$meta" .qlbench-source.json \
     | ssh qlbench-upload "$id"
   rm -rf "$meta"
-  job_targets+=("local:$id")
+  echo "local:$id"
+}
+
+# Not in $(...), so that `woken` is kept between the uploads.
+job_targets=()
+tmp="$(mktemp)"
+upload "$base" > "$tmp"
+base="$(cat "$tmp")"
+for t in "${targets[@]}"; do
+  upload "$t" > "$tmp"
+  job_targets+=("$(cat "$tmp")")
 done
+rm -f "$tmp"
 
 variables="$(python3 -c '
 import json, sys
