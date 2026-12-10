@@ -1,0 +1,743 @@
+[2026-12-10 02:05:45] job 20261210-020532-fdfb9a started
+[2026-12-10 02:05:45] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-source master b169a986afec54e387c84d382806ee6430805704
+[2026-12-10 02:05:45] $ git -C /home/bench/qlbench/mirror.git fetch -q upstream +refs/heads/master:refs/remotes/upstream/master
+[2026-12-10 02:05:46] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-source master b169a986afec54e387c84d382806ee6430805704
+[2026-12-10 02:05:46] $ git -C /home/bench/qlbench/mirror.git fetch -q upstream +refs/heads/master:refs/remotes/upstream/master
+[2026-12-10 02:05:46] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-build b169a986afec legacy qlever-index qlever-server --log /home/bench/qlbench/runs/20261210-020532-fdfb9a/worker.log
+[2026-12-10 02:05:46] b169a986afec-legacy: all targets exist
+[2026-12-10 02:05:46] b169a986afec-legacy: all targets exist
+[2026-12-10 02:05:46] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-build b169a986afec split qlever-index qlever-server --log /home/bench/qlbench/runs/20261210-020532-fdfb9a/worker.log
+[2026-12-10 02:05:47] b169a986afec-split: all targets exist
+[2026-12-10 02:05:47] b169a986afec-split: all targets exist
+[2026-12-10 02:05:47] $ sudo /usr/local/sbin/bench-cpu quiet
+[2026-12-10 02:05:47] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-index b169a986afec legacy scientists --log /home/bench/qlbench/runs/20261210-020532-fdfb9a/worker.log
+[2026-12-10 02:05:47] scientists-b169a986afec-legacy exists
+[2026-12-10 02:05:47] scientists-b169a986afec-legacy exists
+[2026-12-10 02:05:47] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-index b169a986afec split scientists --log /home/bench/qlbench/runs/20261210-020532-fdfb9a/worker.log
+[2026-12-10 02:05:47] scientists-b169a986afec-split exists
+[2026-12-10 02:05:47] scientists-b169a986afec-split exists
+[2026-12-10 02:05:47] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-measure scientists b169a986afec:legacy b169a986afec:split --out /home/bench/qlbench/runs/20261210-020532-fdfb9a --rounds 3 --log /home/bench/qlbench/runs/20261210-020532-fdfb9a/worker.log
+[2026-12-10 02:05:48] scientists round 1/3: b169a986afec:legacy
+[2026-12-10 02:05:48] scientists round 1/3: b169a986afec:legacy
+[2026-12-10 02:05:48] $ sudo /usr/local/sbin/bench-cpu drop-caches
+[2026-12-10 02:05:48] $ sudo /usr/local/sbin/bench-cpu drop-caches
+[2026-12-10 02:05:48] $ docker run -d --name qlbench-server --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g --security-opt seccomp=unconfined -p 127.0.0.1:7099:7099 -v /home/bench/qlbench/bin/b169a986afec-legacy:/qlever/bin:ro -v /home/bench/qlbench/index/scientists-b169a986afec-legacy:/index:ro -v /home/bench/qlbench/runs/20261210-020532-fdfb9a/raw/scientists.b169a986afec-legacy-r1.server:/work -w /work --entrypoint /qlever/bin/qlever-server qlbench-builder:23d183c83ffd -i scientists -j 3 -p 7099 -m 11G -c 1G -e 1G -k 200 -s 180s --index-description QLever's e2e scientists data (0.37 M triples), copy of benchmarks/dataset/scientists.nt of the docs
+[2026-12-10 02:05:48] $ docker run -d --name qlbench-server --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g --security-opt seccomp=unconfined -p 127.0.0.1:7099:7099 -v /home/bench/qlbench/bin/b169a986afec-legacy:/qlever/bin:ro -v /home/bench/qlbench/index/scientists-b169a986afec-legacy:/index:ro -v /home/bench/qlbench/runs/20261210-020532-fdfb9a/raw/scientists.b169a986afec-legacy-r1.server:/work -w /work --entrypoint /qlever/bin/qlever-server qlbench-builder:23d183c83ffd -i scientists -j 3 -p 7099 -m 11G -c 1G -e 1G -k 200 -s 180s --index-description QLever's e2e scientists data (0.37 M triples), copy of benchmarks/dataset/scientists.nt of the docs
+b99e64ea32dc978e3d1910d0750d43c8cb19756578938b21fed26671ea7f2b2f
+[2026-12-10 02:05:49] $ taskset -c 0,2,4 /home/bench/.local/bin/qlever benchmark-queries --queries-tsv /home/bench/qlbench/data/scientists/scientists.benchmark.tsv --clear-cache yes --host-name localhost --port 7099 --timeout 180s --results-dir /home/bench/qlbench/runs/20261210-020532-fdfb9a/raw --result-file scientists.b169a986afec-legacy-r1
+[2026-12-10 02:05:49] $ taskset -c 0,2,4 /home/bench/.local/bin/qlever benchmark-queries --queries-tsv /home/bench/qlbench/data/scientists/scientists.benchmark.tsv --clear-cache yes --host-name localhost --port 7099 --timeout 180s --results-dir /home/bench/qlbench/runs/20261210-020532-fdfb9a/raw --result-file scientists.b169a986afec-legacy-r1
+
+[33mTo enable autocompletion, run the following command, and consider adding it to your `.bashrc` or `.zshrc`:
+
+eval "$(register-python-argcomplete qlever)" && export QLEVER_ARGCOMPLETE_ENABLED=1[0m
+
+
+[1mCommand: benchmark-queries[0m
+
+[33mClearing the cache before each query (only works for QLever)[0m
+[34mObtain queries via: /home/bench/qlbench/data/scientists/scientists.benchmark.tsv
+SPARQL endpoint: localhost:7099/
+Accept header: application/sparql-results+json
+Download result for each query or just count: DOWNLOAD[0m
+
+join-2-small-large [JOIN of a small and a large predicate]                 0.02 s               1   [single int result: 10,432]
+join-2-large-small [JOIN of a large and a small predicate]                 0.01 s               1   [single int result: 10,432]
+join-2-large-large [JOIN of two large predicates]                          0.02 s               1   [single int result: 538,374]
+join-2-largest-result [JOIN of tw ... with the largest possible result]    0.01 s               1   [single int result: 538,374]
+join-2-large-large-with-large-res ... s with a reasonably large result]    0.01 s               1   [single int result: 538,374]
+join-2-large-large-with-small-res ... e predicates with a small result]    0.02 s               1   [single int result: 1,733]
+join-3-star-largest-sum-of-join-s ... th the largest sum of join sizes]    0.02 s               1   [single int result: 137,766]
+join-3-chain-largest-sum-of-join- ... th the largest sum of join sizes]    0.02 s               1   [single int result: 2,432]
+join-xlarge-star-on-small-predica ... IN star of many small predicates]    0.15 s               1   [single int result: 0]
+join-xlarge-chain-on-small-predic ... N chain of many small predicates]    1.92 s               1   [single int result: 0]
+optional-join-small-large [OPTION ... of a small and a large predicate]    0.01 s               1   [single int result: 10,432]
+optional-join-large-small [OPTION ... of a large and a small predicate]    0.02 s               1   [single int result: 140,030]
+optional-join-large-large [OPTIONAL JOIN of two large predicates]          0.01 s               1   [single int result: 538,374]
+optional-join-2-large-large-with- ... h a reasonably large join result]    0.01 s               1   [single int result: 538,374]
+optional-join-2-large-large-with- ... dicates with a small join result]    0.02 s               1   [single int result: 5,239]
+optional-join-2-large-large-with- ... dicates with a small join result]    0.02 s               1   [single int result: 6,880]
+optional-join-3-star-1 [OPTIONAL  ... th the largest sum of join sizes]    0.03 s               1   [single int result: 137,973]
+optional-join-3-star-2 [OPTIONAL  ... th the largest sum of join sizes]    0.02 s               1   [single int result: 137,797]
+optional-join-3-chain-1 [OPTIONAL ... th the largest sum of join sizes]    0.02 s               1   [single int result: 117,703]
+optional-join-3-chain-2 [OPTIONAL ... th the largest sum of join sizes]    0.01 s               1   [single int result: 60,602]
+minus-join-small-large [MINUS JOIN of a small and a large predicate]       0.01 s               1   [single int result: 0]
+minus-join-large-small [MINUS JOIN of a large and a small predicate]       0.01 s               1   [single int result: 129,598]
+minus-join-large-large [MINUS JOIN of two large predicates]                0.01 s               1   [single int result: 0]
+minus-join-2-large-large-with-lar ... h a reasonably large join result]    0.01 s               1   [single int result: 0]
+minus-join-2-large-large-with-sma ... dicates with a small join result]    0.01 s               1   [single int result: 3,506]
+minus-join-2-large-large-with-sma ... dicates with a small join result]    0.01 s               1   [single int result: 5,147]
+minus-join-3-star-1 [MINUS JOIN s ... th the largest sum of join sizes]    0.02 s               1   [single int result: 207]
+minus-join-3-star-2 [MINUS JOIN s ... th the largest sum of join sizes]    0.02 s               1   [single int result: 31]
+minus-join-3-chain-1 [MINUS JOIN  ... th the largest sum of join sizes]    0.02 s               1   [single int result: 115,271]
+minus-join-3-chain-2 [MINUS JOIN  ... th the largest sum of join sizes]    0.02 s               1   [single int result: 58,170]
+exists-join-small-large [EXISTS JOIN of a small and a large predicate]     0.02 s               1   [single int result: 974]
+exists-join-large-small [EXISTS JOIN of a large and a small predicate]     0.02 s               1   [single int result: 9,233]
+exists-join-large-large [EXISTS JOIN of two large predicates]              0.02 s               1   [single int result: 138,831]
+exists-join-2-large-large-with-la ... h a reasonably large join result]    0.02 s               1   [single int result: 60,364]
+exists-join-2-large-large-with-sm ... dicates with a small join result]    0.01 s               1   [single int result: 1,733]
+exists-join-2-large-large-with-sm ... dicates with a small join result]    0.01 s               1   [single int result: 1,123]
+exists-join-3-star-1 [EXISTS JOIN ... th the largest sum of join sizes]    0.03 s               1   [single int result: 137,766]
+exists-join-3-star-2 [EXISTS JOIN ... th the largest sum of join sizes]    0.02 s               1   [single int result: 19,139]
+exists-join-3-chain-1 [EXISTS JOI ... th the largest sum of join sizes]    0.02 s               1   [single int result: 2,268]
+exists-join-3-chain-2 [EXISTS JOI ... th the largest sum of join sizes]    0.02 s               1   [single int result: 2,194]
+union-no-constraint [UNION of two large predicates, no constraint]         0.01 s               1   [single int result: 199,195]
+union-constraint-from-star [UNION ... cate known to have join partners]    0.03 s               1   [single int result: 157,737]
+union-constraint-small-join [UNIO ... ed by a join with a small result]    0.02 s               1   [single int result: 2,346]
+union-constraint-large-join [UNIO ... ed by a join with a large result]    0.03 s               1   [single int result: 198,817]
+union-constraint-filter-restricti ... constraint by restrictive FILTER]    0.02 s               1   [single int result: 0]
+group-by-count-object-high-multip ... or object with high multiplicity]    0.01 s               3
+group-by-count-object-low-multipl ... for object with low multiplicity]    0.01 s              10
+group-by-implicit-numeric-baselin ... on numeric predicate as baseline]    0.01 s               1   [single int result: 134]
+group-by-implicit-numeric-sum [Im ... BY with SUM on numeric predicate]    0.01 s               1
+group-by-implicit-numeric-min [Im ... BY with MIN on numeric predicate]    0.01 s               1
+group-by-implicit-numeric-max [Im ... BY with MAX on numeric predicate]    0.01 s               1
+group-by-implicit-numeric-avg [Im ... BY with AVG on numeric predicate]    0.01 s               1
+group-by-implicit-string-baseline ...  on string predicate as baseline]    0.01 s               1   [single int result: 19,170]
+group-by-implicit-string-min [Imp ...  BY with MIN on string predicate]    0.01 s               1
+group-by-implicit-string-max [Imp ...  BY with MAX on string predicate]    0.01 s               1
+group-by-string-groupconcat [GROU ... e with high subject multiplicity]    0.03 s               1   [single int result: 316,136]
+distinct-count-object-high-multip ... or object with high multiplicity]    0.01 s               1   [single int result: 3]
+distinct-count-object-low-multipl ... for object with low multiplicity]    0.01 s               1   [single int result: 19,170]
+transitive-path-plus [Transitive path with plus]                           0.02 s               1   [single int result: 43,602]
+transitive-path-plus-fixed-subjec ... th with plus and a fixed subject]    0.01 s               1   [single int result: 417]
+transitive-path-large-join-and-pl ...  path with a large join and plus]    0.02 s               1   [single int result: 19,424]
+strlen [String length for large string predicate]                          0.01 s               1   [single int result: 0]
+strbefore [STRBEFORE string function]                                      0.01 s               1   [single int result: 0]
+strafter [STRAFTER string function]                                        0.01 s               1   [single int result: 0]
+strstarts [STRSTARTS string function]                                      0.01 s               1   [single int result: 0]
+strends [STRENDS string function]                                          0.01 s               1   [single int result: 0]
+result-size-tiny [Export 10 tuples]                                        0.01 s              10
+result-size-small [Export 1000 tuples]                                     0.02 s           1,000
+result-size-medium [Export 100K tuples]                                    0.57 s         100,000
+result-size-large [Export 1M tuples]                                       0.78 s         138,831
+result-size-xlarge [Export 10M tuples]                                     0.78 s         138,831
+numeric-baseline [Baseline for numeric queries]                            0.01 s               1
+numeric-abs [ABS function]                                                 0.01 s               1
+numeric-ceil [CEIL function]                                               0.01 s               1
+numeric-floor [FLOOR function]                                             0.01 s               1
+numeric-round [ROUND function]                                             0.01 s               1
+numeric-add [Addition]                                                     0.01 s               1
+numeric-greater [Greater than]                                             0.01 s               1   [single int result: 134]
+filter-few-results [FILTER that f ... ut most rows and has few results]    0.01 s               1   [single int result: 0]
+filter-many-results [FILTER that  ... ut few rows and has many results]    0.02 s               1   [single int result: 138,831]
+filter-language-en [FILTER on str ... dicate for only English literals]    0.01 s               1   [single int result: 0]
+date-year [YEAR function]                                                  0.01 s               1   [single int result: 30,440,501]
+date-month [MONTH function]                                                0.01 s               1
+date-day [DAY function]                                                    0.01 s               1
+number-of-triples [Total number of triples]                                0.01 s               1   [single int result: 369,661]
+number-of-subjects [Total number of distinct subjects]                     0.01 s               1   [single int result: 19,362]
+number-of-predicates [Total number of distinct predicates]                 0.01 s               1   [single int result: 157]
+number-of-objects [Total number of distinct objects]                       0.01 s               1   [single int result: 74,317]
+number-of-literals [Total number of literals]                              0.01 s               1   [single int result: 51,816]
+number-of-blank-nodes [Total number of blank nodes]                        0.01 s               1   [single int result: 0]
+
+Generated result yaml file: scientists.b169a986afec-legacy-r1.results.yaml in the directory /home/bench/qlbench/runs/20261210-020532-fdfb9a/raw
+
+TOTAL   for 90 queries                                                     5.45 s         378,768
+AVERAGE for 90 queries                                                     0.06 s           4,209
+MEDIAN  for 90 queries                                                     0.01 s               1
+
+[2026-12-10 02:06:47] scientists round 1/3: b169a986afec:split
+[2026-12-10 02:06:47] scientists round 1/3: b169a986afec:split
+[2026-12-10 02:06:47] $ sudo /usr/local/sbin/bench-cpu drop-caches
+[2026-12-10 02:06:47] $ sudo /usr/local/sbin/bench-cpu drop-caches
+[2026-12-10 02:06:47] $ docker run -d --name qlbench-server --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g --security-opt seccomp=unconfined -p 127.0.0.1:7099:7099 -v /home/bench/qlbench/bin/b169a986afec-split:/qlever/bin:ro -v /home/bench/qlbench/index/scientists-b169a986afec-split:/index:ro -v /home/bench/qlbench/runs/20261210-020532-fdfb9a/raw/scientists.b169a986afec-split-r1.server:/work -w /work --entrypoint /qlever/bin/qlever-server qlbench-builder:23d183c83ffd -i scientists -j 3 -p 7099 -m 11G -c 1G -e 1G -k 200 -s 180s --index-description QLever's e2e scientists data (0.37 M triples), copy of benchmarks/dataset/scientists.nt of the docs
+[2026-12-10 02:06:47] $ docker run -d --name qlbench-server --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g --security-opt seccomp=unconfined -p 127.0.0.1:7099:7099 -v /home/bench/qlbench/bin/b169a986afec-split:/qlever/bin:ro -v /home/bench/qlbench/index/scientists-b169a986afec-split:/index:ro -v /home/bench/qlbench/runs/20261210-020532-fdfb9a/raw/scientists.b169a986afec-split-r1.server:/work -w /work --entrypoint /qlever/bin/qlever-server qlbench-builder:23d183c83ffd -i scientists -j 3 -p 7099 -m 11G -c 1G -e 1G -k 200 -s 180s --index-description QLever's e2e scientists data (0.37 M triples), copy of benchmarks/dataset/scientists.nt of the docs
+6663e84305ea3947755ad5ddc1d9edf44032f373690cd61ea0666232200ef14b
+[2026-12-10 02:06:48] $ taskset -c 0,2,4 /home/bench/.local/bin/qlever benchmark-queries --queries-tsv /home/bench/qlbench/data/scientists/scientists.benchmark.tsv --clear-cache yes --host-name localhost --port 7099 --timeout 180s --results-dir /home/bench/qlbench/runs/20261210-020532-fdfb9a/raw --result-file scientists.b169a986afec-split-r1
+[2026-12-10 02:06:48] $ taskset -c 0,2,4 /home/bench/.local/bin/qlever benchmark-queries --queries-tsv /home/bench/qlbench/data/scientists/scientists.benchmark.tsv --clear-cache yes --host-name localhost --port 7099 --timeout 180s --results-dir /home/bench/qlbench/runs/20261210-020532-fdfb9a/raw --result-file scientists.b169a986afec-split-r1
+
+[33mTo enable autocompletion, run the following command, and consider adding it to your `.bashrc` or `.zshrc`:
+
+eval "$(register-python-argcomplete qlever)" && export QLEVER_ARGCOMPLETE_ENABLED=1[0m
+
+
+[1mCommand: benchmark-queries[0m
+
+[33mClearing the cache before each query (only works for QLever)[0m
+[34mObtain queries via: /home/bench/qlbench/data/scientists/scientists.benchmark.tsv
+SPARQL endpoint: localhost:7099/
+Accept header: application/sparql-results+json
+Download result for each query or just count: DOWNLOAD[0m
+
+join-2-small-large [JOIN of a small and a large predicate]                 0.03 s               1   [single int result: 10,432]
+join-2-large-small [JOIN of a large and a small predicate]                 0.02 s               1   [single int result: 10,432]
+join-2-large-large [JOIN of two large predicates]                          0.03 s               1   [single int result: 538,374]
+join-2-largest-result [JOIN of tw ... with the largest possible result]    0.03 s               1   [single int result: 538,374]
+join-2-large-large-with-large-res ... s with a reasonably large result]    0.03 s               1   [single int result: 538,374]
+join-2-large-large-with-small-res ... e predicates with a small result]    0.02 s               1   [single int result: 1,733]
+join-3-star-largest-sum-of-join-s ... th the largest sum of join sizes]    0.05 s               1   [single int result: 137,766]
+join-3-chain-largest-sum-of-join- ... th the largest sum of join sizes]    0.03 s               1   [single int result: 2,432]
+join-xlarge-star-on-small-predica ... IN star of many small predicates]    0.16 s               1   [single int result: 0]
+join-xlarge-chain-on-small-predic ... N chain of many small predicates]    1.93 s               1   [single int result: 0]
+optional-join-small-large [OPTION ... of a small and a large predicate]    0.02 s               1   [single int result: 10,432]
+optional-join-large-small [OPTION ... of a large and a small predicate]    0.02 s               1   [single int result: 140,030]
+optional-join-large-large [OPTIONAL JOIN of two large predicates]          0.03 s               1   [single int result: 538,374]
+optional-join-2-large-large-with- ... h a reasonably large join result]    0.03 s               1   [single int result: 538,374]
+optional-join-2-large-large-with- ... dicates with a small join result]    0.02 s               1   [single int result: 5,239]
+optional-join-2-large-large-with- ... dicates with a small join result]    0.02 s               1   [single int result: 6,880]
+optional-join-3-star-1 [OPTIONAL  ... th the largest sum of join sizes]    0.06 s               1   [single int result: 137,973]
+optional-join-3-star-2 [OPTIONAL  ... th the largest sum of join sizes]    0.06 s               1   [single int result: 137,797]
+optional-join-3-chain-1 [OPTIONAL ... th the largest sum of join sizes]    0.04 s               1   [single int result: 117,703]
+optional-join-3-chain-2 [OPTIONAL ... th the largest sum of join sizes]    0.04 s               1   [single int result: 60,602]
+minus-join-small-large [MINUS JOIN of a small and a large predicate]       0.02 s               1   [single int result: 0]
+minus-join-large-small [MINUS JOIN of a large and a small predicate]       0.02 s               1   [single int result: 129,598]
+minus-join-large-large [MINUS JOIN of two large predicates]                0.03 s               1   [single int result: 0]
+minus-join-2-large-large-with-lar ... h a reasonably large join result]    0.03 s               1   [single int result: 0]
+minus-join-2-large-large-with-sma ... dicates with a small join result]    0.01 s               1   [single int result: 3,506]
+minus-join-2-large-large-with-sma ... dicates with a small join result]    0.01 s               1   [single int result: 5,147]
+minus-join-3-star-1 [MINUS JOIN s ... th the largest sum of join sizes]    0.06 s               1   [single int result: 207]
+minus-join-3-star-2 [MINUS JOIN s ... th the largest sum of join sizes]    0.06 s               1   [single int result: 31]
+minus-join-3-chain-1 [MINUS JOIN  ... th the largest sum of join sizes]    0.06 s               1   [single int result: 115,271]
+minus-join-3-chain-2 [MINUS JOIN  ... th the largest sum of join sizes]    0.04 s               1   [single int result: 58,170]
+exists-join-small-large [EXISTS JOIN of a small and a large predicate]     0.02 s               1   [single int result: 974]
+exists-join-large-small [EXISTS JOIN of a large and a small predicate]     0.03 s               1   [single int result: 9,233]
+exists-join-large-large [EXISTS JOIN of two large predicates]              0.03 s               1   [single int result: 138,831]
+exists-join-2-large-large-with-la ... h a reasonably large join result]    0.02 s               1   [single int result: 60,364]
+exists-join-2-large-large-with-sm ... dicates with a small join result]    0.01 s               1   [single int result: 1,733]
+exists-join-2-large-large-with-sm ... dicates with a small join result]    0.01 s               1   [single int result: 1,123]
+exists-join-3-star-1 [EXISTS JOIN ... th the largest sum of join sizes]    0.06 s               1   [single int result: 137,766]
+exists-join-3-star-2 [EXISTS JOIN ... th the largest sum of join sizes]    0.05 s               1   [single int result: 19,139]
+exists-join-3-chain-1 [EXISTS JOI ... th the largest sum of join sizes]    0.07 s               1   [single int result: 2,268]
+exists-join-3-chain-2 [EXISTS JOI ... th the largest sum of join sizes]    0.04 s               1   [single int result: 2,194]
+union-no-constraint [UNION of two large predicates, no constraint]         0.01 s               1   [single int result: 199,195]
+union-constraint-from-star [UNION ... cate known to have join partners]    0.05 s               1   [single int result: 157,737]
+union-constraint-small-join [UNIO ... ed by a join with a small result]    0.02 s               1   [single int result: 2,346]
+union-constraint-large-join [UNIO ... ed by a join with a large result]    0.05 s               1   [single int result: 198,817]
+union-constraint-filter-restricti ... constraint by restrictive FILTER]    0.03 s               1   [single int result: 0]
+group-by-count-object-high-multip ... or object with high multiplicity]    0.02 s               3
+group-by-count-object-low-multipl ... for object with low multiplicity]    0.02 s              10
+group-by-implicit-numeric-baselin ... on numeric predicate as baseline]    0.01 s               1   [single int result: 134]
+group-by-implicit-numeric-sum [Im ... BY with SUM on numeric predicate]    0.01 s               1
+group-by-implicit-numeric-min [Im ... BY with MIN on numeric predicate]    0.01 s               1
+group-by-implicit-numeric-max [Im ... BY with MAX on numeric predicate]    0.01 s               1
+group-by-implicit-numeric-avg [Im ... BY with AVG on numeric predicate]    0.01 s               1
+group-by-implicit-string-baseline ...  on string predicate as baseline]    0.01 s               1   [single int result: 19,170]
+group-by-implicit-string-min [Imp ...  BY with MIN on string predicate]    0.01 s               1
+group-by-implicit-string-max [Imp ...  BY with MAX on string predicate]    0.01 s               1
+group-by-string-groupconcat [GROU ... e with high subject multiplicity]    0.04 s               1   [single int result: 316,136]
+distinct-count-object-high-multip ... or object with high multiplicity]    0.01 s               1   [single int result: 3]
+distinct-count-object-low-multipl ... for object with low multiplicity]    0.01 s               1   [single int result: 19,170]
+transitive-path-plus [Transitive path with plus]                           0.03 s               1   [single int result: 43,602]
+transitive-path-plus-fixed-subjec ... th with plus and a fixed subject]    0.01 s               1   [single int result: 417]
+transitive-path-large-join-and-pl ...  path with a large join and plus]    0.02 s               1   [single int result: 19,424]
+strlen [String length for large string predicate]                          0.01 s               1   [single int result: 0]
+strbefore [STRBEFORE string function]                                      0.01 s               1   [single int result: 0]
+strafter [STRAFTER string function]                                        0.01 s               1   [single int result: 0]
+strstarts [STRSTARTS string function]                                      0.01 s               1   [single int result: 0]
+strends [STRENDS string function]                                          0.01 s               1   [single int result: 0]
+result-size-tiny [Export 10 tuples]                                        0.01 s              10
+result-size-small [Export 1000 tuples]                                     0.02 s           1,000
+result-size-medium [Export 100K tuples]                                    0.57 s         100,000
+result-size-large [Export 1M tuples]                                       0.78 s         138,831
+result-size-xlarge [Export 10M tuples]                                     0.78 s         138,831
+numeric-baseline [Baseline for numeric queries]                            0.01 s               1
+numeric-abs [ABS function]                                                 0.01 s               1
+numeric-ceil [CEIL function]                                               0.01 s               1
+numeric-floor [FLOOR function]                                             0.01 s               1
+numeric-round [ROUND function]                                             0.01 s               1
+numeric-add [Addition]                                                     0.01 s               1
+numeric-greater [Greater than]                                             0.01 s               1   [single int result: 134]
+filter-few-results [FILTER that f ... ut most rows and has few results]    0.02 s               1   [single int result: 0]
+filter-many-results [FILTER that  ... ut few rows and has many results]    0.03 s               1   [single int result: 138,831]
+filter-language-en [FILTER on str ... dicate for only English literals]    0.01 s               1   [single int result: 0]
+date-year [YEAR function]                                                  0.01 s               1   [single int result: 30,440,501]
+date-month [MONTH function]                                                0.01 s               1
+date-day [DAY function]                                                    0.01 s               1
+number-of-triples [Total number of triples]                                0.01 s               1   [single int result: 369,661]
+number-of-subjects [Total number of distinct subjects]                     0.01 s               1   [single int result: 19,362]
+number-of-predicates [Total number of distinct predicates]                 0.01 s               1   [single int result: 157]
+number-of-objects [Total number of distinct objects]                       0.01 s               1   [single int result: 74,317]
+number-of-literals [Total number of literals]                              0.02 s               1   [single int result: 51,816]
+number-of-blank-nodes [Total number of blank nodes]                        0.01 s               1   [single int result: 0]
+
+Generated result yaml file: scientists.b169a986afec-split-r1.results.yaml in the directory /home/bench/qlbench/runs/20261210-020532-fdfb9a/raw
+
+TOTAL   for 90 queries                                                     6.20 s         378,768
+AVERAGE for 90 queries                                                     0.07 s           4,209
+MEDIAN  for 90 queries                                                     0.02 s               1
+
+[2026-12-10 02:07:48] scientists round 2/3: b169a986afec:split
+[2026-12-10 02:07:48] scientists round 2/3: b169a986afec:split
+[2026-12-10 02:07:48] $ sudo /usr/local/sbin/bench-cpu drop-caches
+[2026-12-10 02:07:48] $ sudo /usr/local/sbin/bench-cpu drop-caches
+[2026-12-10 02:07:48] $ docker run -d --name qlbench-server --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g --security-opt seccomp=unconfined -p 127.0.0.1:7099:7099 -v /home/bench/qlbench/bin/b169a986afec-split:/qlever/bin:ro -v /home/bench/qlbench/index/scientists-b169a986afec-split:/index:ro -v /home/bench/qlbench/runs/20261210-020532-fdfb9a/raw/scientists.b169a986afec-split-r2.server:/work -w /work --entrypoint /qlever/bin/qlever-server qlbench-builder:23d183c83ffd -i scientists -j 3 -p 7099 -m 11G -c 1G -e 1G -k 200 -s 180s --index-description QLever's e2e scientists data (0.37 M triples), copy of benchmarks/dataset/scientists.nt of the docs
+[2026-12-10 02:07:48] $ docker run -d --name qlbench-server --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g --security-opt seccomp=unconfined -p 127.0.0.1:7099:7099 -v /home/bench/qlbench/bin/b169a986afec-split:/qlever/bin:ro -v /home/bench/qlbench/index/scientists-b169a986afec-split:/index:ro -v /home/bench/qlbench/runs/20261210-020532-fdfb9a/raw/scientists.b169a986afec-split-r2.server:/work -w /work --entrypoint /qlever/bin/qlever-server qlbench-builder:23d183c83ffd -i scientists -j 3 -p 7099 -m 11G -c 1G -e 1G -k 200 -s 180s --index-description QLever's e2e scientists data (0.37 M triples), copy of benchmarks/dataset/scientists.nt of the docs
+afe3daaeea369ad3dfe4b10caec6582cc5fe9bba10470cae11de78ce15659eaf
+[2026-12-10 02:07:49] $ taskset -c 0,2,4 /home/bench/.local/bin/qlever benchmark-queries --queries-tsv /home/bench/qlbench/data/scientists/scientists.benchmark.tsv --clear-cache yes --host-name localhost --port 7099 --timeout 180s --results-dir /home/bench/qlbench/runs/20261210-020532-fdfb9a/raw --result-file scientists.b169a986afec-split-r2
+[2026-12-10 02:07:49] $ taskset -c 0,2,4 /home/bench/.local/bin/qlever benchmark-queries --queries-tsv /home/bench/qlbench/data/scientists/scientists.benchmark.tsv --clear-cache yes --host-name localhost --port 7099 --timeout 180s --results-dir /home/bench/qlbench/runs/20261210-020532-fdfb9a/raw --result-file scientists.b169a986afec-split-r2
+
+[33mTo enable autocompletion, run the following command, and consider adding it to your `.bashrc` or `.zshrc`:
+
+eval "$(register-python-argcomplete qlever)" && export QLEVER_ARGCOMPLETE_ENABLED=1[0m
+
+
+[1mCommand: benchmark-queries[0m
+
+[33mClearing the cache before each query (only works for QLever)[0m
+[34mObtain queries via: /home/bench/qlbench/data/scientists/scientists.benchmark.tsv
+SPARQL endpoint: localhost:7099/
+Accept header: application/sparql-results+json
+Download result for each query or just count: DOWNLOAD[0m
+
+join-2-small-large [JOIN of a small and a large predicate]                 0.03 s               1   [single int result: 10,432]
+join-2-large-small [JOIN of a large and a small predicate]                 0.02 s               1   [single int result: 10,432]
+join-2-large-large [JOIN of two large predicates]                          0.03 s               1   [single int result: 538,374]
+join-2-largest-result [JOIN of tw ... with the largest possible result]    0.03 s               1   [single int result: 538,374]
+join-2-large-large-with-large-res ... s with a reasonably large result]    0.03 s               1   [single int result: 538,374]
+join-2-large-large-with-small-res ... e predicates with a small result]    0.02 s               1   [single int result: 1,733]
+join-3-star-largest-sum-of-join-s ... th the largest sum of join sizes]    0.05 s               1   [single int result: 137,766]
+join-3-chain-largest-sum-of-join- ... th the largest sum of join sizes]    0.03 s               1   [single int result: 2,432]
+join-xlarge-star-on-small-predica ... IN star of many small predicates]    0.16 s               1   [single int result: 0]
+join-xlarge-chain-on-small-predic ... N chain of many small predicates]    1.93 s               1   [single int result: 0]
+optional-join-small-large [OPTION ... of a small and a large predicate]    0.02 s               1   [single int result: 10,432]
+optional-join-large-small [OPTION ... of a large and a small predicate]    0.02 s               1   [single int result: 140,030]
+optional-join-large-large [OPTIONAL JOIN of two large predicates]          0.03 s               1   [single int result: 538,374]
+optional-join-2-large-large-with- ... h a reasonably large join result]    0.03 s               1   [single int result: 538,374]
+optional-join-2-large-large-with- ... dicates with a small join result]    0.02 s               1   [single int result: 5,239]
+optional-join-2-large-large-with- ... dicates with a small join result]    0.02 s               1   [single int result: 6,880]
+optional-join-3-star-1 [OPTIONAL  ... th the largest sum of join sizes]    0.06 s               1   [single int result: 137,973]
+optional-join-3-star-2 [OPTIONAL  ... th the largest sum of join sizes]    0.06 s               1   [single int result: 137,797]
+optional-join-3-chain-1 [OPTIONAL ... th the largest sum of join sizes]    0.04 s               1   [single int result: 117,703]
+optional-join-3-chain-2 [OPTIONAL ... th the largest sum of join sizes]    0.04 s               1   [single int result: 60,602]
+minus-join-small-large [MINUS JOIN of a small and a large predicate]       0.02 s               1   [single int result: 0]
+minus-join-large-small [MINUS JOIN of a large and a small predicate]       0.02 s               1   [single int result: 129,598]
+minus-join-large-large [MINUS JOIN of two large predicates]                0.03 s               1   [single int result: 0]
+minus-join-2-large-large-with-lar ... h a reasonably large join result]    0.03 s               1   [single int result: 0]
+minus-join-2-large-large-with-sma ... dicates with a small join result]    0.01 s               1   [single int result: 3,506]
+minus-join-2-large-large-with-sma ... dicates with a small join result]    0.01 s               1   [single int result: 5,147]
+minus-join-3-star-1 [MINUS JOIN s ... th the largest sum of join sizes]    0.05 s               1   [single int result: 207]
+minus-join-3-star-2 [MINUS JOIN s ... th the largest sum of join sizes]    0.06 s               1   [single int result: 31]
+minus-join-3-chain-1 [MINUS JOIN  ... th the largest sum of join sizes]    0.06 s               1   [single int result: 115,271]
+minus-join-3-chain-2 [MINUS JOIN  ... th the largest sum of join sizes]    0.04 s               1   [single int result: 58,170]
+exists-join-small-large [EXISTS JOIN of a small and a large predicate]     0.02 s               1   [single int result: 974]
+exists-join-large-small [EXISTS JOIN of a large and a small predicate]     0.02 s               1   [single int result: 9,233]
+exists-join-large-large [EXISTS JOIN of two large predicates]              0.03 s               1   [single int result: 138,831]
+exists-join-2-large-large-with-la ... h a reasonably large join result]    0.02 s               1   [single int result: 60,364]
+exists-join-2-large-large-with-sm ... dicates with a small join result]    0.01 s               1   [single int result: 1,733]
+exists-join-2-large-large-with-sm ... dicates with a small join result]    0.01 s               1   [single int result: 1,123]
+exists-join-3-star-1 [EXISTS JOIN ... th the largest sum of join sizes]    0.06 s               1   [single int result: 137,766]
+exists-join-3-star-2 [EXISTS JOIN ... th the largest sum of join sizes]    0.05 s               1   [single int result: 19,139]
+exists-join-3-chain-1 [EXISTS JOI ... th the largest sum of join sizes]    0.07 s               1   [single int result: 2,268]
+exists-join-3-chain-2 [EXISTS JOI ... th the largest sum of join sizes]    0.04 s               1   [single int result: 2,194]
+union-no-constraint [UNION of two large predicates, no constraint]         0.01 s               1   [single int result: 199,195]
+union-constraint-from-star [UNION ... cate known to have join partners]    0.05 s               1   [single int result: 157,737]
+union-constraint-small-join [UNIO ... ed by a join with a small result]    0.02 s               1   [single int result: 2,346]
+union-constraint-large-join [UNIO ... ed by a join with a large result]    0.05 s               1   [single int result: 198,817]
+union-constraint-filter-restricti ... constraint by restrictive FILTER]    0.03 s               1   [single int result: 0]
+group-by-count-object-high-multip ... or object with high multiplicity]    0.02 s               3
+group-by-count-object-low-multipl ... for object with low multiplicity]    0.02 s              10
+group-by-implicit-numeric-baselin ... on numeric predicate as baseline]    0.01 s               1   [single int result: 134]
+group-by-implicit-numeric-sum [Im ... BY with SUM on numeric predicate]    0.01 s               1
+group-by-implicit-numeric-min [Im ... BY with MIN on numeric predicate]    0.01 s               1
+group-by-implicit-numeric-max [Im ... BY with MAX on numeric predicate]    0.01 s               1
+group-by-implicit-numeric-avg [Im ... BY with AVG on numeric predicate]    0.01 s               1
+group-by-implicit-string-baseline ...  on string predicate as baseline]    0.01 s               1   [single int result: 19,170]
+group-by-implicit-string-min [Imp ...  BY with MIN on string predicate]    0.01 s               1
+group-by-implicit-string-max [Imp ...  BY with MAX on string predicate]    0.01 s               1
+group-by-string-groupconcat [GROU ... e with high subject multiplicity]    0.04 s               1   [single int result: 316,136]
+distinct-count-object-high-multip ... or object with high multiplicity]    0.01 s               1   [single int result: 3]
+distinct-count-object-low-multipl ... for object with low multiplicity]    0.01 s               1   [single int result: 19,170]
+transitive-path-plus [Transitive path with plus]                           0.03 s               1   [single int result: 43,602]
+transitive-path-plus-fixed-subjec ... th with plus and a fixed subject]    0.01 s               1   [single int result: 417]
+transitive-path-large-join-and-pl ...  path with a large join and plus]    0.02 s               1   [single int result: 19,424]
+strlen [String length for large string predicate]                          0.01 s               1   [single int result: 0]
+strbefore [STRBEFORE string function]                                      0.01 s               1   [single int result: 0]
+strafter [STRAFTER string function]                                        0.01 s               1   [single int result: 0]
+strstarts [STRSTARTS string function]                                      0.01 s               1   [single int result: 0]
+strends [STRENDS string function]                                          0.01 s               1   [single int result: 0]
+result-size-tiny [Export 10 tuples]                                        0.01 s              10
+result-size-small [Export 1000 tuples]                                     0.02 s           1,000
+result-size-medium [Export 100K tuples]                                    0.57 s         100,000
+result-size-large [Export 1M tuples]                                       0.78 s         138,831
+result-size-xlarge [Export 10M tuples]                                     0.79 s         138,831
+numeric-baseline [Baseline for numeric queries]                            0.01 s               1
+numeric-abs [ABS function]                                                 0.01 s               1
+numeric-ceil [CEIL function]                                               0.01 s               1
+numeric-floor [FLOOR function]                                             0.01 s               1
+numeric-round [ROUND function]                                             0.01 s               1
+numeric-add [Addition]                                                     0.01 s               1
+numeric-greater [Greater than]                                             0.01 s               1   [single int result: 134]
+filter-few-results [FILTER that f ... ut most rows and has few results]    0.02 s               1   [single int result: 0]
+filter-many-results [FILTER that  ... ut few rows and has many results]    0.03 s               1   [single int result: 138,831]
+filter-language-en [FILTER on str ... dicate for only English literals]    0.01 s               1   [single int result: 0]
+date-year [YEAR function]                                                  0.01 s               1   [single int result: 30,440,501]
+date-month [MONTH function]                                                0.01 s               1
+date-day [DAY function]                                                    0.01 s               1
+number-of-triples [Total number of triples]                                0.01 s               1   [single int result: 369,661]
+number-of-subjects [Total number of distinct subjects]                     0.01 s               1   [single int result: 19,362]
+number-of-predicates [Total number of distinct predicates]                 0.01 s               1   [single int result: 157]
+number-of-objects [Total number of distinct objects]                       0.01 s               1   [single int result: 74,317]
+number-of-literals [Total number of literals]                              0.02 s               1   [single int result: 51,816]
+number-of-blank-nodes [Total number of blank nodes]                        0.01 s               1   [single int result: 0]
+
+Generated result yaml file: scientists.b169a986afec-split-r2.results.yaml in the directory /home/bench/qlbench/runs/20261210-020532-fdfb9a/raw
+
+TOTAL   for 90 queries                                                     6.20 s         378,768
+AVERAGE for 90 queries                                                     0.07 s           4,209
+MEDIAN  for 90 queries                                                     0.02 s               1
+
+[2026-12-10 02:08:49] scientists round 2/3: b169a986afec:legacy
+[2026-12-10 02:08:49] scientists round 2/3: b169a986afec:legacy
+[2026-12-10 02:08:49] $ sudo /usr/local/sbin/bench-cpu drop-caches
+[2026-12-10 02:08:49] $ sudo /usr/local/sbin/bench-cpu drop-caches
+[2026-12-10 02:08:49] $ docker run -d --name qlbench-server --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g --security-opt seccomp=unconfined -p 127.0.0.1:7099:7099 -v /home/bench/qlbench/bin/b169a986afec-legacy:/qlever/bin:ro -v /home/bench/qlbench/index/scientists-b169a986afec-legacy:/index:ro -v /home/bench/qlbench/runs/20261210-020532-fdfb9a/raw/scientists.b169a986afec-legacy-r2.server:/work -w /work --entrypoint /qlever/bin/qlever-server qlbench-builder:23d183c83ffd -i scientists -j 3 -p 7099 -m 11G -c 1G -e 1G -k 200 -s 180s --index-description QLever's e2e scientists data (0.37 M triples), copy of benchmarks/dataset/scientists.nt of the docs
+[2026-12-10 02:08:49] $ docker run -d --name qlbench-server --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g --security-opt seccomp=unconfined -p 127.0.0.1:7099:7099 -v /home/bench/qlbench/bin/b169a986afec-legacy:/qlever/bin:ro -v /home/bench/qlbench/index/scientists-b169a986afec-legacy:/index:ro -v /home/bench/qlbench/runs/20261210-020532-fdfb9a/raw/scientists.b169a986afec-legacy-r2.server:/work -w /work --entrypoint /qlever/bin/qlever-server qlbench-builder:23d183c83ffd -i scientists -j 3 -p 7099 -m 11G -c 1G -e 1G -k 200 -s 180s --index-description QLever's e2e scientists data (0.37 M triples), copy of benchmarks/dataset/scientists.nt of the docs
+c8d51c80d26a8ff8a53facd68558f8ec6651f471dd9a3385e8da05aa25fc92a6
+[2026-12-10 02:08:50] $ taskset -c 0,2,4 /home/bench/.local/bin/qlever benchmark-queries --queries-tsv /home/bench/qlbench/data/scientists/scientists.benchmark.tsv --clear-cache yes --host-name localhost --port 7099 --timeout 180s --results-dir /home/bench/qlbench/runs/20261210-020532-fdfb9a/raw --result-file scientists.b169a986afec-legacy-r2
+[2026-12-10 02:08:50] $ taskset -c 0,2,4 /home/bench/.local/bin/qlever benchmark-queries --queries-tsv /home/bench/qlbench/data/scientists/scientists.benchmark.tsv --clear-cache yes --host-name localhost --port 7099 --timeout 180s --results-dir /home/bench/qlbench/runs/20261210-020532-fdfb9a/raw --result-file scientists.b169a986afec-legacy-r2
+
+[33mTo enable autocompletion, run the following command, and consider adding it to your `.bashrc` or `.zshrc`:
+
+eval "$(register-python-argcomplete qlever)" && export QLEVER_ARGCOMPLETE_ENABLED=1[0m
+
+
+[1mCommand: benchmark-queries[0m
+
+[33mClearing the cache before each query (only works for QLever)[0m
+[34mObtain queries via: /home/bench/qlbench/data/scientists/scientists.benchmark.tsv
+SPARQL endpoint: localhost:7099/
+Accept header: application/sparql-results+json
+Download result for each query or just count: DOWNLOAD[0m
+
+join-2-small-large [JOIN of a small and a large predicate]                 0.02 s               1   [single int result: 10,432]
+join-2-large-small [JOIN of a large and a small predicate]                 0.01 s               1   [single int result: 10,432]
+join-2-large-large [JOIN of two large predicates]                          0.02 s               1   [single int result: 538,374]
+join-2-largest-result [JOIN of tw ... with the largest possible result]    0.01 s               1   [single int result: 538,374]
+join-2-large-large-with-large-res ... s with a reasonably large result]    0.01 s               1   [single int result: 538,374]
+join-2-large-large-with-small-res ... e predicates with a small result]    0.02 s               1   [single int result: 1,733]
+join-3-star-largest-sum-of-join-s ... th the largest sum of join sizes]    0.02 s               1   [single int result: 137,766]
+join-3-chain-largest-sum-of-join- ... th the largest sum of join sizes]    0.02 s               1   [single int result: 2,432]
+join-xlarge-star-on-small-predica ... IN star of many small predicates]    0.16 s               1   [single int result: 0]
+join-xlarge-chain-on-small-predic ... N chain of many small predicates]    1.93 s               1   [single int result: 0]
+optional-join-small-large [OPTION ... of a small and a large predicate]    0.02 s               1   [single int result: 10,432]
+optional-join-large-small [OPTION ... of a large and a small predicate]    0.02 s               1   [single int result: 140,030]
+optional-join-large-large [OPTIONAL JOIN of two large predicates]          0.02 s               1   [single int result: 538,374]
+optional-join-2-large-large-with- ... h a reasonably large join result]    0.01 s               1   [single int result: 538,374]
+optional-join-2-large-large-with- ... dicates with a small join result]    0.02 s               1   [single int result: 5,239]
+optional-join-2-large-large-with- ... dicates with a small join result]    0.02 s               1   [single int result: 6,880]
+optional-join-3-star-1 [OPTIONAL  ... th the largest sum of join sizes]    0.03 s               1   [single int result: 137,973]
+optional-join-3-star-2 [OPTIONAL  ... th the largest sum of join sizes]    0.02 s               1   [single int result: 137,797]
+optional-join-3-chain-1 [OPTIONAL ... th the largest sum of join sizes]    0.02 s               1   [single int result: 117,703]
+optional-join-3-chain-2 [OPTIONAL ... th the largest sum of join sizes]    0.01 s               1   [single int result: 60,602]
+minus-join-small-large [MINUS JOIN of a small and a large predicate]       0.01 s               1   [single int result: 0]
+minus-join-large-small [MINUS JOIN of a large and a small predicate]       0.01 s               1   [single int result: 129,598]
+minus-join-large-large [MINUS JOIN of two large predicates]                0.01 s               1   [single int result: 0]
+minus-join-2-large-large-with-lar ... h a reasonably large join result]    0.01 s               1   [single int result: 0]
+minus-join-2-large-large-with-sma ... dicates with a small join result]    0.01 s               1   [single int result: 3,506]
+minus-join-2-large-large-with-sma ... dicates with a small join result]    0.01 s               1   [single int result: 5,147]
+minus-join-3-star-1 [MINUS JOIN s ... th the largest sum of join sizes]    0.03 s               1   [single int result: 207]
+minus-join-3-star-2 [MINUS JOIN s ... th the largest sum of join sizes]    0.02 s               1   [single int result: 31]
+minus-join-3-chain-1 [MINUS JOIN  ... th the largest sum of join sizes]    0.02 s               1   [single int result: 115,271]
+minus-join-3-chain-2 [MINUS JOIN  ... th the largest sum of join sizes]    0.02 s               1   [single int result: 58,170]
+exists-join-small-large [EXISTS JOIN of a small and a large predicate]     0.01 s               1   [single int result: 974]
+exists-join-large-small [EXISTS JOIN of a large and a small predicate]     0.02 s               1   [single int result: 9,233]
+exists-join-large-large [EXISTS JOIN of two large predicates]              0.03 s               1   [single int result: 138,831]
+exists-join-2-large-large-with-la ... h a reasonably large join result]    0.02 s               1   [single int result: 60,364]
+exists-join-2-large-large-with-sm ... dicates with a small join result]    0.01 s               1   [single int result: 1,733]
+exists-join-2-large-large-with-sm ... dicates with a small join result]    0.01 s               1   [single int result: 1,123]
+exists-join-3-star-1 [EXISTS JOIN ... th the largest sum of join sizes]    0.03 s               1   [single int result: 137,766]
+exists-join-3-star-2 [EXISTS JOIN ... th the largest sum of join sizes]    0.02 s               1   [single int result: 19,139]
+exists-join-3-chain-1 [EXISTS JOI ... th the largest sum of join sizes]    0.02 s               1   [single int result: 2,268]
+exists-join-3-chain-2 [EXISTS JOI ... th the largest sum of join sizes]    0.02 s               1   [single int result: 2,194]
+union-no-constraint [UNION of two large predicates, no constraint]         0.01 s               1   [single int result: 199,195]
+union-constraint-from-star [UNION ... cate known to have join partners]    0.03 s               1   [single int result: 157,737]
+union-constraint-small-join [UNIO ... ed by a join with a small result]    0.02 s               1   [single int result: 2,346]
+union-constraint-large-join [UNIO ... ed by a join with a large result]    0.02 s               1   [single int result: 198,817]
+union-constraint-filter-restricti ... constraint by restrictive FILTER]    0.02 s               1   [single int result: 0]
+group-by-count-object-high-multip ... or object with high multiplicity]    0.01 s               3
+group-by-count-object-low-multipl ... for object with low multiplicity]    0.01 s              10
+group-by-implicit-numeric-baselin ... on numeric predicate as baseline]    0.01 s               1   [single int result: 134]
+group-by-implicit-numeric-sum [Im ... BY with SUM on numeric predicate]    0.01 s               1
+group-by-implicit-numeric-min [Im ... BY with MIN on numeric predicate]    0.01 s               1
+group-by-implicit-numeric-max [Im ... BY with MAX on numeric predicate]    0.01 s               1
+group-by-implicit-numeric-avg [Im ... BY with AVG on numeric predicate]    0.01 s               1
+group-by-implicit-string-baseline ...  on string predicate as baseline]    0.01 s               1   [single int result: 19,170]
+group-by-implicit-string-min [Imp ...  BY with MIN on string predicate]    0.01 s               1
+group-by-implicit-string-max [Imp ...  BY with MAX on string predicate]    0.01 s               1
+group-by-string-groupconcat [GROU ... e with high subject multiplicity]    0.03 s               1   [single int result: 316,136]
+distinct-count-object-high-multip ... or object with high multiplicity]    0.01 s               1   [single int result: 3]
+distinct-count-object-low-multipl ... for object with low multiplicity]    0.01 s               1   [single int result: 19,170]
+transitive-path-plus [Transitive path with plus]                           0.02 s               1   [single int result: 43,602]
+transitive-path-plus-fixed-subjec ... th with plus and a fixed subject]    0.01 s               1   [single int result: 417]
+transitive-path-large-join-and-pl ...  path with a large join and plus]    0.02 s               1   [single int result: 19,424]
+strlen [String length for large string predicate]                          0.01 s               1   [single int result: 0]
+strbefore [STRBEFORE string function]                                      0.01 s               1   [single int result: 0]
+strafter [STRAFTER string function]                                        0.01 s               1   [single int result: 0]
+strstarts [STRSTARTS string function]                                      0.01 s               1   [single int result: 0]
+strends [STRENDS string function]                                          0.01 s               1   [single int result: 0]
+result-size-tiny [Export 10 tuples]                                        0.01 s              10
+result-size-small [Export 1000 tuples]                                     0.02 s           1,000
+result-size-medium [Export 100K tuples]                                    0.57 s         100,000
+result-size-large [Export 1M tuples]                                       0.78 s         138,831
+result-size-xlarge [Export 10M tuples]                                     0.78 s         138,831
+numeric-baseline [Baseline for numeric queries]                            0.01 s               1
+numeric-abs [ABS function]                                                 0.01 s               1
+numeric-ceil [CEIL function]                                               0.01 s               1
+numeric-floor [FLOOR function]                                             0.01 s               1
+numeric-round [ROUND function]                                             0.01 s               1
+numeric-add [Addition]                                                     0.01 s               1
+numeric-greater [Greater than]                                             0.01 s               1   [single int result: 134]
+filter-few-results [FILTER that f ... ut most rows and has few results]    0.01 s               1   [single int result: 0]
+filter-many-results [FILTER that  ... ut few rows and has many results]    0.02 s               1   [single int result: 138,831]
+filter-language-en [FILTER on str ... dicate for only English literals]    0.01 s               1   [single int result: 0]
+date-year [YEAR function]                                                  0.01 s               1   [single int result: 30,440,501]
+date-month [MONTH function]                                                0.01 s               1
+date-day [DAY function]                                                    0.01 s               1
+number-of-triples [Total number of triples]                                0.01 s               1   [single int result: 369,661]
+number-of-subjects [Total number of distinct subjects]                     0.01 s               1   [single int result: 19,362]
+number-of-predicates [Total number of distinct predicates]                 0.01 s               1   [single int result: 157]
+number-of-objects [Total number of distinct objects]                       0.01 s               1   [single int result: 74,317]
+number-of-literals [Total number of literals]                              0.01 s               1   [single int result: 51,816]
+number-of-blank-nodes [Total number of blank nodes]                        0.01 s               1   [single int result: 0]
+
+Generated result yaml file: scientists.b169a986afec-legacy-r2.results.yaml in the directory /home/bench/qlbench/runs/20261210-020532-fdfb9a/raw
+
+TOTAL   for 90 queries                                                     5.48 s         378,768
+AVERAGE for 90 queries                                                     0.06 s           4,209
+MEDIAN  for 90 queries                                                     0.01 s               1
+
+[2026-12-10 02:09:50] scientists round 3/3: b169a986afec:legacy
+[2026-12-10 02:09:50] scientists round 3/3: b169a986afec:legacy
+[2026-12-10 02:09:50] $ sudo /usr/local/sbin/bench-cpu drop-caches
+[2026-12-10 02:09:50] $ sudo /usr/local/sbin/bench-cpu drop-caches
+[2026-12-10 02:09:50] $ docker run -d --name qlbench-server --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g --security-opt seccomp=unconfined -p 127.0.0.1:7099:7099 -v /home/bench/qlbench/bin/b169a986afec-legacy:/qlever/bin:ro -v /home/bench/qlbench/index/scientists-b169a986afec-legacy:/index:ro -v /home/bench/qlbench/runs/20261210-020532-fdfb9a/raw/scientists.b169a986afec-legacy-r3.server:/work -w /work --entrypoint /qlever/bin/qlever-server qlbench-builder:23d183c83ffd -i scientists -j 3 -p 7099 -m 11G -c 1G -e 1G -k 200 -s 180s --index-description QLever's e2e scientists data (0.37 M triples), copy of benchmarks/dataset/scientists.nt of the docs
+[2026-12-10 02:09:50] $ docker run -d --name qlbench-server --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g --security-opt seccomp=unconfined -p 127.0.0.1:7099:7099 -v /home/bench/qlbench/bin/b169a986afec-legacy:/qlever/bin:ro -v /home/bench/qlbench/index/scientists-b169a986afec-legacy:/index:ro -v /home/bench/qlbench/runs/20261210-020532-fdfb9a/raw/scientists.b169a986afec-legacy-r3.server:/work -w /work --entrypoint /qlever/bin/qlever-server qlbench-builder:23d183c83ffd -i scientists -j 3 -p 7099 -m 11G -c 1G -e 1G -k 200 -s 180s --index-description QLever's e2e scientists data (0.37 M triples), copy of benchmarks/dataset/scientists.nt of the docs
+58771e71757e787ce0104e613e0a99f7bbde61c830d1dfd10aae539731d8f1d4
+[2026-12-10 02:09:51] $ taskset -c 0,2,4 /home/bench/.local/bin/qlever benchmark-queries --queries-tsv /home/bench/qlbench/data/scientists/scientists.benchmark.tsv --clear-cache yes --host-name localhost --port 7099 --timeout 180s --results-dir /home/bench/qlbench/runs/20261210-020532-fdfb9a/raw --result-file scientists.b169a986afec-legacy-r3
+[2026-12-10 02:09:51] $ taskset -c 0,2,4 /home/bench/.local/bin/qlever benchmark-queries --queries-tsv /home/bench/qlbench/data/scientists/scientists.benchmark.tsv --clear-cache yes --host-name localhost --port 7099 --timeout 180s --results-dir /home/bench/qlbench/runs/20261210-020532-fdfb9a/raw --result-file scientists.b169a986afec-legacy-r3
+
+[33mTo enable autocompletion, run the following command, and consider adding it to your `.bashrc` or `.zshrc`:
+
+eval "$(register-python-argcomplete qlever)" && export QLEVER_ARGCOMPLETE_ENABLED=1[0m
+
+
+[1mCommand: benchmark-queries[0m
+
+[33mClearing the cache before each query (only works for QLever)[0m
+[34mObtain queries via: /home/bench/qlbench/data/scientists/scientists.benchmark.tsv
+SPARQL endpoint: localhost:7099/
+Accept header: application/sparql-results+json
+Download result for each query or just count: DOWNLOAD[0m
+
+join-2-small-large [JOIN of a small and a large predicate]                 0.02 s               1   [single int result: 10,432]
+join-2-large-small [JOIN of a large and a small predicate]                 0.01 s               1   [single int result: 10,432]
+join-2-large-large [JOIN of two large predicates]                          0.02 s               1   [single int result: 538,374]
+join-2-largest-result [JOIN of tw ... with the largest possible result]    0.01 s               1   [single int result: 538,374]
+join-2-large-large-with-large-res ... s with a reasonably large result]    0.01 s               1   [single int result: 538,374]
+join-2-large-large-with-small-res ... e predicates with a small result]    0.02 s               1   [single int result: 1,733]
+join-3-star-largest-sum-of-join-s ... th the largest sum of join sizes]    0.02 s               1   [single int result: 137,766]
+join-3-chain-largest-sum-of-join- ... th the largest sum of join sizes]    0.02 s               1   [single int result: 2,432]
+join-xlarge-star-on-small-predica ... IN star of many small predicates]    0.15 s               1   [single int result: 0]
+join-xlarge-chain-on-small-predic ... N chain of many small predicates]    1.92 s               1   [single int result: 0]
+optional-join-small-large [OPTION ... of a small and a large predicate]    0.02 s               1   [single int result: 10,432]
+optional-join-large-small [OPTION ... of a large and a small predicate]    0.02 s               1   [single int result: 140,030]
+optional-join-large-large [OPTIONAL JOIN of two large predicates]          0.01 s               1   [single int result: 538,374]
+optional-join-2-large-large-with- ... h a reasonably large join result]    0.01 s               1   [single int result: 538,374]
+optional-join-2-large-large-with- ... dicates with a small join result]    0.02 s               1   [single int result: 5,239]
+optional-join-2-large-large-with- ... dicates with a small join result]    0.02 s               1   [single int result: 6,880]
+optional-join-3-star-1 [OPTIONAL  ... th the largest sum of join sizes]    0.03 s               1   [single int result: 137,973]
+optional-join-3-star-2 [OPTIONAL  ... th the largest sum of join sizes]    0.02 s               1   [single int result: 137,797]
+optional-join-3-chain-1 [OPTIONAL ... th the largest sum of join sizes]    0.02 s               1   [single int result: 117,703]
+optional-join-3-chain-2 [OPTIONAL ... th the largest sum of join sizes]    0.01 s               1   [single int result: 60,602]
+minus-join-small-large [MINUS JOIN of a small and a large predicate]       0.01 s               1   [single int result: 0]
+minus-join-large-small [MINUS JOIN of a large and a small predicate]       0.01 s               1   [single int result: 129,598]
+minus-join-large-large [MINUS JOIN of two large predicates]                0.01 s               1   [single int result: 0]
+minus-join-2-large-large-with-lar ... h a reasonably large join result]    0.01 s               1   [single int result: 0]
+minus-join-2-large-large-with-sma ... dicates with a small join result]    0.01 s               1   [single int result: 3,506]
+minus-join-2-large-large-with-sma ... dicates with a small join result]    0.01 s               1   [single int result: 5,147]
+minus-join-3-star-1 [MINUS JOIN s ... th the largest sum of join sizes]    0.03 s               1   [single int result: 207]
+minus-join-3-star-2 [MINUS JOIN s ... th the largest sum of join sizes]    0.02 s               1   [single int result: 31]
+minus-join-3-chain-1 [MINUS JOIN  ... th the largest sum of join sizes]    0.02 s               1   [single int result: 115,271]
+minus-join-3-chain-2 [MINUS JOIN  ... th the largest sum of join sizes]    0.01 s               1   [single int result: 58,170]
+exists-join-small-large [EXISTS JOIN of a small and a large predicate]     0.01 s               1   [single int result: 974]
+exists-join-large-small [EXISTS JOIN of a large and a small predicate]     0.02 s               1   [single int result: 9,233]
+exists-join-large-large [EXISTS JOIN of two large predicates]              0.02 s               1   [single int result: 138,831]
+exists-join-2-large-large-with-la ... h a reasonably large join result]    0.02 s               1   [single int result: 60,364]
+exists-join-2-large-large-with-sm ... dicates with a small join result]    0.01 s               1   [single int result: 1,733]
+exists-join-2-large-large-with-sm ... dicates with a small join result]    0.01 s               1   [single int result: 1,123]
+exists-join-3-star-1 [EXISTS JOIN ... th the largest sum of join sizes]    0.03 s               1   [single int result: 137,766]
+exists-join-3-star-2 [EXISTS JOIN ... th the largest sum of join sizes]    0.02 s               1   [single int result: 19,139]
+exists-join-3-chain-1 [EXISTS JOI ... th the largest sum of join sizes]    0.02 s               1   [single int result: 2,268]
+exists-join-3-chain-2 [EXISTS JOI ... th the largest sum of join sizes]    0.02 s               1   [single int result: 2,194]
+union-no-constraint [UNION of two large predicates, no constraint]         0.01 s               1   [single int result: 199,195]
+union-constraint-from-star [UNION ... cate known to have join partners]    0.03 s               1   [single int result: 157,737]
+union-constraint-small-join [UNIO ... ed by a join with a small result]    0.02 s               1   [single int result: 2,346]
+union-constraint-large-join [UNIO ... ed by a join with a large result]    0.03 s               1   [single int result: 198,817]
+union-constraint-filter-restricti ... constraint by restrictive FILTER]    0.02 s               1   [single int result: 0]
+group-by-count-object-high-multip ... or object with high multiplicity]    0.01 s               3
+group-by-count-object-low-multipl ... for object with low multiplicity]    0.01 s              10
+group-by-implicit-numeric-baselin ... on numeric predicate as baseline]    0.01 s               1   [single int result: 134]
+group-by-implicit-numeric-sum [Im ... BY with SUM on numeric predicate]    0.01 s               1
+group-by-implicit-numeric-min [Im ... BY with MIN on numeric predicate]    0.01 s               1
+group-by-implicit-numeric-max [Im ... BY with MAX on numeric predicate]    0.01 s               1
+group-by-implicit-numeric-avg [Im ... BY with AVG on numeric predicate]    0.01 s               1
+group-by-implicit-string-baseline ...  on string predicate as baseline]    0.01 s               1   [single int result: 19,170]
+group-by-implicit-string-min [Imp ...  BY with MIN on string predicate]    0.01 s               1
+group-by-implicit-string-max [Imp ...  BY with MAX on string predicate]    0.01 s               1
+group-by-string-groupconcat [GROU ... e with high subject multiplicity]    0.03 s               1   [single int result: 316,136]
+distinct-count-object-high-multip ... or object with high multiplicity]    0.01 s               1   [single int result: 3]
+distinct-count-object-low-multipl ... for object with low multiplicity]    0.01 s               1   [single int result: 19,170]
+transitive-path-plus [Transitive path with plus]                           0.02 s               1   [single int result: 43,602]
+transitive-path-plus-fixed-subjec ... th with plus and a fixed subject]    0.01 s               1   [single int result: 417]
+transitive-path-large-join-and-pl ...  path with a large join and plus]    0.02 s               1   [single int result: 19,424]
+strlen [String length for large string predicate]                          0.01 s               1   [single int result: 0]
+strbefore [STRBEFORE string function]                                      0.01 s               1   [single int result: 0]
+strafter [STRAFTER string function]                                        0.01 s               1   [single int result: 0]
+strstarts [STRSTARTS string function]                                      0.01 s               1   [single int result: 0]
+strends [STRENDS string function]                                          0.01 s               1   [single int result: 0]
+result-size-tiny [Export 10 tuples]                                        0.01 s              10
+result-size-small [Export 1000 tuples]                                     0.02 s           1,000
+result-size-medium [Export 100K tuples]                                    0.57 s         100,000
+result-size-large [Export 1M tuples]                                       0.78 s         138,831
+result-size-xlarge [Export 10M tuples]                                     0.78 s         138,831
+numeric-baseline [Baseline for numeric queries]                            0.01 s               1
+numeric-abs [ABS function]                                                 0.01 s               1
+numeric-ceil [CEIL function]                                               0.01 s               1
+numeric-floor [FLOOR function]                                             0.01 s               1
+numeric-round [ROUND function]                                             0.01 s               1
+numeric-add [Addition]                                                     0.01 s               1
+numeric-greater [Greater than]                                             0.01 s               1   [single int result: 134]
+filter-few-results [FILTER that f ... ut most rows and has few results]    0.01 s               1   [single int result: 0]
+filter-many-results [FILTER that  ... ut few rows and has many results]    0.02 s               1   [single int result: 138,831]
+filter-language-en [FILTER on str ... dicate for only English literals]    0.01 s               1   [single int result: 0]
+date-year [YEAR function]                                                  0.01 s               1   [single int result: 30,440,501]
+date-month [MONTH function]                                                0.01 s               1
+date-day [DAY function]                                                    0.01 s               1
+number-of-triples [Total number of triples]                                0.01 s               1   [single int result: 369,661]
+number-of-subjects [Total number of distinct subjects]                     0.01 s               1   [single int result: 19,362]
+number-of-predicates [Total number of distinct predicates]                 0.01 s               1   [single int result: 157]
+number-of-objects [Total number of distinct objects]                       0.01 s               1   [single int result: 74,317]
+number-of-literals [Total number of literals]                              0.01 s               1   [single int result: 51,816]
+number-of-blank-nodes [Total number of blank nodes]                        0.01 s               1   [single int result: 0]
+
+Generated result yaml file: scientists.b169a986afec-legacy-r3.results.yaml in the directory /home/bench/qlbench/runs/20261210-020532-fdfb9a/raw
+
+TOTAL   for 90 queries                                                     5.47 s         378,768
+AVERAGE for 90 queries                                                     0.06 s           4,209
+MEDIAN  for 90 queries                                                     0.01 s               1
+
+[2026-12-10 02:10:50] scientists round 3/3: b169a986afec:split
+[2026-12-10 02:10:50] scientists round 3/3: b169a986afec:split
+[2026-12-10 02:10:50] $ sudo /usr/local/sbin/bench-cpu drop-caches
+[2026-12-10 02:10:50] $ sudo /usr/local/sbin/bench-cpu drop-caches
+[2026-12-10 02:10:50] $ docker run -d --name qlbench-server --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g --security-opt seccomp=unconfined -p 127.0.0.1:7099:7099 -v /home/bench/qlbench/bin/b169a986afec-split:/qlever/bin:ro -v /home/bench/qlbench/index/scientists-b169a986afec-split:/index:ro -v /home/bench/qlbench/runs/20261210-020532-fdfb9a/raw/scientists.b169a986afec-split-r3.server:/work -w /work --entrypoint /qlever/bin/qlever-server qlbench-builder:23d183c83ffd -i scientists -j 3 -p 7099 -m 11G -c 1G -e 1G -k 200 -s 180s --index-description QLever's e2e scientists data (0.37 M triples), copy of benchmarks/dataset/scientists.nt of the docs
+[2026-12-10 02:10:50] $ docker run -d --name qlbench-server --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g --security-opt seccomp=unconfined -p 127.0.0.1:7099:7099 -v /home/bench/qlbench/bin/b169a986afec-split:/qlever/bin:ro -v /home/bench/qlbench/index/scientists-b169a986afec-split:/index:ro -v /home/bench/qlbench/runs/20261210-020532-fdfb9a/raw/scientists.b169a986afec-split-r3.server:/work -w /work --entrypoint /qlever/bin/qlever-server qlbench-builder:23d183c83ffd -i scientists -j 3 -p 7099 -m 11G -c 1G -e 1G -k 200 -s 180s --index-description QLever's e2e scientists data (0.37 M triples), copy of benchmarks/dataset/scientists.nt of the docs
+60f4df5431fe4d00e503409bcb809a76dc5f8454ace80d81b88ca3b3a2279b43
+[2026-12-10 02:10:51] $ taskset -c 0,2,4 /home/bench/.local/bin/qlever benchmark-queries --queries-tsv /home/bench/qlbench/data/scientists/scientists.benchmark.tsv --clear-cache yes --host-name localhost --port 7099 --timeout 180s --results-dir /home/bench/qlbench/runs/20261210-020532-fdfb9a/raw --result-file scientists.b169a986afec-split-r3
+[2026-12-10 02:10:51] $ taskset -c 0,2,4 /home/bench/.local/bin/qlever benchmark-queries --queries-tsv /home/bench/qlbench/data/scientists/scientists.benchmark.tsv --clear-cache yes --host-name localhost --port 7099 --timeout 180s --results-dir /home/bench/qlbench/runs/20261210-020532-fdfb9a/raw --result-file scientists.b169a986afec-split-r3
+
+[33mTo enable autocompletion, run the following command, and consider adding it to your `.bashrc` or `.zshrc`:
+
+eval "$(register-python-argcomplete qlever)" && export QLEVER_ARGCOMPLETE_ENABLED=1[0m
+
+
+[1mCommand: benchmark-queries[0m
+
+[33mClearing the cache before each query (only works for QLever)[0m
+[34mObtain queries via: /home/bench/qlbench/data/scientists/scientists.benchmark.tsv
+SPARQL endpoint: localhost:7099/
+Accept header: application/sparql-results+json
+Download result for each query or just count: DOWNLOAD[0m
+
+join-2-small-large [JOIN of a small and a large predicate]                 0.03 s               1   [single int result: 10,432]
+join-2-large-small [JOIN of a large and a small predicate]                 0.02 s               1   [single int result: 10,432]
+join-2-large-large [JOIN of two large predicates]                          0.03 s               1   [single int result: 538,374]
+join-2-largest-result [JOIN of tw ... with the largest possible result]    0.03 s               1   [single int result: 538,374]
+join-2-large-large-with-large-res ... s with a reasonably large result]    0.03 s               1   [single int result: 538,374]
+join-2-large-large-with-small-res ... e predicates with a small result]    0.02 s               1   [single int result: 1,733]
+join-3-star-largest-sum-of-join-s ... th the largest sum of join sizes]    0.05 s               1   [single int result: 137,766]
+join-3-chain-largest-sum-of-join- ... th the largest sum of join sizes]    0.03 s               1   [single int result: 2,432]
+join-xlarge-star-on-small-predica ... IN star of many small predicates]    0.16 s               1   [single int result: 0]
+join-xlarge-chain-on-small-predic ... N chain of many small predicates]    1.92 s               1   [single int result: 0]
+optional-join-small-large [OPTION ... of a small and a large predicate]    0.02 s               1   [single int result: 10,432]
+optional-join-large-small [OPTION ... of a large and a small predicate]    0.02 s               1   [single int result: 140,030]
+optional-join-large-large [OPTIONAL JOIN of two large predicates]          0.03 s               1   [single int result: 538,374]
+optional-join-2-large-large-with- ... h a reasonably large join result]    0.03 s               1   [single int result: 538,374]
+optional-join-2-large-large-with- ... dicates with a small join result]    0.02 s               1   [single int result: 5,239]
+optional-join-2-large-large-with- ... dicates with a small join result]    0.02 s               1   [single int result: 6,880]
+optional-join-3-star-1 [OPTIONAL  ... th the largest sum of join sizes]    0.06 s               1   [single int result: 137,973]
+optional-join-3-star-2 [OPTIONAL  ... th the largest sum of join sizes]    0.06 s               1   [single int result: 137,797]
+optional-join-3-chain-1 [OPTIONAL ... th the largest sum of join sizes]    0.04 s               1   [single int result: 117,703]
+optional-join-3-chain-2 [OPTIONAL ... th the largest sum of join sizes]    0.04 s               1   [single int result: 60,602]
+minus-join-small-large [MINUS JOIN of a small and a large predicate]       0.02 s               1   [single int result: 0]
+minus-join-large-small [MINUS JOIN of a large and a small predicate]       0.02 s               1   [single int result: 129,598]
+minus-join-large-large [MINUS JOIN of two large predicates]                0.03 s               1   [single int result: 0]
+minus-join-2-large-large-with-lar ... h a reasonably large join result]    0.03 s               1   [single int result: 0]
+minus-join-2-large-large-with-sma ... dicates with a small join result]    0.01 s               1   [single int result: 3,506]
+minus-join-2-large-large-with-sma ... dicates with a small join result]    0.01 s               1   [single int result: 5,147]
+minus-join-3-star-1 [MINUS JOIN s ... th the largest sum of join sizes]    0.05 s               1   [single int result: 207]
+minus-join-3-star-2 [MINUS JOIN s ... th the largest sum of join sizes]    0.06 s               1   [single int result: 31]
+minus-join-3-chain-1 [MINUS JOIN  ... th the largest sum of join sizes]    0.06 s               1   [single int result: 115,271]
+minus-join-3-chain-2 [MINUS JOIN  ... th the largest sum of join sizes]    0.04 s               1   [single int result: 58,170]
+exists-join-small-large [EXISTS JOIN of a small and a large predicate]     0.02 s               1   [single int result: 974]
+exists-join-large-small [EXISTS JOIN of a large and a small predicate]     0.03 s               1   [single int result: 9,233]
+exists-join-large-large [EXISTS JOIN of two large predicates]              0.03 s               1   [single int result: 138,831]
+exists-join-2-large-large-with-la ... h a reasonably large join result]    0.02 s               1   [single int result: 60,364]
+exists-join-2-large-large-with-sm ... dicates with a small join result]    0.01 s               1   [single int result: 1,733]
+exists-join-2-large-large-with-sm ... dicates with a small join result]    0.01 s               1   [single int result: 1,123]
+exists-join-3-star-1 [EXISTS JOIN ... th the largest sum of join sizes]    0.06 s               1   [single int result: 137,766]
+exists-join-3-star-2 [EXISTS JOIN ... th the largest sum of join sizes]    0.05 s               1   [single int result: 19,139]
+exists-join-3-chain-1 [EXISTS JOI ... th the largest sum of join sizes]    0.07 s               1   [single int result: 2,268]
+exists-join-3-chain-2 [EXISTS JOI ... th the largest sum of join sizes]    0.04 s               1   [single int result: 2,194]
+union-no-constraint [UNION of two large predicates, no constraint]         0.01 s               1   [single int result: 199,195]
+union-constraint-from-star [UNION ... cate known to have join partners]    0.05 s               1   [single int result: 157,737]
+union-constraint-small-join [UNIO ... ed by a join with a small result]    0.02 s               1   [single int result: 2,346]
+union-constraint-large-join [UNIO ... ed by a join with a large result]    0.05 s               1   [single int result: 198,817]
+union-constraint-filter-restricti ... constraint by restrictive FILTER]    0.03 s               1   [single int result: 0]
+group-by-count-object-high-multip ... or object with high multiplicity]    0.02 s               3
+group-by-count-object-low-multipl ... for object with low multiplicity]    0.02 s              10
+group-by-implicit-numeric-baselin ... on numeric predicate as baseline]    0.01 s               1   [single int result: 134]
+group-by-implicit-numeric-sum [Im ... BY with SUM on numeric predicate]    0.01 s               1
+group-by-implicit-numeric-min [Im ... BY with MIN on numeric predicate]    0.01 s               1
+group-by-implicit-numeric-max [Im ... BY with MAX on numeric predicate]    0.01 s               1
+group-by-implicit-numeric-avg [Im ... BY with AVG on numeric predicate]    0.01 s               1
+group-by-implicit-string-baseline ...  on string predicate as baseline]    0.01 s               1   [single int result: 19,170]
+group-by-implicit-string-min [Imp ...  BY with MIN on string predicate]    0.01 s               1
+group-by-implicit-string-max [Imp ...  BY with MAX on string predicate]    0.01 s               1
+group-by-string-groupconcat [GROU ... e with high subject multiplicity]    0.04 s               1   [single int result: 316,136]
+distinct-count-object-high-multip ... or object with high multiplicity]    0.01 s               1   [single int result: 3]
+distinct-count-object-low-multipl ... for object with low multiplicity]    0.01 s               1   [single int result: 19,170]
+transitive-path-plus [Transitive path with plus]                           0.03 s               1   [single int result: 43,602]
+transitive-path-plus-fixed-subjec ... th with plus and a fixed subject]    0.01 s               1   [single int result: 417]
+transitive-path-large-join-and-pl ...  path with a large join and plus]    0.02 s               1   [single int result: 19,424]
+strlen [String length for large string predicate]                          0.01 s               1   [single int result: 0]
+strbefore [STRBEFORE string function]                                      0.01 s               1   [single int result: 0]
+strafter [STRAFTER string function]                                        0.01 s               1   [single int result: 0]
+strstarts [STRSTARTS string function]                                      0.01 s               1   [single int result: 0]
+strends [STRENDS string function]                                          0.01 s               1   [single int result: 0]
+result-size-tiny [Export 10 tuples]                                        0.01 s              10
+result-size-small [Export 1000 tuples]                                     0.02 s           1,000
+result-size-medium [Export 100K tuples]                                    0.57 s         100,000
+result-size-large [Export 1M tuples]                                       0.79 s         138,831
+result-size-xlarge [Export 10M tuples]                                     0.79 s         138,831
+numeric-baseline [Baseline for numeric queries]                            0.01 s               1
+numeric-abs [ABS function]                                                 0.01 s               1
+numeric-ceil [CEIL function]                                               0.01 s               1
+numeric-floor [FLOOR function]                                             0.01 s               1
+numeric-round [ROUND function]                                             0.01 s               1
+numeric-add [Addition]                                                     0.01 s               1
+numeric-greater [Greater than]                                             0.01 s               1   [single int result: 134]
+filter-few-results [FILTER that f ... ut most rows and has few results]    0.02 s               1   [single int result: 0]
+filter-many-results [FILTER that  ... ut few rows and has many results]    0.03 s               1   [single int result: 138,831]
+filter-language-en [FILTER on str ... dicate for only English literals]    0.01 s               1   [single int result: 0]
+date-year [YEAR function]                                                  0.01 s               1   [single int result: 30,440,501]
+date-month [MONTH function]                                                0.01 s               1
+date-day [DAY function]                                                    0.01 s               1
+number-of-triples [Total number of triples]                                0.01 s               1   [single int result: 369,661]
+number-of-subjects [Total number of distinct subjects]                     0.01 s               1   [single int result: 19,362]
+number-of-predicates [Total number of distinct predicates]                 0.01 s               1   [single int result: 157]
+number-of-objects [Total number of distinct objects]                       0.01 s               1   [single int result: 74,317]
+number-of-literals [Total number of literals]                              0.02 s               1   [single int result: 51,816]
+number-of-blank-nodes [Total number of blank nodes]                        0.01 s               1   [single int result: 0]
+
+Generated result yaml file: scientists.b169a986afec-split-r3.results.yaml in the directory /home/bench/qlbench/runs/20261210-020532-fdfb9a/raw
+
+TOTAL   for 90 queries                                                     6.22 s         378,768
+AVERAGE for 90 queries                                                     0.07 s           4,209
+MEDIAN  for 90 queries                                                     0.02 s               1
+
+[2026-12-10 02:11:50] results in /home/bench/qlbench/runs/20261210-020532-fdfb9a/sparqloscope-scientists.json
+[2026-12-10 02:11:50] results in /home/bench/qlbench/runs/20261210-020532-fdfb9a/sparqloscope-scientists.json
+[2026-12-10 02:11:50] $ sudo /usr/local/sbin/bench-cpu normal
+[2026-12-10 02:11:51] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-report /home/bench/qlbench/runs/20261210-020532-fdfb9a
