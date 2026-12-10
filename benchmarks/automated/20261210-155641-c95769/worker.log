@@ -1,0 +1,1530 @@
+[2026-12-10 16:39:11] job 20261210-155641-c95769 started
+[2026-12-10 16:39:11] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-source local-isundef-old-678e9cb1-20261210151000
+[2026-12-10 16:39:12] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-source local-isundef-new-678e9cb1-20261210151002
+[2026-12-10 16:39:12] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-build local-isundef-old-678e9cb1-20261210151000 split IdRefCompareBenchmark --log /home/bench/qlbench/runs/20261210-155641-c95769/worker.log
+[2026-12-10 16:39:12] local-isundef-old-678e9cb1-20261210151000-split: all targets exist
+[2026-12-10 16:39:12] local-isundef-old-678e9cb1-20261210151000-split: all targets exist
+[2026-12-10 16:39:12] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-build local-isundef-old-678e9cb1-20261210151000 legacy IdRefCompareBenchmark --log /home/bench/qlbench/runs/20261210-155641-c95769/worker.log
+[2026-12-10 16:39:12] local-isundef-old-678e9cb1-20261210151000-legacy: all targets exist
+[2026-12-10 16:39:12] local-isundef-old-678e9cb1-20261210151000-legacy: all targets exist
+[2026-12-10 16:39:12] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-build local-isundef-new-678e9cb1-20261210151002 split IdRefCompareBenchmark --log /home/bench/qlbench/runs/20261210-155641-c95769/worker.log
+[2026-12-10 16:39:12] local-isundef-new-678e9cb1-20261210151002-split: all targets exist
+[2026-12-10 16:39:12] local-isundef-new-678e9cb1-20261210151002-split: all targets exist
+[2026-12-10 16:39:12] $ sudo /usr/local/sbin/bench-cpu quiet
+[2026-12-10 16:39:12] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-micro local-isundef-old-678e9cb1-20261210151000:split local-isundef-old-678e9cb1-20261210151000:legacy local-isundef-new-678e9cb1-20261210151002:split --benchmarks IdRefCompareBenchmark --out /home/bench/qlbench/runs/20261210-155641-c95769 --reps 9 --log /home/bench/qlbench/runs/20261210-155641-c95769/worker.log
+[2026-12-10 16:39:12] IdRefCompareBenchmark rep 1/9: local-isundef-old-678e9cb1-20261210151000:split
+[2026-12-10 16:39:12] IdRefCompareBenchmark rep 1/9: local-isundef-old-678e9cb1-20261210151000:split
+[2026-12-10 16:39:12] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-old-678e9cb1-20261210151000-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-old-678e9cb1-20261210151000-split.r1.json
+[2026-12-10 16:39:12] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-old-678e9cb1-20261210151000-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-old-678e9cb1-20261210151000-split.r1.json
+2026-12-10 15:39:13.285 - INFO: Running measurement "< of group 20 million rows, element and element" ...
+2026-12-10 15:39:13.285 - INFO: Less 7500813
+2026-12-10 15:39:13.822 - INFO: Done in 0.536602 seconds.
+2026-12-10 15:39:13.822 - INFO: Running measurement "<=> of group 20 million rows, element and element" ...
+2026-12-10 15:39:13.822 - INFO: Greater 7501176
+2026-12-10 15:39:14.358 - INFO: Done in 0.536754 seconds.
+2026-12-10 15:39:14.358 - INFO: Running measurement "== of group 20 million rows, element and element" ...
+2026-12-10 15:39:14.358 - INFO: Equal 4998010
+2026-12-10 15:39:14.894 - INFO: Done in 0.53601 seconds.
+2026-12-10 15:39:14.894 - INFO: Running measurement "< of group 20 million rows, element and Id" ...
+2026-12-10 15:39:14.894 - INFO: Less 9999356
+2026-12-10 15:39:15.184 - INFO: Done in 0.289683 seconds.
+2026-12-10 15:39:15.184 - INFO: Running measurement "== of group 20 million rows, element and Id" ...
+2026-12-10 15:39:15.184 - INFO: Equal 4997336
+2026-12-10 15:39:15.460 - INFO: Done in 0.275793 seconds.
+2026-12-10 15:39:15.460 - INFO: Running measurement "< of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:39:15.460 - INFO: Less 7500813
+2026-12-10 15:39:16.033 - INFO: Done in 0.572944 seconds.
+2026-12-10 15:39:16.033 - INFO: Running measurement "== of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:39:16.033 - INFO: Equal 4998010
+2026-12-10 15:39:16.600 - INFO: Done in 0.56726 seconds.
+2026-12-10 15:39:16.600 - INFO: Running measurement "only the call of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:39:16.600 - INFO: Same datatype 12501133
+2026-12-10 15:39:16.626 - INFO: Done in 0.026015 seconds.
+2026-12-10 15:39:16.969 - INFO: Running measurement "<, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:39:16.969 - INFO: Less 9999231
+2026-12-10 15:39:17.505 - INFO: Done in 0.535915 seconds.
+2026-12-10 15:39:17.505 - INFO: Running measurement "==, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:39:17.505 - INFO: Equal 7
+2026-12-10 15:39:18.041 - INFO: Done in 0.536006 seconds.
+2026-12-10 15:39:18.340 - INFO: Running measurement "<, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:39:18.340 - INFO: Less 10001217
+2026-12-10 15:39:18.877 - INFO: Done in 0.536877 seconds.
+2026-12-10 15:39:18.877 - INFO: Running measurement "==, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:39:18.877 - INFO: Equal 2028
+2026-12-10 15:39:19.413 - INFO: Done in 0.536726 seconds.
+2026-12-10 15:39:19.848 - INFO: Running measurement "isUndefined of group 20 million rows, 1 % undefined" ...
+2026-12-10 15:39:19.848 - INFO: Undefined 200000
+2026-12-10 15:39:19.858 - INFO: Done in 0.009815 seconds.
+2026-12-10 15:39:31.819 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million elements of group Functions of the engine" ...
+2026-12-10 15:39:31.819 - INFO: Found 999857
+2026-12-10 15:39:34.223 - INFO: Done in 2.40408 seconds.
+2026-12-10 15:39:34.223 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million Ids of group Functions of the engine" ...
+2026-12-10 15:39:34.223 - INFO: Found 999857
+2026-12-10 15:39:35.981 - INFO: Done in 1.75779 seconds.
+2026-12-10 15:39:47.953 - INFO: Running measurement "zipperJoinWithUndef, 2 x 20 million sorted rows of group Functions of the engine" ...
+2026-12-10 15:39:47.953 - INFO: Matches 9998078
+2026-12-10 15:39:50.759 - INFO: Done in 2.80637 seconds.
+2026-12-10 15:39:50.869 - INFO: Running measurement "IdTableUtils::sort, 5 million rows of group Functions of the engine" ...
+2026-12-10 15:39:53.490 - INFO: Sorted 5000000
+2026-12-10 15:39:53.490 - INFO: Done in 2.62125 seconds.
+2026-12-10 15:39:53.491 - INFO: Index with basename "_staticGlobalTestIndex_0" was unloaded
+[2026-12-10 16:39:53] IdRefCompareBenchmark rep 1/9: local-isundef-old-678e9cb1-20261210151000:legacy
+[2026-12-10 16:39:53] IdRefCompareBenchmark rep 1/9: local-isundef-old-678e9cb1-20261210151000:legacy
+[2026-12-10 16:39:53] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-old-678e9cb1-20261210151000-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-old-678e9cb1-20261210151000-legacy.r1.json
+[2026-12-10 16:39:53] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-old-678e9cb1-20261210151000-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-old-678e9cb1-20261210151000-legacy.r1.json
+2026-12-10 15:39:54.049 - INFO: Running measurement "< of group 20 million rows, element and element" ...
+2026-12-10 15:39:54.049 - INFO: Less 7500813
+2026-12-10 15:39:54.068 - INFO: Done in 0.018823 seconds.
+2026-12-10 15:39:54.068 - INFO: Running measurement "<=> of group 20 million rows, element and element" ...
+2026-12-10 15:39:54.068 - INFO: Greater 7501176
+2026-12-10 15:39:54.086 - INFO: Done in 0.018673 seconds.
+2026-12-10 15:39:54.086 - INFO: Running measurement "== of group 20 million rows, element and element" ...
+2026-12-10 15:39:54.086 - INFO: Equal 4998010
+2026-12-10 15:39:54.104 - INFO: Done in 0.01743 seconds.
+2026-12-10 15:39:54.104 - INFO: Running measurement "< of group 20 million rows, element and Id" ...
+2026-12-10 15:39:54.104 - INFO: Less 9999356
+2026-12-10 15:39:54.146 - INFO: Done in 0.042214 seconds.
+2026-12-10 15:39:54.146 - INFO: Running measurement "== of group 20 million rows, element and Id" ...
+2026-12-10 15:39:54.146 - INFO: Equal 4997336
+2026-12-10 15:39:54.160 - INFO: Done in 0.014454 seconds.
+2026-12-10 15:39:54.160 - INFO: Running measurement "< of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:39:54.160 - INFO: Less 7500813
+2026-12-10 15:39:54.230 - INFO: Done in 0.06991 seconds.
+2026-12-10 15:39:54.230 - INFO: Running measurement "== of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:39:54.230 - INFO: Equal 4998010
+2026-12-10 15:39:54.257 - INFO: Done in 0.026616 seconds.
+2026-12-10 15:39:54.257 - INFO: Running measurement "only the call of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:39:54.257 - INFO: Same datatype 12501133
+2026-12-10 15:39:54.284 - INFO: Done in 0.026632 seconds.
+2026-12-10 15:39:54.557 - INFO: Running measurement "<, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:39:54.557 - INFO: Less 9999231
+2026-12-10 15:39:54.576 - INFO: Done in 0.01876 seconds.
+2026-12-10 15:39:54.576 - INFO: Running measurement "==, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:39:54.576 - INFO: Equal 7
+2026-12-10 15:39:54.593 - INFO: Done in 0.017436 seconds.
+2026-12-10 15:39:54.827 - INFO: Running measurement "<, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:39:54.827 - INFO: Less 10001217
+2026-12-10 15:39:54.848 - INFO: Done in 0.021248 seconds.
+2026-12-10 15:39:54.848 - INFO: Running measurement "==, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:39:54.848 - INFO: Equal 2028
+2026-12-10 15:39:54.868 - INFO: Done in 0.019741 seconds.
+2026-12-10 15:39:55.003 - INFO: Running measurement "isUndefined of group 20 million rows, 1 % undefined" ...
+2026-12-10 15:39:55.003 - INFO: Undefined 200000
+2026-12-10 15:39:55.011 - INFO: Done in 0.00763 seconds.
+2026-12-10 15:39:58.207 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million elements of group Functions of the engine" ...
+2026-12-10 15:39:58.207 - INFO: Found 999857
+2026-12-10 15:39:58.954 - INFO: Done in 0.746722 seconds.
+2026-12-10 15:39:58.954 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million Ids of group Functions of the engine" ...
+2026-12-10 15:39:58.954 - INFO: Found 999857
+2026-12-10 15:39:59.712 - INFO: Done in 0.757527 seconds.
+2026-12-10 15:40:02.877 - INFO: Running measurement "zipperJoinWithUndef, 2 x 20 million sorted rows of group Functions of the engine" ...
+2026-12-10 15:40:02.877 - INFO: Matches 9998078
+2026-12-10 15:40:03.122 - INFO: Done in 0.245525 seconds.
+2026-12-10 15:40:03.166 - INFO: Running measurement "IdTableUtils::sort, 5 million rows of group Functions of the engine" ...
+2026-12-10 15:40:03.859 - INFO: Sorted 5000000
+2026-12-10 15:40:03.859 - INFO: Done in 0.692911 seconds.
+2026-12-10 15:40:03.860 - INFO: Index with basename "_staticGlobalTestIndex_0" was unloaded
+[2026-12-10 16:40:04] IdRefCompareBenchmark rep 1/9: local-isundef-new-678e9cb1-20261210151002:split
+[2026-12-10 16:40:04] IdRefCompareBenchmark rep 1/9: local-isundef-new-678e9cb1-20261210151002:split
+[2026-12-10 16:40:04] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-new-678e9cb1-20261210151002-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-new-678e9cb1-20261210151002-split.r1.json
+[2026-12-10 16:40:04] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-new-678e9cb1-20261210151002-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-new-678e9cb1-20261210151002-split.r1.json
+2026-12-10 15:40:04.748 - INFO: Running measurement "< of group 20 million rows, element and element" ...
+2026-12-10 15:40:04.748 - INFO: Less 7500813
+2026-12-10 15:40:05.284 - INFO: Done in 0.53663 seconds.
+2026-12-10 15:40:05.284 - INFO: Running measurement "<=> of group 20 million rows, element and element" ...
+2026-12-10 15:40:05.284 - INFO: Greater 7501176
+2026-12-10 15:40:05.821 - INFO: Done in 0.536674 seconds.
+2026-12-10 15:40:05.821 - INFO: Running measurement "== of group 20 million rows, element and element" ...
+2026-12-10 15:40:05.821 - INFO: Equal 4998010
+2026-12-10 15:40:06.357 - INFO: Done in 0.535997 seconds.
+2026-12-10 15:40:06.357 - INFO: Running measurement "< of group 20 million rows, element and Id" ...
+2026-12-10 15:40:06.357 - INFO: Less 9999356
+2026-12-10 15:40:06.647 - INFO: Done in 0.289572 seconds.
+2026-12-10 15:40:06.647 - INFO: Running measurement "== of group 20 million rows, element and Id" ...
+2026-12-10 15:40:06.647 - INFO: Equal 4997336
+2026-12-10 15:40:06.922 - INFO: Done in 0.275863 seconds.
+2026-12-10 15:40:06.922 - INFO: Running measurement "< of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:40:06.922 - INFO: Less 7500813
+2026-12-10 15:40:07.497 - INFO: Done in 0.574214 seconds.
+2026-12-10 15:40:07.497 - INFO: Running measurement "== of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:40:07.497 - INFO: Equal 4998010
+2026-12-10 15:40:08.064 - INFO: Done in 0.567186 seconds.
+2026-12-10 15:40:08.064 - INFO: Running measurement "only the call of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:40:08.064 - INFO: Same datatype 12501133
+2026-12-10 15:40:08.090 - INFO: Done in 0.026025 seconds.
+2026-12-10 15:40:08.429 - INFO: Running measurement "<, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:40:08.430 - INFO: Less 9999231
+2026-12-10 15:40:08.966 - INFO: Done in 0.536013 seconds.
+2026-12-10 15:40:08.966 - INFO: Running measurement "==, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:40:08.966 - INFO: Equal 7
+2026-12-10 15:40:09.502 - INFO: Done in 0.536036 seconds.
+2026-12-10 15:40:09.800 - INFO: Running measurement "<, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:40:09.800 - INFO: Less 10001217
+2026-12-10 15:40:10.337 - INFO: Done in 0.536826 seconds.
+2026-12-10 15:40:10.337 - INFO: Running measurement "==, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:40:10.337 - INFO: Equal 2028
+2026-12-10 15:40:10.873 - INFO: Done in 0.536773 seconds.
+2026-12-10 15:40:11.308 - INFO: Running measurement "isUndefined of group 20 million rows, 1 % undefined" ...
+2026-12-10 15:40:11.308 - INFO: Undefined 200000
+2026-12-10 15:40:11.318 - INFO: Done in 0.009919 seconds.
+2026-12-10 15:40:23.281 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million elements of group Functions of the engine" ...
+2026-12-10 15:40:23.281 - INFO: Found 999857
+2026-12-10 15:40:25.689 - INFO: Done in 2.40818 seconds.
+2026-12-10 15:40:25.689 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million Ids of group Functions of the engine" ...
+2026-12-10 15:40:25.689 - INFO: Found 999857
+2026-12-10 15:40:27.501 - INFO: Done in 1.81195 seconds.
+2026-12-10 15:40:39.474 - INFO: Running measurement "zipperJoinWithUndef, 2 x 20 million sorted rows of group Functions of the engine" ...
+2026-12-10 15:40:39.474 - INFO: Matches 9998078
+2026-12-10 15:40:42.280 - INFO: Done in 2.80651 seconds.
+2026-12-10 15:40:42.389 - INFO: Running measurement "IdTableUtils::sort, 5 million rows of group Functions of the engine" ...
+2026-12-10 15:40:45.009 - INFO: Sorted 5000000
+2026-12-10 15:40:45.009 - INFO: Done in 2.62 seconds.
+2026-12-10 15:40:45.010 - INFO: Index with basename "_staticGlobalTestIndex_0" was unloaded
+[2026-12-10 16:40:45] IdRefCompareBenchmark rep 2/9: local-isundef-old-678e9cb1-20261210151000:legacy
+[2026-12-10 16:40:45] IdRefCompareBenchmark rep 2/9: local-isundef-old-678e9cb1-20261210151000:legacy
+[2026-12-10 16:40:45] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-old-678e9cb1-20261210151000-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-old-678e9cb1-20261210151000-legacy.r2.json
+[2026-12-10 16:40:45] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-old-678e9cb1-20261210151000-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-old-678e9cb1-20261210151000-legacy.r2.json
+2026-12-10 15:40:45.501 - INFO: Running measurement "< of group 20 million rows, element and element" ...
+2026-12-10 15:40:45.501 - INFO: Less 7500813
+2026-12-10 15:40:45.520 - INFO: Done in 0.018894 seconds.
+2026-12-10 15:40:45.520 - INFO: Running measurement "<=> of group 20 million rows, element and element" ...
+2026-12-10 15:40:45.520 - INFO: Greater 7501176
+2026-12-10 15:40:45.539 - INFO: Done in 0.018589 seconds.
+2026-12-10 15:40:45.539 - INFO: Running measurement "== of group 20 million rows, element and element" ...
+2026-12-10 15:40:45.539 - INFO: Equal 4998010
+2026-12-10 15:40:45.556 - INFO: Done in 0.017431 seconds.
+2026-12-10 15:40:45.556 - INFO: Running measurement "< of group 20 million rows, element and Id" ...
+2026-12-10 15:40:45.556 - INFO: Less 9999356
+2026-12-10 15:40:45.599 - INFO: Done in 0.042202 seconds.
+2026-12-10 15:40:45.599 - INFO: Running measurement "== of group 20 million rows, element and Id" ...
+2026-12-10 15:40:45.599 - INFO: Equal 4997336
+2026-12-10 15:40:45.613 - INFO: Done in 0.014449 seconds.
+2026-12-10 15:40:45.613 - INFO: Running measurement "< of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:40:45.613 - INFO: Less 7500813
+2026-12-10 15:40:45.683 - INFO: Done in 0.069885 seconds.
+2026-12-10 15:40:45.683 - INFO: Running measurement "== of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:40:45.683 - INFO: Equal 4998010
+2026-12-10 15:40:45.710 - INFO: Done in 0.026623 seconds.
+2026-12-10 15:40:45.710 - INFO: Running measurement "only the call of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:40:45.710 - INFO: Same datatype 12501133
+2026-12-10 15:40:45.736 - INFO: Done in 0.026705 seconds.
+2026-12-10 15:40:45.995 - INFO: Running measurement "<, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:40:45.995 - INFO: Less 9999231
+2026-12-10 15:40:46.014 - INFO: Done in 0.018816 seconds.
+2026-12-10 15:40:46.014 - INFO: Running measurement "==, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:40:46.014 - INFO: Equal 7
+2026-12-10 15:40:46.031 - INFO: Done in 0.017463 seconds.
+2026-12-10 15:40:46.265 - INFO: Running measurement "<, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:40:46.265 - INFO: Less 10001217
+2026-12-10 15:40:46.286 - INFO: Done in 0.021248 seconds.
+2026-12-10 15:40:46.286 - INFO: Running measurement "==, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:40:46.286 - INFO: Equal 2028
+2026-12-10 15:40:46.306 - INFO: Done in 0.019741 seconds.
+2026-12-10 15:40:46.441 - INFO: Running measurement "isUndefined of group 20 million rows, 1 % undefined" ...
+2026-12-10 15:40:46.441 - INFO: Undefined 200000
+2026-12-10 15:40:46.449 - INFO: Done in 0.00761 seconds.
+2026-12-10 15:40:49.624 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million elements of group Functions of the engine" ...
+2026-12-10 15:40:49.624 - INFO: Found 999857
+2026-12-10 15:40:50.370 - INFO: Done in 0.746107 seconds.
+2026-12-10 15:40:50.370 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million Ids of group Functions of the engine" ...
+2026-12-10 15:40:50.370 - INFO: Found 999857
+2026-12-10 15:40:51.127 - INFO: Done in 0.75728 seconds.
+2026-12-10 15:40:54.284 - INFO: Running measurement "zipperJoinWithUndef, 2 x 20 million sorted rows of group Functions of the engine" ...
+2026-12-10 15:40:54.284 - INFO: Matches 9998078
+2026-12-10 15:40:54.530 - INFO: Done in 0.245693 seconds.
+2026-12-10 15:40:54.574 - INFO: Running measurement "IdTableUtils::sort, 5 million rows of group Functions of the engine" ...
+2026-12-10 15:40:55.262 - INFO: Sorted 5000000
+2026-12-10 15:40:55.262 - INFO: Done in 0.687788 seconds.
+2026-12-10 15:40:55.263 - INFO: Index with basename "_staticGlobalTestIndex_0" was unloaded
+[2026-12-10 16:40:55] IdRefCompareBenchmark rep 2/9: local-isundef-new-678e9cb1-20261210151002:split
+[2026-12-10 16:40:55] IdRefCompareBenchmark rep 2/9: local-isundef-new-678e9cb1-20261210151002:split
+[2026-12-10 16:40:55] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-new-678e9cb1-20261210151002-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-new-678e9cb1-20261210151002-split.r2.json
+[2026-12-10 16:40:55] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-new-678e9cb1-20261210151002-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-new-678e9cb1-20261210151002-split.r2.json
+2026-12-10 15:40:56.126 - INFO: Running measurement "< of group 20 million rows, element and element" ...
+2026-12-10 15:40:56.126 - INFO: Less 7500813
+2026-12-10 15:40:56.662 - INFO: Done in 0.536697 seconds.
+2026-12-10 15:40:56.662 - INFO: Running measurement "<=> of group 20 million rows, element and element" ...
+2026-12-10 15:40:56.662 - INFO: Greater 7501176
+2026-12-10 15:40:57.199 - INFO: Done in 0.536743 seconds.
+2026-12-10 15:40:57.199 - INFO: Running measurement "== of group 20 million rows, element and element" ...
+2026-12-10 15:40:57.199 - INFO: Equal 4998010
+2026-12-10 15:40:57.735 - INFO: Done in 0.535993 seconds.
+2026-12-10 15:40:57.735 - INFO: Running measurement "< of group 20 million rows, element and Id" ...
+2026-12-10 15:40:57.735 - INFO: Less 9999356
+2026-12-10 15:40:58.025 - INFO: Done in 0.289645 seconds.
+2026-12-10 15:40:58.025 - INFO: Running measurement "== of group 20 million rows, element and Id" ...
+2026-12-10 15:40:58.025 - INFO: Equal 4997336
+2026-12-10 15:40:58.301 - INFO: Done in 0.275828 seconds.
+2026-12-10 15:40:58.301 - INFO: Running measurement "< of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:40:58.301 - INFO: Less 7500813
+2026-12-10 15:40:58.875 - INFO: Done in 0.574255 seconds.
+2026-12-10 15:40:58.875 - INFO: Running measurement "== of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:40:58.875 - INFO: Equal 4998010
+2026-12-10 15:40:59.442 - INFO: Done in 0.567239 seconds.
+2026-12-10 15:40:59.442 - INFO: Running measurement "only the call of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:40:59.442 - INFO: Same datatype 12501133
+2026-12-10 15:40:59.468 - INFO: Done in 0.026013 seconds.
+2026-12-10 15:40:59.794 - INFO: Running measurement "<, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:40:59.794 - INFO: Less 9999231
+2026-12-10 15:41:00.330 - INFO: Done in 0.536016 seconds.
+2026-12-10 15:41:00.330 - INFO: Running measurement "==, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:41:00.330 - INFO: Equal 7
+2026-12-10 15:41:00.866 - INFO: Done in 0.535992 seconds.
+2026-12-10 15:41:01.164 - INFO: Running measurement "<, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:41:01.164 - INFO: Less 10001217
+2026-12-10 15:41:01.701 - INFO: Done in 0.536813 seconds.
+2026-12-10 15:41:01.701 - INFO: Running measurement "==, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:41:01.701 - INFO: Equal 2028
+2026-12-10 15:41:02.238 - INFO: Done in 0.536639 seconds.
+2026-12-10 15:41:02.673 - INFO: Running measurement "isUndefined of group 20 million rows, 1 % undefined" ...
+2026-12-10 15:41:02.673 - INFO: Undefined 200000
+2026-12-10 15:41:02.683 - INFO: Done in 0.009883 seconds.
+2026-12-10 15:41:14.638 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million elements of group Functions of the engine" ...
+2026-12-10 15:41:14.638 - INFO: Found 999857
+2026-12-10 15:41:17.038 - INFO: Done in 2.39969 seconds.
+2026-12-10 15:41:17.038 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million Ids of group Functions of the engine" ...
+2026-12-10 15:41:17.038 - INFO: Found 999857
+2026-12-10 15:41:18.797 - INFO: Done in 1.75944 seconds.
+2026-12-10 15:41:30.765 - INFO: Running measurement "zipperJoinWithUndef, 2 x 20 million sorted rows of group Functions of the engine" ...
+2026-12-10 15:41:30.765 - INFO: Matches 9998078
+2026-12-10 15:41:33.572 - INFO: Done in 2.80635 seconds.
+2026-12-10 15:41:33.681 - INFO: Running measurement "IdTableUtils::sort, 5 million rows of group Functions of the engine" ...
+2026-12-10 15:41:36.301 - INFO: Sorted 5000000
+2026-12-10 15:41:36.301 - INFO: Done in 2.62004 seconds.
+2026-12-10 15:41:36.302 - INFO: Index with basename "_staticGlobalTestIndex_0" was unloaded
+[2026-12-10 16:41:36] IdRefCompareBenchmark rep 2/9: local-isundef-old-678e9cb1-20261210151000:split
+[2026-12-10 16:41:36] IdRefCompareBenchmark rep 2/9: local-isundef-old-678e9cb1-20261210151000:split
+[2026-12-10 16:41:36] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-old-678e9cb1-20261210151000-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-old-678e9cb1-20261210151000-split.r2.json
+[2026-12-10 16:41:36] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-old-678e9cb1-20261210151000-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-old-678e9cb1-20261210151000-split.r2.json
+2026-12-10 15:41:37.142 - INFO: Running measurement "< of group 20 million rows, element and element" ...
+2026-12-10 15:41:37.142 - INFO: Less 7500813
+2026-12-10 15:41:37.678 - INFO: Done in 0.536757 seconds.
+2026-12-10 15:41:37.679 - INFO: Running measurement "<=> of group 20 million rows, element and element" ...
+2026-12-10 15:41:37.679 - INFO: Greater 7501176
+2026-12-10 15:41:38.215 - INFO: Done in 0.536665 seconds.
+2026-12-10 15:41:38.215 - INFO: Running measurement "== of group 20 million rows, element and element" ...
+2026-12-10 15:41:38.215 - INFO: Equal 4998010
+2026-12-10 15:41:38.751 - INFO: Done in 0.536034 seconds.
+2026-12-10 15:41:38.751 - INFO: Running measurement "< of group 20 million rows, element and Id" ...
+2026-12-10 15:41:38.751 - INFO: Less 9999356
+2026-12-10 15:41:39.041 - INFO: Done in 0.289679 seconds.
+2026-12-10 15:41:39.041 - INFO: Running measurement "== of group 20 million rows, element and Id" ...
+2026-12-10 15:41:39.041 - INFO: Equal 4997336
+2026-12-10 15:41:39.317 - INFO: Done in 0.275815 seconds.
+2026-12-10 15:41:39.317 - INFO: Running measurement "< of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:41:39.317 - INFO: Less 7500813
+2026-12-10 15:41:39.890 - INFO: Done in 0.573009 seconds.
+2026-12-10 15:41:39.890 - INFO: Running measurement "== of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:41:39.890 - INFO: Equal 4998010
+2026-12-10 15:41:40.457 - INFO: Done in 0.567142 seconds.
+2026-12-10 15:41:40.457 - INFO: Running measurement "only the call of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:41:40.457 - INFO: Same datatype 12501133
+2026-12-10 15:41:40.483 - INFO: Done in 0.026015 seconds.
+2026-12-10 15:41:40.811 - INFO: Running measurement "<, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:41:40.811 - INFO: Less 9999231
+2026-12-10 15:41:41.347 - INFO: Done in 0.536063 seconds.
+2026-12-10 15:41:41.347 - INFO: Running measurement "==, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:41:41.347 - INFO: Equal 7
+2026-12-10 15:41:41.883 - INFO: Done in 0.535974 seconds.
+2026-12-10 15:41:42.182 - INFO: Running measurement "<, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:41:42.182 - INFO: Less 10001217
+2026-12-10 15:41:42.719 - INFO: Done in 0.536903 seconds.
+2026-12-10 15:41:42.719 - INFO: Running measurement "==, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:41:42.719 - INFO: Equal 2028
+2026-12-10 15:41:43.256 - INFO: Done in 0.536609 seconds.
+2026-12-10 15:41:43.691 - INFO: Running measurement "isUndefined of group 20 million rows, 1 % undefined" ...
+2026-12-10 15:41:43.691 - INFO: Undefined 200000
+2026-12-10 15:41:43.701 - INFO: Done in 0.009934 seconds.
+2026-12-10 15:41:55.653 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million elements of group Functions of the engine" ...
+2026-12-10 15:41:55.653 - INFO: Found 999857
+2026-12-10 15:41:58.056 - INFO: Done in 2.4029 seconds.
+2026-12-10 15:41:58.056 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million Ids of group Functions of the engine" ...
+2026-12-10 15:41:58.056 - INFO: Found 999857
+2026-12-10 15:41:59.818 - INFO: Done in 1.76228 seconds.
+2026-12-10 15:42:11.789 - INFO: Running measurement "zipperJoinWithUndef, 2 x 20 million sorted rows of group Functions of the engine" ...
+2026-12-10 15:42:11.789 - INFO: Matches 9998078
+2026-12-10 15:42:14.595 - INFO: Done in 2.80659 seconds.
+2026-12-10 15:42:14.704 - INFO: Running measurement "IdTableUtils::sort, 5 million rows of group Functions of the engine" ...
+2026-12-10 15:42:17.326 - INFO: Sorted 5000000
+2026-12-10 15:42:17.326 - INFO: Done in 2.62137 seconds.
+2026-12-10 15:42:17.327 - INFO: Index with basename "_staticGlobalTestIndex_0" was unloaded
+[2026-12-10 16:42:17] IdRefCompareBenchmark rep 3/9: local-isundef-new-678e9cb1-20261210151002:split
+[2026-12-10 16:42:17] IdRefCompareBenchmark rep 3/9: local-isundef-new-678e9cb1-20261210151002:split
+[2026-12-10 16:42:17] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-new-678e9cb1-20261210151002-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-new-678e9cb1-20261210151002-split.r3.json
+[2026-12-10 16:42:17] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-new-678e9cb1-20261210151002-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-new-678e9cb1-20261210151002-split.r3.json
+2026-12-10 15:42:18.150 - INFO: Running measurement "< of group 20 million rows, element and element" ...
+2026-12-10 15:42:18.150 - INFO: Less 7500813
+2026-12-10 15:42:18.686 - INFO: Done in 0.536587 seconds.
+2026-12-10 15:42:18.686 - INFO: Running measurement "<=> of group 20 million rows, element and element" ...
+2026-12-10 15:42:18.686 - INFO: Greater 7501176
+2026-12-10 15:42:19.223 - INFO: Done in 0.536799 seconds.
+2026-12-10 15:42:19.223 - INFO: Running measurement "== of group 20 million rows, element and element" ...
+2026-12-10 15:42:19.223 - INFO: Equal 4998010
+2026-12-10 15:42:19.759 - INFO: Done in 0.535933 seconds.
+2026-12-10 15:42:19.759 - INFO: Running measurement "< of group 20 million rows, element and Id" ...
+2026-12-10 15:42:19.759 - INFO: Less 9999356
+2026-12-10 15:42:20.049 - INFO: Done in 0.289685 seconds.
+2026-12-10 15:42:20.049 - INFO: Running measurement "== of group 20 million rows, element and Id" ...
+2026-12-10 15:42:20.049 - INFO: Equal 4997336
+2026-12-10 15:42:20.325 - INFO: Done in 0.27586 seconds.
+2026-12-10 15:42:20.325 - INFO: Running measurement "< of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:42:20.325 - INFO: Less 7500813
+2026-12-10 15:42:20.899 - INFO: Done in 0.574217 seconds.
+2026-12-10 15:42:20.899 - INFO: Running measurement "== of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:42:20.899 - INFO: Equal 4998010
+2026-12-10 15:42:21.466 - INFO: Done in 0.56717 seconds.
+2026-12-10 15:42:21.466 - INFO: Running measurement "only the call of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:42:21.466 - INFO: Same datatype 12501133
+2026-12-10 15:42:21.492 - INFO: Done in 0.026012 seconds.
+2026-12-10 15:42:21.820 - INFO: Running measurement "<, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:42:21.820 - INFO: Less 9999231
+2026-12-10 15:42:22.356 - INFO: Done in 0.536038 seconds.
+2026-12-10 15:42:22.356 - INFO: Running measurement "==, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:42:22.356 - INFO: Equal 7
+2026-12-10 15:42:22.892 - INFO: Done in 0.536046 seconds.
+2026-12-10 15:42:23.189 - INFO: Running measurement "<, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:42:23.189 - INFO: Less 10001217
+2026-12-10 15:42:23.726 - INFO: Done in 0.536816 seconds.
+2026-12-10 15:42:23.726 - INFO: Running measurement "==, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:42:23.726 - INFO: Equal 2028
+2026-12-10 15:42:24.263 - INFO: Done in 0.536695 seconds.
+2026-12-10 15:42:24.698 - INFO: Running measurement "isUndefined of group 20 million rows, 1 % undefined" ...
+2026-12-10 15:42:24.698 - INFO: Undefined 200000
+2026-12-10 15:42:24.707 - INFO: Done in 0.009906 seconds.
+2026-12-10 15:42:36.663 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million elements of group Functions of the engine" ...
+2026-12-10 15:42:36.663 - INFO: Found 999857
+2026-12-10 15:42:39.070 - INFO: Done in 2.40708 seconds.
+2026-12-10 15:42:39.070 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million Ids of group Functions of the engine" ...
+2026-12-10 15:42:39.070 - INFO: Found 999857
+2026-12-10 15:42:40.831 - INFO: Done in 1.76078 seconds.
+2026-12-10 15:42:52.799 - INFO: Running measurement "zipperJoinWithUndef, 2 x 20 million sorted rows of group Functions of the engine" ...
+2026-12-10 15:42:52.799 - INFO: Matches 9998078
+2026-12-10 15:42:55.605 - INFO: Done in 2.80639 seconds.
+2026-12-10 15:42:55.715 - INFO: Running measurement "IdTableUtils::sort, 5 million rows of group Functions of the engine" ...
+2026-12-10 15:42:58.335 - INFO: Sorted 5000000
+2026-12-10 15:42:58.335 - INFO: Done in 2.61999 seconds.
+2026-12-10 15:42:58.335 - INFO: Index with basename "_staticGlobalTestIndex_0" was unloaded
+[2026-12-10 16:42:58] IdRefCompareBenchmark rep 3/9: local-isundef-old-678e9cb1-20261210151000:split
+[2026-12-10 16:42:58] IdRefCompareBenchmark rep 3/9: local-isundef-old-678e9cb1-20261210151000:split
+[2026-12-10 16:42:58] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-old-678e9cb1-20261210151000-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-old-678e9cb1-20261210151000-split.r3.json
+[2026-12-10 16:42:58] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-old-678e9cb1-20261210151000-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-old-678e9cb1-20261210151000-split.r3.json
+2026-12-10 15:42:59.189 - INFO: Running measurement "< of group 20 million rows, element and element" ...
+2026-12-10 15:42:59.189 - INFO: Less 7500813
+2026-12-10 15:42:59.726 - INFO: Done in 0.536647 seconds.
+2026-12-10 15:42:59.726 - INFO: Running measurement "<=> of group 20 million rows, element and element" ...
+2026-12-10 15:42:59.726 - INFO: Greater 7501176
+2026-12-10 15:43:00.263 - INFO: Done in 0.536695 seconds.
+2026-12-10 15:43:00.263 - INFO: Running measurement "== of group 20 million rows, element and element" ...
+2026-12-10 15:43:00.263 - INFO: Equal 4998010
+2026-12-10 15:43:00.799 - INFO: Done in 0.536027 seconds.
+2026-12-10 15:43:00.799 - INFO: Running measurement "< of group 20 million rows, element and Id" ...
+2026-12-10 15:43:00.799 - INFO: Less 9999356
+2026-12-10 15:43:01.088 - INFO: Done in 0.289707 seconds.
+2026-12-10 15:43:01.088 - INFO: Running measurement "== of group 20 million rows, element and Id" ...
+2026-12-10 15:43:01.088 - INFO: Equal 4997336
+2026-12-10 15:43:01.364 - INFO: Done in 0.275826 seconds.
+2026-12-10 15:43:01.364 - INFO: Running measurement "< of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:43:01.364 - INFO: Less 7500813
+2026-12-10 15:43:01.937 - INFO: Done in 0.57292 seconds.
+2026-12-10 15:43:01.937 - INFO: Running measurement "== of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:43:01.937 - INFO: Equal 4998010
+2026-12-10 15:43:02.504 - INFO: Done in 0.567147 seconds.
+2026-12-10 15:43:02.504 - INFO: Running measurement "only the call of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:43:02.504 - INFO: Same datatype 12501133
+2026-12-10 15:43:02.530 - INFO: Done in 0.026008 seconds.
+2026-12-10 15:43:02.859 - INFO: Running measurement "<, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:43:02.859 - INFO: Less 9999231
+2026-12-10 15:43:03.395 - INFO: Done in 0.535959 seconds.
+2026-12-10 15:43:03.395 - INFO: Running measurement "==, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:43:03.395 - INFO: Equal 7
+2026-12-10 15:43:03.931 - INFO: Done in 0.53598 seconds.
+2026-12-10 15:43:04.230 - INFO: Running measurement "<, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:43:04.230 - INFO: Less 10001217
+2026-12-10 15:43:04.767 - INFO: Done in 0.536853 seconds.
+2026-12-10 15:43:04.767 - INFO: Running measurement "==, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:43:04.767 - INFO: Equal 2028
+2026-12-10 15:43:05.304 - INFO: Done in 0.536717 seconds.
+2026-12-10 15:43:05.738 - INFO: Running measurement "isUndefined of group 20 million rows, 1 % undefined" ...
+2026-12-10 15:43:05.738 - INFO: Undefined 200000
+2026-12-10 15:43:05.748 - INFO: Done in 0.009924 seconds.
+2026-12-10 15:43:17.700 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million elements of group Functions of the engine" ...
+2026-12-10 15:43:17.700 - INFO: Found 999857
+2026-12-10 15:43:20.102 - INFO: Done in 2.40137 seconds.
+2026-12-10 15:43:20.102 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million Ids of group Functions of the engine" ...
+2026-12-10 15:43:20.102 - INFO: Found 999857
+2026-12-10 15:43:21.863 - INFO: Done in 1.76113 seconds.
+2026-12-10 15:43:33.832 - INFO: Running measurement "zipperJoinWithUndef, 2 x 20 million sorted rows of group Functions of the engine" ...
+2026-12-10 15:43:33.832 - INFO: Matches 9998078
+2026-12-10 15:43:36.639 - INFO: Done in 2.80644 seconds.
+2026-12-10 15:43:36.748 - INFO: Running measurement "IdTableUtils::sort, 5 million rows of group Functions of the engine" ...
+2026-12-10 15:43:39.369 - INFO: Sorted 5000000
+2026-12-10 15:43:39.369 - INFO: Done in 2.62151 seconds.
+2026-12-10 15:43:39.370 - INFO: Index with basename "_staticGlobalTestIndex_0" was unloaded
+[2026-12-10 16:43:39] IdRefCompareBenchmark rep 3/9: local-isundef-old-678e9cb1-20261210151000:legacy
+[2026-12-10 16:43:39] IdRefCompareBenchmark rep 3/9: local-isundef-old-678e9cb1-20261210151000:legacy
+[2026-12-10 16:43:39] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-old-678e9cb1-20261210151000-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-old-678e9cb1-20261210151000-legacy.r3.json
+[2026-12-10 16:43:39] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-old-678e9cb1-20261210151000-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-old-678e9cb1-20261210151000-legacy.r3.json
+2026-12-10 15:43:39.894 - INFO: Running measurement "< of group 20 million rows, element and element" ...
+2026-12-10 15:43:39.894 - INFO: Less 7500813
+2026-12-10 15:43:39.913 - INFO: Done in 0.018907 seconds.
+2026-12-10 15:43:39.913 - INFO: Running measurement "<=> of group 20 million rows, element and element" ...
+2026-12-10 15:43:39.913 - INFO: Greater 7501176
+2026-12-10 15:43:39.932 - INFO: Done in 0.018583 seconds.
+2026-12-10 15:43:39.932 - INFO: Running measurement "== of group 20 million rows, element and element" ...
+2026-12-10 15:43:39.932 - INFO: Equal 4998010
+2026-12-10 15:43:39.949 - INFO: Done in 0.01744 seconds.
+2026-12-10 15:43:39.949 - INFO: Running measurement "< of group 20 million rows, element and Id" ...
+2026-12-10 15:43:39.949 - INFO: Less 9999356
+2026-12-10 15:43:39.992 - INFO: Done in 0.042345 seconds.
+2026-12-10 15:43:39.992 - INFO: Running measurement "== of group 20 million rows, element and Id" ...
+2026-12-10 15:43:39.992 - INFO: Equal 4997336
+2026-12-10 15:43:40.006 - INFO: Done in 0.014522 seconds.
+2026-12-10 15:43:40.006 - INFO: Running measurement "< of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:43:40.006 - INFO: Less 7500813
+2026-12-10 15:43:40.076 - INFO: Done in 0.069939 seconds.
+2026-12-10 15:43:40.076 - INFO: Running measurement "== of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:43:40.076 - INFO: Equal 4998010
+2026-12-10 15:43:40.103 - INFO: Done in 0.026611 seconds.
+2026-12-10 15:43:40.103 - INFO: Running measurement "only the call of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:43:40.103 - INFO: Same datatype 12501133
+2026-12-10 15:43:40.129 - INFO: Done in 0.026629 seconds.
+2026-12-10 15:43:40.389 - INFO: Running measurement "<, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:43:40.389 - INFO: Less 9999231
+2026-12-10 15:43:40.408 - INFO: Done in 0.01884 seconds.
+2026-12-10 15:43:40.408 - INFO: Running measurement "==, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:43:40.408 - INFO: Equal 7
+2026-12-10 15:43:40.426 - INFO: Done in 0.017487 seconds.
+2026-12-10 15:43:40.659 - INFO: Running measurement "<, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:43:40.659 - INFO: Less 10001217
+2026-12-10 15:43:40.681 - INFO: Done in 0.021277 seconds.
+2026-12-10 15:43:40.681 - INFO: Running measurement "==, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:43:40.681 - INFO: Equal 2028
+2026-12-10 15:43:40.701 - INFO: Done in 0.019734 seconds.
+2026-12-10 15:43:40.836 - INFO: Running measurement "isUndefined of group 20 million rows, 1 % undefined" ...
+2026-12-10 15:43:40.836 - INFO: Undefined 200000
+2026-12-10 15:43:40.843 - INFO: Done in 0.007607 seconds.
+2026-12-10 15:43:44.020 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million elements of group Functions of the engine" ...
+2026-12-10 15:43:44.020 - INFO: Found 999857
+2026-12-10 15:43:44.767 - INFO: Done in 0.746615 seconds.
+2026-12-10 15:43:44.767 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million Ids of group Functions of the engine" ...
+2026-12-10 15:43:44.767 - INFO: Found 999857
+2026-12-10 15:43:45.525 - INFO: Done in 0.757646 seconds.
+2026-12-10 15:43:48.686 - INFO: Running measurement "zipperJoinWithUndef, 2 x 20 million sorted rows of group Functions of the engine" ...
+2026-12-10 15:43:48.686 - INFO: Matches 9998078
+2026-12-10 15:43:48.932 - INFO: Done in 0.245834 seconds.
+2026-12-10 15:43:48.976 - INFO: Running measurement "IdTableUtils::sort, 5 million rows of group Functions of the engine" ...
+2026-12-10 15:43:49.666 - INFO: Sorted 5000000
+2026-12-10 15:43:49.666 - INFO: Done in 0.69024 seconds.
+2026-12-10 15:43:49.667 - INFO: Index with basename "_staticGlobalTestIndex_0" was unloaded
+[2026-12-10 16:43:49] IdRefCompareBenchmark rep 4/9: local-isundef-old-678e9cb1-20261210151000:split
+[2026-12-10 16:43:49] IdRefCompareBenchmark rep 4/9: local-isundef-old-678e9cb1-20261210151000:split
+[2026-12-10 16:43:49] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-old-678e9cb1-20261210151000-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-old-678e9cb1-20261210151000-split.r4.json
+[2026-12-10 16:43:49] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-old-678e9cb1-20261210151000-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-old-678e9cb1-20261210151000-split.r4.json
+2026-12-10 15:43:50.518 - INFO: Running measurement "< of group 20 million rows, element and element" ...
+2026-12-10 15:43:50.518 - INFO: Less 7500813
+2026-12-10 15:43:51.055 - INFO: Done in 0.536696 seconds.
+2026-12-10 15:43:51.055 - INFO: Running measurement "<=> of group 20 million rows, element and element" ...
+2026-12-10 15:43:51.055 - INFO: Greater 7501176
+2026-12-10 15:43:51.591 - INFO: Done in 0.536646 seconds.
+2026-12-10 15:43:51.591 - INFO: Running measurement "== of group 20 million rows, element and element" ...
+2026-12-10 15:43:51.591 - INFO: Equal 4998010
+2026-12-10 15:43:52.127 - INFO: Done in 0.536033 seconds.
+2026-12-10 15:43:52.127 - INFO: Running measurement "< of group 20 million rows, element and Id" ...
+2026-12-10 15:43:52.127 - INFO: Less 9999356
+2026-12-10 15:43:52.417 - INFO: Done in 0.28967 seconds.
+2026-12-10 15:43:52.417 - INFO: Running measurement "== of group 20 million rows, element and Id" ...
+2026-12-10 15:43:52.417 - INFO: Equal 4997336
+2026-12-10 15:43:52.693 - INFO: Done in 0.275885 seconds.
+2026-12-10 15:43:52.693 - INFO: Running measurement "< of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:43:52.693 - INFO: Less 7500813
+2026-12-10 15:43:53.266 - INFO: Done in 0.572822 seconds.
+2026-12-10 15:43:53.266 - INFO: Running measurement "== of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:43:53.266 - INFO: Equal 4998010
+2026-12-10 15:43:53.833 - INFO: Done in 0.567156 seconds.
+2026-12-10 15:43:53.833 - INFO: Running measurement "only the call of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:43:53.833 - INFO: Same datatype 12501133
+2026-12-10 15:43:53.859 - INFO: Done in 0.026008 seconds.
+2026-12-10 15:43:54.188 - INFO: Running measurement "<, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:43:54.188 - INFO: Less 9999231
+2026-12-10 15:43:54.724 - INFO: Done in 0.536075 seconds.
+2026-12-10 15:43:54.724 - INFO: Running measurement "==, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:43:54.724 - INFO: Equal 7
+2026-12-10 15:43:55.260 - INFO: Done in 0.53593 seconds.
+2026-12-10 15:43:55.559 - INFO: Running measurement "<, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:43:55.559 - INFO: Less 10001217
+2026-12-10 15:43:56.096 - INFO: Done in 0.536797 seconds.
+2026-12-10 15:43:56.096 - INFO: Running measurement "==, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:43:56.096 - INFO: Equal 2028
+2026-12-10 15:43:56.632 - INFO: Done in 0.53671 seconds.
+2026-12-10 15:43:57.067 - INFO: Running measurement "isUndefined of group 20 million rows, 1 % undefined" ...
+2026-12-10 15:43:57.067 - INFO: Undefined 200000
+2026-12-10 15:43:57.077 - INFO: Done in 0.009944 seconds.
+2026-12-10 15:44:09.030 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million elements of group Functions of the engine" ...
+2026-12-10 15:44:09.030 - INFO: Found 999857
+2026-12-10 15:44:11.436 - INFO: Done in 2.40569 seconds.
+2026-12-10 15:44:11.436 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million Ids of group Functions of the engine" ...
+2026-12-10 15:44:11.436 - INFO: Found 999857
+2026-12-10 15:44:13.201 - INFO: Done in 1.76516 seconds.
+2026-12-10 15:44:25.172 - INFO: Running measurement "zipperJoinWithUndef, 2 x 20 million sorted rows of group Functions of the engine" ...
+2026-12-10 15:44:25.172 - INFO: Matches 9998078
+2026-12-10 15:44:27.978 - INFO: Done in 2.80647 seconds.
+2026-12-10 15:44:28.087 - INFO: Running measurement "IdTableUtils::sort, 5 million rows of group Functions of the engine" ...
+2026-12-10 15:44:30.709 - INFO: Sorted 5000000
+2026-12-10 15:44:30.709 - INFO: Done in 2.62149 seconds.
+2026-12-10 15:44:30.710 - INFO: Index with basename "_staticGlobalTestIndex_0" was unloaded
+[2026-12-10 16:44:30] IdRefCompareBenchmark rep 4/9: local-isundef-old-678e9cb1-20261210151000:legacy
+[2026-12-10 16:44:30] IdRefCompareBenchmark rep 4/9: local-isundef-old-678e9cb1-20261210151000:legacy
+[2026-12-10 16:44:30] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-old-678e9cb1-20261210151000-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-old-678e9cb1-20261210151000-legacy.r4.json
+[2026-12-10 16:44:30] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-old-678e9cb1-20261210151000-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-old-678e9cb1-20261210151000-legacy.r4.json
+2026-12-10 15:44:31.209 - INFO: Running measurement "< of group 20 million rows, element and element" ...
+2026-12-10 15:44:31.209 - INFO: Less 7500813
+2026-12-10 15:44:31.228 - INFO: Done in 0.018899 seconds.
+2026-12-10 15:44:31.228 - INFO: Running measurement "<=> of group 20 million rows, element and element" ...
+2026-12-10 15:44:31.228 - INFO: Greater 7501176
+2026-12-10 15:44:31.247 - INFO: Done in 0.018585 seconds.
+2026-12-10 15:44:31.247 - INFO: Running measurement "== of group 20 million rows, element and element" ...
+2026-12-10 15:44:31.247 - INFO: Equal 4998010
+2026-12-10 15:44:31.264 - INFO: Done in 0.017434 seconds.
+2026-12-10 15:44:31.264 - INFO: Running measurement "< of group 20 million rows, element and Id" ...
+2026-12-10 15:44:31.264 - INFO: Less 9999356
+2026-12-10 15:44:31.306 - INFO: Done in 0.04227 seconds.
+2026-12-10 15:44:31.307 - INFO: Running measurement "== of group 20 million rows, element and Id" ...
+2026-12-10 15:44:31.307 - INFO: Equal 4997336
+2026-12-10 15:44:31.321 - INFO: Done in 0.014446 seconds.
+2026-12-10 15:44:31.321 - INFO: Running measurement "< of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:44:31.321 - INFO: Less 7500813
+2026-12-10 15:44:31.391 - INFO: Done in 0.06988 seconds.
+2026-12-10 15:44:31.391 - INFO: Running measurement "== of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:44:31.391 - INFO: Equal 4998010
+2026-12-10 15:44:31.417 - INFO: Done in 0.026641 seconds.
+2026-12-10 15:44:31.418 - INFO: Running measurement "only the call of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:44:31.418 - INFO: Same datatype 12501133
+2026-12-10 15:44:31.444 - INFO: Done in 0.026726 seconds.
+2026-12-10 15:44:31.705 - INFO: Running measurement "<, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:44:31.705 - INFO: Less 9999231
+2026-12-10 15:44:31.724 - INFO: Done in 0.018803 seconds.
+2026-12-10 15:44:31.724 - INFO: Running measurement "==, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:44:31.724 - INFO: Equal 7
+2026-12-10 15:44:31.742 - INFO: Done in 0.017419 seconds.
+2026-12-10 15:44:31.975 - INFO: Running measurement "<, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:44:31.975 - INFO: Less 10001217
+2026-12-10 15:44:31.997 - INFO: Done in 0.021395 seconds.
+2026-12-10 15:44:31.997 - INFO: Running measurement "==, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:44:31.997 - INFO: Equal 2028
+2026-12-10 15:44:32.016 - INFO: Done in 0.019722 seconds.
+2026-12-10 15:44:32.151 - INFO: Running measurement "isUndefined of group 20 million rows, 1 % undefined" ...
+2026-12-10 15:44:32.151 - INFO: Undefined 200000
+2026-12-10 15:44:32.159 - INFO: Done in 0.007543 seconds.
+2026-12-10 15:44:35.332 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million elements of group Functions of the engine" ...
+2026-12-10 15:44:35.332 - INFO: Found 999857
+2026-12-10 15:44:36.075 - INFO: Done in 0.742858 seconds.
+2026-12-10 15:44:36.075 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million Ids of group Functions of the engine" ...
+2026-12-10 15:44:36.075 - INFO: Found 999857
+2026-12-10 15:44:36.829 - INFO: Done in 0.753933 seconds.
+2026-12-10 15:44:39.989 - INFO: Running measurement "zipperJoinWithUndef, 2 x 20 million sorted rows of group Functions of the engine" ...
+2026-12-10 15:44:39.989 - INFO: Matches 9998078
+2026-12-10 15:44:40.234 - INFO: Done in 0.245814 seconds.
+2026-12-10 15:44:40.279 - INFO: Running measurement "IdTableUtils::sort, 5 million rows of group Functions of the engine" ...
+2026-12-10 15:44:40.969 - INFO: Sorted 5000000
+2026-12-10 15:44:40.969 - INFO: Done in 0.69048 seconds.
+2026-12-10 15:44:40.970 - INFO: Index with basename "_staticGlobalTestIndex_0" was unloaded
+[2026-12-10 16:44:41] IdRefCompareBenchmark rep 4/9: local-isundef-new-678e9cb1-20261210151002:split
+[2026-12-10 16:44:41] IdRefCompareBenchmark rep 4/9: local-isundef-new-678e9cb1-20261210151002:split
+[2026-12-10 16:44:41] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-new-678e9cb1-20261210151002-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-new-678e9cb1-20261210151002-split.r4.json
+[2026-12-10 16:44:41] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-new-678e9cb1-20261210151002-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-new-678e9cb1-20261210151002-split.r4.json
+2026-12-10 15:44:41.786 - INFO: Running measurement "< of group 20 million rows, element and element" ...
+2026-12-10 15:44:41.786 - INFO: Less 7500813
+2026-12-10 15:44:42.322 - INFO: Done in 0.536651 seconds.
+2026-12-10 15:44:42.322 - INFO: Running measurement "<=> of group 20 million rows, element and element" ...
+2026-12-10 15:44:42.322 - INFO: Greater 7501176
+2026-12-10 15:44:42.859 - INFO: Done in 0.536678 seconds.
+2026-12-10 15:44:42.859 - INFO: Running measurement "== of group 20 million rows, element and element" ...
+2026-12-10 15:44:42.859 - INFO: Equal 4998010
+2026-12-10 15:44:43.395 - INFO: Done in 0.535987 seconds.
+2026-12-10 15:44:43.395 - INFO: Running measurement "< of group 20 million rows, element and Id" ...
+2026-12-10 15:44:43.395 - INFO: Less 9999356
+2026-12-10 15:44:43.685 - INFO: Done in 0.289686 seconds.
+2026-12-10 15:44:43.685 - INFO: Running measurement "== of group 20 million rows, element and Id" ...
+2026-12-10 15:44:43.685 - INFO: Equal 4997336
+2026-12-10 15:44:43.961 - INFO: Done in 0.275818 seconds.
+2026-12-10 15:44:43.961 - INFO: Running measurement "< of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:44:43.961 - INFO: Less 7500813
+2026-12-10 15:44:44.535 - INFO: Done in 0.574177 seconds.
+2026-12-10 15:44:44.535 - INFO: Running measurement "== of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:44:44.535 - INFO: Equal 4998010
+2026-12-10 15:44:45.102 - INFO: Done in 0.567227 seconds.
+2026-12-10 15:44:45.102 - INFO: Running measurement "only the call of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:44:45.102 - INFO: Same datatype 12501133
+2026-12-10 15:44:45.128 - INFO: Done in 0.02602 seconds.
+2026-12-10 15:44:45.454 - INFO: Running measurement "<, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:44:45.454 - INFO: Less 9999231
+2026-12-10 15:44:45.990 - INFO: Done in 0.535968 seconds.
+2026-12-10 15:44:45.990 - INFO: Running measurement "==, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:44:45.990 - INFO: Equal 7
+2026-12-10 15:44:46.526 - INFO: Done in 0.535902 seconds.
+2026-12-10 15:44:46.823 - INFO: Running measurement "<, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:44:46.823 - INFO: Less 10001217
+2026-12-10 15:44:47.360 - INFO: Done in 0.536856 seconds.
+2026-12-10 15:44:47.360 - INFO: Running measurement "==, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:44:47.360 - INFO: Equal 2028
+2026-12-10 15:44:47.897 - INFO: Done in 0.536635 seconds.
+2026-12-10 15:44:48.331 - INFO: Running measurement "isUndefined of group 20 million rows, 1 % undefined" ...
+2026-12-10 15:44:48.331 - INFO: Undefined 200000
+2026-12-10 15:44:48.341 - INFO: Done in 0.009838 seconds.
+2026-12-10 15:45:00.296 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million elements of group Functions of the engine" ...
+2026-12-10 15:45:00.296 - INFO: Found 999857
+2026-12-10 15:45:02.694 - INFO: Done in 2.39791 seconds.
+2026-12-10 15:45:02.694 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million Ids of group Functions of the engine" ...
+2026-12-10 15:45:02.694 - INFO: Found 999857
+2026-12-10 15:45:04.452 - INFO: Done in 1.75846 seconds.
+2026-12-10 15:45:16.420 - INFO: Running measurement "zipperJoinWithUndef, 2 x 20 million sorted rows of group Functions of the engine" ...
+2026-12-10 15:45:16.420 - INFO: Matches 9998078
+2026-12-10 15:45:19.226 - INFO: Done in 2.80643 seconds.
+2026-12-10 15:45:19.336 - INFO: Running measurement "IdTableUtils::sort, 5 million rows of group Functions of the engine" ...
+2026-12-10 15:45:21.956 - INFO: Sorted 5000000
+2026-12-10 15:45:21.956 - INFO: Done in 2.61997 seconds.
+2026-12-10 15:45:21.956 - INFO: Index with basename "_staticGlobalTestIndex_0" was unloaded
+[2026-12-10 16:45:22] IdRefCompareBenchmark rep 5/9: local-isundef-old-678e9cb1-20261210151000:legacy
+[2026-12-10 16:45:22] IdRefCompareBenchmark rep 5/9: local-isundef-old-678e9cb1-20261210151000:legacy
+[2026-12-10 16:45:22] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-old-678e9cb1-20261210151000-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-old-678e9cb1-20261210151000-legacy.r5.json
+[2026-12-10 16:45:22] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-old-678e9cb1-20261210151000-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-old-678e9cb1-20261210151000-legacy.r5.json
+2026-12-10 15:45:22.462 - INFO: Running measurement "< of group 20 million rows, element and element" ...
+2026-12-10 15:45:22.462 - INFO: Less 7500813
+2026-12-10 15:45:22.480 - INFO: Done in 0.01878 seconds.
+2026-12-10 15:45:22.481 - INFO: Running measurement "<=> of group 20 million rows, element and element" ...
+2026-12-10 15:45:22.481 - INFO: Greater 7501176
+2026-12-10 15:45:22.499 - INFO: Done in 0.01858 seconds.
+2026-12-10 15:45:22.499 - INFO: Running measurement "== of group 20 million rows, element and element" ...
+2026-12-10 15:45:22.499 - INFO: Equal 4998010
+2026-12-10 15:45:22.517 - INFO: Done in 0.017438 seconds.
+2026-12-10 15:45:22.517 - INFO: Running measurement "< of group 20 million rows, element and Id" ...
+2026-12-10 15:45:22.517 - INFO: Less 9999356
+2026-12-10 15:45:22.559 - INFO: Done in 0.04215 seconds.
+2026-12-10 15:45:22.559 - INFO: Running measurement "== of group 20 million rows, element and Id" ...
+2026-12-10 15:45:22.559 - INFO: Equal 4997336
+2026-12-10 15:45:22.573 - INFO: Done in 0.014449 seconds.
+2026-12-10 15:45:22.573 - INFO: Running measurement "< of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:45:22.573 - INFO: Less 7500813
+2026-12-10 15:45:22.643 - INFO: Done in 0.069886 seconds.
+2026-12-10 15:45:22.643 - INFO: Running measurement "== of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:45:22.643 - INFO: Equal 4998010
+2026-12-10 15:45:22.670 - INFO: Done in 0.026729 seconds.
+2026-12-10 15:45:22.670 - INFO: Running measurement "only the call of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:45:22.670 - INFO: Same datatype 12501133
+2026-12-10 15:45:22.696 - INFO: Done in 0.026632 seconds.
+2026-12-10 15:45:22.956 - INFO: Running measurement "<, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:45:22.956 - INFO: Less 9999231
+2026-12-10 15:45:22.975 - INFO: Done in 0.018941 seconds.
+2026-12-10 15:45:22.975 - INFO: Running measurement "==, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:45:22.975 - INFO: Equal 7
+2026-12-10 15:45:22.993 - INFO: Done in 0.017435 seconds.
+2026-12-10 15:45:23.227 - INFO: Running measurement "<, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:45:23.227 - INFO: Less 10001217
+2026-12-10 15:45:23.248 - INFO: Done in 0.021327 seconds.
+2026-12-10 15:45:23.248 - INFO: Running measurement "==, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:45:23.248 - INFO: Equal 2028
+2026-12-10 15:45:23.268 - INFO: Done in 0.019792 seconds.
+2026-12-10 15:45:23.403 - INFO: Running measurement "isUndefined of group 20 million rows, 1 % undefined" ...
+2026-12-10 15:45:23.403 - INFO: Undefined 200000
+2026-12-10 15:45:23.410 - INFO: Done in 0.007649 seconds.
+2026-12-10 15:45:26.584 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million elements of group Functions of the engine" ...
+2026-12-10 15:45:26.584 - INFO: Found 999857
+2026-12-10 15:45:27.331 - INFO: Done in 0.746801 seconds.
+2026-12-10 15:45:27.331 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million Ids of group Functions of the engine" ...
+2026-12-10 15:45:27.331 - INFO: Found 999857
+2026-12-10 15:45:28.089 - INFO: Done in 0.758008 seconds.
+2026-12-10 15:45:31.245 - INFO: Running measurement "zipperJoinWithUndef, 2 x 20 million sorted rows of group Functions of the engine" ...
+2026-12-10 15:45:31.245 - INFO: Matches 9998078
+2026-12-10 15:45:31.490 - INFO: Done in 0.245588 seconds.
+2026-12-10 15:45:31.534 - INFO: Running measurement "IdTableUtils::sort, 5 million rows of group Functions of the engine" ...
+2026-12-10 15:45:32.228 - INFO: Sorted 5000000
+2026-12-10 15:45:32.228 - INFO: Done in 0.693349 seconds.
+2026-12-10 15:45:32.228 - INFO: Index with basename "_staticGlobalTestIndex_0" was unloaded
+[2026-12-10 16:45:32] IdRefCompareBenchmark rep 5/9: local-isundef-new-678e9cb1-20261210151002:split
+[2026-12-10 16:45:32] IdRefCompareBenchmark rep 5/9: local-isundef-new-678e9cb1-20261210151002:split
+[2026-12-10 16:45:32] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-new-678e9cb1-20261210151002-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-new-678e9cb1-20261210151002-split.r5.json
+[2026-12-10 16:45:32] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-new-678e9cb1-20261210151002-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-new-678e9cb1-20261210151002-split.r5.json
+2026-12-10 15:45:33.017 - INFO: Running measurement "< of group 20 million rows, element and element" ...
+2026-12-10 15:45:33.017 - INFO: Less 7500813
+2026-12-10 15:45:33.554 - INFO: Done in 0.536687 seconds.
+2026-12-10 15:45:33.554 - INFO: Running measurement "<=> of group 20 million rows, element and element" ...
+2026-12-10 15:45:33.554 - INFO: Greater 7501176
+2026-12-10 15:45:34.090 - INFO: Done in 0.536734 seconds.
+2026-12-10 15:45:34.090 - INFO: Running measurement "== of group 20 million rows, element and element" ...
+2026-12-10 15:45:34.090 - INFO: Equal 4998010
+2026-12-10 15:45:34.626 - INFO: Done in 0.535955 seconds.
+2026-12-10 15:45:34.626 - INFO: Running measurement "< of group 20 million rows, element and Id" ...
+2026-12-10 15:45:34.626 - INFO: Less 9999356
+2026-12-10 15:45:34.916 - INFO: Done in 0.28967 seconds.
+2026-12-10 15:45:34.916 - INFO: Running measurement "== of group 20 million rows, element and Id" ...
+2026-12-10 15:45:34.916 - INFO: Equal 4997336
+2026-12-10 15:45:35.192 - INFO: Done in 0.275837 seconds.
+2026-12-10 15:45:35.192 - INFO: Running measurement "< of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:45:35.192 - INFO: Less 7500813
+2026-12-10 15:45:35.766 - INFO: Done in 0.574233 seconds.
+2026-12-10 15:45:35.766 - INFO: Running measurement "== of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:45:35.766 - INFO: Equal 4998010
+2026-12-10 15:45:36.333 - INFO: Done in 0.567163 seconds.
+2026-12-10 15:45:36.333 - INFO: Running measurement "only the call of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:45:36.333 - INFO: Same datatype 12501133
+2026-12-10 15:45:36.359 - INFO: Done in 0.02601 seconds.
+2026-12-10 15:45:36.686 - INFO: Running measurement "<, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:45:36.686 - INFO: Less 9999231
+2026-12-10 15:45:37.222 - INFO: Done in 0.536001 seconds.
+2026-12-10 15:45:37.222 - INFO: Running measurement "==, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:45:37.222 - INFO: Equal 7
+2026-12-10 15:45:37.758 - INFO: Done in 0.536043 seconds.
+2026-12-10 15:45:38.055 - INFO: Running measurement "<, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:45:38.055 - INFO: Less 10001217
+2026-12-10 15:45:38.592 - INFO: Done in 0.536897 seconds.
+2026-12-10 15:45:38.592 - INFO: Running measurement "==, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:45:38.592 - INFO: Equal 2028
+2026-12-10 15:45:39.129 - INFO: Done in 0.536631 seconds.
+2026-12-10 15:45:39.564 - INFO: Running measurement "isUndefined of group 20 million rows, 1 % undefined" ...
+2026-12-10 15:45:39.564 - INFO: Undefined 200000
+2026-12-10 15:45:39.573 - INFO: Done in 0.009843 seconds.
+2026-12-10 15:45:51.532 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million elements of group Functions of the engine" ...
+2026-12-10 15:45:51.532 - INFO: Found 999857
+2026-12-10 15:45:53.936 - INFO: Done in 2.40407 seconds.
+2026-12-10 15:45:53.936 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million Ids of group Functions of the engine" ...
+2026-12-10 15:45:53.936 - INFO: Found 999857
+2026-12-10 15:45:55.700 - INFO: Done in 1.76401 seconds.
+2026-12-10 15:46:07.668 - INFO: Running measurement "zipperJoinWithUndef, 2 x 20 million sorted rows of group Functions of the engine" ...
+2026-12-10 15:46:07.668 - INFO: Matches 9998078
+2026-12-10 15:46:10.475 - INFO: Done in 2.80655 seconds.
+2026-12-10 15:46:10.584 - INFO: Running measurement "IdTableUtils::sort, 5 million rows of group Functions of the engine" ...
+2026-12-10 15:46:13.204 - INFO: Sorted 5000000
+2026-12-10 15:46:13.204 - INFO: Done in 2.61988 seconds.
+2026-12-10 15:46:13.204 - INFO: Index with basename "_staticGlobalTestIndex_0" was unloaded
+[2026-12-10 16:46:13] IdRefCompareBenchmark rep 5/9: local-isundef-old-678e9cb1-20261210151000:split
+[2026-12-10 16:46:13] IdRefCompareBenchmark rep 5/9: local-isundef-old-678e9cb1-20261210151000:split
+[2026-12-10 16:46:13] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-old-678e9cb1-20261210151000-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-old-678e9cb1-20261210151000-split.r5.json
+[2026-12-10 16:46:13] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-old-678e9cb1-20261210151000-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-old-678e9cb1-20261210151000-split.r5.json
+2026-12-10 15:46:14.014 - INFO: Running measurement "< of group 20 million rows, element and element" ...
+2026-12-10 15:46:14.014 - INFO: Less 7500813
+2026-12-10 15:46:14.550 - INFO: Done in 0.536643 seconds.
+2026-12-10 15:46:14.550 - INFO: Running measurement "<=> of group 20 million rows, element and element" ...
+2026-12-10 15:46:14.550 - INFO: Greater 7501176
+2026-12-10 15:46:15.087 - INFO: Done in 0.536687 seconds.
+2026-12-10 15:46:15.087 - INFO: Running measurement "== of group 20 million rows, element and element" ...
+2026-12-10 15:46:15.087 - INFO: Equal 4998010
+2026-12-10 15:46:15.623 - INFO: Done in 0.535946 seconds.
+2026-12-10 15:46:15.623 - INFO: Running measurement "< of group 20 million rows, element and Id" ...
+2026-12-10 15:46:15.623 - INFO: Less 9999356
+2026-12-10 15:46:15.913 - INFO: Done in 0.289754 seconds.
+2026-12-10 15:46:15.913 - INFO: Running measurement "== of group 20 million rows, element and Id" ...
+2026-12-10 15:46:15.913 - INFO: Equal 4997336
+2026-12-10 15:46:16.188 - INFO: Done in 0.27576 seconds.
+2026-12-10 15:46:16.188 - INFO: Running measurement "< of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:46:16.188 - INFO: Less 7500813
+2026-12-10 15:46:16.761 - INFO: Done in 0.572915 seconds.
+2026-12-10 15:46:16.761 - INFO: Running measurement "== of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:46:16.761 - INFO: Equal 4998010
+2026-12-10 15:46:17.329 - INFO: Done in 0.567129 seconds.
+2026-12-10 15:46:17.329 - INFO: Running measurement "only the call of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:46:17.329 - INFO: Same datatype 12501133
+2026-12-10 15:46:17.355 - INFO: Done in 0.026013 seconds.
+2026-12-10 15:46:17.684 - INFO: Running measurement "<, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:46:17.684 - INFO: Less 9999231
+2026-12-10 15:46:18.220 - INFO: Done in 0.536049 seconds.
+2026-12-10 15:46:18.220 - INFO: Running measurement "==, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:46:18.220 - INFO: Equal 7
+2026-12-10 15:46:18.756 - INFO: Done in 0.535897 seconds.
+2026-12-10 15:46:19.054 - INFO: Running measurement "<, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:46:19.054 - INFO: Less 10001217
+2026-12-10 15:46:19.591 - INFO: Done in 0.536845 seconds.
+2026-12-10 15:46:19.591 - INFO: Running measurement "==, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:46:19.591 - INFO: Equal 2028
+2026-12-10 15:46:20.128 - INFO: Done in 0.536672 seconds.
+2026-12-10 15:46:20.562 - INFO: Running measurement "isUndefined of group 20 million rows, 1 % undefined" ...
+2026-12-10 15:46:20.562 - INFO: Undefined 200000
+2026-12-10 15:46:20.572 - INFO: Done in 0.009855 seconds.
+2026-12-10 15:46:32.524 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million elements of group Functions of the engine" ...
+2026-12-10 15:46:32.524 - INFO: Found 999857
+2026-12-10 15:46:34.926 - INFO: Done in 2.40239 seconds.
+2026-12-10 15:46:34.926 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million Ids of group Functions of the engine" ...
+2026-12-10 15:46:34.926 - INFO: Found 999857
+2026-12-10 15:46:36.688 - INFO: Done in 1.76203 seconds.
+2026-12-10 15:46:48.662 - INFO: Running measurement "zipperJoinWithUndef, 2 x 20 million sorted rows of group Functions of the engine" ...
+2026-12-10 15:46:48.662 - INFO: Matches 9998078
+2026-12-10 15:46:51.469 - INFO: Done in 2.80631 seconds.
+2026-12-10 15:46:51.578 - INFO: Running measurement "IdTableUtils::sort, 5 million rows of group Functions of the engine" ...
+2026-12-10 15:46:54.199 - INFO: Sorted 5000000
+2026-12-10 15:46:54.199 - INFO: Done in 2.62139 seconds.
+2026-12-10 15:46:54.200 - INFO: Index with basename "_staticGlobalTestIndex_0" was unloaded
+[2026-12-10 16:46:54] IdRefCompareBenchmark rep 6/9: local-isundef-new-678e9cb1-20261210151002:split
+[2026-12-10 16:46:54] IdRefCompareBenchmark rep 6/9: local-isundef-new-678e9cb1-20261210151002:split
+[2026-12-10 16:46:54] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-new-678e9cb1-20261210151002-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-new-678e9cb1-20261210151002-split.r6.json
+[2026-12-10 16:46:54] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-new-678e9cb1-20261210151002-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-new-678e9cb1-20261210151002-split.r6.json
+2026-12-10 15:46:55.025 - INFO: Running measurement "< of group 20 million rows, element and element" ...
+2026-12-10 15:46:55.025 - INFO: Less 7500813
+2026-12-10 15:46:55.562 - INFO: Done in 0.536703 seconds.
+2026-12-10 15:46:55.562 - INFO: Running measurement "<=> of group 20 million rows, element and element" ...
+2026-12-10 15:46:55.562 - INFO: Greater 7501176
+2026-12-10 15:46:56.099 - INFO: Done in 0.536637 seconds.
+2026-12-10 15:46:56.099 - INFO: Running measurement "== of group 20 million rows, element and element" ...
+2026-12-10 15:46:56.099 - INFO: Equal 4998010
+2026-12-10 15:46:56.635 - INFO: Done in 0.536007 seconds.
+2026-12-10 15:46:56.635 - INFO: Running measurement "< of group 20 million rows, element and Id" ...
+2026-12-10 15:46:56.635 - INFO: Less 9999356
+2026-12-10 15:46:56.924 - INFO: Done in 0.289672 seconds.
+2026-12-10 15:46:56.924 - INFO: Running measurement "== of group 20 million rows, element and Id" ...
+2026-12-10 15:46:56.924 - INFO: Equal 4997336
+2026-12-10 15:46:57.200 - INFO: Done in 0.275833 seconds.
+2026-12-10 15:46:57.200 - INFO: Running measurement "< of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:46:57.200 - INFO: Less 7500813
+2026-12-10 15:46:57.774 - INFO: Done in 0.574198 seconds.
+2026-12-10 15:46:57.774 - INFO: Running measurement "== of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:46:57.774 - INFO: Equal 4998010
+2026-12-10 15:46:58.341 - INFO: Done in 0.567102 seconds.
+2026-12-10 15:46:58.341 - INFO: Running measurement "only the call of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:46:58.341 - INFO: Same datatype 12501133
+2026-12-10 15:46:58.367 - INFO: Done in 0.026074 seconds.
+2026-12-10 15:46:58.696 - INFO: Running measurement "<, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:46:58.696 - INFO: Less 9999231
+2026-12-10 15:46:59.232 - INFO: Done in 0.535981 seconds.
+2026-12-10 15:46:59.232 - INFO: Running measurement "==, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:46:59.232 - INFO: Equal 7
+2026-12-10 15:46:59.768 - INFO: Done in 0.535952 seconds.
+2026-12-10 15:47:00.065 - INFO: Running measurement "<, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:47:00.065 - INFO: Less 10001217
+2026-12-10 15:47:00.602 - INFO: Done in 0.536873 seconds.
+2026-12-10 15:47:00.602 - INFO: Running measurement "==, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:47:00.602 - INFO: Equal 2028
+2026-12-10 15:47:01.139 - INFO: Done in 0.53659 seconds.
+2026-12-10 15:47:01.574 - INFO: Running measurement "isUndefined of group 20 million rows, 1 % undefined" ...
+2026-12-10 15:47:01.574 - INFO: Undefined 200000
+2026-12-10 15:47:01.583 - INFO: Done in 0.009798 seconds.
+2026-12-10 15:47:13.538 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million elements of group Functions of the engine" ...
+2026-12-10 15:47:13.538 - INFO: Found 999857
+2026-12-10 15:47:15.936 - INFO: Done in 2.39785 seconds.
+2026-12-10 15:47:15.936 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million Ids of group Functions of the engine" ...
+2026-12-10 15:47:15.936 - INFO: Found 999857
+2026-12-10 15:47:17.694 - INFO: Done in 1.75818 seconds.
+2026-12-10 15:47:29.661 - INFO: Running measurement "zipperJoinWithUndef, 2 x 20 million sorted rows of group Functions of the engine" ...
+2026-12-10 15:47:29.661 - INFO: Matches 9998078
+2026-12-10 15:47:32.468 - INFO: Done in 2.80645 seconds.
+2026-12-10 15:47:32.577 - INFO: Running measurement "IdTableUtils::sort, 5 million rows of group Functions of the engine" ...
+2026-12-10 15:47:35.197 - INFO: Sorted 5000000
+2026-12-10 15:47:35.197 - INFO: Done in 2.61984 seconds.
+2026-12-10 15:47:35.198 - INFO: Index with basename "_staticGlobalTestIndex_0" was unloaded
+[2026-12-10 16:47:35] IdRefCompareBenchmark rep 6/9: local-isundef-old-678e9cb1-20261210151000:split
+[2026-12-10 16:47:35] IdRefCompareBenchmark rep 6/9: local-isundef-old-678e9cb1-20261210151000:split
+[2026-12-10 16:47:35] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-old-678e9cb1-20261210151000-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-old-678e9cb1-20261210151000-split.r6.json
+[2026-12-10 16:47:35] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-old-678e9cb1-20261210151000-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-old-678e9cb1-20261210151000-split.r6.json
+2026-12-10 15:47:36.045 - INFO: Running measurement "< of group 20 million rows, element and element" ...
+2026-12-10 15:47:36.045 - INFO: Less 7500813
+2026-12-10 15:47:36.582 - INFO: Done in 0.536714 seconds.
+2026-12-10 15:47:36.582 - INFO: Running measurement "<=> of group 20 million rows, element and element" ...
+2026-12-10 15:47:36.582 - INFO: Greater 7501176
+2026-12-10 15:47:37.119 - INFO: Done in 0.536688 seconds.
+2026-12-10 15:47:37.119 - INFO: Running measurement "== of group 20 million rows, element and element" ...
+2026-12-10 15:47:37.119 - INFO: Equal 4998010
+2026-12-10 15:47:37.655 - INFO: Done in 0.53601 seconds.
+2026-12-10 15:47:37.655 - INFO: Running measurement "< of group 20 million rows, element and Id" ...
+2026-12-10 15:47:37.655 - INFO: Less 9999356
+2026-12-10 15:47:37.944 - INFO: Done in 0.289688 seconds.
+2026-12-10 15:47:37.944 - INFO: Running measurement "== of group 20 million rows, element and Id" ...
+2026-12-10 15:47:37.944 - INFO: Equal 4997336
+2026-12-10 15:47:38.220 - INFO: Done in 0.27581 seconds.
+2026-12-10 15:47:38.220 - INFO: Running measurement "< of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:47:38.220 - INFO: Less 7500813
+2026-12-10 15:47:38.793 - INFO: Done in 0.57302 seconds.
+2026-12-10 15:47:38.793 - INFO: Running measurement "== of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:47:38.793 - INFO: Equal 4998010
+2026-12-10 15:47:39.360 - INFO: Done in 0.567155 seconds.
+2026-12-10 15:47:39.360 - INFO: Running measurement "only the call of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:47:39.360 - INFO: Same datatype 12501133
+2026-12-10 15:47:39.386 - INFO: Done in 0.026021 seconds.
+2026-12-10 15:47:39.715 - INFO: Running measurement "<, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:47:39.715 - INFO: Less 9999231
+2026-12-10 15:47:40.251 - INFO: Done in 0.536014 seconds.
+2026-12-10 15:47:40.251 - INFO: Running measurement "==, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:47:40.251 - INFO: Equal 7
+2026-12-10 15:47:40.787 - INFO: Done in 0.535953 seconds.
+2026-12-10 15:47:41.087 - INFO: Running measurement "<, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:47:41.087 - INFO: Less 10001217
+2026-12-10 15:47:41.624 - INFO: Done in 0.536869 seconds.
+2026-12-10 15:47:41.624 - INFO: Running measurement "==, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:47:41.624 - INFO: Equal 2028
+2026-12-10 15:47:42.160 - INFO: Done in 0.536637 seconds.
+2026-12-10 15:47:42.595 - INFO: Running measurement "isUndefined of group 20 million rows, 1 % undefined" ...
+2026-12-10 15:47:42.595 - INFO: Undefined 200000
+2026-12-10 15:47:42.605 - INFO: Done in 0.009853 seconds.
+2026-12-10 15:47:54.561 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million elements of group Functions of the engine" ...
+2026-12-10 15:47:54.561 - INFO: Found 999857
+2026-12-10 15:47:56.963 - INFO: Done in 2.40235 seconds.
+2026-12-10 15:47:56.963 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million Ids of group Functions of the engine" ...
+2026-12-10 15:47:56.963 - INFO: Found 999857
+2026-12-10 15:47:58.725 - INFO: Done in 1.76161 seconds.
+2026-12-10 15:48:10.694 - INFO: Running measurement "zipperJoinWithUndef, 2 x 20 million sorted rows of group Functions of the engine" ...
+2026-12-10 15:48:10.694 - INFO: Matches 9998078
+2026-12-10 15:48:13.501 - INFO: Done in 2.80649 seconds.
+2026-12-10 15:48:13.610 - INFO: Running measurement "IdTableUtils::sort, 5 million rows of group Functions of the engine" ...
+2026-12-10 15:48:16.232 - INFO: Sorted 5000000
+2026-12-10 15:48:16.232 - INFO: Done in 2.62155 seconds.
+2026-12-10 15:48:16.233 - INFO: Index with basename "_staticGlobalTestIndex_0" was unloaded
+[2026-12-10 16:48:16] IdRefCompareBenchmark rep 6/9: local-isundef-old-678e9cb1-20261210151000:legacy
+[2026-12-10 16:48:16] IdRefCompareBenchmark rep 6/9: local-isundef-old-678e9cb1-20261210151000:legacy
+[2026-12-10 16:48:16] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-old-678e9cb1-20261210151000-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-old-678e9cb1-20261210151000-legacy.r6.json
+[2026-12-10 16:48:16] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-old-678e9cb1-20261210151000-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-old-678e9cb1-20261210151000-legacy.r6.json
+2026-12-10 15:48:16.745 - INFO: Running measurement "< of group 20 million rows, element and element" ...
+2026-12-10 15:48:16.746 - INFO: Less 7500813
+2026-12-10 15:48:16.764 - INFO: Done in 0.018778 seconds.
+2026-12-10 15:48:16.764 - INFO: Running measurement "<=> of group 20 million rows, element and element" ...
+2026-12-10 15:48:16.764 - INFO: Greater 7501176
+2026-12-10 15:48:16.783 - INFO: Done in 0.018632 seconds.
+2026-12-10 15:48:16.783 - INFO: Running measurement "== of group 20 million rows, element and element" ...
+2026-12-10 15:48:16.783 - INFO: Equal 4998010
+2026-12-10 15:48:16.800 - INFO: Done in 0.017435 seconds.
+2026-12-10 15:48:16.800 - INFO: Running measurement "< of group 20 million rows, element and Id" ...
+2026-12-10 15:48:16.800 - INFO: Less 9999356
+2026-12-10 15:48:16.843 - INFO: Done in 0.042239 seconds.
+2026-12-10 15:48:16.843 - INFO: Running measurement "== of group 20 million rows, element and Id" ...
+2026-12-10 15:48:16.843 - INFO: Equal 4997336
+2026-12-10 15:48:16.857 - INFO: Done in 0.014447 seconds.
+2026-12-10 15:48:16.857 - INFO: Running measurement "< of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:48:16.857 - INFO: Less 7500813
+2026-12-10 15:48:16.927 - INFO: Done in 0.069962 seconds.
+2026-12-10 15:48:16.927 - INFO: Running measurement "== of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:48:16.927 - INFO: Equal 4998010
+2026-12-10 15:48:16.954 - INFO: Done in 0.026617 seconds.
+2026-12-10 15:48:16.954 - INFO: Running measurement "only the call of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:48:16.954 - INFO: Same datatype 12501133
+2026-12-10 15:48:16.980 - INFO: Done in 0.026644 seconds.
+2026-12-10 15:48:17.237 - INFO: Running measurement "<, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:48:17.237 - INFO: Less 9999231
+2026-12-10 15:48:17.256 - INFO: Done in 0.018845 seconds.
+2026-12-10 15:48:17.256 - INFO: Running measurement "==, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:48:17.256 - INFO: Equal 7
+2026-12-10 15:48:17.273 - INFO: Done in 0.017446 seconds.
+2026-12-10 15:48:17.507 - INFO: Running measurement "<, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:48:17.507 - INFO: Less 10001217
+2026-12-10 15:48:17.529 - INFO: Done in 0.021373 seconds.
+2026-12-10 15:48:17.529 - INFO: Running measurement "==, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:48:17.529 - INFO: Equal 2028
+2026-12-10 15:48:17.548 - INFO: Done in 0.019734 seconds.
+2026-12-10 15:48:17.683 - INFO: Running measurement "isUndefined of group 20 million rows, 1 % undefined" ...
+2026-12-10 15:48:17.683 - INFO: Undefined 200000
+2026-12-10 15:48:17.691 - INFO: Done in 0.007586 seconds.
+2026-12-10 15:48:20.858 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million elements of group Functions of the engine" ...
+2026-12-10 15:48:20.858 - INFO: Found 999857
+2026-12-10 15:48:21.601 - INFO: Done in 0.743085 seconds.
+2026-12-10 15:48:21.601 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million Ids of group Functions of the engine" ...
+2026-12-10 15:48:21.601 - INFO: Found 999857
+2026-12-10 15:48:22.355 - INFO: Done in 0.753926 seconds.
+2026-12-10 15:48:25.512 - INFO: Running measurement "zipperJoinWithUndef, 2 x 20 million sorted rows of group Functions of the engine" ...
+2026-12-10 15:48:25.512 - INFO: Matches 9998078
+2026-12-10 15:48:25.758 - INFO: Done in 0.245657 seconds.
+2026-12-10 15:48:25.802 - INFO: Running measurement "IdTableUtils::sort, 5 million rows of group Functions of the engine" ...
+2026-12-10 15:48:26.495 - INFO: Sorted 5000000
+2026-12-10 15:48:26.495 - INFO: Done in 0.692721 seconds.
+2026-12-10 15:48:26.495 - INFO: Index with basename "_staticGlobalTestIndex_0" was unloaded
+[2026-12-10 16:48:26] IdRefCompareBenchmark rep 7/9: local-isundef-old-678e9cb1-20261210151000:split
+[2026-12-10 16:48:26] IdRefCompareBenchmark rep 7/9: local-isundef-old-678e9cb1-20261210151000:split
+[2026-12-10 16:48:26] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-old-678e9cb1-20261210151000-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-old-678e9cb1-20261210151000-split.r7.json
+[2026-12-10 16:48:26] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-old-678e9cb1-20261210151000-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-old-678e9cb1-20261210151000-split.r7.json
+2026-12-10 15:48:27.301 - INFO: Running measurement "< of group 20 million rows, element and element" ...
+2026-12-10 15:48:27.301 - INFO: Less 7500813
+2026-12-10 15:48:27.837 - INFO: Done in 0.536696 seconds.
+2026-12-10 15:48:27.837 - INFO: Running measurement "<=> of group 20 million rows, element and element" ...
+2026-12-10 15:48:27.837 - INFO: Greater 7501176
+2026-12-10 15:48:28.374 - INFO: Done in 0.536675 seconds.
+2026-12-10 15:48:28.374 - INFO: Running measurement "== of group 20 million rows, element and element" ...
+2026-12-10 15:48:28.374 - INFO: Equal 4998010
+2026-12-10 15:48:28.910 - INFO: Done in 0.536033 seconds.
+2026-12-10 15:48:28.910 - INFO: Running measurement "< of group 20 million rows, element and Id" ...
+2026-12-10 15:48:28.910 - INFO: Less 9999356
+2026-12-10 15:48:29.200 - INFO: Done in 0.289679 seconds.
+2026-12-10 15:48:29.200 - INFO: Running measurement "== of group 20 million rows, element and Id" ...
+2026-12-10 15:48:29.200 - INFO: Equal 4997336
+2026-12-10 15:48:29.476 - INFO: Done in 0.275776 seconds.
+2026-12-10 15:48:29.476 - INFO: Running measurement "< of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:48:29.476 - INFO: Less 7500813
+2026-12-10 15:48:30.048 - INFO: Done in 0.572919 seconds.
+2026-12-10 15:48:30.048 - INFO: Running measurement "== of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:48:30.048 - INFO: Equal 4998010
+2026-12-10 15:48:30.616 - INFO: Done in 0.567093 seconds.
+2026-12-10 15:48:30.616 - INFO: Running measurement "only the call of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:48:30.616 - INFO: Same datatype 12501133
+2026-12-10 15:48:30.642 - INFO: Done in 0.026011 seconds.
+2026-12-10 15:48:31.017 - INFO: Running measurement "<, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:48:31.017 - INFO: Less 9999231
+2026-12-10 15:48:31.553 - INFO: Done in 0.535971 seconds.
+2026-12-10 15:48:31.553 - INFO: Running measurement "==, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:48:31.553 - INFO: Equal 7
+2026-12-10 15:48:32.089 - INFO: Done in 0.535926 seconds.
+2026-12-10 15:48:32.436 - INFO: Running measurement "<, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:48:32.436 - INFO: Less 10001217
+2026-12-10 15:48:32.972 - INFO: Done in 0.536769 seconds.
+2026-12-10 15:48:32.972 - INFO: Running measurement "==, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:48:32.972 - INFO: Equal 2028
+2026-12-10 15:48:33.509 - INFO: Done in 0.536689 seconds.
+2026-12-10 15:48:33.944 - INFO: Running measurement "isUndefined of group 20 million rows, 1 % undefined" ...
+2026-12-10 15:48:33.944 - INFO: Undefined 200000
+2026-12-10 15:48:33.954 - INFO: Done in 0.00982 seconds.
+2026-12-10 15:48:45.924 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million elements of group Functions of the engine" ...
+2026-12-10 15:48:45.924 - INFO: Found 999857
+2026-12-10 15:48:48.328 - INFO: Done in 2.40395 seconds.
+2026-12-10 15:48:48.328 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million Ids of group Functions of the engine" ...
+2026-12-10 15:48:48.328 - INFO: Found 999857
+2026-12-10 15:48:50.085 - INFO: Done in 1.75697 seconds.
+2026-12-10 15:49:02.064 - INFO: Running measurement "zipperJoinWithUndef, 2 x 20 million sorted rows of group Functions of the engine" ...
+2026-12-10 15:49:02.064 - INFO: Matches 9998078
+2026-12-10 15:49:04.870 - INFO: Done in 2.80637 seconds.
+2026-12-10 15:49:04.979 - INFO: Running measurement "IdTableUtils::sort, 5 million rows of group Functions of the engine" ...
+2026-12-10 15:49:07.601 - INFO: Sorted 5000000
+2026-12-10 15:49:07.601 - INFO: Done in 2.62144 seconds.
+2026-12-10 15:49:07.602 - INFO: Index with basename "_staticGlobalTestIndex_0" was unloaded
+[2026-12-10 16:49:07] IdRefCompareBenchmark rep 7/9: local-isundef-old-678e9cb1-20261210151000:legacy
+[2026-12-10 16:49:07] IdRefCompareBenchmark rep 7/9: local-isundef-old-678e9cb1-20261210151000:legacy
+[2026-12-10 16:49:07] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-old-678e9cb1-20261210151000-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-old-678e9cb1-20261210151000-legacy.r7.json
+[2026-12-10 16:49:07] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-old-678e9cb1-20261210151000-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-old-678e9cb1-20261210151000-legacy.r7.json
+2026-12-10 15:49:08.129 - INFO: Running measurement "< of group 20 million rows, element and element" ...
+2026-12-10 15:49:08.129 - INFO: Less 7500813
+2026-12-10 15:49:08.148 - INFO: Done in 0.018773 seconds.
+2026-12-10 15:49:08.148 - INFO: Running measurement "<=> of group 20 million rows, element and element" ...
+2026-12-10 15:49:08.148 - INFO: Greater 7501176
+2026-12-10 15:49:08.167 - INFO: Done in 0.018585 seconds.
+2026-12-10 15:49:08.167 - INFO: Running measurement "== of group 20 million rows, element and element" ...
+2026-12-10 15:49:08.167 - INFO: Equal 4998010
+2026-12-10 15:49:08.184 - INFO: Done in 0.017423 seconds.
+2026-12-10 15:49:08.184 - INFO: Running measurement "< of group 20 million rows, element and Id" ...
+2026-12-10 15:49:08.184 - INFO: Less 9999356
+2026-12-10 15:49:08.226 - INFO: Done in 0.042064 seconds.
+2026-12-10 15:49:08.226 - INFO: Running measurement "== of group 20 million rows, element and Id" ...
+2026-12-10 15:49:08.226 - INFO: Equal 4997336
+2026-12-10 15:49:08.241 - INFO: Done in 0.014558 seconds.
+2026-12-10 15:49:08.241 - INFO: Running measurement "< of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:49:08.241 - INFO: Less 7500813
+2026-12-10 15:49:08.311 - INFO: Done in 0.069898 seconds.
+2026-12-10 15:49:08.311 - INFO: Running measurement "== of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:49:08.311 - INFO: Equal 4998010
+2026-12-10 15:49:08.338 - INFO: Done in 0.026687 seconds.
+2026-12-10 15:49:08.338 - INFO: Running measurement "only the call of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:49:08.338 - INFO: Same datatype 12501133
+2026-12-10 15:49:08.364 - INFO: Done in 0.026639 seconds.
+2026-12-10 15:49:08.624 - INFO: Running measurement "<, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:49:08.624 - INFO: Less 9999231
+2026-12-10 15:49:08.643 - INFO: Done in 0.018847 seconds.
+2026-12-10 15:49:08.643 - INFO: Running measurement "==, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:49:08.643 - INFO: Equal 7
+2026-12-10 15:49:08.660 - INFO: Done in 0.017432 seconds.
+2026-12-10 15:49:08.894 - INFO: Running measurement "<, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:49:08.894 - INFO: Less 10001217
+2026-12-10 15:49:08.915 - INFO: Done in 0.021309 seconds.
+2026-12-10 15:49:08.915 - INFO: Running measurement "==, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:49:08.915 - INFO: Equal 2028
+2026-12-10 15:49:08.935 - INFO: Done in 0.019775 seconds.
+2026-12-10 15:49:09.070 - INFO: Running measurement "isUndefined of group 20 million rows, 1 % undefined" ...
+2026-12-10 15:49:09.070 - INFO: Undefined 200000
+2026-12-10 15:49:09.078 - INFO: Done in 0.007569 seconds.
+2026-12-10 15:49:12.248 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million elements of group Functions of the engine" ...
+2026-12-10 15:49:12.248 - INFO: Found 999857
+2026-12-10 15:49:12.992 - INFO: Done in 0.744668 seconds.
+2026-12-10 15:49:12.992 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million Ids of group Functions of the engine" ...
+2026-12-10 15:49:12.992 - INFO: Found 999857
+2026-12-10 15:49:13.748 - INFO: Done in 0.755922 seconds.
+2026-12-10 15:49:16.915 - INFO: Running measurement "zipperJoinWithUndef, 2 x 20 million sorted rows of group Functions of the engine" ...
+2026-12-10 15:49:16.915 - INFO: Matches 9998078
+2026-12-10 15:49:17.161 - INFO: Done in 0.245773 seconds.
+2026-12-10 15:49:17.205 - INFO: Running measurement "IdTableUtils::sort, 5 million rows of group Functions of the engine" ...
+2026-12-10 15:49:17.896 - INFO: Sorted 5000000
+2026-12-10 15:49:17.896 - INFO: Done in 0.690761 seconds.
+2026-12-10 15:49:17.897 - INFO: Index with basename "_staticGlobalTestIndex_0" was unloaded
+[2026-12-10 16:49:18] IdRefCompareBenchmark rep 7/9: local-isundef-new-678e9cb1-20261210151002:split
+[2026-12-10 16:49:18] IdRefCompareBenchmark rep 7/9: local-isundef-new-678e9cb1-20261210151002:split
+[2026-12-10 16:49:18] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-new-678e9cb1-20261210151002-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-new-678e9cb1-20261210151002-split.r7.json
+[2026-12-10 16:49:18] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-new-678e9cb1-20261210151002-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-new-678e9cb1-20261210151002-split.r7.json
+2026-12-10 15:49:18.734 - INFO: Running measurement "< of group 20 million rows, element and element" ...
+2026-12-10 15:49:18.734 - INFO: Less 7500813
+2026-12-10 15:49:19.270 - INFO: Done in 0.536659 seconds.
+2026-12-10 15:49:19.270 - INFO: Running measurement "<=> of group 20 million rows, element and element" ...
+2026-12-10 15:49:19.270 - INFO: Greater 7501176
+2026-12-10 15:49:19.807 - INFO: Done in 0.536795 seconds.
+2026-12-10 15:49:19.807 - INFO: Running measurement "== of group 20 million rows, element and element" ...
+2026-12-10 15:49:19.807 - INFO: Equal 4998010
+2026-12-10 15:49:20.343 - INFO: Done in 0.536014 seconds.
+2026-12-10 15:49:20.343 - INFO: Running measurement "< of group 20 million rows, element and Id" ...
+2026-12-10 15:49:20.343 - INFO: Less 9999356
+2026-12-10 15:49:20.633 - INFO: Done in 0.289664 seconds.
+2026-12-10 15:49:20.633 - INFO: Running measurement "== of group 20 million rows, element and Id" ...
+2026-12-10 15:49:20.633 - INFO: Equal 4997336
+2026-12-10 15:49:20.909 - INFO: Done in 0.275779 seconds.
+2026-12-10 15:49:20.909 - INFO: Running measurement "< of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:49:20.909 - INFO: Less 7500813
+2026-12-10 15:49:21.483 - INFO: Done in 0.574345 seconds.
+2026-12-10 15:49:21.483 - INFO: Running measurement "== of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:49:21.483 - INFO: Equal 4998010
+2026-12-10 15:49:22.050 - INFO: Done in 0.567169 seconds.
+2026-12-10 15:49:22.050 - INFO: Running measurement "only the call of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:49:22.050 - INFO: Same datatype 12501133
+2026-12-10 15:49:22.076 - INFO: Done in 0.026027 seconds.
+2026-12-10 15:49:22.402 - INFO: Running measurement "<, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:49:22.402 - INFO: Less 9999231
+2026-12-10 15:49:22.938 - INFO: Done in 0.535914 seconds.
+2026-12-10 15:49:22.938 - INFO: Running measurement "==, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:49:22.938 - INFO: Equal 7
+2026-12-10 15:49:23.474 - INFO: Done in 0.535994 seconds.
+2026-12-10 15:49:23.773 - INFO: Running measurement "<, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:49:23.773 - INFO: Less 10001217
+2026-12-10 15:49:24.309 - INFO: Done in 0.536873 seconds.
+2026-12-10 15:49:24.309 - INFO: Running measurement "==, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:49:24.309 - INFO: Equal 2028
+2026-12-10 15:49:24.846 - INFO: Done in 0.536606 seconds.
+2026-12-10 15:49:25.281 - INFO: Running measurement "isUndefined of group 20 million rows, 1 % undefined" ...
+2026-12-10 15:49:25.281 - INFO: Undefined 200000
+2026-12-10 15:49:25.291 - INFO: Done in 0.009803 seconds.
+2026-12-10 15:49:37.245 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million elements of group Functions of the engine" ...
+2026-12-10 15:49:37.245 - INFO: Found 999857
+2026-12-10 15:49:39.643 - INFO: Done in 2.39815 seconds.
+2026-12-10 15:49:39.643 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million Ids of group Functions of the engine" ...
+2026-12-10 15:49:39.643 - INFO: Found 999857
+2026-12-10 15:49:41.402 - INFO: Done in 1.75842 seconds.
+2026-12-10 15:49:53.377 - INFO: Running measurement "zipperJoinWithUndef, 2 x 20 million sorted rows of group Functions of the engine" ...
+2026-12-10 15:49:53.377 - INFO: Matches 9998078
+2026-12-10 15:49:56.184 - INFO: Done in 2.80636 seconds.
+2026-12-10 15:49:56.293 - INFO: Running measurement "IdTableUtils::sort, 5 million rows of group Functions of the engine" ...
+2026-12-10 15:49:58.912 - INFO: Sorted 5000000
+2026-12-10 15:49:58.912 - INFO: Done in 2.61979 seconds.
+2026-12-10 15:49:58.913 - INFO: Index with basename "_staticGlobalTestIndex_0" was unloaded
+[2026-12-10 16:49:59] IdRefCompareBenchmark rep 8/9: local-isundef-old-678e9cb1-20261210151000:legacy
+[2026-12-10 16:49:59] IdRefCompareBenchmark rep 8/9: local-isundef-old-678e9cb1-20261210151000:legacy
+[2026-12-10 16:49:59] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-old-678e9cb1-20261210151000-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-old-678e9cb1-20261210151000-legacy.r8.json
+[2026-12-10 16:49:59] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-old-678e9cb1-20261210151000-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-old-678e9cb1-20261210151000-legacy.r8.json
+2026-12-10 15:49:59.457 - INFO: Running measurement "< of group 20 million rows, element and element" ...
+2026-12-10 15:49:59.457 - INFO: Less 7500813
+2026-12-10 15:49:59.476 - INFO: Done in 0.018789 seconds.
+2026-12-10 15:49:59.476 - INFO: Running measurement "<=> of group 20 million rows, element and element" ...
+2026-12-10 15:49:59.476 - INFO: Greater 7501176
+2026-12-10 15:49:59.494 - INFO: Done in 0.018599 seconds.
+2026-12-10 15:49:59.494 - INFO: Running measurement "== of group 20 million rows, element and element" ...
+2026-12-10 15:49:59.494 - INFO: Equal 4998010
+2026-12-10 15:49:59.512 - INFO: Done in 0.017438 seconds.
+2026-12-10 15:49:59.512 - INFO: Running measurement "< of group 20 million rows, element and Id" ...
+2026-12-10 15:49:59.512 - INFO: Less 9999356
+2026-12-10 15:49:59.554 - INFO: Done in 0.042337 seconds.
+2026-12-10 15:49:59.554 - INFO: Running measurement "== of group 20 million rows, element and Id" ...
+2026-12-10 15:49:59.554 - INFO: Equal 4997336
+2026-12-10 15:49:59.569 - INFO: Done in 0.014464 seconds.
+2026-12-10 15:49:59.569 - INFO: Running measurement "< of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:49:59.569 - INFO: Less 7500813
+2026-12-10 15:49:59.639 - INFO: Done in 0.069933 seconds.
+2026-12-10 15:49:59.639 - INFO: Running measurement "== of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:49:59.639 - INFO: Equal 4998010
+2026-12-10 15:49:59.665 - INFO: Done in 0.026637 seconds.
+2026-12-10 15:49:59.665 - INFO: Running measurement "only the call of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:49:59.665 - INFO: Same datatype 12501133
+2026-12-10 15:49:59.692 - INFO: Done in 0.026647 seconds.
+2026-12-10 15:49:59.952 - INFO: Running measurement "<, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:49:59.952 - INFO: Less 9999231
+2026-12-10 15:49:59.971 - INFO: Done in 0.018814 seconds.
+2026-12-10 15:49:59.971 - INFO: Running measurement "==, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:49:59.971 - INFO: Equal 7
+2026-12-10 15:49:59.989 - INFO: Done in 0.017431 seconds.
+2026-12-10 15:50:00.222 - INFO: Running measurement "<, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:50:00.222 - INFO: Less 10001217
+2026-12-10 15:50:00.243 - INFO: Done in 0.021264 seconds.
+2026-12-10 15:50:00.243 - INFO: Running measurement "==, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:50:00.243 - INFO: Equal 2028
+2026-12-10 15:50:00.264 - INFO: Done in 0.02006 seconds.
+2026-12-10 15:50:00.398 - INFO: Running measurement "isUndefined of group 20 million rows, 1 % undefined" ...
+2026-12-10 15:50:00.398 - INFO: Undefined 200000
+2026-12-10 15:50:00.406 - INFO: Done in 0.007551 seconds.
+2026-12-10 15:50:03.587 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million elements of group Functions of the engine" ...
+2026-12-10 15:50:03.587 - INFO: Found 999857
+2026-12-10 15:50:04.330 - INFO: Done in 0.742939 seconds.
+2026-12-10 15:50:04.330 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million Ids of group Functions of the engine" ...
+2026-12-10 15:50:04.330 - INFO: Found 999857
+2026-12-10 15:50:05.084 - INFO: Done in 0.753922 seconds.
+2026-12-10 15:50:08.254 - INFO: Running measurement "zipperJoinWithUndef, 2 x 20 million sorted rows of group Functions of the engine" ...
+2026-12-10 15:50:08.254 - INFO: Matches 9998078
+2026-12-10 15:50:08.499 - INFO: Done in 0.245561 seconds.
+2026-12-10 15:50:08.543 - INFO: Running measurement "IdTableUtils::sort, 5 million rows of group Functions of the engine" ...
+2026-12-10 15:50:09.232 - INFO: Sorted 5000000
+2026-12-10 15:50:09.232 - INFO: Done in 0.689089 seconds.
+2026-12-10 15:50:09.233 - INFO: Index with basename "_staticGlobalTestIndex_0" was unloaded
+[2026-12-10 16:50:09] IdRefCompareBenchmark rep 8/9: local-isundef-new-678e9cb1-20261210151002:split
+[2026-12-10 16:50:09] IdRefCompareBenchmark rep 8/9: local-isundef-new-678e9cb1-20261210151002:split
+[2026-12-10 16:50:09] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-new-678e9cb1-20261210151002-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-new-678e9cb1-20261210151002-split.r8.json
+[2026-12-10 16:50:09] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-new-678e9cb1-20261210151002-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-new-678e9cb1-20261210151002-split.r8.json
+2026-12-10 15:50:10.061 - INFO: Running measurement "< of group 20 million rows, element and element" ...
+2026-12-10 15:50:10.061 - INFO: Less 7500813
+2026-12-10 15:50:10.598 - INFO: Done in 0.536658 seconds.
+2026-12-10 15:50:10.598 - INFO: Running measurement "<=> of group 20 million rows, element and element" ...
+2026-12-10 15:50:10.598 - INFO: Greater 7501176
+2026-12-10 15:50:11.135 - INFO: Done in 0.536656 seconds.
+2026-12-10 15:50:11.135 - INFO: Running measurement "== of group 20 million rows, element and element" ...
+2026-12-10 15:50:11.135 - INFO: Equal 4998010
+2026-12-10 15:50:11.671 - INFO: Done in 0.53605 seconds.
+2026-12-10 15:50:11.671 - INFO: Running measurement "< of group 20 million rows, element and Id" ...
+2026-12-10 15:50:11.671 - INFO: Less 9999356
+2026-12-10 15:50:11.960 - INFO: Done in 0.289644 seconds.
+2026-12-10 15:50:11.960 - INFO: Running measurement "== of group 20 million rows, element and Id" ...
+2026-12-10 15:50:11.961 - INFO: Equal 4997336
+2026-12-10 15:50:12.236 - INFO: Done in 0.275908 seconds.
+2026-12-10 15:50:12.236 - INFO: Running measurement "< of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:50:12.236 - INFO: Less 7500813
+2026-12-10 15:50:12.811 - INFO: Done in 0.574248 seconds.
+2026-12-10 15:50:12.811 - INFO: Running measurement "== of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:50:12.811 - INFO: Equal 4998010
+2026-12-10 15:50:13.378 - INFO: Done in 0.567117 seconds.
+2026-12-10 15:50:13.378 - INFO: Running measurement "only the call of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:50:13.378 - INFO: Same datatype 12501133
+2026-12-10 15:50:13.404 - INFO: Done in 0.02601 seconds.
+2026-12-10 15:50:13.731 - INFO: Running measurement "<, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:50:13.731 - INFO: Less 9999231
+2026-12-10 15:50:14.267 - INFO: Done in 0.536033 seconds.
+2026-12-10 15:50:14.267 - INFO: Running measurement "==, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:50:14.267 - INFO: Equal 7
+2026-12-10 15:50:14.803 - INFO: Done in 0.535877 seconds.
+2026-12-10 15:50:15.099 - INFO: Running measurement "<, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:50:15.099 - INFO: Less 10001217
+2026-12-10 15:50:15.636 - INFO: Done in 0.536849 seconds.
+2026-12-10 15:50:15.636 - INFO: Running measurement "==, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:50:15.636 - INFO: Equal 2028
+2026-12-10 15:50:16.173 - INFO: Done in 0.536716 seconds.
+2026-12-10 15:50:16.608 - INFO: Running measurement "isUndefined of group 20 million rows, 1 % undefined" ...
+2026-12-10 15:50:16.608 - INFO: Undefined 200000
+2026-12-10 15:50:16.617 - INFO: Done in 0.009894 seconds.
+2026-12-10 15:50:28.572 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million elements of group Functions of the engine" ...
+2026-12-10 15:50:28.572 - INFO: Found 999857
+2026-12-10 15:50:30.973 - INFO: Done in 2.40113 seconds.
+2026-12-10 15:50:30.973 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million Ids of group Functions of the engine" ...
+2026-12-10 15:50:30.973 - INFO: Found 999857
+2026-12-10 15:50:32.733 - INFO: Done in 1.76081 seconds.
+2026-12-10 15:50:44.701 - INFO: Running measurement "zipperJoinWithUndef, 2 x 20 million sorted rows of group Functions of the engine" ...
+2026-12-10 15:50:44.701 - INFO: Matches 9998078
+2026-12-10 15:50:47.507 - INFO: Done in 2.80644 seconds.
+2026-12-10 15:50:47.616 - INFO: Running measurement "IdTableUtils::sort, 5 million rows of group Functions of the engine" ...
+2026-12-10 15:50:50.243 - INFO: Sorted 5000000
+2026-12-10 15:50:50.243 - INFO: Done in 2.627 seconds.
+2026-12-10 15:50:50.244 - INFO: Index with basename "_staticGlobalTestIndex_0" was unloaded
+[2026-12-10 16:50:50] IdRefCompareBenchmark rep 8/9: local-isundef-old-678e9cb1-20261210151000:split
+[2026-12-10 16:50:50] IdRefCompareBenchmark rep 8/9: local-isundef-old-678e9cb1-20261210151000:split
+[2026-12-10 16:50:50] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-old-678e9cb1-20261210151000-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-old-678e9cb1-20261210151000-split.r8.json
+[2026-12-10 16:50:50] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-old-678e9cb1-20261210151000-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-old-678e9cb1-20261210151000-split.r8.json
+2026-12-10 15:50:51.057 - INFO: Running measurement "< of group 20 million rows, element and element" ...
+2026-12-10 15:50:51.057 - INFO: Less 7500813
+2026-12-10 15:50:51.594 - INFO: Done in 0.536653 seconds.
+2026-12-10 15:50:51.594 - INFO: Running measurement "<=> of group 20 million rows, element and element" ...
+2026-12-10 15:50:51.594 - INFO: Greater 7501176
+2026-12-10 15:50:52.131 - INFO: Done in 0.536747 seconds.
+2026-12-10 15:50:52.131 - INFO: Running measurement "== of group 20 million rows, element and element" ...
+2026-12-10 15:50:52.131 - INFO: Equal 4998010
+2026-12-10 15:50:52.667 - INFO: Done in 0.53603 seconds.
+2026-12-10 15:50:52.667 - INFO: Running measurement "< of group 20 million rows, element and Id" ...
+2026-12-10 15:50:52.667 - INFO: Less 9999356
+2026-12-10 15:50:52.957 - INFO: Done in 0.289627 seconds.
+2026-12-10 15:50:52.957 - INFO: Running measurement "== of group 20 million rows, element and Id" ...
+2026-12-10 15:50:52.957 - INFO: Equal 4997336
+2026-12-10 15:50:53.233 - INFO: Done in 0.275948 seconds.
+2026-12-10 15:50:53.233 - INFO: Running measurement "< of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:50:53.233 - INFO: Less 7500813
+2026-12-10 15:50:53.805 - INFO: Done in 0.572857 seconds.
+2026-12-10 15:50:53.805 - INFO: Running measurement "== of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:50:53.805 - INFO: Equal 4998010
+2026-12-10 15:50:54.373 - INFO: Done in 0.567166 seconds.
+2026-12-10 15:50:54.373 - INFO: Running measurement "only the call of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:50:54.373 - INFO: Same datatype 12501133
+2026-12-10 15:50:54.399 - INFO: Done in 0.026007 seconds.
+2026-12-10 15:50:54.726 - INFO: Running measurement "<, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:50:54.726 - INFO: Less 9999231
+2026-12-10 15:50:55.262 - INFO: Done in 0.536011 seconds.
+2026-12-10 15:50:55.262 - INFO: Running measurement "==, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:50:55.262 - INFO: Equal 7
+2026-12-10 15:50:55.798 - INFO: Done in 0.535983 seconds.
+2026-12-10 15:50:56.097 - INFO: Running measurement "<, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:50:56.097 - INFO: Less 10001217
+2026-12-10 15:50:56.634 - INFO: Done in 0.536785 seconds.
+2026-12-10 15:50:56.634 - INFO: Running measurement "==, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:50:56.634 - INFO: Equal 2028
+2026-12-10 15:50:57.171 - INFO: Done in 0.53674 seconds.
+2026-12-10 15:50:57.606 - INFO: Running measurement "isUndefined of group 20 million rows, 1 % undefined" ...
+2026-12-10 15:50:57.606 - INFO: Undefined 200000
+2026-12-10 15:50:57.615 - INFO: Done in 0.009871 seconds.
+2026-12-10 15:51:09.567 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million elements of group Functions of the engine" ...
+2026-12-10 15:51:09.567 - INFO: Found 999857
+2026-12-10 15:51:11.967 - INFO: Done in 2.39965 seconds.
+2026-12-10 15:51:11.967 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million Ids of group Functions of the engine" ...
+2026-12-10 15:51:11.967 - INFO: Found 999857
+2026-12-10 15:51:13.727 - INFO: Done in 1.75978 seconds.
+2026-12-10 15:51:25.696 - INFO: Running measurement "zipperJoinWithUndef, 2 x 20 million sorted rows of group Functions of the engine" ...
+2026-12-10 15:51:25.696 - INFO: Matches 9998078
+2026-12-10 15:51:28.502 - INFO: Done in 2.80635 seconds.
+2026-12-10 15:51:28.611 - INFO: Running measurement "IdTableUtils::sort, 5 million rows of group Functions of the engine" ...
+2026-12-10 15:51:31.233 - INFO: Sorted 5000000
+2026-12-10 15:51:31.233 - INFO: Done in 2.62132 seconds.
+2026-12-10 15:51:31.233 - INFO: Index with basename "_staticGlobalTestIndex_0" was unloaded
+[2026-12-10 16:51:31] IdRefCompareBenchmark rep 9/9: local-isundef-new-678e9cb1-20261210151002:split
+[2026-12-10 16:51:31] IdRefCompareBenchmark rep 9/9: local-isundef-new-678e9cb1-20261210151002:split
+[2026-12-10 16:51:31] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-new-678e9cb1-20261210151002-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-new-678e9cb1-20261210151002-split.r9.json
+[2026-12-10 16:51:31] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-new-678e9cb1-20261210151002-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-new-678e9cb1-20261210151002-split.r9.json
+2026-12-10 15:51:32.093 - INFO: Running measurement "< of group 20 million rows, element and element" ...
+2026-12-10 15:51:32.093 - INFO: Less 7500813
+2026-12-10 15:51:32.630 - INFO: Done in 0.536704 seconds.
+2026-12-10 15:51:32.630 - INFO: Running measurement "<=> of group 20 million rows, element and element" ...
+2026-12-10 15:51:32.630 - INFO: Greater 7501176
+2026-12-10 15:51:33.166 - INFO: Done in 0.536599 seconds.
+2026-12-10 15:51:33.166 - INFO: Running measurement "== of group 20 million rows, element and element" ...
+2026-12-10 15:51:33.166 - INFO: Equal 4998010
+2026-12-10 15:51:33.702 - INFO: Done in 0.535998 seconds.
+2026-12-10 15:51:33.702 - INFO: Running measurement "< of group 20 million rows, element and Id" ...
+2026-12-10 15:51:33.702 - INFO: Less 9999356
+2026-12-10 15:51:33.992 - INFO: Done in 0.289627 seconds.
+2026-12-10 15:51:33.992 - INFO: Running measurement "== of group 20 million rows, element and Id" ...
+2026-12-10 15:51:33.992 - INFO: Equal 4997336
+2026-12-10 15:51:34.268 - INFO: Done in 0.275897 seconds.
+2026-12-10 15:51:34.268 - INFO: Running measurement "< of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:51:34.268 - INFO: Less 7500813
+2026-12-10 15:51:34.842 - INFO: Done in 0.57427 seconds.
+2026-12-10 15:51:34.842 - INFO: Running measurement "== of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:51:34.842 - INFO: Equal 4998010
+2026-12-10 15:51:35.409 - INFO: Done in 0.567077 seconds.
+2026-12-10 15:51:35.409 - INFO: Running measurement "only the call of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:51:35.409 - INFO: Same datatype 12501133
+2026-12-10 15:51:35.435 - INFO: Done in 0.026011 seconds.
+2026-12-10 15:51:35.763 - INFO: Running measurement "<, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:51:35.763 - INFO: Less 9999231
+2026-12-10 15:51:36.299 - INFO: Done in 0.53603 seconds.
+2026-12-10 15:51:36.299 - INFO: Running measurement "==, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:51:36.299 - INFO: Equal 7
+2026-12-10 15:51:36.835 - INFO: Done in 0.535912 seconds.
+2026-12-10 15:51:37.132 - INFO: Running measurement "<, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:51:37.132 - INFO: Less 10001217
+2026-12-10 15:51:37.669 - INFO: Done in 0.536801 seconds.
+2026-12-10 15:51:37.669 - INFO: Running measurement "==, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:51:37.669 - INFO: Equal 2028
+2026-12-10 15:51:38.206 - INFO: Done in 0.53669 seconds.
+2026-12-10 15:51:38.641 - INFO: Running measurement "isUndefined of group 20 million rows, 1 % undefined" ...
+2026-12-10 15:51:38.641 - INFO: Undefined 200000
+2026-12-10 15:51:38.651 - INFO: Done in 0.009792 seconds.
+2026-12-10 15:51:50.606 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million elements of group Functions of the engine" ...
+2026-12-10 15:51:50.606 - INFO: Found 999857
+2026-12-10 15:51:53.012 - INFO: Done in 2.40606 seconds.
+2026-12-10 15:51:53.012 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million Ids of group Functions of the engine" ...
+2026-12-10 15:51:53.012 - INFO: Found 999857
+2026-12-10 15:51:54.771 - INFO: Done in 1.75921 seconds.
+2026-12-10 15:52:06.739 - INFO: Running measurement "zipperJoinWithUndef, 2 x 20 million sorted rows of group Functions of the engine" ...
+2026-12-10 15:52:06.739 - INFO: Matches 9998078
+2026-12-10 15:52:09.545 - INFO: Done in 2.80626 seconds.
+2026-12-10 15:52:09.654 - INFO: Running measurement "IdTableUtils::sort, 5 million rows of group Functions of the engine" ...
+2026-12-10 15:52:12.274 - INFO: Sorted 5000000
+2026-12-10 15:52:12.274 - INFO: Done in 2.61992 seconds.
+2026-12-10 15:52:12.275 - INFO: Index with basename "_staticGlobalTestIndex_0" was unloaded
+[2026-12-10 16:52:12] IdRefCompareBenchmark rep 9/9: local-isundef-old-678e9cb1-20261210151000:split
+[2026-12-10 16:52:12] IdRefCompareBenchmark rep 9/9: local-isundef-old-678e9cb1-20261210151000:split
+[2026-12-10 16:52:12] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-old-678e9cb1-20261210151000-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-old-678e9cb1-20261210151000-split.r9.json
+[2026-12-10 16:52:12] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-old-678e9cb1-20261210151000-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-old-678e9cb1-20261210151000-split.r9.json
+2026-12-10 15:52:13.065 - INFO: Running measurement "< of group 20 million rows, element and element" ...
+2026-12-10 15:52:13.065 - INFO: Less 7500813
+2026-12-10 15:52:13.602 - INFO: Done in 0.536564 seconds.
+2026-12-10 15:52:13.602 - INFO: Running measurement "<=> of group 20 million rows, element and element" ...
+2026-12-10 15:52:13.602 - INFO: Greater 7501176
+2026-12-10 15:52:14.139 - INFO: Done in 0.536821 seconds.
+2026-12-10 15:52:14.139 - INFO: Running measurement "== of group 20 million rows, element and element" ...
+2026-12-10 15:52:14.139 - INFO: Equal 4998010
+2026-12-10 15:52:14.675 - INFO: Done in 0.536018 seconds.
+2026-12-10 15:52:14.675 - INFO: Running measurement "< of group 20 million rows, element and Id" ...
+2026-12-10 15:52:14.675 - INFO: Less 9999356
+2026-12-10 15:52:14.964 - INFO: Done in 0.289607 seconds.
+2026-12-10 15:52:14.964 - INFO: Running measurement "== of group 20 million rows, element and Id" ...
+2026-12-10 15:52:14.964 - INFO: Equal 4997336
+2026-12-10 15:52:15.240 - INFO: Done in 0.275795 seconds.
+2026-12-10 15:52:15.240 - INFO: Running measurement "< of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:52:15.240 - INFO: Less 7500813
+2026-12-10 15:52:15.813 - INFO: Done in 0.572929 seconds.
+2026-12-10 15:52:15.813 - INFO: Running measurement "== of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:52:15.813 - INFO: Equal 4998010
+2026-12-10 15:52:16.380 - INFO: Done in 0.567169 seconds.
+2026-12-10 15:52:16.380 - INFO: Running measurement "only the call of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:52:16.380 - INFO: Same datatype 12501133
+2026-12-10 15:52:16.406 - INFO: Done in 0.026011 seconds.
+2026-12-10 15:52:16.736 - INFO: Running measurement "<, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:52:16.736 - INFO: Less 9999231
+2026-12-10 15:52:17.272 - INFO: Done in 0.535914 seconds.
+2026-12-10 15:52:17.272 - INFO: Running measurement "==, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:52:17.272 - INFO: Equal 7
+2026-12-10 15:52:17.808 - INFO: Done in 0.536049 seconds.
+2026-12-10 15:52:18.107 - INFO: Running measurement "<, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:52:18.107 - INFO: Less 10001217
+2026-12-10 15:52:18.644 - INFO: Done in 0.536731 seconds.
+2026-12-10 15:52:18.644 - INFO: Running measurement "==, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:52:18.644 - INFO: Equal 2028
+2026-12-10 15:52:19.180 - INFO: Done in 0.536747 seconds.
+2026-12-10 15:52:19.615 - INFO: Running measurement "isUndefined of group 20 million rows, 1 % undefined" ...
+2026-12-10 15:52:19.615 - INFO: Undefined 200000
+2026-12-10 15:52:19.625 - INFO: Done in 0.009947 seconds.
+2026-12-10 15:52:31.578 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million elements of group Functions of the engine" ...
+2026-12-10 15:52:31.578 - INFO: Found 999857
+2026-12-10 15:52:33.976 - INFO: Done in 2.39837 seconds.
+2026-12-10 15:52:33.976 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million Ids of group Functions of the engine" ...
+2026-12-10 15:52:33.976 - INFO: Found 999857
+2026-12-10 15:52:35.736 - INFO: Done in 1.75917 seconds.
+2026-12-10 15:52:47.709 - INFO: Running measurement "zipperJoinWithUndef, 2 x 20 million sorted rows of group Functions of the engine" ...
+2026-12-10 15:52:47.709 - INFO: Matches 9998078
+2026-12-10 15:52:50.515 - INFO: Done in 2.80631 seconds.
+2026-12-10 15:52:50.624 - INFO: Running measurement "IdTableUtils::sort, 5 million rows of group Functions of the engine" ...
+2026-12-10 15:52:53.250 - INFO: Sorted 5000000
+2026-12-10 15:52:53.250 - INFO: Done in 2.62552 seconds.
+2026-12-10 15:52:53.251 - INFO: Index with basename "_staticGlobalTestIndex_0" was unloaded
+[2026-12-10 16:52:53] IdRefCompareBenchmark rep 9/9: local-isundef-old-678e9cb1-20261210151000:legacy
+[2026-12-10 16:52:53] IdRefCompareBenchmark rep 9/9: local-isundef-old-678e9cb1-20261210151000:legacy
+[2026-12-10 16:52:53] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-old-678e9cb1-20261210151000-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-old-678e9cb1-20261210151000-legacy.r9.json
+[2026-12-10 16:52:53] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-isundef-old-678e9cb1-20261210151000-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261210-155641-c95769/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/IdRefCompareBenchmark -w /out/IdRefCompareBenchmark.local-isundef-old-678e9cb1-20261210151000-legacy.r9.json
+2026-12-10 15:52:53.753 - INFO: Running measurement "< of group 20 million rows, element and element" ...
+2026-12-10 15:52:53.753 - INFO: Less 7500813
+2026-12-10 15:52:53.772 - INFO: Done in 0.018767 seconds.
+2026-12-10 15:52:53.772 - INFO: Running measurement "<=> of group 20 million rows, element and element" ...
+2026-12-10 15:52:53.772 - INFO: Greater 7501176
+2026-12-10 15:52:53.790 - INFO: Done in 0.018598 seconds.
+2026-12-10 15:52:53.790 - INFO: Running measurement "== of group 20 million rows, element and element" ...
+2026-12-10 15:52:53.790 - INFO: Equal 4998010
+2026-12-10 15:52:53.808 - INFO: Done in 0.01741 seconds.
+2026-12-10 15:52:53.808 - INFO: Running measurement "< of group 20 million rows, element and Id" ...
+2026-12-10 15:52:53.808 - INFO: Less 9999356
+2026-12-10 15:52:53.850 - INFO: Done in 0.042184 seconds.
+2026-12-10 15:52:53.850 - INFO: Running measurement "== of group 20 million rows, element and Id" ...
+2026-12-10 15:52:53.850 - INFO: Equal 4997336
+2026-12-10 15:52:53.865 - INFO: Done in 0.014621 seconds.
+2026-12-10 15:52:53.865 - INFO: Running measurement "< of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:52:53.865 - INFO: Less 7500813
+2026-12-10 15:52:53.935 - INFO: Done in 0.06993 seconds.
+2026-12-10 15:52:53.935 - INFO: Running measurement "== of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:52:53.935 - INFO: Equal 4998010
+2026-12-10 15:52:53.961 - INFO: Done in 0.026645 seconds.
+2026-12-10 15:52:53.961 - INFO: Running measurement "only the call of group 20 million rows, element and element, comparison not inlined" ...
+2026-12-10 15:52:53.961 - INFO: Same datatype 12501133
+2026-12-10 15:52:53.988 - INFO: Done in 0.026634 seconds.
+2026-12-10 15:52:54.250 - INFO: Running measurement "<, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:52:54.250 - INFO: Less 9999231
+2026-12-10 15:52:54.269 - INFO: Done in 0.018748 seconds.
+2026-12-10 15:52:54.269 - INFO: Running measurement "==, 0 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:52:54.269 - INFO: Equal 7
+2026-12-10 15:52:54.286 - INFO: Done in 0.017445 seconds.
+2026-12-10 15:52:54.520 - INFO: Running measurement "<, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:52:54.520 - INFO: Less 10001217
+2026-12-10 15:52:54.541 - INFO: Done in 0.021274 seconds.
+2026-12-10 15:52:54.541 - INFO: Running measurement "==, 1 % LocalVocabIndex of group 20 million rows of integers, LocalVocabIndex, element and element" ...
+2026-12-10 15:52:54.541 - INFO: Equal 2028
+2026-12-10 15:52:54.561 - INFO: Done in 0.019745 seconds.
+2026-12-10 15:52:54.696 - INFO: Running measurement "isUndefined of group 20 million rows, 1 % undefined" ...
+2026-12-10 15:52:54.696 - INFO: Undefined 200000
+2026-12-10 15:52:54.703 - INFO: Done in 0.007579 seconds.
+2026-12-10 15:52:57.879 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million elements of group Functions of the engine" ...
+2026-12-10 15:52:57.879 - INFO: Found 999857
+2026-12-10 15:52:58.624 - INFO: Done in 0.744617 seconds.
+2026-12-10 15:52:58.624 - INFO: Running measurement "equal_range in 20 million sorted rows, 2 million Ids of group Functions of the engine" ...
+2026-12-10 15:52:58.624 - INFO: Found 999857
+2026-12-10 15:52:59.379 - INFO: Done in 0.755571 seconds.
+2026-12-10 15:53:02.541 - INFO: Running measurement "zipperJoinWithUndef, 2 x 20 million sorted rows of group Functions of the engine" ...
+2026-12-10 15:53:02.541 - INFO: Matches 9998078
+2026-12-10 15:53:02.787 - INFO: Done in 0.24611 seconds.
+2026-12-10 15:53:02.831 - INFO: Running measurement "IdTableUtils::sort, 5 million rows of group Functions of the engine" ...
+2026-12-10 15:53:03.519 - INFO: Sorted 5000000
+2026-12-10 15:53:03.519 - INFO: Done in 0.687824 seconds.
+2026-12-10 15:53:03.520 - INFO: Index with basename "_staticGlobalTestIndex_0" was unloaded
+[2026-12-10 16:53:04] results in /home/bench/qlbench/runs/20261210-155641-c95769/micro.json
+[2026-12-10 16:53:04] results in /home/bench/qlbench/runs/20261210-155641-c95769/micro.json
+[2026-12-10 16:53:04] $ sudo /usr/local/sbin/bench-cpu normal
+[2026-12-10 16:53:04] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-report /home/bench/qlbench/runs/20261210-155641-c95769
