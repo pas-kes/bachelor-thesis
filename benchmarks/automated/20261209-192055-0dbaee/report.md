@@ -1,12 +1,12 @@
 # Automated benchmark 20261209-192055-0dbaee
 
-Submitted 2026-12-09T19:20:55, finished 2026-12-10 01:56, priority 5. Base `master` at `b169a986afec`.
+Submitted 2026-12-09T19:20:55, finished 2026-12-10 02:04, priority 5. Base `master` at `b169a986afec`.
 
 | Build | Commit |
 |---|---|
 | master | `b169a986afec` |
 
-Machine: AMD Ryzen 5 2600 Six-Core Processor, kernel 6.12.121+deb13-amd64, Docker 26.1.5+dfsg1. Measured on CPUs 6,8,10 with 3 server threads and a memory limit of 13g, boost 0, SMT off, governor performance. Scripts at `eeca58f77c13`.
+Machine: AMD Ryzen 5 2600 Six-Core Processor, kernel 6.12.121+deb13-amd64, Docker 26.1.5+dfsg1. Measured on CPUs 6,8,10 with 3 server threads and a memory limit of 13g, boost 0, SMT off, governor performance. Scripts at `0916c15086bc`.
 
 ## Sparqloscope scientists
 
