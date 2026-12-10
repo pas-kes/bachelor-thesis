@@ -1,6 +1,12 @@
 # qlbench: automated benchmarks on the Linux PC
 
-With these scripts I submit a benchmark job from my phone or the Mac. Home Assistant wakes the PC (see `../../GUIDE_linux_benchmark_machine.md`) and puts the job into a queue. The PC builds every commit, builds the indexes, measures Sparqloscope and micro benchmarks, writes a report and a row per result into `benchmarks/automated/` on the branch `automated-results` of this repo, pushes and powers off when the queue is empty.
+With these scripts I submit a benchmark job from my phone or the Mac. Home Assistant wakes the PC (see `../../GUIDE_linux_benchmark_machine.md`) and puts the job into a queue. The PC builds every commit, builds the indexes, measures Sparqloscope and micro benchmarks, writes the results into `benchmarks/automated/` on the branch `automated-results` of this repo, pushes and powers off when the queue is empty.
+
+What a job leaves there:
+
+- `<job>/report.md`, the report with all queries in a folded table, and next to it everything else of the run: `job.json`, `queries.csv` (every query of every round), `sparqloscope-<dataset>.json`, `micro.json`, the raw output of `qlever benchmark-queries` with the first result rows, the server logs, the metrics and resource logs of the server, the build and index info of every build and the log of the worker. Files above 256 KB are gzipped.
+- `automated-history.csv`, one row per build and dataset (and per micro benchmark measurement) of all jobs.
+- `automated-queries.csv`, one row per query and build of all jobs, with the times of all rounds.
 
 ## The scripts
 
@@ -13,7 +19,7 @@ Every script can also be run by hand, `--help` shows how.
 | `qlbench-index` | index of a dataset with one build, if it does not exist |
 | `qlbench-measure` | Sparqloscope rounds of a dataset over several builds |
 | `qlbench-micro` | micro benchmarks of several builds, 5 repetitions |
-| `qlbench-report` | report.md and history rows of a run |
+| `qlbench-report` | report.md, history rows and query rows of a run |
 | `qlbench-worker` | works through the queue with the scripts above, then powers off |
 | `qlbench-enqueue` | checks a job from Home Assistant and puts it into the queue |
 | `qlbench-upload` | receives a local checkout from the Mac |

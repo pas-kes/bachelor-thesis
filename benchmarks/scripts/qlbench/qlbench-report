@@ -3,7 +3,8 @@
 
     qlbench-report <run dir>
 
-Reads job.json, sparqloscope-<dataset>.json and micro.json of the run. Every
+Reads job.json, sparqloscope-<dataset>.json and micro.json of the run and
+also writes queries.csv, the time of every query in every round. Every
 build gets two ratios against the base: against the base in the same layout
 and against the base in the legacy layout. A query that failed counts with
 twice the timeout (like in sparqloscope_ab.py). A run is valid if the CPUs
@@ -69,9 +70,12 @@ def evaluate_dataset(data):
     out, sizes = {}, {}
     for label, e in data["entries"].items():
         names = [q["name"] for q in e["rounds"][0]["queries"]]
-        times, failed = [], set()
+        times, failed, raw, size = [], set(), {}, {}
         for i, name in enumerate(names):
             values = []
+            raw[name] = [r["queries"][i]["client_s"]
+                         if r["queries"][i]["size"] is not None else None
+                         for r in e["rounds"]]
             for r in e["rounds"]:
                 q = r["queries"][i]
                 if q["size"] is None or q["client_s"] is None:
@@ -80,10 +84,12 @@ def evaluate_dataset(data):
                 else:
                     values.append(q["client_s"])
                     sizes.setdefault(name, set()).add(q["size"])
+                    size[name] = q["size"]
             times.append(c.median(values))
         rounds = e["rounds"]
         out[label] = {
             "names": names, "times": dict(zip(names, times)), "failed": failed,
+            "raw": raw, "size": size,
             "geomean": c.geomean(times),
             "valid": all(r["dropped_caches"] and not r.get("server_died")
                          and not r.get("oom") and r.get("io_uring")
@@ -113,7 +119,7 @@ def sparqloscope_section(dataset, data, builds, quiet):
              "of the build / time of the base, below 1 is faster.", "",
              "| Build | Layout | Commit | Failed | Geomean (s) | Ratio same "
              "layout | Ratio vs legacy base | Median ratio | Min / max ratio | "
-             "Queries > 2 | Queries > 1.5 | Index (min) | Index peak (MB) | "
+             "Queries > 2 | Queries > 1.5 | Index (s) | Index peak (MB) | "
              "Server peak (MB) | Load |", "|" + "---|" * 15]
     rows, ratios_of = [], {}
     for label, r in res.items():
@@ -149,20 +155,22 @@ def sparqloscope_section(dataset, data, builds, quiet):
             row["failed"], row["time_s"], row["ratio_same_layout"],
             row["ratio_vs_legacy"], row["median_ratio"],
             f"{row['min_ratio']} / {row['max_ratio']}", row["over_2"],
-            row["over_1_5"], round(r["index"]["seconds"] / 60, 1),
+            row["over_1_5"], r["index"]["seconds"],
             row["index_peak_mb"], row["server_peak_mb"],
             f"{r['load_min']:.2f} to {r['load_max']:.2f}"]) + " |")
     if mismatch:
         lines[2:2] = ["WARNING: the result size differs between the builds "
                       f"for {len(mismatch)} queries: "
                       + ", ".join(f"`{n}`" for n in mismatch), ""]
-    lines += ["", "Representative queries, ratio against the base in the same "
-              "layout:", "",
-              "| Build | Layout | " + " | ".join(g for g, _ in REPRESENTATIVE)
-              + " |", "|" + "---|" * (len(REPRESENTATIVE) + 2)]
-    for label, r in res.items():
-        if label == builds.base_label(r["layout"]):
-            continue
+    others = [label for label, r in res.items()
+              if label != builds.base_label(r["layout"])]
+    if others:
+        lines += ["", "Representative queries, ratio against the base in the "
+                  "same layout:", "",
+                  "| Build | Layout | " + " | ".join(g for g, _ in REPRESENTATIVE)
+                  + " |", "|" + "---|" * (len(REPRESENTATIVE) + 2)]
+    for label in others:
+        r = res[label]
         cells = []
         for _, name in REPRESENTATIVE:
             match = [v for n, v in ratios_of[label].items()
@@ -177,7 +185,56 @@ def sparqloscope_section(dataset, data, builds, quiet):
         lines += ["", f"Slowest queries of {builds.branch(r['key'])} "
                   f"({r['layout']}): " + ", ".join(
                       f"`{n.split(' [')[0]}` {v:.2f}" for n, v in slowest)]
-    return lines, rows
+    # Every query: median time per build, and the ratio against the base in
+    # the same layout. Folded, GitHub shows it on a click.
+    labels = list(res)
+    lines += ["", "<details><summary>All queries (median time in s, ratio "
+              "against the base in the same layout)</summary>", "",
+              "| Query | Result size | " + " | ".join(
+                  f"{builds.branch(res[l]['key'])} {res[l]['layout']}"
+                  for l in labels) + " |", "|" + "---|" * (len(labels) + 2)]
+    for name in res[labels[0]]["names"]:
+        cells = []
+        for l in labels:
+            r = res[l]
+            if name in r["failed"]:
+                cells.append("failed")
+                continue
+            ratio = ratios_of[l].get(name)
+            cells.append(f"{r['times'][name]:.3f}" + (
+                f" ({ratio:.2f})" if l in others and ratio is not None else ""))
+        size = res[labels[0]]["size"].get(name, "")
+        lines.append(f"| `{name.split(' [')[0]}` | {size} | "
+                     + " | ".join(cells) + " |")
+    lines += ["", "</details>"]
+    return lines, rows, query_rows(dataset, res, ratios_of, builds, quiet)
+
+
+def query_rows(dataset, res, ratios_of, builds, quiet):
+    """One row of queries.csv per query and build."""
+    rows = []
+    for label, r in res.items():
+        legacy = res.get(builds.base_label("legacy"))
+        for name in r["names"]:
+            query, _, description = name.partition(" [")
+            vs_legacy = (r["times"][name] / max(legacy["times"][name], 1e-6)
+                         if legacy and name not in r["failed"]
+                         and name not in legacy["failed"] else None)
+            rows.append({
+                "dataset": dataset, "query": query,
+                "description": description.rstrip("]"),
+                "target": builds.branch(r["key"]),
+                "target_commit": builds.commit(r["key"]),
+                "layout": r["layout"],
+                "round_times_s": ";".join("" if t is None else f"{t:.6f}"
+                                          for t in r["raw"][name]),
+                "median_s": f"{r['times'][name]:.6f}",
+                "failed": name in r["failed"],
+                "result_size": r["size"].get(name, ""),
+                "ratio_same_layout": fmt(ratios_of[label].get(name), 4),
+                "ratio_vs_legacy": fmt(vs_legacy, 4),
+                "valid": quiet and r["valid"]})
+    return rows
 
 
 # Micro benchmarks
@@ -262,30 +319,33 @@ def main():
               + ("" if quiet else ", NOT QUIET, the results are not valid")
               + f". Scripts at `{scripts}`.", ""]
 
-    rows = []
+    rows, queries = [], []
     for path in results:
         dataset = path.stem[len("sparqloscope-"):]
-        section, r = sparqloscope_section(dataset, c.read_json(path), builds,
-                                          quiet)
+        section, r, q = sparqloscope_section(dataset, c.read_json(path),
+                                             builds, quiet)
         lines += section + [""]
         rows += r
+        queries += q
     if micro.exists():
         section, r = micro_section(c.read_json(micro), builds, quiet)
         lines += section
         rows += r
 
     (run / "report.md").write_text("\n".join(lines).rstrip() + "\n")
-    report_name = f"{job['id']}.md"
+    common = {"date": f"{job['id'][:4]}-{job['id'][4:6]}-{job['id'][6:8]}",
+              "job": job["id"], "base": builds.branch(job["base"]["key"]),
+              "base_commit": builds.commit(job["base"]["key"])}
+    # Without a header, the worker appends them to the files of all jobs.
     with open(run / "history.csv", "w", newline="") as f:
         writer = csv.DictWriter(f, c.HISTORY_COLUMNS)
         for row in rows:
             writer.writerow({**{k: "" for k in c.HISTORY_COLUMNS}, **row,
-                             "date": f"{job['id'][:4]}-{job['id'][4:6]}-"
-                                     f"{job['id'][6:8]}",
-                             "job": job["id"],
-                             "base": builds.branch(job["base"]["key"]),
-                             "base_commit": builds.commit(job["base"]["key"]),
-                             "report": report_name})
+                             **common, "report": f"{job['id']}/report.md"})
+    with open(run / "queries.csv", "w", newline="") as f:
+        writer = csv.DictWriter(f, c.QUERY_COLUMNS)
+        for row in queries:
+            writer.writerow({**row, **common})
     print(run / "report.md")
 
 

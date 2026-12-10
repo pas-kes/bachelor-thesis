@@ -30,7 +30,7 @@ SCRIPTS = Path(__file__).resolve().parent
 # file no status is sent.
 HA_WEBHOOK = ROOT / "ha-webhook"
 REPORT_URL = ("https://github.com/pas-kes/bachelor-thesis/blob/"
-              "automated-results/benchmarks/automated/{}.md")
+              "automated-results/benchmarks/automated/{}/report.md")
 
 # The datasets and layouts a job may ask for.
 DATASETS = ["dblp-medium", "dblp-part", "olympics", "scientists"]
@@ -68,6 +68,13 @@ HISTORY_COLUMNS = ["date", "job", "kind", "dataset", "measurement", "base",
            "max_ratio", "over_2", "over_1_5", "size_mismatch", "index_s",
            "index_peak_mb", "server_peak_mb", "load_min", "load_max", "valid",
            "note", "report"]
+# One row per query and build of a Sparqloscope run (automated-queries.csv).
+# round_times_s are the client times of the rounds, separated by ";", a
+# failed round is empty there and counts as 2 x timeout in median_s.
+QUERY_COLUMNS = ["date", "job", "dataset", "query", "description", "base",
+                 "base_commit", "target", "target_commit", "layout",
+                 "round_times_s", "median_s", "failed", "result_size",
+                 "ratio_same_layout", "ratio_vs_legacy", "valid"]
 
 # Names of branches and benchmarks. Everything that reaches a command comes
 # through one of these, so no value from a job can become an option or a path.

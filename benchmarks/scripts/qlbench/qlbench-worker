@@ -16,8 +16,11 @@ oldest). A running job is never interrupted. Per job:
 4. qlbench-index for every dataset and build, qlbench-measure per dataset,
    qlbench-micro.
 5. `sudo bench-cpu normal`, lock file away.
-6. qlbench-report, then report and history rows to the branch
-   automated-results of the thesis repo, commit and push. If the push fails,
+6. qlbench-report, then the run directory (report, every query of every
+   round, raw output, logs, build and index info) to
+   benchmarks/automated/<job>/ of the branch automated-results of the thesis
+   repo, the rows to automated-history.csv and automated-queries.csv, commit
+   and push. If the push fails,
    the commit stays and goes out with the next job.
 
 When the queue was empty for 10 minutes, nobody is connected over SSH, no
@@ -31,11 +34,13 @@ import sys
 import time
 import traceback
 from datetime import datetime
+from pathlib import Path
 
 import qlbench_common as c
 
 IDLE_SECONDS = 600
 MIN_FREE_GB = 60
+GZIP_ABOVE = 256 * 1024
 LOCK = c.ROOT / "measuring.lock"
 
 
@@ -148,6 +153,18 @@ def run_job(job, run, log):
     finally:
         c.run(["sudo", "/usr/local/sbin/bench-cpu", "normal"], log, check=False)
         LOCK.unlink(missing_ok=True)
+    # The build and index info of every build goes with the results.
+    info = run / "info"
+    info.mkdir(exist_ok=True)
+    for key, layout in entries:
+        label = c.entry_label(key, layout)
+        for src, name in [(c.bin_dir(key, layout) / "build-info.json",
+                           f"build-{label}.json")] + [
+                (c.index_dir(d, key, layout) / f, f"index-{d}-{label}-{f}")
+                for d in job["datasets"]
+                for f in ("index-info.json", f"{d}.index-log.txt")]:
+            if src.exists():
+                shutil.copy(src, info / name)
     c.report_status("report")
     script("qlbench-report", run, log=log, capture=True)
 
@@ -176,15 +193,30 @@ def publish(job, run, log, failed):
     results = results_worktree(log)
     folder = results / "benchmarks" / "automated"
     folder.mkdir(parents=True, exist_ok=True)
-    shutil.copy(run / "report.md", folder / f"{job['id']}.md")
+    # The whole run directory: report, job, every round of every query, the
+    # raw output of qlever benchmark-queries, server logs, micro benchmark
+    # JSON, build and index info, the log of the worker. Not the links to
+    # the index files. Big files are gzipped.
+    dest = folder / job["id"]
+    shutil.rmtree(dest, ignore_errors=True)
+    shutil.copytree(run, dest, ignore=lambda d, names: [
+        n for n in names if (Path(d) / n).is_symlink()])
+    for path in list(dest.rglob("*")):
+        if path.is_file() and path.stat().st_size > GZIP_ABOVE:
+            c.run(["gzip", "-9", path], log)
     if not failed:
-        history = folder / "automated-history.csv"
-        if not history.exists():
-            history.write_text(",".join(c.HISTORY_COLUMNS) + "\n")
-        with open(history, "a") as f:
-            f.write((run / "history.csv").read_text())
+        for name, columns in (("history.csv", c.HISTORY_COLUMNS),
+                              ("queries.csv", c.QUERY_COLUMNS)):
+            if not (run / name).exists():
+                continue
+            target = folder / f"automated-{name}"
+            if not target.exists():
+                target.write_text(",".join(columns) + "\n")
+            with open(target, "a") as f:
+                f.write((run / name).read_text())
     git = ["git", "-C", results]
-    c.run([*git, "add", "benchmarks/automated"], log)
+    # -f: the repo ignores *.log, the run has worker.log.
+    c.run([*git, "add", "-f", "benchmarks/automated"], log)
     c.run([*git, "-c", "user.name=qlbench", "-c", "user.email=qlbench@localhost",
            "commit", "-q", "-m", f"Add automated benchmark {job['id']}"
            + (" (failed)" if failed else "")], log, check=False)
