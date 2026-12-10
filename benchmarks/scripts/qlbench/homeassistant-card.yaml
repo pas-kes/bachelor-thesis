@@ -1,0 +1,87 @@
+# Dashboard card for qlbench, a list like the runs of GitHub Actions: the
+# running job, the queue and the last finished jobs with their ratios, with
+# buttons below. In a dashboard: Edit, Add card, Manual, paste this. Needs
+# sensor.qlbench and the scripts of homeassistant.yaml.
+#
+# Ratios: green below 0.95 (faster than the base), red above 1.05 (slower),
+# grey in between (noise).
+type: vertical-stack
+cards:
+  - type: markdown
+    title: qlbench
+    content: |
+      {%- set s = states.sensor.qlbench -%}
+      {%- set green, red, yellow, grey = '#1a7f37', '#cf222e', '#bf8700', '#59636e' -%}
+      {%- if s is none or s.state in ['unknown', 'unavailable'] %}
+      <ha-alert alert-type="info">No status yet. It comes with the next job, or with Refresh while the PC is on.</ha-alert>
+      {%- else -%}
+      {%- set a = s.attributes %}
+      {%- if s.state == 'running' %}
+      <ha-alert alert-type="warning" title="Measuring">{{ a.step }}</ha-alert>
+      {%- elif s.state == 'idle' %}
+      <ha-alert alert-type="success" title="PC on, queue empty">It powers off after 10 minutes without a job.</ha-alert>
+      {%- else %}
+      <ha-alert alert-type="info" title="PC off">A new job or Wake PC turns it on.</ha-alert>
+      {%- endif %}
+
+      <table width="100%">
+      {%- for j in a.running or [] %}
+      <tr>
+      <td width="32"><font color="{{ yellow }}"><ha-icon icon="mdi:progress-clock"></ha-icon></font></td>
+      <td><b>{{ j.targets }}</b> <font color="{{ grey }}">vs {{ j.base }}</font><br>
+      <sub><font color="{{ grey }}">{{ j.layouts }} · {{ j.datasets }} {{ j.micro }} · priority {{ j.priority }} · #{{ j.id }}</font></sub></td>
+      <td align="right"><sub><font color="{{ yellow }}">running</font><br><font color="{{ grey }}">{{ j.submitted }}</font></sub></td>
+      </tr>
+      {%- endfor %}
+      {%- for j in a.queue or [] %}
+      <tr>
+      <td width="32"><font color="{{ grey }}"><ha-icon icon="mdi:clock-outline"></ha-icon></font></td>
+      <td><b>{{ j.targets }}</b> <font color="{{ grey }}">vs {{ j.base }}</font><br>
+      <sub><font color="{{ grey }}">{{ j.layouts }} · {{ j.datasets }} {{ j.micro }} · priority {{ j.priority }} · #{{ j.id }}</font></sub></td>
+      <td align="right"><sub><font color="{{ grey }}">queued<br>{{ j.submitted }}</font></sub></td>
+      </tr>
+      {%- endfor %}
+      {%- for j in a.recent or [] %}
+      <tr>
+      <td width="32"><font color="{{ green if j.ok else red }}"><ha-icon icon="{{ 'mdi:check-circle' if j.ok else 'mdi:close-circle' }}"></ha-icon></font></td>
+      <td><b>{{ j.targets }}</b> <font color="{{ grey }}">vs {{ j.base }}</font><br>
+      <sub>
+      {%- if not j.ok %}<font color="{{ red }}">failed</font>
+      {%- elif j.result %}
+      {%- for r in j.result %}{{ ' · ' if not loop.first }}{{ r.label }} <b><font color="{{ red if r.ratio | float(1) > 1.05 else green if r.ratio | float(1) < 0.95 else grey }}">{{ r.ratio }}</font></b>{% endfor %}
+      {%- else %}<font color="{{ grey }}">{{ j.layouts }} · {{ j.datasets }} {{ j.micro }}</font>
+      {%- endif %}</sub></td>
+      <td align="right"><sub><a href="{{ j.report }}">report</a><br><font color="{{ grey }}">{{ j.finished }}</font></sub></td>
+      </tr>
+      {%- endfor %}
+      </table>
+      {%- if not (a.running or a.queue or a.recent) %}
+      No jobs yet.
+      {%- endif %}
+
+      <sub><font color="{{ grey }}">Status of {{ a.updated }}</font></sub>
+      {%- endif %}
+  - type: horizontal-stack
+    cards:
+      - type: button
+        name: New job
+        icon: mdi:playlist-plus
+        entity: script.qlbench_submit
+        tap_action:
+          action: more-info
+      - type: button
+        name: Wake PC
+        icon: mdi:power
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.buro_wake_on_lan_00_d8_61_2e_e1_d2
+      - type: button
+        name: Refresh
+        icon: mdi:refresh
+        tap_action:
+          action: perform-action
+          perform_action: script.turn_on
+          target:
+            entity_id: script.qlbench_refresh

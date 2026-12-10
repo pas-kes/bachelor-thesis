@@ -288,16 +288,24 @@ def job_summary(job):
 
 
 def job_result(job_id):
-    """Sparqloscope ratios of the targets of a finished job, e.g.
-    "dblp-medium split 1.480"."""
+    """Sparqloscope ratios of a finished job for the dashboard: per target
+    the ratio against the base in the same layout, and for a split build of
+    the base itself the ratio against legacy."""
     path = ROOT / "runs" / job_id / "history.csv"
     if not path.exists():
-        return ""
+        return []
     with open(path, newline="") as f:
-        rows = list(csv.DictReader(f, HISTORY_COLUMNS))
-    return ", ".join(f"{r['dataset']} {r['layout']} {r['ratio_same_layout']}"
-                     for r in rows if r["kind"] == "sparqloscope"
-                     and r["target_commit"] != r["base_commit"])
+        rows = [r for r in csv.DictReader(f, HISTORY_COLUMNS)
+                if r["kind"] == "sparqloscope"]
+    result = []
+    for r in rows:
+        if r["target_commit"] != r["base_commit"] and r["ratio_same_layout"]:
+            result.append({"label": f"{r['dataset']} {r['layout']}",
+                           "ratio": r["ratio_same_layout"]})
+        elif r["layout"] == "split" and r["ratio_vs_legacy"]:
+            result.append({"label": f"{r['dataset']} split vs legacy",
+                           "ratio": r["ratio_vs_legacy"]})
+    return result
 
 
 def report_status(step=None, state=None):
@@ -317,6 +325,8 @@ def report_status(step=None, state=None):
     for path in finished:
         job = read_json(path)
         recent.append({**job_summary(job), "ok": path.parent.name == "done",
+                       "finished": datetime.fromtimestamp(path.stat().st_mtime)
+                       .strftime("%m-%d %H:%M"),
                        "result": job_result(job["id"]),
                        "report": REPORT_URL.format(job["id"])})
     status = {

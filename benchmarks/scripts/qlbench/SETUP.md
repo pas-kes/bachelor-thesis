@@ -111,10 +111,10 @@ In `secrets.yaml` of HA (same folder as `configuration.yaml`):
 qlbench_webhook_id: 04f43d93a20eed4c011935c2e55f1a53
 ```
 
-On the PC as `bench`, the URL of the webhook with the address under which I open HA in the browser:
+On the PC as `bench`, the URL of the webhook with the address under which I open HA in the browser (mine runs on port 80, the default would be :8123):
 
 ```bash
-echo 'http://192.168.86.198:8123/api/webhook/<the id>' > ~/qlbench/ha-webhook && chmod 600 ~/qlbench/ha-webhook
+echo 'http://192.168.86.198/api/webhook/<the id>' > ~/qlbench/ha-webhook && chmod 600 ~/qlbench/ha-webhook
 ```
 
 After a restart of HA the card: open a dashboard, Edit, Add card, Manual, and paste the content of `homeassistant-card.yaml`. Refresh asks the PC for its state, that only works while it is on.
