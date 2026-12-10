@@ -67,7 +67,8 @@ cards:
       No jobs yet.
       {%- endif %}
 
-      <sub><font color="{{ grey }}">Status of {{ a.updated }}</font></sub>
+      <sub><font color="{{ grey }}">Status of {{ a.updated }}</font>
+      {%- if a.get('disk') %} · <font color="{{ red if a.disk.free_gb < 30 else grey }}">disk {{ a.disk.free_gb }} of {{ a.disk.total_gb }} GB free</font>{% endif %}</sub>
       {%- endif %}
   - type: horizontal-stack
     cards:

@@ -370,6 +370,12 @@ def running_progress(job, step):
             "percent": int(100 * done / total) if total else None}
 
 
+def disk_usage():
+    """Free and total GB of the disk with ~/qlbench (and the Docker data)."""
+    usage = shutil.disk_usage(ROOT)
+    return {"free_gb": round(usage.free / 1e9), "total_gb": round(usage.total / 1e9)}
+
+
 def report_status(step=None, state=None, **progress):
     """Send the queue, the running job with its progress and the last
     finished jobs to Home Assistant. `step` and `progress` (done, total,
@@ -416,6 +422,7 @@ def report_status(step=None, state=None, **progress):
         "running": running,
         "queue": [job_summary(j) for j in queue],
         "recent": recent,
+        "disk": disk_usage(),
         "updated": datetime.now().strftime("%Y-%m-%d %H:%M")}
     request = urllib.request.Request(
         HA_WEBHOOK.read_text().strip(), data=json.dumps(status).encode(),
