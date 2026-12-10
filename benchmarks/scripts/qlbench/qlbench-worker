@@ -178,7 +178,9 @@ def run_job(job, run, log):
         if wanted:
             units = step(f"micro benchmarks, {job['reps']} repetitions",
                          "micro", micro_units)
-            script("qlbench-micro", *labels, "--benchmarks", *wanted,
+            # Micro benchmarks use no index, so only `<key>:<layout>`.
+            script("qlbench-micro", *(f"{k}:{l}" for k, l in entries),
+                   "--benchmarks", *wanted,
                    "--out", run, "--reps", job["reps"], "--log", log, log=log)
             progress["done"] += units
     finally:
