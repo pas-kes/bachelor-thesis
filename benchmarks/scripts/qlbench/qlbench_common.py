@@ -13,17 +13,24 @@ Everything lives below ~/qlbench on the benchmark PC:
     queue/ running/ done/ failed/   jobs as JSON files
     runs/<job>/      logs, raw results and report.md of one job
 """
+import csv
 import json
 import os
 import re
 import shutil
 import subprocess
 import sys
+import urllib.request
 from datetime import datetime
 from pathlib import Path
 
 ROOT = Path.home() / "qlbench"
 SCRIPTS = Path(__file__).resolve().parent
+# URL of the webhook of Home Assistant (one line, only on the PC). Without the
+# file no status is sent.
+HA_WEBHOOK = ROOT / "ha-webhook"
+REPORT_URL = ("https://github.com/pas-kes/bachelor-thesis/blob/"
+              "automated-results/benchmarks/automated/{}.md")
 
 # The datasets and layouts a job may ask for.
 DATASETS = ["dblp-medium", "dblp-part", "olympics", "scientists"]
@@ -267,3 +274,62 @@ def environment():
                               "{{.Server.Version}}"], check=False),
             "cpu": output(["sh", "-c", "lscpu | sed -n 's/^Model name: *//p'"],
                           check=False)}
+
+
+def job_summary(job):
+    """The fields of a job that the table in Home Assistant shows."""
+    return {"id": job["id"], "priority": job["priority"],
+            "base": job["base"]["branch"],
+            "targets": " ".join(t["branch"] for t in job["targets"]),
+            "layouts": " ".join(job["layouts"]),
+            "datasets": " ".join(job["datasets"]),
+            "micro": " ".join(job["micro"]),
+            "submitted": job["submitted"][5:16].replace("T", " ")}
+
+
+def job_result(job_id):
+    """Sparqloscope ratios of the targets of a finished job, e.g.
+    "dblp-medium split 1.480"."""
+    path = ROOT / "runs" / job_id / "history.csv"
+    if not path.exists():
+        return ""
+    with open(path, newline="") as f:
+        rows = list(csv.DictReader(f, HISTORY_COLUMNS))
+    return ", ".join(f"{r['dataset']} {r['layout']} {r['ratio_same_layout']}"
+                     for r in rows if r["kind"] == "sparqloscope"
+                     and r["target_commit"] != r["base_commit"])
+
+
+def report_status(step=None, state=None):
+    """Send the queue, the running job with its step and the last finished
+    jobs to Home Assistant. A failure is only logged, it never stops a job."""
+    step_file = ROOT / "step"
+    if step is not None:
+        step_file.write_text(step)
+    if not HA_WEBHOOK.exists():
+        return
+    running = [read_json(p) for p in sorted((ROOT / "running").glob("*.json"))]
+    queue = [read_json(p) for p in sorted((ROOT / "queue").glob("*.json"))]
+    finished = sorted([*(ROOT / "done").glob("*.json"),
+                       *(ROOT / "failed").glob("*.json")],
+                      key=lambda p: p.stat().st_mtime, reverse=True)[:5]
+    recent = []
+    for path in finished:
+        job = read_json(path)
+        recent.append({**job_summary(job), "ok": path.parent.name == "done",
+                       "result": job_result(job["id"]),
+                       "report": REPORT_URL.format(job["id"])})
+    status = {
+        "state": state or ("running" if running else "idle"),
+        "step": step_file.read_text() if running and step_file.exists() else "",
+        "running": [job_summary(j) for j in running],
+        "queue": [job_summary(j) for j in queue],
+        "recent": recent,
+        "updated": datetime.now().strftime("%Y-%m-%d %H:%M")}
+    request = urllib.request.Request(
+        HA_WEBHOOK.read_text().strip(), data=json.dumps(status).encode(),
+        headers={"Content-Type": "application/json"}, method="POST")
+    try:
+        urllib.request.urlopen(request, timeout=5).close()
+    except OSError as error:
+        say(f"status to Home Assistant failed: {error}")

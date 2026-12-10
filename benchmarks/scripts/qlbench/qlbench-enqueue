@@ -4,6 +4,9 @@
     qlbench-enqueue <job as JSON or base64 of JSON>
     qlbench-enqueue status
 
+`status` lists the queue and sends it to Home Assistant (refresh button of
+the dashboard card).
+
 Home Assistant calls this over SSH with a key that may only run this script
 (`command="..."` in authorized_keys), the job then comes in
 SSH_ORIGINAL_COMMAND. A job looks like this, only `targets` and one of
@@ -134,6 +137,7 @@ def main():
         or sys.stdin.read()
     if text.strip() == "status":
         status()
+        c.report_status()
         return
     job = check(parse(text))
     now = datetime.now()
@@ -146,6 +150,7 @@ def main():
     # The worker takes the smallest file name first: priority, then time.
     c.write_json(queue / f"{job['priority']}-{job['id']}.json", job)
     print(f"queued {job['id']}")
+    c.report_status()
 
 
 if __name__ == "__main__":

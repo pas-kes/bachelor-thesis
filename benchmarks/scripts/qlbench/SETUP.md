@@ -63,7 +63,7 @@ On the Mac I commit `benchmarks/scripts/qlbench/` and push master. Then on the P
 git clone git@github.com:pas-kes/bachelor-thesis.git ~/qlbench/thesis
 ```
 
-Later changes of the scripts reach the PC with `git -C ~/qlbench/thesis pull`.
+Later changes of the scripts reach the PC with `git -C ~/qlbench/thesis pull`, then `systemctl --user restart qlbench-worker` so that the worker uses them (best when `ls ~/qlbench/running` is empty, a restart stops a running job and it starts again from the beginning).
 
 ## 4. Keys for Home Assistant and the upload
 
@@ -96,6 +96,28 @@ ssh-keyscan 192.168.86.250 > /homeassistant/.ssh/known_hosts
 ```
 
 The content of `homeassistant.yaml` goes into `configuration.yaml` (if `shell_command:` or `script:` are already there, the entries go under them), then restart HA. Test in the developer tools, Actions, `shell_command.qlbench_enqueue` with the data `job: status` and "Return response": the answer must be the (empty) queue, return code 0.
+
+## 5a. Status card in Home Assistant
+
+The PC sends the state of the queue to a webhook of HA, the sensor `sensor.qlbench` keeps it, also while the PC is off. The id of the webhook works like a password, so it is not in the repo. A random id, made on the Mac:
+
+```bash
+openssl rand -hex 16
+```
+
+In `secrets.yaml` of HA (same folder as `configuration.yaml`):
+
+```
+qlbench_webhook_id: 04f43d93a20eed4c011935c2e55f1a53
+```
+
+On the PC as `bench`, the URL of the webhook with the address under which I open HA in the browser:
+
+```bash
+echo 'http://192.168.86.198:8123/api/webhook/<the id>' > ~/qlbench/ha-webhook && chmod 600 ~/qlbench/ha-webhook
+```
+
+After a restart of HA the card: open a dashboard, Edit, Add card, Manual, and paste the content of `homeassistant-card.yaml`. Refresh asks the PC for its state, that only works while it is on.
 
 ## 6. Datasets
 

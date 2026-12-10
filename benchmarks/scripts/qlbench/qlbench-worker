@@ -113,10 +113,12 @@ def run_job(job, run, log):
 
     micro = {key: [b for b in job["micro"] if b in c.benchmarks_of(key)]
              for key in {k for k, _ in entries}}
-    for key, layout in entries:
+    for i, (key, layout) in enumerate(entries, 1):
         targets = (["qlever-index", "qlever-server"] if job["datasets"] else []) \
             + micro[key]
         if targets:
+            c.report_status(f"build {i}/{len(entries)}: "
+                            f"{c.entry_label(key, layout)}")
             script("qlbench-build", key, layout, *targets, "--log", log, log=log)
         touch(c.bin_dir(key, layout))
 
@@ -128,20 +130,25 @@ def run_job(job, run, log):
             raise JobFailed("sudo bench-cpu quiet failed")
         for dataset in job["datasets"]:
             for key, layout in entries:
+                c.report_status(f"index {dataset}: "
+                                f"{c.entry_label(key, layout)}")
                 script("qlbench-index", key, layout, dataset, "--log", log,
                        log=log)
                 touch(c.index_dir(dataset, key, layout))
         labels = [f"{key}:{layout}" for key, layout in entries]
         for dataset in job["datasets"]:
+            c.report_status(f"Sparqloscope {dataset}, {job['rounds']} rounds")
             script("qlbench-measure", dataset, *labels, "--out", run,
                    "--rounds", job["rounds"], "--log", log, log=log)
         wanted = sorted({b for bs in micro.values() for b in bs})
         if wanted:
+            c.report_status(f"micro benchmarks, {job['reps']} repetitions")
             script("qlbench-micro", *labels, "--benchmarks", *wanted,
                    "--out", run, "--reps", job["reps"], "--log", log, log=log)
     finally:
         c.run(["sudo", "/usr/local/sbin/bench-cpu", "normal"], log, check=False)
         LOCK.unlink(missing_ok=True)
+    c.report_status("report")
     script("qlbench-report", run, log=log, capture=True)
 
 
@@ -226,6 +233,7 @@ def main():
     for path in (c.ROOT / "running").glob("*.json"):
         path.rename(c.ROOT / "queue" / path.name)
     LOCK.unlink(missing_ok=True)
+    c.report_status()
 
     idle_since = time.time()
     while True:
@@ -236,6 +244,7 @@ def main():
             if (not args.no_poweroff and time.time() - idle_since > IDLE_SECONDS
                     and not busy()):
                 c.say("queue empty, powering off")
+                c.report_status(state="off")
                 c.run(["sudo", "/usr/sbin/poweroff"], check=False)
                 return
             time.sleep(30)
@@ -248,6 +257,7 @@ def main():
         log = run / "worker.log"
         c.write_json(run / "job.json", job)
         c.say(f"job {job['id']} started", log)
+        c.report_status("sources")
         failed = False
         try:
             clean_up(log)
@@ -266,6 +276,7 @@ def main():
             c.say(f"publishing failed: {error}", log)
         running.rename(c.ROOT / ("failed" if failed else "done") / path.name)
         c.say(f"job {job['id']} {'failed' if failed else 'done'}", log)
+        c.report_status()
         idle_since = time.time()
 
 

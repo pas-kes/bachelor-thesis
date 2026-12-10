@@ -23,9 +23,9 @@ Every script can also be run by hand, `--help` shows how.
 A job looks like this, only `targets` and one of `datasets` and `micro` are required:
 
 ```json
-{"priority": 5, "base": "master", "targets": ["my-branch", "local:<id>"],
+{"priority": 5, "base": "master", "targets": ["master"],
  "layouts": ["legacy", "split"], "datasets": ["scientists"],
- "micro": ["IdCompareThreeWayBenchmark"], "rounds": 3, "reps": 5}
+ "micro": ["SparqlExpressionBenchmark"], "rounds": 3, "reps": 5}
 ```
 
 `master` and `upstream:<branch>` come from ad-freiburg/qlever, every other branch from my fork. The branches are resolved to their SHA when the job is submitted. Priority 1 is the highest.

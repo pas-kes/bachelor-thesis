@@ -1,17 +1,47 @@
-# Home Assistant: a form that wakes the benchmark PC and hands it a job.
-# Goes into configuration.yaml (or a package). The key /config/.ssh/qlbench_ha
-# may only run qlbench-enqueue on the PC, see README.md.
+# Home Assistant: a form that wakes the benchmark PC and hands it a job, and
+# the sensor sensor.qlbench with the state of the queue for the dashboard card
+# (homeassistant-card.yaml). Goes into configuration.yaml (or a package). The
+# key /config/.ssh/qlbench_ha may only run qlbench-enqueue on the PC, the
+# webhook id is in secrets.yaml, see SETUP.md.
 #
 # The job is sent as base64 of its JSON, so no quote or space of a field can
 # change the ssh command. qlbench-enqueue on the PC checks every field.
-# Exit code 255 is ssh itself (PC not up yet), then it tries again.
 
 shell_command:
   qlbench_enqueue: >-
     ssh -i /config/.ssh/qlbench_ha -o UserKnownHostsFile=/config/.ssh/known_hosts
     -o BatchMode=yes -o ConnectTimeout=10 bench@192.168.86.250 {{ job }}
 
+# The PC sends its state to this webhook (at every step of a job, when a job
+# is queued and before it powers off). The sensor keeps the last state, also
+# while the PC is off and across restarts of Home Assistant.
+template:
+  - trigger:
+      - trigger: webhook
+        webhook_id: !secret qlbench_webhook_id
+        allowed_methods: [POST]
+        local_only: true
+    sensor:
+      - name: qlbench
+        unique_id: qlbench_status
+        icon: mdi:speedometer
+        state: "{{ trigger.json.state }}"
+        attributes:
+          step: "{{ trigger.json.step }}"
+          running: "{{ trigger.json.running }}"
+          queue: "{{ trigger.json.queue }}"
+          recent: "{{ trigger.json.recent }}"
+          updated: "{{ trigger.json.updated }}"
+
 script:
+  qlbench_refresh:
+    alias: "qlbench: refresh status"
+    sequence:
+      - action: shell_command.qlbench_enqueue
+        continue_on_error: true
+        data:
+          job: status
+
   qlbench_submit:
     alias: "qlbench: benchmark job"
     mode: queued
@@ -61,24 +91,43 @@ script:
         selector:
           number: {min: 1, max: 20, mode: box}
     sequence:
+      # The defaults of the fields only fill the form. Called as an action,
+      # a field that is not given is undefined, so every field gets its
+      # default here.
+      - variables:
+          job: >-
+            {{ {"base": base | default("master"), "targets": targets,
+                "layouts": layouts | default(["legacy"]),
+                "datasets": datasets | default([]),
+                "micro": micro | default(""),
+                "priority": priority | default(5) | int,
+                "rounds": rounds | default(3) | int,
+                "reps": reps | default(5) | int} | to_json | base64_encode }}
       - action: button.press
         target:
           entity_id: button.buro_wake_on_lan_00_d8_61_2e_e1_d2
+      # Every 10 s for up to 5 minutes. Exit code 255 (or no answer) is ssh
+      # itself, the PC is not up yet. Any other answer comes from
+      # qlbench-enqueue and ends the script.
       - repeat:
+          count: 30
           sequence:
             - delay: 10
             - action: shell_command.qlbench_enqueue
               continue_on_error: true
               data:
-                job: >-
-                  {{ {"base": base, "targets": targets, "layouts": layouts,
-                      "datasets": datasets, "micro": micro,
-                      "priority": priority | int, "rounds": rounds | int,
-                      "reps": reps | int} | to_json | base64_encode }}
+                job: "{{ job }}"
               response_variable: result
-          until: "{{ result.returncode != 255 or repeat.index >= 30 }}"
+            - if: "{{ result is defined and result.returncode != 255 }}"
+              then:
+                - action: persistent_notification.create
+                  data:
+                    title: qlbench
+                    message: >-
+                      {{ result.stdout }} {{ result.stderr }}
+                      (exit code {{ result.returncode }})
+                - stop: answered
       - action: persistent_notification.create
         data:
           title: qlbench
-          message: >-
-            {{ result.stdout }} {{ result.stderr }} (exit code {{ result.returncode }})
+          message: The PC did not answer within 5 minutes, the job is not queued.
