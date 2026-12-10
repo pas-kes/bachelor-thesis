@@ -387,13 +387,22 @@ def report_status(step=None, state=None, **progress):
         running.append({**job_summary(job), **running_progress(job, current),
                         "started": job.get("started", "")})
     queue = [read_json(p) for p in sorted((ROOT / "queue").glob("*.json"))]
-    finished = sorted([*(ROOT / "done").glob("*.json"),
-                       *(ROOT / "failed").glob("*.json")],
-                      key=lambda p: p.stat().st_mtime, reverse=True)[:5]
+    def end_time(path, job):
+        # Older jobs have no "finished". The rename to done/ keeps the mtime
+        # of the start, the last line of the worker log is the end.
+        if job.get("finished"):
+            return datetime.fromisoformat(job["finished"])
+        log = ROOT / "runs" / job["id"] / "worker.log"
+        return datetime.fromtimestamp((log if log.exists() else path)
+                                      .stat().st_mtime).astimezone()
+
+    finished = sorted(((end_time(p, j), p, j) for p in
+                       [*(ROOT / "done").glob("*.json"),
+                        *(ROOT / "failed").glob("*.json")]
+                       for j in [read_json(p)]),
+                      key=lambda e: e[0], reverse=True)[:5]
     recent = []
-    for path in finished:
-        job = read_json(path)
-        end = datetime.fromtimestamp(path.stat().st_mtime).astimezone()
+    for end, path, job in finished:
         took = (duration_text((end - datetime.fromisoformat(job["started"]))
                               .total_seconds()) if job.get("started") else "")
         recent.append({**job_summary(job), "ok": path.parent.name == "done",

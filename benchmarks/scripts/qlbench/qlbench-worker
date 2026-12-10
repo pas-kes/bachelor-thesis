@@ -354,6 +354,8 @@ def main():
         except (Exception, SystemExit) as error:
             c.say(f"publishing failed: {error}", log)
         stop.set()
+        job["finished"] = datetime.now().astimezone().isoformat(timespec="seconds")
+        c.write_json(running, job)
         running.rename(c.ROOT / ("failed" if failed else "done") / path.name)
         c.say(f"job {job['id']} {'failed' if failed else 'done'}", log)
         c.report_status()
