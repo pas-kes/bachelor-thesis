@@ -36,6 +36,11 @@ A job looks like this, only `targets` and one of `datasets` and `micro` are requ
 
 `master` and `upstream:<branch>` come from ad-freiburg/qlever, every other branch from my fork. The branches are resolved to their SHA when the job is submitted. Priority 1 is the highest.
 
+Two more fields, both false by default:
+
+- `needs_fresh_index`: the targets get their own index. Without it they run on the index of the base in the same layout, which saves one index build per target and layout (dblp-medium: 18 min legacy, 34 min split). Set it for every branch that changes the index build or the index format.
+- `needs_fresh_base`: the base is measured again. Without it the measurement of the base is taken over from an earlier job if nothing that could change the times is different (binary, index, queries, server arguments, CPUs, memory, CPU state, kernel, Docker and qlever versions, at least as many rounds, at most 14 days old). On this machine the same build measured the same within 0.5 % across jobs, and the report names the job the numbers come from.
+
 ## What keeps the results correct
 
 - The build uses the toolchain and the cmake flags of the Dockerfile of the commit. If the cmake line of the Dockerfile changes, `qlbench-build` stops. ccache only saves time, and every build starts in an empty build directory.
@@ -46,7 +51,7 @@ A job looks like this, only `targets` and one of `datasets` and `micro` are requ
 - Every split result has two ratios, against the base in the split layout and against the base in the legacy layout.
 - If a query gives a different number of results in two builds, the report says so at the top.
 - An upload never runs during a measurement.
-- Images, binaries and indexes are named after the commit, so a reused index always belongs to the commit that is measured.
+- Images, binaries and indexes are named after the commit. A target only runs on the index of the base if the job does not ask for a fresh index, and the report says so.
 
 The load average before every round is in the history, it does not make a run invalid.
 

@@ -99,7 +99,9 @@ def evaluate_dataset(data):
             "server_peak_mb": max((r.get("peak_rss_mb") or 0) for r in rounds),
             "died": [r["round"] for r in rounds
                      if r.get("server_died") or r.get("oom")],
-            "index": e["index"], "key": e["key"], "layout": e["layout"]}
+            "index": e["index"], "key": e["key"], "layout": e["layout"],
+            "index_key": e.get("index_key", e["key"]),
+            "reused_from": e.get("reused_from")}
     mismatch = sorted(n for n, s in sizes.items() if len(s) > 1)
     return out, mismatch
 
@@ -123,6 +125,7 @@ def sparqloscope_section(dataset, data, builds, quiet):
              "Server peak (MB) | Load |", "|" + "---|" * 15]
     rows, ratios_of = [], {}
     for label, r in res.items():
+        own_index = r["index_key"] == r["key"]
         same = res.get(builds.base_label(r["layout"]))
         legacy = res.get(builds.base_label("legacy"))
         ratios = query_ratios(r, same) if same else {}
@@ -143,21 +146,38 @@ def sparqloscope_section(dataset, data, builds, quiet):
             "over_2": sum(v > 2 for v in values) if values else "",
             "over_1_5": sum(v > 1.5 for v in values) if values else "",
             "size_mismatch": len(mismatch),
-            "index_s": r["index"]["seconds"],
-            "index_peak_mb": r["index"]["peak_rss_mb"],
+            "index_s": r["index"]["seconds"] if own_index else "",
+            "index_peak_mb": r["index"]["peak_rss_mb"] if own_index else "",
             "server_peak_mb": r["server_peak_mb"],
             "load_min": r["load_min"], "load_max": r["load_max"],
             "valid": quiet and r["valid"],
-            "note": f"server died in round {r['died']}" if r["died"] else ""}
+            "note": "; ".join(n for n in [
+                f"server died in round {r['died']}" if r["died"] else "",
+                "" if own_index else
+                f"index of {builds.commit(r['index_key'])}",
+                f"measurement of job {r['reused_from']['job']}"
+                if r["reused_from"] else ""] if n)}
         rows.append(row)
         lines.append("| " + " | ".join(str(x) for x in [
             row["target"], row["layout"], f"`{row['target_commit']}`",
             row["failed"], row["time_s"], row["ratio_same_layout"],
             row["ratio_vs_legacy"], row["median_ratio"],
             f"{row['min_ratio']} / {row['max_ratio']}", row["over_2"],
-            row["over_1_5"], r["index"]["seconds"],
-            row["index_peak_mb"], row["server_peak_mb"],
+            row["over_1_5"], r["index"]["seconds"] if own_index else "base",
+            row["index_peak_mb"] or "base", row["server_peak_mb"],
             f"{r['load_min']:.2f} to {r['load_max']:.2f}"]) + " |")
+    reused = [f"{builds.branch(r['key'])} {r['layout']} from job "
+              f"{r['reused_from']['job']} ({r['reused_from']['date'][:16]})"
+              for r in res.values() if r["reused_from"]]
+    if reused:
+        lines += ["", "Measurements taken over from an earlier job (same "
+                  "binary, index, queries and machine state): "
+                  + ", ".join(reused) + "."]
+    shared = [f"{builds.branch(r['key'])} {r['layout']}" for r in res.values()
+              if r["index_key"] != r["key"]]
+    if shared:
+        lines += ["", "On the index of the base (the job did not ask for a "
+                  "fresh index): " + ", ".join(shared) + "."]
     if mismatch:
         lines[2:2] = ["WARNING: the result size differs between the builds "
                       f"for {len(mismatch)} queries: "

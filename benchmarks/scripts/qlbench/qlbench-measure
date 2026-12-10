@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Run the Sparqloscope queries of a dataset against several builds.
 
-    qlbench-measure <dataset> <key>:<layout>... --out <dir> [--rounds 3] [--force]
+    qlbench-measure <dataset> <key>:<layout>[@<index key>]... --out <dir>
+                    [--rounds 3] [--reuse <key>] [--force]
 
 For every round and build (the order is rotated in every round): empty the
 page cache, start the server of the build on its index (CPUs 6, 8 and 10, 3
@@ -9,11 +10,23 @@ threads, memory limit), run `qlever benchmark-queries` on CPUs 0, 2 and 4,
 which clears the cache of the server before every query, read the peak
 memory of the server (VmHWM) and stop it.
 
+With `@<index key>` a build runs on the index of another commit in the same
+layout (the server refuses an index of another format).
+
+Every measured build is stored in ~/qlbench/measurements/. With --reuse <key>
+the builds of this commit (the base of the job) are taken from there instead
+of measured again, if nothing that could change the times is different: the
+binary, the index, the queries, the server arguments, CPUs, memory, CPU state,
+kernel, Docker and qlever versions, at least as many rounds, and not older
+than MAX_REUSE_DAYS. On this machine the same build measures the same within
+0.5 % across jobs.
+
 Everything goes to <dir>/sparqloscope-<dataset>.json, the raw result files of
 `qlever benchmark-queries` to <dir>/raw/. The ratios are computed by
-qlbench-worker. Without quiet CPUs the script stops, unless --force is given.
+qlbench-report. Without quiet CPUs the script stops, unless --force is given.
 """
 import argparse
+import hashlib
 import json
 import shlex
 import subprocess
@@ -22,7 +35,11 @@ import time
 import urllib.error
 import urllib.request
 
+from datetime import datetime, timedelta
+
 import qlbench_common as c
+
+MAX_REUSE_DAYS = 14
 
 # The result file of `qlever benchmark-queries` is YAML. PyYAML is not in the
 # standard library, but the Python of the `qlever` tool has it.
@@ -76,7 +93,41 @@ def wait_for_server(name):
     return False
 
 
-def one_round(dataset, key, layout, rnd, data, args, out, log):
+def fingerprint(dataset, key, layout, index_key, data, result):
+    """Everything that could change the measured times of a build."""
+    build = c.build_info(key, layout)
+    index = c.read_json(c.index_dir(dataset, index_key, layout)
+                        / "index-info.json")
+    return {"queries": hashlib.sha256(
+                (data / f"{dataset}.benchmark.tsv").read_bytes()).hexdigest(),
+            "image": build["image"],
+            "server_built": build["targets"]["qlever-server"]["date"],
+            "index": [index["key"], index["date"]],
+            **{k: result[k] for k in ("timeout", "server_args", "cpus",
+                                      "client_cpus", "memory", "cpu_state",
+                                      "environment")}}
+
+
+def stored(dataset, key, layout):
+    return c.ROOT / "measurements" / f"{dataset}-{c.entry_label(key, layout)}.json"
+
+
+def reusable(dataset, key, layout, print_, rounds):
+    """A stored measurement of the build that can stand for a new one."""
+    path = stored(dataset, key, layout)
+    if not path.exists():
+        return None
+    old = c.read_json(path)
+    age = datetime.now() - datetime.fromisoformat(old["date"])
+    if old["fingerprint"] != print_ or len(old["entry"]["rounds"]) < rounds \
+            or age > timedelta(days=MAX_REUSE_DAYS):
+        return None
+    entry = dict(old["entry"], rounds=old["entry"]["rounds"][:rounds])
+    entry["reused_from"] = {"job": old["job"], "date": old["date"]}
+    return entry
+
+
+def one_round(dataset, key, layout, rnd, data, args, out, log, index_key):
     label = c.entry_label(key, layout)
     info = c.build_info(key, layout)
     name = "qlbench-server"
@@ -89,7 +140,7 @@ def one_round(dataset, key, layout, rnd, data, args, out, log):
     # files (the links point to /index inside the container).
     work = out / "raw" / f"{dataset}.{label}-r{rnd}.server"
     work.mkdir(parents=True, exist_ok=True)
-    for f in c.index_dir(dataset, key, layout).iterdir():
+    for f in c.index_dir(dataset, index_key, layout).iterdir():
         if f.name.startswith(dataset + ".") and not (work / f.name).is_symlink():
             (work / f.name).symlink_to(f"/index/{f.name}")
     c.run(["docker", "run", "-d", "--name", name,
@@ -97,7 +148,7 @@ def one_round(dataset, key, layout, rnd, data, args, out, log):
            "--memory-swap", c.MEMORY, *c.WITH_IO_URING,
            "-p", f"127.0.0.1:{c.PORT}:{c.PORT}",
            "-v", f"{c.bin_dir(key, layout)}:/qlever/bin:ro",
-           "-v", f"{c.index_dir(dataset, key, layout)}:/index:ro",
+           "-v", f"{c.index_dir(dataset, index_key, layout)}:/index:ro",
            "-v", f"{work.resolve()}:/work", "-w", "/work",
            "--entrypoint", "/qlever/bin/qlever-server",
            info["image"], *args.server], log)
@@ -133,22 +184,25 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("dataset", choices=c.DATASETS)
-    parser.add_argument("entries", nargs="+", metavar="key:layout")
+    parser.add_argument("entries", nargs="+", metavar="key:layout[@key]")
     parser.add_argument("--out", required=True)
     parser.add_argument("--rounds", type=int, default=3)
+    parser.add_argument("--reuse", metavar="KEY",
+                        help="take the builds of this commit from a stored "
+                        "measurement if possible")
     parser.add_argument("--force", action="store_true",
                         help="measure even if the CPU is not quiet")
     parser.add_argument("--log", help="append the output to this file")
     args = parser.parse_args()
 
-    entries = [c.parse_entry(e) for e in args.entries]
+    entries = [c.parse_measure_entry(e) for e in args.entries]
     out = c.Path(args.out)
     (out / "raw").mkdir(parents=True, exist_ok=True)
     log = args.log or out / "measure.log"
     state = c.require_quiet(args.force)
     data = c.ROOT / "data" / args.dataset
-    for key, layout in entries:
-        index = c.index_dir(args.dataset, key, layout)
+    for key, layout, index_key in entries:
+        index = c.index_dir(args.dataset, index_key, layout)
         if not (index / "index-info.json").exists():
             sys.exit(f"no index {index}, run qlbench-index first")
         if not (c.bin_dir(key, layout) / "qlever-server").exists():
@@ -166,21 +220,43 @@ def main():
               "cpus": c.MEASURE_CPUS, "client_cpus": c.CLIENT_CPUS,
               "memory": c.MEMORY, "cpu_state": state, "quiet": c.is_quiet(state),
               "environment": c.environment(), "entries": {}}
-    for key, layout in entries:
-        result["entries"][c.entry_label(key, layout)] = {
-            "key": key, "layout": layout,
-            "index": c.read_json(c.index_dir(args.dataset, key, layout)
+    prints, todo = {}, []
+    for key, layout, index_key in entries:
+        label = c.entry_label(key, layout)
+        prints[label] = fingerprint(args.dataset, key, layout, index_key, data,
+                                    result)
+        old = reusable(args.dataset, key, layout, prints[label],
+                       args.rounds) if key == args.reuse else None
+        if old:
+            result["entries"][label] = old
+            for rnd in range(1, args.rounds + 1):
+                c.say(f"{args.dataset} round {rnd}/{args.rounds}: "
+                      f"{key}:{layout} (reused)", log)
+            continue
+        result["entries"][label] = {
+            "key": key, "layout": layout, "index_key": index_key,
+            "index": c.read_json(c.index_dir(args.dataset, index_key, layout)
                                  / "index-info.json"),
             "rounds": []}
+        todo.append((key, layout, index_key))
     path = out / f"sparqloscope-{args.dataset}.json"
     for rnd in range(1, args.rounds + 1):
-        shift = (rnd - 1) % len(entries)
-        for key, layout in entries[shift:] + entries[:shift]:
+        shift = (rnd - 1) % max(len(todo), 1)
+        for key, layout, index_key in todo[shift:] + todo[:shift]:
             c.say(f"{args.dataset} round {rnd}/{args.rounds}: {key}:{layout}", log)
-            r = one_round(args.dataset, key, layout, rnd, data, args, out, log)
+            r = one_round(args.dataset, key, layout, rnd, data, args, out, log,
+                          index_key)
             result["entries"][c.entry_label(key, layout)]["rounds"].append(r)
             # Saved after every round, a crash later keeps what is done.
             c.write_json(path, result)
+    c.write_json(path, result)
+    # Store every measured build for later jobs.
+    (c.ROOT / "measurements").mkdir(exist_ok=True)
+    for key, layout, _ in todo:
+        label = c.entry_label(key, layout)
+        c.write_json(stored(args.dataset, key, layout), {
+            "job": out.name, "date": datetime.now().isoformat(timespec="seconds"),
+            "fingerprint": prints[label], "entry": result["entries"][label]})
     c.say(f"results in {path}", log)
 
 

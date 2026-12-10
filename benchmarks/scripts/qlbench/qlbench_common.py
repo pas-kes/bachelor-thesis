@@ -264,7 +264,8 @@ def entry_label(key, layout):
 
 
 def parse_entry(text):
-    """`<key>:<layout>` from the command line."""
+    """`<key>:<layout>` from the command line. qlbench-measure also takes
+    `<key>:<layout>@<index key>`, see parse_measure_entry."""
     key, _, layout = text.partition(":")
     if layout not in LAYOUTS or not (re.fullmatch(r"[0-9a-f]{12}", key)
                                      or re.fullmatch(r"local-[A-Za-z0-9_.-]+", key)):
@@ -281,6 +282,16 @@ def environment():
                               "{{.Server.Version}}"], check=False),
             "cpu": output(["sh", "-c", "lscpu | sed -n 's/^Model name: *//p'"],
                           check=False)}
+
+
+def parse_measure_entry(text):
+    """`<key>:<layout>[@<index key>]`: the build, and the commit whose index
+    in the same layout it runs on (by default its own)."""
+    entry, _, index_key = text.partition("@")
+    key, layout = parse_entry(entry)
+    if index_key:
+        parse_entry(f"{index_key}:{layout}")
+    return key, layout, index_key or key
 
 
 def job_summary(job):
@@ -346,7 +357,7 @@ def running_progress(job, step):
             detail = "configuring"
     elif kind in ("measure", "micro"):
         pattern = (rf"^\[[^\]]*\] {re.escape(step.get('dataset', ''))} round "
-                   r"(\d+/\d+): (\S+)$") if kind == "measure" else \
+                   r"(\d+/\d+): (\S+)(?: \(reused\))?$") if kind == "measure" else \
             r"^\[[^\]]*\] (\S+) rep (\d+/\d+): (\S+)$"
         started = list(dict.fromkeys(re.findall(pattern, text, re.M)))
         if started:

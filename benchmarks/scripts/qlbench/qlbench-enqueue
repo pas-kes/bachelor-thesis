@@ -32,7 +32,8 @@ from datetime import datetime
 import qlbench_common as c
 
 DEFAULTS = {"priority": 5, "base": "master", "layouts": ["legacy"],
-            "datasets": [], "micro": [], "rounds": 3, "reps": 5}
+            "datasets": [], "micro": [], "rounds": 3, "reps": 5,
+            "needs_fresh_index": False, "needs_fresh_base": False}
 ALLOWED = set(DEFAULTS) | {"targets"}
 
 
@@ -94,6 +95,9 @@ def check(job):
     for name in job["micro"]:
         if not c.NAME_RE.match(name):
             reject(f"invalid benchmark name {name}")
+    for field in ("needs_fresh_index", "needs_fresh_base"):
+        if not isinstance(job[field], bool):
+            reject(f"{field} must be true or false")
     if not isinstance(job["base"], str):
         reject("base must be a branch")
     return job

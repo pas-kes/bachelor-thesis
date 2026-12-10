@@ -149,20 +149,30 @@ def run_job(job, run, log):
         if c.run(["sudo", "/usr/local/sbin/bench-cpu", "quiet"], log,
                  check=False) != 0:
             raise JobFailed("sudo bench-cpu quiet failed")
+        # Without needs_fresh_index the targets run on the index of the base
+        # in the same layout (the server refuses an index of another format).
+        index_key = {(key, layout): key if key == base
+                     or job.get("needs_fresh_index") else base
+                     for key, layout in entries}
         for dataset in job["datasets"]:
             for key, layout in entries:
+                if index_key[(key, layout)] != key:
+                    progress["done"] += 1
+                    continue
                 units = step(f"index {dataset}: {c.entry_label(key, layout)}",
                              "index", 1)
                 script("qlbench-index", key, layout, dataset, "--log", log,
                        log=log)
                 progress["done"] += units
                 touch(c.index_dir(dataset, key, layout))
-        labels = [f"{key}:{layout}" for key, layout in entries]
+        labels = [f"{key}:{layout}@{index_key[(key, layout)]}"
+                  for key, layout in entries]
+        reuse = [] if job.get("needs_fresh_base") else ["--reuse", base]
         for dataset in job["datasets"]:
             units = step(f"Sparqloscope {dataset}, {job['rounds']} rounds",
                          "measure", per_dataset, dataset)
             script("qlbench-measure", dataset, *labels, "--out", run,
-                   "--rounds", job["rounds"], "--log", log, log=log)
+                   "--rounds", job["rounds"], *reuse, "--log", log, log=log)
             progress["done"] += units
         wanted = sorted({b for bs in micro.values() for b in bs})
         if wanted:
@@ -181,7 +191,8 @@ def run_job(job, run, log):
         label = c.entry_label(key, layout)
         for src, name in [(c.bin_dir(key, layout) / "build-info.json",
                            f"build-{label}.json")] + [
-                (c.index_dir(d, key, layout) / f, f"index-{d}-{label}-{f}")
+                (c.index_dir(d, index_key[(key, layout)], layout) / f,
+                 f"index-{d}-{label}-{f}")
                 for d in job["datasets"]
                 for f in ("index-info.json", f"{d}.index-log.txt")]:
             if src.exists():

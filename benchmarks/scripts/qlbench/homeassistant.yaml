@@ -90,6 +90,16 @@ script:
         default: 5
         selector:
           number: {min: 1, max: 20, mode: box}
+      needs_fresh_index:
+        name: Own index for the targets (branch changes the index)
+        default: false
+        selector:
+          boolean:
+      needs_fresh_base:
+        name: Measure the base again
+        default: false
+        selector:
+          boolean:
     sequence:
       # The defaults of the fields only fill the form. Called as an action,
       # a field that is not given is undefined, so every field gets its
@@ -102,7 +112,10 @@ script:
                 "micro": micro | default(""),
                 "priority": priority | default(5) | int,
                 "rounds": rounds | default(3) | int,
-                "reps": reps | default(5) | int} | to_json | base64_encode }}
+                "reps": reps | default(5) | int,
+                "needs_fresh_index": needs_fresh_index | default(false) | bool,
+                "needs_fresh_base": needs_fresh_base | default(false) | bool}
+                | to_json | base64_encode }}
       - action: button.press
         target:
           entity_id: button.buro_wake_on_lan_00_d8_61_2e_e1_d2
