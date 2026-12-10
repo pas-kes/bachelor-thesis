@@ -1,0 +1,1721 @@
+{
+  "dataset": "scientists",
+  "rounds": 3,
+  "timeout": "180s",
+  "server_args": [
+    "-i",
+    "scientists",
+    "-j",
+    "3",
+    "-p",
+    "7099",
+    "-m",
+    "11G",
+    "-c",
+    "1G",
+    "-e",
+    "1G",
+    "-k",
+    "200",
+    "-s",
+    "180s",
+    "--index-description",
+    "QLever's e2e scientists data (0.37 M triples), copy of benchmarks/dataset/scientists.nt of the docs"
+  ],
+  "cpus": "6,8,10",
+  "client_cpus": "0,2,4",
+  "memory": "13g",
+  "cpu_state": {
+    "boost": "0",
+    "smt": "off",
+    "governor": "performance"
+  },
+  "quiet": true,
+  "environment": {
+    "kernel": "6.12.121+deb13-amd64",
+    "qlever_cli": "qlever 0.7.0",
+    "docker": "26.1.5+dfsg1",
+    "cpu": "AMD Ryzen 5 2600 Six-Core Processor"
+  },
+  "entries": {
+    "b169a986afec-legacy": {
+      "key": "b169a986afec",
+      "layout": "legacy",
+      "index": {
+        "dataset": "scientists",
+        "key": "b169a986afec",
+        "layout": "legacy",
+        "date": "2026-12-09 18:14",
+        "seconds": 1,
+        "wall_seconds": 1,
+        "peak_rss_mb": 288,
+        "size_mb": 9,
+        "cpus": "6,8,10",
+        "memory": "13g",
+        "cpu_state": {
+          "boost": "0",
+          "smt": "off",
+          "governor": "performance"
+        },
+        "quiet": true,
+        "dropped_caches": true,
+        "load_before": 1.07
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "load_before": 0.08,
+          "dropped_caches": true,
+          "peak_rss_mb": 190,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "join-2-small-large [JOIN of a small and a large predicate]",
+              "client_s": 0.024222850799560547,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "join-2-large-small [JOIN of a large and a small predicate]",
+              "client_s": 0.014123201370239258,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "join-2-large-large [JOIN of two large predicates]",
+              "client_s": 0.015424251556396484,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "join-2-largest-result [JOIN of two predicates with the largest possible result]",
+              "client_s": 0.014904975891113281,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "join-2-large-large-with-large-result [JOIN of two large predicates with a reasonably large result]",
+              "client_s": 0.014674186706542969,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "join-2-large-large-with-small-result [JOIN of two large predicates with a small result]",
+              "client_s": 0.017386674880981445,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "join-3-star-largest-sum-of-join-sizes [JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.024486303329467773,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "join-3-chain-largest-sum-of-join-sizes [JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.017919540405273438,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "join-xlarge-star-on-small-predicates [JOIN star of many small predicates]",
+              "client_s": 0.15674471855163574,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "join-xlarge-chain-on-small-predicates [JOIN chain of many small predicates]",
+              "client_s": 1.9216973781585693,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-small-large [OPTIONAL JOIN of a small and a large predicate]",
+              "client_s": 0.01501917839050293,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-small [OPTIONAL JOIN of a large and a small predicate]",
+              "client_s": 0.01613306999206543,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-large [OPTIONAL JOIN of two large predicates]",
+              "client_s": 0.015111684799194336,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-large-result [OPTIONAL JOIN of two large predicates with a reasonably large join result]",
+              "client_s": 0.013906002044677734,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-1 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.016251087188720703,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-2 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.016643285751342773,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-1 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.026043415069580078,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-2 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.02421402931213379,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-1 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.019298791885375977,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-2 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.015674591064453125,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "minus-join-small-large [MINUS JOIN of a small and a large predicate]",
+              "client_s": 0.012337923049926758,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "minus-join-large-small [MINUS JOIN of a large and a small predicate]",
+              "client_s": 0.01331472396850586,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "minus-join-large-large [MINUS JOIN of two large predicates]",
+              "client_s": 0.01320195198059082,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "minus-join-2-large-large-with-large-result [MINUS JOIN of two large predicates with a reasonably large join result]",
+              "client_s": 0.012990951538085938,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "minus-join-2-large-large-with-small-join-result-1 [MINUS JOIN of two large predicates with a small join result]",
+              "client_s": 0.012659549713134766,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "minus-join-2-large-large-with-small-join-result-2 [MINUS JOIN of two large predicates with a small join result]",
+              "client_s": 0.012922525405883789,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "minus-join-3-star-1 [MINUS JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.023404359817504883,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "minus-join-3-star-2 [MINUS JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.02359294891357422,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "minus-join-3-chain-1 [MINUS JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.017837047576904297,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "minus-join-3-chain-2 [MINUS JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.015880584716796875,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "exists-join-small-large [EXISTS JOIN of a small and a large predicate]",
+              "client_s": 0.014164447784423828,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "exists-join-large-small [EXISTS JOIN of a large and a small predicate]",
+              "client_s": 0.016975879669189453,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "exists-join-large-large [EXISTS JOIN of two large predicates]",
+              "client_s": 0.024458885192871094,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "exists-join-2-large-large-with-large-result [EXISTS JOIN of two large predicates with a reasonably large join result]",
+              "client_s": 0.01627635955810547,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "exists-join-2-large-large-with-small-join-result-1 [EXISTS JOIN of two large predicates with a small join result]",
+              "client_s": 0.013093233108520508,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "exists-join-2-large-large-with-small-join-result-2 [EXISTS JOIN of two large predicates with a small join result]",
+              "client_s": 0.013120889663696289,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "exists-join-3-star-1 [EXISTS JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.030093669891357422,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "exists-join-3-star-2 [EXISTS JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.02417135238647461,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "exists-join-3-chain-1 [EXISTS JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.018080472946166992,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "exists-join-3-chain-2 [EXISTS JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.016214370727539062,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "union-no-constraint [UNION of two large predicates, no constraint]",
+              "client_s": 0.010486125946044922,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "union-constraint-from-star [UNION of two large predicates, constrained by a large predicate known to have join partners]",
+              "client_s": 0.027726173400878906,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "union-constraint-small-join [UNION of two large predicates, constrained by a join with a small result]",
+              "client_s": 0.020266294479370117,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "union-constraint-large-join [UNION of two large predicates, constrained by a join with a large result]",
+              "client_s": 0.02690601348876953,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "union-constraint-filter-restrictive [UNION of two large predicates, constraint by restrictive FILTER]",
+              "client_s": 0.014347314834594727,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-count-object-high-multiplicity [GROUP BY with COUNT, for object with high multiplicity]",
+              "client_s": 0.012995719909667969,
+              "size": 3,
+              "error": null
+            },
+            {
+              "name": "group-by-count-object-low-multiplicity [GROUP BY with COUNT, for object with low multiplicity]",
+              "client_s": 0.013720512390136719,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-baseline [Implicit GROUP BY with COUNT on numeric predicate as baseline]",
+              "client_s": 0.009535074234008789,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-sum [Implicit GROUP BY with SUM on numeric predicate]",
+              "client_s": 0.010412216186523438,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-min [Implicit GROUP BY with MIN on numeric predicate]",
+              "client_s": 0.009664773941040039,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-max [Implicit GROUP BY with MAX on numeric predicate]",
+              "client_s": 0.011019706726074219,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-avg [Implicit GROUP BY with AVG on numeric predicate]",
+              "client_s": 0.009775161743164062,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-string-baseline [Implicit GROUP BY with COUNT on string predicate as baseline]",
+              "client_s": 0.011163711547851562,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-string-min [Implicit GROUP BY with MIN on string predicate]",
+              "client_s": 0.011314630508422852,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-string-max [Implicit GROUP BY with MAX on string predicate]",
+              "client_s": 0.011323213577270508,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-string-groupconcat [GROUP BY with GROUP_CONCAT on string predicate with high subject multiplicity]",
+              "client_s": 0.03221249580383301,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "distinct-count-object-high-multiplicity [COUNT DISTINCT, for object with high multiplicity]",
+              "client_s": 0.010722637176513672,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "distinct-count-object-low-multiplicity [COUNT DISTINCT, for object with low multiplicity]",
+              "client_s": 0.011280059814453125,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "transitive-path-plus [Transitive path with plus]",
+              "client_s": 0.02045273780822754,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "transitive-path-plus-fixed-subject [Transitive path with plus and a fixed subject]",
+              "client_s": 0.011122465133666992,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "transitive-path-large-join-and-plus [Transitive path with a large join and plus]",
+              "client_s": 0.018452167510986328,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "strlen [String length for large string predicate]",
+              "client_s": 0.009519577026367188,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "strbefore [STRBEFORE string function]",
+              "client_s": 0.010185480117797852,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "strafter [STRAFTER string function]",
+              "client_s": 0.009992837905883789,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "strstarts [STRSTARTS string function]",
+              "client_s": 0.010456085205078125,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "strends [STRENDS string function]",
+              "client_s": 0.00983881950378418,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "result-size-tiny [Export 10 tuples]",
+              "client_s": 0.009831905364990234,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "result-size-small [Export 1000 tuples]",
+              "client_s": 0.015340566635131836,
+              "size": 1000,
+              "error": null
+            },
+            {
+              "name": "result-size-medium [Export 100K tuples]",
+              "client_s": 0.5679044723510742,
+              "size": 100000,
+              "error": null
+            },
+            {
+              "name": "result-size-large [Export 1M tuples]",
+              "client_s": 0.7812776565551758,
+              "size": 138831,
+              "error": null
+            },
+            {
+              "name": "result-size-xlarge [Export 10M tuples]",
+              "client_s": 0.781641960144043,
+              "size": 138831,
+              "error": null
+            },
+            {
+              "name": "numeric-baseline [Baseline for numeric queries]",
+              "client_s": 0.00978541374206543,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-abs [ABS function]",
+              "client_s": 0.01024174690246582,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-ceil [CEIL function]",
+              "client_s": 0.010019779205322266,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-floor [FLOOR function]",
+              "client_s": 0.00991678237915039,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-round [ROUND function]",
+              "client_s": 0.009959220886230469,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-add [Addition]",
+              "client_s": 0.010187625885009766,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-greater [Greater than]",
+              "client_s": 0.010472774505615234,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-few-results [FILTER that filters out most rows and has few results]",
+              "client_s": 0.01401662826538086,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-many-results [FILTER that filters out few rows and has many results]",
+              "client_s": 0.020215988159179688,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-language-en [FILTER on string predicate for only English literals]",
+              "client_s": 0.009079694747924805,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "date-year [YEAR function]",
+              "client_s": 0.011499643325805664,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "date-month [MONTH function]",
+              "client_s": 0.011421442031860352,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "date-day [DAY function]",
+              "client_s": 0.012027263641357422,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-triples [Total number of triples]",
+              "client_s": 0.008761882781982422,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-subjects [Total number of distinct subjects]",
+              "client_s": 0.009125232696533203,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-predicates [Total number of distinct predicates]",
+              "client_s": 0.008855104446411133,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-objects [Total number of distinct objects]",
+              "client_s": 0.008752822875976562,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-literals [Total number of literals]",
+              "client_s": 0.012050628662109375,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-blank-nodes [Total number of blank nodes]",
+              "client_s": 0.009385824203491211,
+              "size": 1,
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "load_before": 1.04,
+          "dropped_caches": true,
+          "peak_rss_mb": 201,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "join-2-small-large [JOIN of a small and a large predicate]",
+              "client_s": 0.024208545684814453,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "join-2-large-small [JOIN of a large and a small predicate]",
+              "client_s": 0.013973474502563477,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "join-2-large-large [JOIN of two large predicates]",
+              "client_s": 0.015244483947753906,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "join-2-largest-result [JOIN of two predicates with the largest possible result]",
+              "client_s": 0.014817237854003906,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "join-2-large-large-with-large-result [JOIN of two large predicates with a reasonably large result]",
+              "client_s": 0.014593124389648438,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "join-2-large-large-with-small-result [JOIN of two large predicates with a small result]",
+              "client_s": 0.017120361328125,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "join-3-star-largest-sum-of-join-sizes [JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.024515867233276367,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "join-3-chain-largest-sum-of-join-sizes [JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.01793074607849121,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "join-xlarge-star-on-small-predicates [JOIN star of many small predicates]",
+              "client_s": 0.15621161460876465,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "join-xlarge-chain-on-small-predicates [JOIN chain of many small predicates]",
+              "client_s": 1.925919771194458,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-small-large [OPTIONAL JOIN of a small and a large predicate]",
+              "client_s": 0.014771461486816406,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-small [OPTIONAL JOIN of a large and a small predicate]",
+              "client_s": 0.015686750411987305,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-large [OPTIONAL JOIN of two large predicates]",
+              "client_s": 0.01476144790649414,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-large-result [OPTIONAL JOIN of two large predicates with a reasonably large join result]",
+              "client_s": 0.013867855072021484,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-1 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.016715526580810547,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-2 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.017009258270263672,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-1 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.025294065475463867,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-2 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.02320718765258789,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-1 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.01805257797241211,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-2 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.014284133911132812,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "minus-join-small-large [MINUS JOIN of a small and a large predicate]",
+              "client_s": 0.011934041976928711,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "minus-join-large-small [MINUS JOIN of a large and a small predicate]",
+              "client_s": 0.013817310333251953,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "minus-join-large-large [MINUS JOIN of two large predicates]",
+              "client_s": 0.013122320175170898,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "minus-join-2-large-large-with-large-result [MINUS JOIN of two large predicates with a reasonably large join result]",
+              "client_s": 0.012842655181884766,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "minus-join-2-large-large-with-small-join-result-1 [MINUS JOIN of two large predicates with a small join result]",
+              "client_s": 0.012518167495727539,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "minus-join-2-large-large-with-small-join-result-2 [MINUS JOIN of two large predicates with a small join result]",
+              "client_s": 0.012794733047485352,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "minus-join-3-star-1 [MINUS JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.02528667449951172,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "minus-join-3-star-2 [MINUS JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.02309107780456543,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "minus-join-3-chain-1 [MINUS JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.017822265625,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "minus-join-3-chain-2 [MINUS JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.014753580093383789,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "exists-join-small-large [EXISTS JOIN of a small and a large predicate]",
+              "client_s": 0.014617919921875,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "exists-join-large-small [EXISTS JOIN of a large and a small predicate]",
+              "client_s": 0.01746535301208496,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "exists-join-large-large [EXISTS JOIN of two large predicates]",
+              "client_s": 0.02661895751953125,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "exists-join-2-large-large-with-large-result [EXISTS JOIN of two large predicates with a reasonably large join result]",
+              "client_s": 0.016517162322998047,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "exists-join-2-large-large-with-small-join-result-1 [EXISTS JOIN of two large predicates with a small join result]",
+              "client_s": 0.013021230697631836,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "exists-join-2-large-large-with-small-join-result-2 [EXISTS JOIN of two large predicates with a small join result]",
+              "client_s": 0.013409852981567383,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "exists-join-3-star-1 [EXISTS JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.030989885330200195,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "exists-join-3-star-2 [EXISTS JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.02413177490234375,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "exists-join-3-chain-1 [EXISTS JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.01840972900390625,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "exists-join-3-chain-2 [EXISTS JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.01687312126159668,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "union-no-constraint [UNION of two large predicates, no constraint]",
+              "client_s": 0.010432958602905273,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "union-constraint-from-star [UNION of two large predicates, constrained by a large predicate known to have join partners]",
+              "client_s": 0.028017282485961914,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "union-constraint-small-join [UNION of two large predicates, constrained by a join with a small result]",
+              "client_s": 0.020409107208251953,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "union-constraint-large-join [UNION of two large predicates, constrained by a join with a large result]",
+              "client_s": 0.0252530574798584,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "union-constraint-filter-restrictive [UNION of two large predicates, constraint by restrictive FILTER]",
+              "client_s": 0.01840829849243164,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-count-object-high-multiplicity [GROUP BY with COUNT, for object with high multiplicity]",
+              "client_s": 0.013048410415649414,
+              "size": 3,
+              "error": null
+            },
+            {
+              "name": "group-by-count-object-low-multiplicity [GROUP BY with COUNT, for object with low multiplicity]",
+              "client_s": 0.012943267822265625,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-baseline [Implicit GROUP BY with COUNT on numeric predicate as baseline]",
+              "client_s": 0.009449243545532227,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-sum [Implicit GROUP BY with SUM on numeric predicate]",
+              "client_s": 0.01025390625,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-min [Implicit GROUP BY with MIN on numeric predicate]",
+              "client_s": 0.009828805923461914,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-max [Implicit GROUP BY with MAX on numeric predicate]",
+              "client_s": 0.009753227233886719,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-avg [Implicit GROUP BY with AVG on numeric predicate]",
+              "client_s": 0.00978398323059082,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-string-baseline [Implicit GROUP BY with COUNT on string predicate as baseline]",
+              "client_s": 0.010954618453979492,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-string-min [Implicit GROUP BY with MIN on string predicate]",
+              "client_s": 0.011288881301879883,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-string-max [Implicit GROUP BY with MAX on string predicate]",
+              "client_s": 0.01130986213684082,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-string-groupconcat [GROUP BY with GROUP_CONCAT on string predicate with high subject multiplicity]",
+              "client_s": 0.032016754150390625,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "distinct-count-object-high-multiplicity [COUNT DISTINCT, for object with high multiplicity]",
+              "client_s": 0.010448217391967773,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "distinct-count-object-low-multiplicity [COUNT DISTINCT, for object with low multiplicity]",
+              "client_s": 0.01184988021850586,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "transitive-path-plus [Transitive path with plus]",
+              "client_s": 0.020824193954467773,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "transitive-path-plus-fixed-subject [Transitive path with plus and a fixed subject]",
+              "client_s": 0.011197566986083984,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "transitive-path-large-join-and-plus [Transitive path with a large join and plus]",
+              "client_s": 0.017925262451171875,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "strlen [String length for large string predicate]",
+              "client_s": 0.009441137313842773,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "strbefore [STRBEFORE string function]",
+              "client_s": 0.009965181350708008,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "strafter [STRAFTER string function]",
+              "client_s": 0.009851694107055664,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "strstarts [STRSTARTS string function]",
+              "client_s": 0.010451555252075195,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "strends [STRENDS string function]",
+              "client_s": 0.010148286819458008,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "result-size-tiny [Export 10 tuples]",
+              "client_s": 0.009757757186889648,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "result-size-small [Export 1000 tuples]",
+              "client_s": 0.01548147201538086,
+              "size": 1000,
+              "error": null
+            },
+            {
+              "name": "result-size-medium [Export 100K tuples]",
+              "client_s": 0.5682201385498047,
+              "size": 100000,
+              "error": null
+            },
+            {
+              "name": "result-size-large [Export 1M tuples]",
+              "client_s": 0.7845196723937988,
+              "size": 138831,
+              "error": null
+            },
+            {
+              "name": "result-size-xlarge [Export 10M tuples]",
+              "client_s": 0.7834644317626953,
+              "size": 138831,
+              "error": null
+            },
+            {
+              "name": "numeric-baseline [Baseline for numeric queries]",
+              "client_s": 0.009997844696044922,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-abs [ABS function]",
+              "client_s": 0.010386466979980469,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-ceil [CEIL function]",
+              "client_s": 0.010093212127685547,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-floor [FLOOR function]",
+              "client_s": 0.01016378402709961,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-round [ROUND function]",
+              "client_s": 0.010120391845703125,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-add [Addition]",
+              "client_s": 0.010286808013916016,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-greater [Greater than]",
+              "client_s": 0.01034092903137207,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-few-results [FILTER that filters out most rows and has few results]",
+              "client_s": 0.013921499252319336,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-many-results [FILTER that filters out few rows and has many results]",
+              "client_s": 0.01945781707763672,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-language-en [FILTER on string predicate for only English literals]",
+              "client_s": 0.009047985076904297,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "date-year [YEAR function]",
+              "client_s": 0.01135873794555664,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "date-month [MONTH function]",
+              "client_s": 0.011572599411010742,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "date-day [DAY function]",
+              "client_s": 0.011928796768188477,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-triples [Total number of triples]",
+              "client_s": 0.008738994598388672,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-subjects [Total number of distinct subjects]",
+              "client_s": 0.008894920349121094,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-predicates [Total number of distinct predicates]",
+              "client_s": 0.008903741836547852,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-objects [Total number of distinct objects]",
+              "client_s": 0.00897216796875,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-literals [Total number of literals]",
+              "client_s": 0.012475967407226562,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-blank-nodes [Total number of blank nodes]",
+              "client_s": 0.009246587753295898,
+              "size": 1,
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "load_before": 1.13,
+          "dropped_caches": true,
+          "peak_rss_mb": 210,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "join-2-small-large [JOIN of a small and a large predicate]",
+              "client_s": 0.02434706687927246,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "join-2-large-small [JOIN of a large and a small predicate]",
+              "client_s": 0.013881206512451172,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "join-2-large-large [JOIN of two large predicates]",
+              "client_s": 0.015303373336791992,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "join-2-largest-result [JOIN of two predicates with the largest possible result]",
+              "client_s": 0.014742374420166016,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "join-2-large-large-with-large-result [JOIN of two large predicates with a reasonably large result]",
+              "client_s": 0.01465463638305664,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "join-2-large-large-with-small-result [JOIN of two large predicates with a small result]",
+              "client_s": 0.017118215560913086,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "join-3-star-largest-sum-of-join-sizes [JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.024689435958862305,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "join-3-chain-largest-sum-of-join-sizes [JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.018128156661987305,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "join-xlarge-star-on-small-predicates [JOIN star of many small predicates]",
+              "client_s": 0.1548902988433838,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "join-xlarge-chain-on-small-predicates [JOIN chain of many small predicates]",
+              "client_s": 1.9407269954681396,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-small-large [OPTIONAL JOIN of a small and a large predicate]",
+              "client_s": 0.0147857666015625,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-small [OPTIONAL JOIN of a large and a small predicate]",
+              "client_s": 0.015314817428588867,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-large [OPTIONAL JOIN of two large predicates]",
+              "client_s": 0.014931440353393555,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-large-result [OPTIONAL JOIN of two large predicates with a reasonably large join result]",
+              "client_s": 0.013823270797729492,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-1 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.015783071517944336,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-2 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.017251253128051758,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-1 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.025384902954101562,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-2 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.023441076278686523,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-1 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.01844000816345215,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-2 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.014779329299926758,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "minus-join-small-large [MINUS JOIN of a small and a large predicate]",
+              "client_s": 0.012309789657592773,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "minus-join-large-small [MINUS JOIN of a large and a small predicate]",
+              "client_s": 0.01367807388305664,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "minus-join-large-large [MINUS JOIN of two large predicates]",
+              "client_s": 0.013411521911621094,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "minus-join-2-large-large-with-large-result [MINUS JOIN of two large predicates with a reasonably large join result]",
+              "client_s": 0.012570619583129883,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "minus-join-2-large-large-with-small-join-result-1 [MINUS JOIN of two large predicates with a small join result]",
+              "client_s": 0.012645721435546875,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "minus-join-2-large-large-with-small-join-result-2 [MINUS JOIN of two large predicates with a small join result]",
+              "client_s": 0.013130903244018555,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "minus-join-3-star-1 [MINUS JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.025011777877807617,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "minus-join-3-star-2 [MINUS JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.0235903263092041,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "minus-join-3-chain-1 [MINUS JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.0174257755279541,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "minus-join-3-chain-2 [MINUS JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.0161898136138916,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "exists-join-small-large [EXISTS JOIN of a small and a large predicate]",
+              "client_s": 0.014000892639160156,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "exists-join-large-small [EXISTS JOIN of a large and a small predicate]",
+              "client_s": 0.01792764663696289,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "exists-join-large-large [EXISTS JOIN of two large predicates]",
+              "client_s": 0.025128841400146484,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "exists-join-2-large-large-with-large-result [EXISTS JOIN of two large predicates with a reasonably large join result]",
+              "client_s": 0.016440153121948242,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "exists-join-2-large-large-with-small-join-result-1 [EXISTS JOIN of two large predicates with a small join result]",
+              "client_s": 0.013253927230834961,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "exists-join-2-large-large-with-small-join-result-2 [EXISTS JOIN of two large predicates with a small join result]",
+              "client_s": 0.013196706771850586,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "exists-join-3-star-1 [EXISTS JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.027782917022705078,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "exists-join-3-star-2 [EXISTS JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.02417755126953125,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "exists-join-3-chain-1 [EXISTS JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.018859386444091797,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "exists-join-3-chain-2 [EXISTS JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 0.015993356704711914,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "union-no-constraint [UNION of two large predicates, no constraint]",
+              "client_s": 0.010483741760253906,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "union-constraint-from-star [UNION of two large predicates, constrained by a large predicate known to have join partners]",
+              "client_s": 0.02796769142150879,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "union-constraint-small-join [UNION of two large predicates, constrained by a join with a small result]",
+              "client_s": 0.02081608772277832,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "union-constraint-large-join [UNION of two large predicates, constrained by a join with a large result]",
+              "client_s": 0.025083303451538086,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "union-constraint-filter-restrictive [UNION of two large predicates, constraint by restrictive FILTER]",
+              "client_s": 0.015553474426269531,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-count-object-high-multiplicity [GROUP BY with COUNT, for object with high multiplicity]",
+              "client_s": 0.013089656829833984,
+              "size": 3,
+              "error": null
+            },
+            {
+              "name": "group-by-count-object-low-multiplicity [GROUP BY with COUNT, for object with low multiplicity]",
+              "client_s": 0.013055562973022461,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-baseline [Implicit GROUP BY with COUNT on numeric predicate as baseline]",
+              "client_s": 0.009545087814331055,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-sum [Implicit GROUP BY with SUM on numeric predicate]",
+              "client_s": 0.010297298431396484,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-min [Implicit GROUP BY with MIN on numeric predicate]",
+              "client_s": 0.010365724563598633,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-max [Implicit GROUP BY with MAX on numeric predicate]",
+              "client_s": 0.009776115417480469,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-avg [Implicit GROUP BY with AVG on numeric predicate]",
+              "client_s": 0.009857654571533203,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-string-baseline [Implicit GROUP BY with COUNT on string predicate as baseline]",
+              "client_s": 0.011608362197875977,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-string-min [Implicit GROUP BY with MIN on string predicate]",
+              "client_s": 0.011381864547729492,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-string-max [Implicit GROUP BY with MAX on string predicate]",
+              "client_s": 0.011282920837402344,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-string-groupconcat [GROUP BY with GROUP_CONCAT on string predicate with high subject multiplicity]",
+              "client_s": 0.0321049690246582,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "distinct-count-object-high-multiplicity [COUNT DISTINCT, for object with high multiplicity]",
+              "client_s": 0.010530710220336914,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "distinct-count-object-low-multiplicity [COUNT DISTINCT, for object with low multiplicity]",
+              "client_s": 0.011412382125854492,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "transitive-path-plus [Transitive path with plus]",
+              "client_s": 0.02063298225402832,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "transitive-path-plus-fixed-subject [Transitive path with plus and a fixed subject]",
+              "client_s": 0.011600971221923828,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "transitive-path-large-join-and-plus [Transitive path with a large join and plus]",
+              "client_s": 0.01868295669555664,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "strlen [String length for large string predicate]",
+              "client_s": 0.009732484817504883,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "strbefore [STRBEFORE string function]",
+              "client_s": 0.009954690933227539,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "strafter [STRAFTER string function]",
+              "client_s": 0.01000356674194336,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "strstarts [STRSTARTS string function]",
+              "client_s": 0.010685205459594727,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "strends [STRENDS string function]",
+              "client_s": 0.009684324264526367,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "result-size-tiny [Export 10 tuples]",
+              "client_s": 0.010040998458862305,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "result-size-small [Export 1000 tuples]",
+              "client_s": 0.01527547836303711,
+              "size": 1000,
+              "error": null
+            },
+            {
+              "name": "result-size-medium [Export 100K tuples]",
+              "client_s": 0.5727252960205078,
+              "size": 100000,
+              "error": null
+            },
+            {
+              "name": "result-size-large [Export 1M tuples]",
+              "client_s": 0.7868990898132324,
+              "size": 138831,
+              "error": null
+            },
+            {
+              "name": "result-size-xlarge [Export 10M tuples]",
+              "client_s": 0.7909832000732422,
+              "size": 138831,
+              "error": null
+            },
+            {
+              "name": "numeric-baseline [Baseline for numeric queries]",
+              "client_s": 0.00972890853881836,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-abs [ABS function]",
+              "client_s": 0.010162830352783203,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-ceil [CEIL function]",
+              "client_s": 0.010182857513427734,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-floor [FLOOR function]",
+              "client_s": 0.009788751602172852,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-round [ROUND function]",
+              "client_s": 0.009766101837158203,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-add [Addition]",
+              "client_s": 0.010251522064208984,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-greater [Greater than]",
+              "client_s": 0.010130167007446289,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-few-results [FILTER that filters out most rows and has few results]",
+              "client_s": 0.01226806640625,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-many-results [FILTER that filters out few rows and has many results]",
+              "client_s": 0.01855158805847168,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-language-en [FILTER on string predicate for only English literals]",
+              "client_s": 0.009071111679077148,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "date-year [YEAR function]",
+              "client_s": 0.01163029670715332,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "date-month [MONTH function]",
+              "client_s": 0.011538267135620117,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "date-day [DAY function]",
+              "client_s": 0.011432886123657227,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-triples [Total number of triples]",
+              "client_s": 0.008877277374267578,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-subjects [Total number of distinct subjects]",
+              "client_s": 0.008878469467163086,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-predicates [Total number of distinct predicates]",
+              "client_s": 0.008924007415771484,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-objects [Total number of distinct objects]",
+              "client_s": 0.00867772102355957,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-literals [Total number of literals]",
+              "client_s": 0.012307882308959961,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-blank-nodes [Total number of blank nodes]",
+              "client_s": 0.009310483932495117,
+              "size": 1,
+              "error": null
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
