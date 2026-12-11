@@ -40,7 +40,7 @@ A job looks like this, only `targets` and one of `datasets` and `micro` are requ
 
 Two more fields, both false by default:
 
-- `needs_fresh_index`: the targets get their own index. Without it they run on the index of the base in the same layout, which saves one index build per target and layout (dblp-medium: 18 min legacy, 34 min split). Set it for every branch that changes the index build or the index format.
+- `needs_fresh_index`: the targets get their own index. Without it they run on the index of the base in the same layout, which saves one index build per target and layout (dblp-medium: 18 min legacy, 34 min split). Set it for every branch that changes the index build or the index format. The base itself runs on an existing index of the same dataset and layout from another commit if `src/index/IndexFormatVersion.h` is byte-identical (the newest one), and only gets its own index if there is none. The report names the commit of the index.
 - `needs_fresh_base`: the base is measured again. Without it the measurement of the base is taken over from an earlier job if nothing that could change the times is different (binary, index, queries, server arguments, CPUs, memory, CPU state, kernel, Docker and qlever versions, at least as many rounds, at most 14 days old). On this machine the same build measured the same within 0.5 % across jobs, and the report names the job the numbers come from.
 
 ## What keeps the results correct

@@ -192,6 +192,33 @@ def source_dir(key):
     return ROOT / "src" / key
 
 
+def index_format(key):
+    """The index format of the sources of `key`: the bytes of
+    src/index/IndexFormatVersion.h, or None."""
+    path = source_dir(key) / "src" / "index" / "IndexFormatVersion.h"
+    return path.read_bytes() if path.exists() else None
+
+
+def reusable_index(dataset, key, layout):
+    """The key whose index of `dataset` in `layout` the build `key` can run
+    on: its own if it exists, else the newest index of another commit with the
+    same IndexFormatVersion.h (the server refuses an index of another format
+    anyway), else `key` itself (the index still has to be built)."""
+    if (index_dir(dataset, key, layout) / "index-info.json").exists():
+        return key
+    own_format = index_format(key)
+    candidates = []
+    prefix, suffix = f"{dataset}-", f"-{layout}"
+    for path in (ROOT / "index").glob(f"{prefix}*{suffix}"):
+        other = path.name[len(prefix):-len(suffix)]
+        info = path / "index-info.json"
+        if (info.exists() and own_format is not None
+                and index_format(other) == own_format
+                and index_dir(dataset, other, layout) == path):
+            candidates.append((read_json(info).get("date", ""), other))
+    return max(candidates)[1] if candidates else key
+
+
 def benchmarks_of(key):
     """The micro benchmarks that the sources of `key` define."""
     text = (source_dir(key) / "benchmark" / "CMakeLists.txt").read_text()

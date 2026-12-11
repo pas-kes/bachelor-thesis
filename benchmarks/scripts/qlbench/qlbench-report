@@ -51,6 +51,8 @@ class Builds:
         return self.sources[key]["branch"]
 
     def commit(self, key):
+        if key not in self.sources:
+            return key  # the index of another job, see reusable_index
         s = self.sources[key]
         if key.startswith("local-"):
             dirty = "+dirty" if s.get("dirty") else ""
@@ -173,11 +175,13 @@ def sparqloscope_section(dataset, data, builds, quiet):
         lines += ["", "Measurements taken over from an earlier job (same "
                   "binary, index, queries and machine state): "
                   + ", ".join(reused) + "."]
-    shared = [f"{builds.branch(r['key'])} {r['layout']}" for r in res.values()
+    shared = [f"{builds.branch(r['key'])} {r['layout']} on the index of "
+              f"{builds.commit(r['index_key'])}" for r in res.values()
               if r["index_key"] != r["key"]]
     if shared:
-        lines += ["", "On the index of the base (the job did not ask for a "
-                  "fresh index): " + ", ".join(shared) + "."]
+        lines += ["", "Without an own index (same IndexFormatVersion.h, and "
+                  "the job did not ask for a fresh index): "
+                  + ", ".join(shared) + "."]
     if mismatch:
         lines[2:2] = ["WARNING: the result size differs between the builds "
                       f"for {len(mismatch)} queries: "
