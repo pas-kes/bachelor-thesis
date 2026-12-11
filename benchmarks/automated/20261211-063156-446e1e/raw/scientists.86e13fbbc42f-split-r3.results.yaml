@@ -1,0 +1,1676 @@
+name: Scientists
+description: Scientists benchmark ran using qlever benchmark-queries
+queries:
+- name: join-2-small-large [JOIN of a small and a large predicate]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s <Cause_of_death> ?o1 .
+      ?s <is-a> ?o2 .
+    }
+  runtime_info:
+    client_time: 0.029176712036132812
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"10432"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: join-2-large-small [JOIN of a large and a small predicate]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s <is-a> ?o1 .
+      ?s <Cause_of_death> ?o2 .
+    }
+  runtime_info:
+    client_time: 0.01828289031982422
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"10432"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: join-2-large-large [JOIN of two large predicates]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s <is-a> ?o1 .
+      ?s <Profession> ?o2 .
+    }
+  runtime_info:
+    client_time: 0.029540300369262695
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"538374"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: join-2-largest-result [JOIN of two predicates with the largest possible result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s <Profession> ?o1 .
+      ?s <is-a> ?o2 .
+    }
+  runtime_info:
+    client_time: 0.0292356014251709
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"538374"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: join-2-large-large-with-large-result [JOIN of two large predicates with a
+    reasonably large result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s <Profession> ?o1 .
+      ?s <is-a> ?o2 .
+    }
+  runtime_info:
+    client_time: 0.0288083553314209
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"538374"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: join-2-large-large-with-small-result [JOIN of two large predicates with a
+    small result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s <Employment_history> ?o1 .
+      ?s <Place_of_death> ?o2 .
+    }
+  runtime_info:
+    client_time: 0.01907658576965332
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"1733"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: join-3-star-largest-sum-of-join-sizes [JOIN star of three large predicates
+    with the largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s <label> ?o1 .
+      ?s <is-a> ?o2 .
+      ?s <kg/object_profile/prominent_type> ?o3 .
+    }
+  runtime_info:
+    client_time: 0.04547858238220215
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"137766"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: join-3-chain-largest-sum-of-join-sizes [JOIN chain of three large predicates
+    with the largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?a <Profession> ?b .
+      ?b <is-a> ?c .
+      ?c <Specialization_Of> ?d .
+    }
+  runtime_info:
+    client_time: 0.03244161605834961
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"2432"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: join-xlarge-star-on-small-predicates [JOIN star of many small predicates]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s <Cause_of_death> ?o0 .
+      ?s <Project> ?o1 .
+      ?s <Governance_of> ?o2 .
+      ?s <Department> ?o3 .
+      ?s <Starring_TV_role> ?o4 .
+      ?s <Peer> ?o5 .
+      ?s <TV_regular_appearance> ?o6 .
+      ?s <Research_area> ?o7 .
+      ?s <Party> ?o8 .
+      ?s <Leader_of> ?o9 .
+      ?s <Specialization_Of> ?o10 .
+      ?s <Language> ?o11 .
+      ?s <Patent> ?o12 .
+      ?s <Space_Mission> ?o13 .
+      ?s <Musical_Genre> ?o14 .
+      ?s <uri> ?o15 .
+      ?s <Episode_appearance> ?o16 .
+      ?s <Height> ?o17 .
+      ?s <Languages_Designed> ?o18 .
+      ?s <Participated_in_conflict> ?o19 .
+      ?s <Member_of> ?o20 .
+      ?s <Film_Executive_Produced> ?o21 .
+      ?s <Service> ?o22 .
+      ?s <First_ascent> ?o23 .
+      ?s <Belongs_to_Order> ?o24 .
+    }
+  runtime_info:
+    client_time: 0.15733766555786133
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: join-xlarge-chain-on-small-predicates [JOIN chain of many small predicates]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?v0 <Cause_of_death> ?v1 .
+      ?v1 <Project> ?v2 .
+      ?v2 <Governance_of> ?v3 .
+      ?v3 <Department> ?v4 .
+      ?v4 <Starring_TV_role> ?v5 .
+      ?v5 <Peer> ?v6 .
+      ?v6 <TV_regular_appearance> ?v7 .
+      ?v7 <Research_area> ?v8 .
+      ?v8 <Party> ?v9 .
+      ?v9 <Leader_of> ?v10 .
+      ?v10 <Specialization_Of> ?v11 .
+      ?v11 <Language> ?v12 .
+      ?v12 <Patent> ?v13 .
+      ?v13 <Space_Mission> ?v14 .
+      ?v14 <Musical_Genre> ?v15 .
+      ?v15 <uri> ?v16 .
+      ?v16 <Episode_appearance> ?v17 .
+      ?v17 <Height> ?v18 .
+      ?v18 <Languages_Designed> ?v19 .
+      ?v19 <Participated_in_conflict> ?v20 .
+      ?v20 <Member_of> ?v21 .
+      ?v21 <Film_Executive_Produced> ?v22 .
+      ?v22 <Service> ?v23 .
+      ?v23 <First_ascent> ?v24 .
+      ?v24 <Belongs_to_Order> ?v25 .
+    }
+  runtime_info:
+    client_time: 1.9063422679901123
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: optional-join-small-large [OPTIONAL JOIN of a small and a large predicate]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s <Cause_of_death> ?o1 .
+      OPTIONAL {
+        ?s <is-a> ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.019688844680786133
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"10432"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: optional-join-large-small [OPTIONAL JOIN of a large and a small predicate]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s <is-a> ?o1 .
+      OPTIONAL {
+        ?s <Cause_of_death> ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.02072000503540039
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"140030"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: optional-join-large-large [OPTIONAL JOIN of two large predicates]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s <is-a> ?o1 .
+      OPTIONAL {
+        ?s <Profession> ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.029844045639038086
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"538374"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: optional-join-2-large-large-with-large-result [OPTIONAL JOIN of two large
+    predicates with a reasonably large join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s <Profession> ?o1 .
+      OPTIONAL {
+        ?s <is-a> ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.02865433692932129
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"538374"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: optional-join-2-large-large-with-small-join-result-1 [OPTIONAL JOIN of two
+    large predicates with a small join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s <Employment_history> ?o1 .
+      OPTIONAL {
+        ?s <Place_of_death> ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.018985986709594727
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"5239"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: optional-join-2-large-large-with-small-join-result-2 [OPTIONAL JOIN of two
+    large predicates with a small join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s <Place_of_death> ?o1 .
+      OPTIONAL {
+        ?s <Employment_history> ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.018942594528198242
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"6880"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: optional-join-3-star-1 [OPTIONAL JOIN star of three large predicates with
+    the largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s <label> ?o1 .
+      ?s <is-a> ?o2 .
+      OPTIONAL {
+        ?s <kg/object_profile/prominent_type> ?o3 .
+      }
+    }
+  runtime_info:
+    client_time: 0.06060457229614258
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"137973"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: optional-join-3-star-2 [OPTIONAL JOIN star of three large predicates with
+    the largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s <label> ?o1 .
+      OPTIONAL {
+        ?s <is-a> ?o2 .
+        ?s <kg/object_profile/prominent_type> ?o3 .
+      }
+    }
+  runtime_info:
+    client_time: 0.05693960189819336
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"137797"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: optional-join-3-chain-1 [OPTIONAL JOIN chain of three large predicates with
+    the largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?a <Profession> ?b .
+      ?b <is-a> ?c .
+      OPTIONAL {
+        ?c <Specialization_Of> ?d .
+      }
+    }
+  runtime_info:
+    client_time: 0.03855419158935547
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"117703"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: optional-join-3-chain-2 [OPTIONAL JOIN chain of three large predicates with
+    the largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?a <Profession> ?b .
+      OPTIONAL {
+        ?b <is-a> ?c .
+        ?c <Specialization_Of> ?d .
+      }
+    }
+  runtime_info:
+    client_time: 0.035677194595336914
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"60602"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: minus-join-small-large [MINUS JOIN of a small and a large predicate]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s <Cause_of_death> ?o1 .
+      MINUS {
+        ?s <is-a> ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.017014026641845703
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: minus-join-large-small [MINUS JOIN of a large and a small predicate]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s <is-a> ?o1 .
+      MINUS {
+        ?s <Cause_of_death> ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.01891183853149414
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"129598"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: minus-join-large-large [MINUS JOIN of two large predicates]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s <is-a> ?o1 .
+      MINUS {
+        ?s <Profession> ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.027764081954956055
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: minus-join-2-large-large-with-large-result [MINUS JOIN of two large predicates
+    with a reasonably large join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s <Profession> ?o1 .
+      MINUS {
+        ?s <is-a> ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.02766704559326172
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: minus-join-2-large-large-with-small-join-result-1 [MINUS JOIN of two large
+    predicates with a small join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s <Employment_history> ?o1 .
+      MINUS {
+        ?s <Place_of_death> ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.014156341552734375
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"3506"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: minus-join-2-large-large-with-small-join-result-2 [MINUS JOIN of two large
+    predicates with a small join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s <Place_of_death> ?o1 .
+      MINUS {
+        ?s <Employment_history> ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.013833999633789062
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"5147"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: minus-join-3-star-1 [MINUS JOIN star of three large predicates with the largest
+    sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s <label> ?o1 .
+      ?s <is-a> ?o2 .
+      MINUS {
+        ?s <kg/object_profile/prominent_type> ?o3 .
+      }
+    }
+  runtime_info:
+    client_time: 0.055882930755615234
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"207"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: minus-join-3-star-2 [MINUS JOIN star of three large predicates with the largest
+    sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s <label> ?o1 .
+      MINUS {
+        ?s <is-a> ?o2 .
+        ?s <kg/object_profile/prominent_type> ?o3 .
+      }
+    }
+  runtime_info:
+    client_time: 0.056044816970825195
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"31"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: minus-join-3-chain-1 [MINUS JOIN chain of three large predicates with the
+    largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?a <Profession> ?b .
+      ?b <is-a> ?c .
+      MINUS {
+        ?c <Specialization_Of> ?d .
+      }
+    }
+  runtime_info:
+    client_time: 0.06338214874267578
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"115271"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: minus-join-3-chain-2 [MINUS JOIN chain of three large predicates with the
+    largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?a <Profession> ?b .
+      MINUS {
+        ?b <is-a> ?c .
+        ?c <Specialization_Of> ?d .
+      }
+    }
+  runtime_info:
+    client_time: 0.03757667541503906
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"58170"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: exists-join-small-large [EXISTS JOIN of a small and a large predicate]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s <Cause_of_death> ?o1 .
+      FILTER EXISTS {
+        ?s <is-a> ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.01704263687133789
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"974"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: exists-join-large-small [EXISTS JOIN of a large and a small predicate]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s <is-a> ?o1 .
+      FILTER EXISTS {
+        ?s <Cause_of_death> ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.025568246841430664
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"9233"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: exists-join-large-large [EXISTS JOIN of two large predicates]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s <is-a> ?o1 .
+      FILTER EXISTS {
+        ?s <Profession> ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.03314638137817383
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"138831"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: exists-join-2-large-large-with-large-result [EXISTS JOIN of two large predicates
+    with a reasonably large join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s <Profession> ?o1 .
+      FILTER EXISTS {
+        ?s <is-a> ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.021244525909423828
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"60364"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: exists-join-2-large-large-with-small-join-result-1 [EXISTS JOIN of two large
+    predicates with a small join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s <Employment_history> ?o1 .
+      FILTER EXISTS {
+        ?s <Place_of_death> ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.014272928237915039
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"1733"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: exists-join-2-large-large-with-small-join-result-2 [EXISTS JOIN of two large
+    predicates with a small join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s <Place_of_death> ?o1 .
+      FILTER EXISTS {
+        ?s <Employment_history> ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.014084339141845703
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"1123"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: exists-join-3-star-1 [EXISTS JOIN star of three large predicates with the
+    largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s <label> ?o1 .
+      ?s <is-a> ?o2 .
+      FILTER EXISTS {
+        ?s <kg/object_profile/prominent_type> ?o3 .
+      }
+    }
+  runtime_info:
+    client_time: 0.06207895278930664
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"137766"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: exists-join-3-star-2 [EXISTS JOIN star of three large predicates with the
+    largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s <label> ?o1 .
+      FILTER EXISTS {
+        ?s <is-a> ?o2 .
+        ?s <kg/object_profile/prominent_type> ?o3 .
+      }
+    }
+  runtime_info:
+    client_time: 0.052343130111694336
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"19139"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: exists-join-3-chain-1 [EXISTS JOIN chain of three large predicates with the
+    largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?a <Profession> ?b .
+      ?b <is-a> ?c .
+      FILTER EXISTS {
+        ?c <Specialization_Of> ?d .
+      }
+    }
+  runtime_info:
+    client_time: 0.07261228561401367
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"2268"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: exists-join-3-chain-2 [EXISTS JOIN chain of three large predicates with the
+    largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?a <Profession> ?b .
+      FILTER EXISTS {
+        ?b <is-a> ?c .
+        ?c <Specialization_Of> ?d .
+      }
+    }
+  runtime_info:
+    client_time: 0.0395054817199707
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"2194"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: union-no-constraint [UNION of two large predicates, no constraint]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      {
+        ?s <is-a> ?o .
+      }
+      UNION
+      {
+        ?s <Profession> ?o .
+      }
+    }
+  runtime_info:
+    client_time: 0.010966777801513672
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"199195"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: union-constraint-from-star [UNION of two large predicates, constrained by
+    a large predicate known to have join partners]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      {
+        ?s <label> ?o1 .
+      }
+      UNION
+      {
+        ?s <is-a> ?o1 .
+      }
+      ?s <kg/object_profile/prominent_type> ?o2 .
+    }
+  runtime_info:
+    client_time: 0.05336499214172363
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"157737"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: union-constraint-small-join [UNION of two large predicates, constrained by
+    a join with a small result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      {
+        ?s <Employment_history> ?o1 .
+      }
+      UNION
+      {
+        ?s <Invention> ?o1 .
+      }
+      ?s <Place_of_death> ?o2 .
+    }
+  runtime_info:
+    client_time: 0.024313688278198242
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"2346"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: union-constraint-large-join [UNION of two large predicates, constrained by
+    a join with a large result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      {
+        ?s <is-a> ?o1 .
+      }
+      UNION
+      {
+        ?s <Profession> ?o1 .
+      }
+      ?s <kg/object_profile/prominent_type> ?o2 .
+    }
+  runtime_info:
+    client_time: 0.05338120460510254
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"198817"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: union-constraint-filter-restrictive [UNION of two large predicates, constraint
+    by restrictive FILTER]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      {
+        ?s <is-a> ?o .
+      }
+      UNION
+      {
+        ?s <Profession> ?o .
+      }
+      FILTER (?s = ?o)
+    }
+  runtime_info:
+    client_time: 0.02983832359313965
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: group-by-count-object-high-multiplicity [GROUP BY with COUNT, for object with
+    high multiplicity]
+  description: ''
+  query: |-
+    SELECT ?object (COUNT(?subject) AS ?count)
+    WHERE {
+      ?subject <Gender> ?object .
+    }
+    GROUP BY ?object
+    ORDER BY DESC(?count)
+    LIMIT 10
+  runtime_info:
+    client_time: 0.015215158462524414
+  server_restarted: false
+  result_size: 3
+  headers:
+  - object
+  - count
+  results:
+  - - <Male>
+    - '"16828"^^<http://www.w3.org/2001/XMLSchema#int>'
+  - - <Female>
+    - '"1759"^^<http://www.w3.org/2001/XMLSchema#int>'
+  - - <Other_(m/04j3vhk)>
+    - '"2"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: group-by-count-object-low-multiplicity [GROUP BY with COUNT, for object with
+    low multiplicity]
+  description: ''
+  query: |-
+    SELECT ?object (COUNT(?subject) AS ?count)
+    WHERE {
+      ?subject <label> ?object .
+    }
+    GROUP BY ?object
+    ORDER BY DESC(?count)
+    LIMIT 10
+  runtime_info:
+    client_time: 0.016159534454345703
+  server_restarted: false
+  result_size: 10
+  headers:
+  - object
+  - count
+  results:
+  - - '"''Abd_al-Hamīd_ibn_Turk"'
+    - '"1"^^<http://www.w3.org/2001/XMLSchema#int>'
+  - - '"''Ali_ibn_al-''Abbas_al-Majusi"'
+    - '"1"^^<http://www.w3.org/2001/XMLSchema#int>'
+  - - '"A_A_Mamun"'
+    - '"1"^^<http://www.w3.org/2001/XMLSchema#int>'
+  - - '"A_M_Heron"'
+    - '"1"^^<http://www.w3.org/2001/XMLSchema#int>'
+  - - '"A._Atwater_Kent"'
+    - '"1"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: group-by-implicit-numeric-baseline [Implicit GROUP BY with COUNT on numeric
+    predicate as baseline]
+  description: ''
+  query: |-
+    SELECT (COUNT(?o) AS ?count)
+    WHERE {
+      ?s <Height> ?o .
+    }
+  runtime_info:
+    client_time: 0.00961756706237793
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"134"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: group-by-implicit-numeric-sum [Implicit GROUP BY with SUM on numeric predicate]
+  description: ''
+  query: |-
+    SELECT (sum(?o) AS ?sum)
+    WHERE {
+      ?s <Height> ?o .
+    }
+  runtime_info:
+    client_time: 0.010418891906738281
+  server_restarted: false
+  result_size: 1
+  headers:
+  - sum
+  results:
+  - - '"238.619"^^<http://www.w3.org/2001/XMLSchema#decimal>'
+- name: group-by-implicit-numeric-min [Implicit GROUP BY with MIN on numeric predicate]
+  description: ''
+  query: |-
+    SELECT (MIN(?o) AS ?min)
+    WHERE {
+      ?s <Height> ?o .
+    }
+  runtime_info:
+    client_time: 0.0109710693359375
+  server_restarted: false
+  result_size: 1
+  headers:
+  - min
+  results:
+  - - '"1.29"^^<http://www.w3.org/2001/XMLSchema#decimal>'
+- name: group-by-implicit-numeric-max [Implicit GROUP BY with MAX on numeric predicate]
+  description: ''
+  query: |-
+    SELECT (MAX(?o) AS ?max)
+    WHERE {
+      ?s <Height> ?o .
+    }
+  runtime_info:
+    client_time: 0.010170221328735352
+  server_restarted: false
+  result_size: 1
+  headers:
+  - max
+  results:
+  - - '"2.1336"^^<http://www.w3.org/2001/XMLSchema#decimal>'
+- name: group-by-implicit-numeric-avg [Implicit GROUP BY with AVG on numeric predicate]
+  description: ''
+  query: |-
+    SELECT (AVG(?o) AS ?avg)
+    WHERE {
+      ?s <Height> ?o .
+    }
+  runtime_info:
+    client_time: 0.009768486022949219
+  server_restarted: false
+  result_size: 1
+  headers:
+  - avg
+  results:
+  - - '"1.78073880597"^^<http://www.w3.org/2001/XMLSchema#decimal>'
+- name: group-by-implicit-string-baseline [Implicit GROUP BY with COUNT on string
+    predicate as baseline]
+  description: ''
+  query: |-
+    SELECT (COUNT(?o) AS ?count)
+    WHERE {
+      ?s <label> ?o .
+    }
+  runtime_info:
+    client_time: 0.01207280158996582
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"19170"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: group-by-implicit-string-min [Implicit GROUP BY with MIN on string predicate]
+  description: ''
+  query: |-
+    SELECT (MIN(?o) AS ?min)
+    WHERE {
+      ?s <label> ?o .
+    }
+  runtime_info:
+    client_time: 0.013467788696289062
+  server_restarted: false
+  result_size: 1
+  headers:
+  - min
+  results:
+  - - '"''Abd_al-Hamīd_ibn_Turk"'
+- name: group-by-implicit-string-max [Implicit GROUP BY with MAX on string predicate]
+  description: ''
+  query: |-
+    SELECT (MAX(?o) AS ?max)
+    WHERE {
+      ?s <label> ?o .
+    }
+  runtime_info:
+    client_time: 0.013413429260253906
+  server_restarted: false
+  result_size: 1
+  headers:
+  - max
+  results:
+  - - '"Zygmunt_Grudziński_(1870–1929)"'
+- name: group-by-string-groupconcat [GROUP BY with GROUP_CONCAT on string predicate
+    with high subject multiplicity]
+  description: ''
+  query: |-
+    SELECT (sum(STRLEN(?cat)) AS ?sum)
+    WHERE {
+      {
+        SELECT (GROUP_CONCAT(?o; SEPARATOR = " ") AS ?cat)
+        WHERE {
+          ?s <label> ?o .
+        }
+        GROUP BY ?s
+      }
+    }
+  runtime_info:
+    client_time: 0.03763937950134277
+  server_restarted: false
+  result_size: 1
+  headers:
+  - sum
+  results:
+  - - '"316136"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: distinct-count-object-high-multiplicity [COUNT DISTINCT, for object with high
+    multiplicity]
+  description: ''
+  query: |-
+    SELECT (COUNT(DISTINCT ?object) AS ?count)
+    WHERE {
+      ?subject <Gender> ?object .
+    }
+  runtime_info:
+    client_time: 0.011254310607910156
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"3"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: distinct-count-object-low-multiplicity [COUNT DISTINCT, for object with low
+    multiplicity]
+  description: ''
+  query: |-
+    SELECT (COUNT(DISTINCT ?object) AS ?count)
+    WHERE {
+      ?subject <label> ?object .
+    }
+  runtime_info:
+    client_time: 0.013279199600219727
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"19170"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: transitive-path-plus [Transitive path with plus]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s <Influenced_By>+ ?o .
+    }
+  runtime_info:
+    client_time: 0.032918453216552734
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"43602"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: transitive-path-plus-fixed-subject [Transitive path with plus and a fixed
+    subject]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      <Anthony_Giddens> <Influenced_By>+ ?o .
+    }
+  runtime_info:
+    client_time: 0.011204004287719727
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"417"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: transitive-path-large-join-and-plus [Transitive path with a large join and
+    plus]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s <Academic_advisor>/<Influenced_By>+ ?o .
+    }
+  runtime_info:
+    client_time: 0.024999380111694336
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"19424"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: strlen [String length for large string predicate]
+  description: ''
+  query: |-
+    SELECT (sum(STRLEN(?o)) AS ?checksum)
+    WHERE {
+      ?s <http://www.w3.org/2000/01/rdf-schema#label> ?o .
+    }
+  runtime_info:
+    client_time: 0.009523153305053711
+  server_restarted: false
+  result_size: 1
+  headers:
+  - checksum
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: strbefore [STRBEFORE string function]
+  description: ''
+  query: |-
+    SELECT (sum(STRLEN(STRBEFORE(?o, "a"))) AS ?checksum)
+    WHERE {
+      ?s <http://www.w3.org/2000/01/rdf-schema#label> ?o .
+    }
+  runtime_info:
+    client_time: 0.010446548461914062
+  server_restarted: false
+  result_size: 1
+  headers:
+  - checksum
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: strafter [STRAFTER string function]
+  description: ''
+  query: |-
+    SELECT (sum(STRLEN(STRAFTER(?o, "a"))) AS ?checksum)
+    WHERE {
+      ?s <http://www.w3.org/2000/01/rdf-schema#label> ?o .
+    }
+  runtime_info:
+    client_time: 0.01003718376159668
+  server_restarted: false
+  result_size: 1
+  headers:
+  - checksum
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: strstarts [STRSTARTS string function]
+  description: ''
+  query: |-
+    SELECT (sum(xsd:integer(STRSTARTS(?o, "a"))) AS ?count)
+    WHERE {
+      ?s <http://www.w3.org/2000/01/rdf-schema#label> ?o .
+    }
+  runtime_info:
+    client_time: 0.010429859161376953
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: strends [STRENDS string function]
+  description: ''
+  query: |-
+    SELECT (sum(xsd:integer(STRENDS(?o, "a"))) AS ?count)
+    WHERE {
+      ?s <http://www.w3.org/2000/01/rdf-schema#label> ?o .
+    }
+  runtime_info:
+    client_time: 0.009726762771606445
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: result-size-tiny [Export 10 tuples]
+  description: ''
+  query: |-
+    SELECT ?s ?o
+    WHERE {
+      ?s <is-a> ?o .
+    }
+    LIMIT 10
+  runtime_info:
+    client_time: 0.01011800765991211
+  server_restarted: false
+  result_size: 10
+  headers:
+  - s
+  - o
+  results:
+  - - <'Abd_al-Hamīd_ibn_Turk>
+    - <Person>
+  - - <'Abd_al-Hamīd_ibn_Turk>
+    - <Scientist>
+  - - <'Abd_al-Hamīd_ibn_Turk>
+    - <Topic>
+  - - <'Ali_ibn_al-'Abbas_al-Majusi>
+    - <Deceased_Person>
+  - - <'Ali_ibn_al-'Abbas_al-Majusi>
+    - <Health_professional>
+- name: result-size-small [Export 1000 tuples]
+  description: ''
+  query: |-
+    SELECT ?s ?o
+    WHERE {
+      ?s <is-a> ?o .
+    }
+    LIMIT 1000
+  runtime_info:
+    client_time: 0.015505552291870117
+  server_restarted: false
+  result_size: 1000
+  headers:
+  - s
+  - o
+  results:
+  - - <'Abd_al-Hamīd_ibn_Turk>
+    - <Person>
+  - - <'Abd_al-Hamīd_ibn_Turk>
+    - <Scientist>
+  - - <'Abd_al-Hamīd_ibn_Turk>
+    - <Topic>
+  - - <'Ali_ibn_al-'Abbas_al-Majusi>
+    - <Deceased_Person>
+  - - <'Ali_ibn_al-'Abbas_al-Majusi>
+    - <Health_professional>
+- name: result-size-medium [Export 100K tuples]
+  description: ''
+  query: |-
+    SELECT ?s ?o
+    WHERE {
+      ?s <is-a> ?o .
+    }
+    LIMIT 100000
+  runtime_info:
+    client_time: 0.565903902053833
+  server_restarted: false
+  result_size: 100000
+  headers:
+  - s
+  - o
+  results:
+  - - <'Abd_al-Hamīd_ibn_Turk>
+    - <Person>
+  - - <'Abd_al-Hamīd_ibn_Turk>
+    - <Scientist>
+  - - <'Abd_al-Hamīd_ibn_Turk>
+    - <Topic>
+  - - <'Ali_ibn_al-'Abbas_al-Majusi>
+    - <Deceased_Person>
+  - - <'Ali_ibn_al-'Abbas_al-Majusi>
+    - <Health_professional>
+- name: result-size-large [Export 1M tuples]
+  description: ''
+  query: |-
+    SELECT ?s ?o
+    WHERE {
+      ?s <is-a> ?o .
+    }
+    LIMIT 1000000
+  runtime_info:
+    client_time: 0.7826180458068848
+  server_restarted: false
+  result_size: 138831
+  headers:
+  - s
+  - o
+  results:
+  - - <'Abd_al-Hamīd_ibn_Turk>
+    - <Person>
+  - - <'Abd_al-Hamīd_ibn_Turk>
+    - <Scientist>
+  - - <'Abd_al-Hamīd_ibn_Turk>
+    - <Topic>
+  - - <'Ali_ibn_al-'Abbas_al-Majusi>
+    - <Deceased_Person>
+  - - <'Ali_ibn_al-'Abbas_al-Majusi>
+    - <Health_professional>
+- name: result-size-xlarge [Export 10M tuples]
+  description: ''
+  query: |-
+    SELECT ?s ?o
+    WHERE {
+      ?s <is-a> ?o .
+    }
+    LIMIT 10000000
+  runtime_info:
+    client_time: 0.7791554927825928
+  server_restarted: false
+  result_size: 138831
+  headers:
+  - s
+  - o
+  results:
+  - - <'Abd_al-Hamīd_ibn_Turk>
+    - <Person>
+  - - <'Abd_al-Hamīd_ibn_Turk>
+    - <Scientist>
+  - - <'Abd_al-Hamīd_ibn_Turk>
+    - <Topic>
+  - - <'Ali_ibn_al-'Abbas_al-Majusi>
+    - <Deceased_Person>
+  - - <'Ali_ibn_al-'Abbas_al-Majusi>
+    - <Health_professional>
+- name: numeric-baseline [Baseline for numeric queries]
+  description: ''
+  query: |-
+    SELECT (sum(?o) AS ?sum)
+    WHERE {
+      ?s <Height> ?o .
+    }
+  runtime_info:
+    client_time: 0.009855270385742188
+  server_restarted: false
+  result_size: 1
+  headers:
+  - sum
+  results:
+  - - '"238.619"^^<http://www.w3.org/2001/XMLSchema#decimal>'
+- name: numeric-abs [ABS function]
+  description: ''
+  query: |-
+    SELECT (sum(abs(?o)) AS ?sum)
+    WHERE {
+      ?s <Height> ?o .
+    }
+  runtime_info:
+    client_time: 0.010324954986572266
+  server_restarted: false
+  result_size: 1
+  headers:
+  - sum
+  results:
+  - - '"238.619"^^<http://www.w3.org/2001/XMLSchema#decimal>'
+- name: numeric-ceil [CEIL function]
+  description: ''
+  query: |-
+    SELECT (sum(ceil(?o)) AS ?sum)
+    WHERE {
+      ?s <Height> ?o .
+    }
+  runtime_info:
+    client_time: 0.009819746017456055
+  server_restarted: false
+  result_size: 1
+  headers:
+  - sum
+  results:
+  - - '"269.0"^^<http://www.w3.org/2001/XMLSchema#decimal>'
+- name: numeric-floor [FLOOR function]
+  description: ''
+  query: |-
+    SELECT (sum(floor(?o)) AS ?sum)
+    WHERE {
+      ?s <Height> ?o .
+    }
+  runtime_info:
+    client_time: 0.010069131851196289
+  server_restarted: false
+  result_size: 1
+  headers:
+  - sum
+  results:
+  - - '"135.0"^^<http://www.w3.org/2001/XMLSchema#decimal>'
+- name: numeric-round [ROUND function]
+  description: ''
+  query: |-
+    SELECT (sum(round(?o)) AS ?sum)
+    WHERE {
+      ?s <Height> ?o .
+    }
+  runtime_info:
+    client_time: 0.00990915298461914
+  server_restarted: false
+  result_size: 1
+  headers:
+  - sum
+  results:
+  - - '"267.0"^^<http://www.w3.org/2001/XMLSchema#decimal>'
+- name: numeric-add [Addition]
+  description: ''
+  query: |-
+    SELECT (sum(?o + ?o) AS ?sum)
+    WHERE {
+      ?s <Height> ?o .
+    }
+  runtime_info:
+    client_time: 0.01024484634399414
+  server_restarted: false
+  result_size: 1
+  headers:
+  - sum
+  results:
+  - - '"477.238"^^<http://www.w3.org/2001/XMLSchema#decimal>'
+- name: numeric-greater [Greater than]
+  description: ''
+  query: |-
+    SELECT (sum(?o > 0) AS ?sum)
+    WHERE {
+      ?s <Height> ?o .
+    }
+  runtime_info:
+    client_time: 0.010214090347290039
+  server_restarted: false
+  result_size: 1
+  headers:
+  - sum
+  results:
+  - - '"134"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: filter-few-results [FILTER that filters out most rows and has few results]
+  description: ''
+  query: |-
+    SELECT (COUNT(?s) AS ?count)
+    WHERE {
+      ?s <is-a> ?o .
+      FILTER (?s = ?o)
+    }
+  runtime_info:
+    client_time: 0.02147650718688965
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: filter-many-results [FILTER that filters out few rows and has many results]
+  description: ''
+  query: |-
+    SELECT (COUNT(?s) AS ?count)
+    WHERE {
+      ?s <is-a> ?o .
+      FILTER (?s != ?o)
+    }
+  runtime_info:
+    client_time: 0.03387308120727539
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"138831"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: filter-language-en [FILTER on string predicate for only English literals]
+  description: ''
+  query: |-
+    SELECT (COUNT(?s) AS ?count)
+    WHERE {
+      ?s <label> ?o .
+      FILTER (lang(?o) = "en")
+    }
+  runtime_info:
+    client_time: 0.008997440338134766
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: date-year [YEAR function]
+  description: ''
+  query: |-
+    SELECT (sum(year(?o)) AS ?sum)
+    WHERE {
+      ?s <Date_of_birth> ?o .
+    }
+  runtime_info:
+    client_time: 0.012445926666259766
+  server_restarted: false
+  result_size: 1
+  headers:
+  - sum
+  results:
+  - - '"30440501"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: date-month [MONTH function]
+  description: ''
+  query: |-
+    SELECT (sum(month(?o)) AS ?sum)
+    WHERE {
+      ?s <Date_of_birth> ?o .
+    }
+  runtime_info:
+    client_time: 0.01261281967163086
+  server_restarted: false
+  result_size: 1
+  headers:
+  - sum
+  results:
+  - []
+- name: date-day [DAY function]
+  description: ''
+  query: |-
+    SELECT (sum(day(?o)) AS ?sum)
+    WHERE {
+      ?s <Date_of_birth> ?o .
+    }
+  runtime_info:
+    client_time: 0.012672662734985352
+  server_restarted: false
+  result_size: 1
+  headers:
+  - sum
+  results:
+  - []
+- name: number-of-triples [Total number of triples]
+  description: ''
+  query: |-
+    SELECT (COUNT(?s) AS ?count)
+    WHERE {
+      ?s ?p ?o .
+    }
+  runtime_info:
+    client_time: 0.008790254592895508
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"369661"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: number-of-subjects [Total number of distinct subjects]
+  description: ''
+  query: |-
+    SELECT (COUNT(DISTINCT ?s) AS ?count)
+    WHERE {
+      ?s ?p ?o .
+    }
+  runtime_info:
+    client_time: 0.008857965469360352
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"19362"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: number-of-predicates [Total number of distinct predicates]
+  description: ''
+  query: |-
+    SELECT (COUNT(DISTINCT ?p) AS ?count)
+    WHERE {
+      ?s ?p ?o .
+    }
+  runtime_info:
+    client_time: 0.00888681411743164
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"157"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: number-of-objects [Total number of distinct objects]
+  description: ''
+  query: |-
+    SELECT (COUNT(DISTINCT ?o) AS ?count)
+    WHERE {
+      ?s ?p ?o .
+    }
+  runtime_info:
+    client_time: 0.008762359619140625
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"74317"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: number-of-literals [Total number of literals]
+  description: ''
+  query: |-
+    SELECT (COUNT(?o) AS ?count)
+    WHERE {
+      ?s ?p ?o .
+      FILTER isLiteral(?o)
+    }
+  runtime_info:
+    client_time: 0.016601085662841797
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"51816"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: number-of-blank-nodes [Total number of blank nodes]
+  description: ''
+  query: |-
+    SELECT (COUNT(?s) AS ?count)
+    WHERE {
+      ?s ?p ?o .
+      FILTER isBlank(?s)
+    }
+  runtime_info:
+    client_time: 0.009164571762084961
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+timeout: 180
+index_time: null
+index_size: null

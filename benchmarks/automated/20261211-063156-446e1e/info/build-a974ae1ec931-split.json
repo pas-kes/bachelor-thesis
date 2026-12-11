@@ -1,0 +1,31 @@
+{
+  "targets": {
+    "qlever-index": {
+      "date": "2026-12-11 06:58",
+      "jobs": 10,
+      "seconds": 754
+    },
+    "qlever-server": {
+      "date": "2026-12-11 06:58",
+      "jobs": 10,
+      "seconds": 754
+    }
+  },
+  "key": "a974ae1ec931",
+  "layout": "split",
+  "image": "qlbench-builder:23d183c83ffd",
+  "gcc": "13.3.0",
+  "cmake": [
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DLOGLEVEL=INFO",
+    "-D_NO_TIMING_TESTS=ON",
+    "-DCOMPILER_SUPPORTS_MARCH_NATIVE=FALSE",
+    "-DQLEVER_ENABLE_LTO=false",
+    "-DCMAKE_EXE_LINKER_FLAGS=-fuse-ld=mold",
+    "-DCMAKE_SHARED_LINKER_FLAGS=-fuse-ld=mold",
+    "-DCMAKE_GTEST_DISCOVER_TESTS_DISCOVERY_MODE=PRE_TEST",
+    "-DCMAKE_CXX_FLAGS=-Wno-psabi",
+    "-GNinja",
+    "-DUSE_SPLIT_LAYOUT=ON"
+  ]
+}
