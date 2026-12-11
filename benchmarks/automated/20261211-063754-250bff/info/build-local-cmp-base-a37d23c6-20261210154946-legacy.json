@@ -1,0 +1,25 @@
+{
+  "targets": {
+    "IdRefCompareBenchmark": {
+      "date": "2026-12-10 15:56",
+      "jobs": 10,
+      "seconds": 109
+    }
+  },
+  "key": "local-cmp-base-a37d23c6-20261210154946",
+  "layout": "legacy",
+  "image": "qlbench-builder:23d183c83ffd",
+  "gcc": "13.3.0",
+  "cmake": [
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DLOGLEVEL=INFO",
+    "-D_NO_TIMING_TESTS=ON",
+    "-DCOMPILER_SUPPORTS_MARCH_NATIVE=FALSE",
+    "-DQLEVER_ENABLE_LTO=false",
+    "-DCMAKE_EXE_LINKER_FLAGS=-fuse-ld=mold",
+    "-DCMAKE_SHARED_LINKER_FLAGS=-fuse-ld=mold",
+    "-DCMAKE_GTEST_DISCOVER_TESTS_DISCOVERY_MODE=PRE_TEST",
+    "-DCMAKE_CXX_FLAGS=-Wno-psabi",
+    "-GNinja"
+  ]
+}
