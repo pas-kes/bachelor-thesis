@@ -23,7 +23,13 @@
 # `qlbench-upload` in ~/.ssh/config (see README.md).
 set -euo pipefail
 
-HA_URL="${QLBENCH_HA_URL:-http://192.168.86.198}"
+# HA in the home network, otherwise over Tailscale.
+HA_URL="${QLBENCH_HA_URL:-}"
+if [[ -z "$HA_URL" ]]; then
+  HA_URL=http://192.168.86.198
+  curl -s -o /dev/null -m 3 "$HA_URL/api/" \
+    || HA_URL=https://homeassistant.edmontosaurus-chimera.ts.net
+fi
 WOL_BUTTON="button.buro_wake_on_lan_00_d8_61_2e_e1_d2"
 base=master layouts=legacy cpp=20 datasets="" micro="" priority=5 rounds=3 reps=5
 targets=()
