@@ -127,7 +127,7 @@ def sparqloscope_section(dataset, data, builds, quiet):
     for label, r in res.items():
         own_index = r["index_key"] == r["key"]
         same = res.get(builds.base_label(r["layout"]))
-        legacy = res.get(builds.base_label("legacy"))
+        legacy = res.get(builds.base_label(c.legacy_of(r["layout"])))
         ratios = query_ratios(r, same) if same else {}
         ratios_of[label] = ratios
         values = list(ratios.values())
@@ -234,7 +234,7 @@ def query_rows(dataset, res, ratios_of, builds, quiet):
     """One row of queries.csv per query and build."""
     rows = []
     for label, r in res.items():
-        legacy = res.get(builds.base_label("legacy"))
+        legacy = res.get(builds.base_label(c.legacy_of(r["layout"])))
         for name in r["names"]:
             query, _, description = name.partition(" [")
             vs_legacy = (r["times"][name] / max(legacy["times"][name], 1e-6)
@@ -280,7 +280,7 @@ def micro_section(data, builds, quiet):
                 value = e["benchmarks"][b].get(m)
                 base = entries.get(builds.base_label(e["layout"]), {}) \
                     .get("benchmarks", {}).get(b, {}).get(m)
-                legacy = entries.get(builds.base_label("legacy"), {}) \
+                legacy = entries.get(builds.base_label(c.legacy_of(e["layout"])), {}) \
                     .get("benchmarks", {}).get(b, {}).get(m)
                 ratio = value / base if value is not None and base else None
                 cells.append("" if value is None else

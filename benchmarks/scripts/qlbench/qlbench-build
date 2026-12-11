@@ -3,7 +3,8 @@
 
     qlbench-build <key> <layout> <target>...
 
-<key> is printed by `qlbench-source`, <layout> is legacy or split, a target
+<key> is printed by `qlbench-source`, <layout> is legacy, split,
+legacy-cpp17 or split-cpp17, a target
 is qlever-index, qlever-server or a micro benchmark. Only the targets that are
 not yet in ~/qlbench/bin/<key>-<layout>/ are built, ninja then only compiles
 what they need.
@@ -18,6 +19,17 @@ Every build starts in an empty build directory, so no cmake setting of an
 older commit can stay behind. ccache keeps that fast. If the kernel kills a
 compiler for lack of memory, the build goes on with fewer jobs (ninja keeps
 the files that are done).
+
+A -cpp17 layout builds like the CI job `CPP17 libQLever`
+(.github/workflows/cpp-17-libqlever.yml): Ubuntu 20.04 with Boost 1.71 and
+GCC 8, no mold and no liburing (like the CI), `using enum` rewritten with the
+tool of the CI (image from Dockerfiles/Dockerfile.cpp-17-rewriter of the
+commit) in a copy of the sources, and the C++17 options of the CI. That
+reduced feature set has no http library and so no qlever-server, only micro
+benchmarks (and qlever-index) can be built. The other
+flags are the ones above, so only the standard, the compiler and the reduced
+feature set differ from the C++20 build (in particular no
+ENABLE_EXPENSIVE_CHECKS, which the CI sets for its tests).
 """
 import argparse
 import hashlib
@@ -45,6 +57,27 @@ CMAKE_ARGS = [
     "-DCMAKE_SHARED_LINKER_FLAGS=-fuse-ld=mold",
     "-DCMAKE_GTEST_DISCOVER_TESTS_DISCOVERY_MODE=PRE_TEST",
     "-DCMAKE_CXX_FLAGS=-Wno-psabi", "-GNinja"]
+# The C++17 options of the CI job `CPP17 libQLever`.
+CPP17_ARGS = [
+    "-DCMAKE_TOOLCHAIN_FILE=/qlever/toolchains/gcc8.cmake",
+    "-DREDUCED_FEATURE_SET_FOR_CPP17=ON", "-DUSE_CPP_17_BACKPORTS=ON",
+    "-DCMAKE_CXX_STANDARD_MANUALLY_OVERRIDDEN=17",
+    "-DCOMPILER_VERSION_CHECK_DEACTIVATED=ON", "-DQLEVER_NO_UNICODE=ON"]
+# The toolchain of that job (container ubuntu:20.04, the composite actions
+# install-dependencies-ubuntu with Boost 1.71 and install-compiler-ubuntu
+# with GCC 8), plus ninja, ccache and GNU time. Ubuntu 20.04 has CMake 3.16,
+# QLever needs 3.27.
+CPP17_DOCKERFILE = """FROM ubuntu:20.04
+ENV DEBIAN_FRONTEND=noninteractive LANG=C.UTF-8 LC_ALL=C.UTF-8
+RUN apt-get update && apt-get install -y --no-install-recommends \\
+      build-essential gcc-8 g++-8 ca-certificates git wget pkg-config \\
+      libboost1.71-all-dev libicu-dev tzdata libzstd-dev libjemalloc-dev \\
+      libssl-dev uuid-dev ninja-build ccache time python3 \\
+    && rm -rf /var/lib/apt/lists/*
+RUN wget -q https://github.com/Kitware/CMake/releases/download/v3.27.0/cmake-3.27.0-linux-$(uname -m).tar.gz \\
+    && tar -xzf cmake-*.tar.gz -C /opt && mv /opt/cmake-* /opt/cmake && rm cmake-*.tar.gz
+ENV PATH=/opt/cmake/bin:$PATH
+"""
 CCACHE_ENV = ["-e", "CCACHE_DIR=/ccache", "-e", "CCACHE_MAXSIZE=40G",
               "-e", "CCACHE_SLOPPINESS=pch_defines,time_macros,include_file_mtime,include_file_ctime"]
 
@@ -86,6 +119,56 @@ def builder_image(src, log):
     return image
 
 
+def image_from(dockerfile, prefix, log, context=None):
+    """Build the image of `dockerfile` (text) once, named after its hash."""
+    image = f"{prefix}:" + hashlib.sha256(dockerfile.encode()).hexdigest()[:12]
+    if subprocess.run(["docker", "image", "inspect", image],
+                      capture_output=True).returncode != 0:
+        c.say(f"building the image {image}", log)
+        context = ["-f", "-", str(context)] if context else ["-"]
+        with open(log, "a") as f:
+            subprocess.run(["docker", "build", "-t", image, *context],
+                           input=dockerfile.encode(), stdout=f,
+                           stderr=subprocess.STDOUT, check=True)
+    return image
+
+
+def rewrite_using_enum(src, layout, log):
+    """A copy of `src` in which `using enum` is rewritten like in the CI
+    (step `Rewrite C++20 'using enum'`). The compile commands for the tool
+    come from a configure with the flags of the build, including the split
+    layout, so the code that only exists there is rewritten as well."""
+    rewriter = src / "Dockerfiles" / "Dockerfile.cpp-17-rewriter"
+    if not rewriter.exists():
+        sys.exit(f"the commit has no {rewriter.relative_to(src)}, so it cannot "
+                 "be built like the C++17 CI job")
+    image = image_from(rewriter.read_text(), "qlbench-cpp17-rewriter", log,
+                       context=rewriter.parent)
+    copy = c.ROOT / "tmp" / f"src-{src.name}-{layout}"
+    shutil.rmtree(copy, ignore_errors=True)
+    shutil.copytree(src, copy, symlinks=True)
+    split = " -DUSE_SPLIT_LAYOUT=ON" if c.is_split(layout) else ""
+    script = (
+        "set -e; export PATH=/opt/llvm/bin:$PATH; "
+        "cmake -B /tmp/rewriter-build -DCMAKE_C_COMPILER=clang "
+        "-DCMAKE_CXX_COMPILER=clang++ -DCMAKE_CXX_FLAGS=-Wno-deprecated-declarations "
+        "-DCMAKE_BUILD_TYPE=Release -DCMAKE_EXPORT_COMPILE_COMMANDS=ON "
+        "-DUSE_PRECOMPILED_HEADERS=OFF -DREDUCED_FEATURE_SET_FOR_CPP17=ON "
+        f"-DQLEVER_NO_UNICODE=ON{split} > /tmp/configure.log 2>&1 "
+        "|| { tail -30 /tmp/configure.log; exit 1; }; "
+        "for f in $(grep -rl 'using enum' ./src/ --include='*.h' --include='*.cpp'); do "
+        'echo "Rewriting: $f"; '
+        '/opt/llvm/bin/backport-using-enum -p /tmp/rewriter-build "$f" || true; done')
+    name = f"qlbench-rewrite-{src.name}-{layout}"
+    c.docker_rm(name)
+    code = c.run(["docker", "run", "--name", name, "-v", f"{copy}:/src",
+                  "-w", "/src", image, "bash", "-c", script], log, check=False)
+    c.docker_rm(name)
+    if code != 0:
+        sys.exit(f"the rewrite of `using enum` failed, see {log}")
+    return copy
+
+
 def in_container(name, image, src, build, args, log):
     """Run `args` in the image with the sources, the build dir and the ccache
     volume. Returns (exit code, number of processes the kernel killed for lack
@@ -113,7 +196,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("key")
-    parser.add_argument("layout", choices=c.LAYOUTS)
+    parser.add_argument("layout", choices=c.BUILD_LAYOUTS)
     parser.add_argument("targets", nargs="+")
     parser.add_argument("--log", help="append the output to this file")
     args = parser.parse_args()
@@ -133,16 +216,24 @@ def main():
         c.say(f"{out.name}: all targets exist", log)
         return
 
-    image = builder_image(src, log)
+    cpp = c.cpp_of(args.layout)
+    if cpp == 17:
+        image = image_from(CPP17_DOCKERFILE, "qlbench-cpp17", log)
+        src = rewrite_using_enum(src, args.layout, log)
+    else:
+        image = builder_image(src, log)
     build = c.ROOT / "tmp" / f"build-{args.key}-{args.layout}"
     shutil.rmtree(build, ignore_errors=True)
     build.mkdir(parents=True)
     name = f"qlbench-build-{args.key}-{args.layout}"
     start = time.time()
 
-    split = ["-DUSE_SPLIT_LAYOUT=ON"] if args.layout == "split" else []
+    split = ["-DUSE_SPLIT_LAYOUT=ON"] if c.is_split(args.layout) else []
+    # mold is not in Ubuntu 20.04, the CI then uses the default linker.
+    flags = CMAKE_ARGS if cpp == 20 else \
+        [a for a in CMAKE_ARGS if "mold" not in a] + CPP17_ARGS
     code, _ = in_container(name, image, src, build,
-                           ["cmake", *CMAKE_ARGS, *split,
+                           ["cmake", *flags, *split,
                             "-DCMAKE_CXX_COMPILER_LAUNCHER=ccache",
                             "-DCMAKE_C_COMPILER_LAUNCHER=ccache",
                             "-S", "/qlever", "-B", "/build"], log)
@@ -150,7 +241,7 @@ def main():
         sys.exit(f"cmake failed, see {log}")
     # A commit without the option would silently build the legacy layout.
     has_split = "QLEVER_USE_SPLIT_LAYOUT" in (build / "build.ninja").read_text()
-    if has_split != (args.layout == "split"):
+    if has_split != c.is_split(args.layout):
         sys.exit(f"the build is not the {args.layout} layout (does the commit "
                  "have USE_SPLIT_LAYOUT?)")
 
@@ -173,16 +264,19 @@ def main():
             sys.exit(f"expected one binary {t} in the build dir, found {found}")
         shutil.copy2(found[0], out / t)
     info = c.build_info(args.key, args.layout) or {"targets": {}}
-    gcc = c.output(["docker", "run", "--rm", image, "gcc", "-dumpfullversion"],
+    gcc = c.output(["docker", "run", "--rm", image,
+                    "gcc" if cpp == 20 else "gcc-8", "-dumpfullversion"],
                    check=False)
     for t in missing:
         info["targets"][t] = {"date": f"{datetime.now():%Y-%m-%d %H:%M}",
                               "jobs": jobs,
                               "seconds": round(time.time() - start)}
     info.update({"key": args.key, "layout": args.layout, "image": image,
-                 "gcc": gcc, "cmake": CMAKE_ARGS + split})
+                 "gcc": gcc, "cpp": cpp, "cmake": flags + split})
     c.write_json(out / "build-info.json", info)
     shutil.rmtree(build, ignore_errors=True)
+    if cpp == 17:
+        shutil.rmtree(src, ignore_errors=True)
     c.say(f"{out.name}: built {' '.join(missing)} in "
           f"{round(time.time() - start)} s", log)
 

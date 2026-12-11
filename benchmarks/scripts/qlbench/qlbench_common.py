@@ -32,9 +32,30 @@ HA_WEBHOOK = ROOT / "ha-webhook"
 REPORT_URL = ("https://github.com/pas-kes/bachelor-thesis/blob/"
               "automated-results/benchmarks/automated/{}/report.md")
 
-# The datasets and layouts a job may ask for.
+# The datasets, layouts and C++ standards a job may ask for. A C++17 build
+# (like the CI job `CPP17 libQLever`, see qlbench-build) is a layout of its
+# own with the suffix -cpp17, so binaries, indexes and labels keep apart.
 DATASETS = ["dblp-medium", "dblp-part", "olympics", "scientists"]
 LAYOUTS = ["legacy", "split"]
+CPP_VERSIONS = [20, 17]
+BUILD_LAYOUTS = LAYOUTS + [f"{layout}-cpp17" for layout in LAYOUTS]
+
+
+def build_layout(layout, cpp):
+    return layout if cpp == 20 else f"{layout}-cpp{cpp}"
+
+
+def cpp_of(layout):
+    return 17 if layout.endswith("-cpp17") else 20
+
+
+def is_split(layout):
+    return layout.startswith("split")
+
+
+def legacy_of(layout):
+    """The legacy build with the same C++ standard."""
+    return build_layout("legacy", cpp_of(layout))
 
 # CPUs of the second core cluster of the Ryzen 5 2600 (own 8 MB L3). With SMT
 # off only the even CPU numbers are online. Server, index build and micro
@@ -267,7 +288,7 @@ def parse_entry(text):
     """`<key>:<layout>` from the command line. qlbench-measure also takes
     `<key>:<layout>@<index key>`, see parse_measure_entry."""
     key, _, layout = text.partition(":")
-    if layout not in LAYOUTS or not (re.fullmatch(r"[0-9a-f]{12}", key)
+    if layout not in BUILD_LAYOUTS or not (re.fullmatch(r"[0-9a-f]{12}", key)
                                      or re.fullmatch(r"local-[A-Za-z0-9_.-]+", key)):
         sys.exit(f"expected <key>:<layout>, got {text}")
     return key, layout
@@ -299,7 +320,9 @@ def job_summary(job):
     return {"id": job["id"], "priority": job["priority"],
             "base": job["base"]["branch"],
             "targets": " ".join(t["branch"] for t in job["targets"]),
-            "layouts": " ".join(job["layouts"]),
+            "layouts": " ".join(job["layouts"]) + (
+                "" if job.get("cpp", [20]) == [20]
+                else " C++" + "/".join(map(str, job["cpp"]))),
             "datasets": " ".join(job["datasets"]),
             "micro": " ".join(job["micro"]),
             "submitted": job["submitted"][5:16].replace("T", " ")}
@@ -320,8 +343,8 @@ def job_result(job_id):
         if r["target_commit"] != r["base_commit"] and r["ratio_same_layout"]:
             result.append({"label": f"{r['dataset']} {r['layout']}",
                            "ratio": r["ratio_same_layout"]})
-        elif r["layout"] == "split" and r["ratio_vs_legacy"]:
-            result.append({"label": f"{r['dataset']} split vs legacy",
+        elif is_split(r["layout"]) and r["ratio_vs_legacy"]:
+            result.append({"label": f"{r['dataset']} {r['layout']} vs legacy",
                            "ratio": r["ratio_vs_legacy"]})
     return result
 

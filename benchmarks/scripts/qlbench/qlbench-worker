@@ -110,11 +110,14 @@ def run_job(job, run, log):
         touch(c.source_dir(key))
 
     base = job["base"]["key"]
-    entries = [(base, layout) for layout in job["layouts"]]
-    if "split" in job["layouts"] and (base, "legacy") not in entries:
-        entries.append((base, "legacy"))
+    layouts = [c.build_layout(layout, cpp) for cpp in job.get("cpp", [20])
+               for layout in job["layouts"]]
+    entries = [(base, layout) for layout in layouts]
+    # Every split build gets a ratio against legacy with the same standard.
+    entries += [(base, c.legacy_of(layout)) for layout in layouts
+                if c.is_split(layout)]
     for t in job["targets"]:
-        entries += [(t["key"], layout) for layout in job["layouts"]]
+        entries += [(t["key"], layout) for layout in layouts]
     entries = list(dict.fromkeys(entries))
 
     micro = {key: [b for b in job["micro"] if b in c.benchmarks_of(key)]

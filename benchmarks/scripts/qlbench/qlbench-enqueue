@@ -16,6 +16,9 @@ SSH_ORIGINAL_COMMAND. A job looks like this, only `targets` and one of
      "layouts": ["legacy", "split"], "datasets": ["scientists"],
      "micro": ["IdCompareThreeWayBenchmark"], "rounds": 3, "reps": 5}
 
+`"cpp": [20, 17]` also builds like the C++17 CI job (GCC 8), only for micro
+benchmarks.
+
 Branches are resolved to their SHA now, so the job measures what was
 submitted, even if it waits in the queue for hours. Anything that does not
 fit the format is rejected with exit code 2.
@@ -33,7 +36,8 @@ import qlbench_common as c
 
 DEFAULTS = {"priority": 5, "base": "master", "layouts": ["legacy"],
             "datasets": [], "micro": [], "rounds": 3, "reps": 5,
-            "needs_fresh_index": False, "needs_fresh_base": False}
+            "needs_fresh_index": False, "needs_fresh_base": False,
+            "cpp": [20]}
 ALLOWED = set(DEFAULTS) | {"targets"}
 
 
@@ -88,6 +92,19 @@ def check(job):
         reject("no targets")
     if not job["layouts"] or set(job["layouts"]) - set(c.LAYOUTS):
         reject(f"layouts must be some of {c.LAYOUTS}")
+    cpp = job["cpp"]
+    if isinstance(cpp, (str, int)):
+        cpp = str(cpp).replace(",", " ").split()
+    try:
+        cpp = {int(v) for v in cpp}
+    except (TypeError, ValueError):
+        reject(f"cpp must be some of {c.CPP_VERSIONS}")
+    if not cpp or cpp - set(c.CPP_VERSIONS):
+        reject(f"cpp must be some of {c.CPP_VERSIONS}")
+    job["cpp"] = [v for v in c.CPP_VERSIONS if v in cpp]
+    if 17 in cpp and job["datasets"]:
+        reject("C++17 builds no qlever-server (the reduced feature set has no "
+               "http library), so only micro benchmarks")
     if set(job["datasets"]) - set(c.DATASETS):
         reject(f"datasets must be some of {c.DATASETS}")
     if not job["datasets"] and not job["micro"]:

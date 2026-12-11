@@ -64,6 +64,13 @@ script:
           select:
             multiple: true
             options: [legacy, split]
+      cpp:
+        name: C++ standard (17 builds like the CI with GCC 8)
+        default: ["20"]
+        selector:
+          select:
+            multiple: true
+            options: ["20", "17"]
       datasets:
         name: Datasets (Sparqloscope)
         default: []
@@ -109,6 +116,7 @@ script:
           job: >-
             {{ {"base": base | default("master"), "targets": targets,
                 "layouts": layouts | default(["legacy"]),
+                "cpp": cpp | default(["20"]),
                 "datasets": datasets | default([]),
                 "micro": micro | default(""),
                 "priority": priority | default(5) | int,

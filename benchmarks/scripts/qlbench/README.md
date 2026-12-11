@@ -34,6 +34,8 @@ A job looks like this, only `targets` and one of `datasets` and `micro` are requ
  "micro": ["SparqlExpressionBenchmark"], "rounds": 3, "reps": 5}
 ```
 
+`"cpp": [20, 17]` builds every layout also like the C++17 CI job (GCC 8, Boost 1.71, `using enum` rewritten, the C++17 options of the CI) as `legacy-cpp17` and `split-cpp17`, the default is `[20]`. A C++17 build has no `qlever-server` (the reduced feature set has no http library), so it only works for micro benchmarks.
+
 `master` and `upstream:<branch>` come from ad-freiburg/qlever, every other branch from my fork. The branches are resolved to their SHA when the job is submitted. Priority 1 is the highest.
 
 Two more fields, both false by default:

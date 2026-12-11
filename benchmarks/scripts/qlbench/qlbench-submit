@@ -12,6 +12,7 @@
 # Options (defaults in brackets):
 #   --base <target>        [master]
 #   --layouts legacy,split [legacy]
+#   --cpp 17,20            C++ standard, 17 builds like the CI (GCC 8) [20]
 #   --datasets a,b         dblp-medium, dblp-part, olympics, scientists
 #   --micro A,B            micro benchmarks, e.g. IdCompareThreeWayBenchmark
 #   --priority 1..9        1 is the highest [5]
@@ -24,18 +25,19 @@ set -euo pipefail
 
 HA_URL="${QLBENCH_HA_URL:-http://192.168.86.198}"
 WOL_BUTTON="button.buro_wake_on_lan_00_d8_61_2e_e1_d2"
-base=master layouts=legacy datasets="" micro="" priority=5 rounds=3 reps=5
+base=master layouts=legacy cpp=20 datasets="" micro="" priority=5 rounds=3 reps=5
 targets=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --base) base="$2"; shift 2 ;;
     --layouts) layouts="$2"; shift 2 ;;
+    --cpp) cpp="$2"; shift 2 ;;
     --datasets) datasets="$2"; shift 2 ;;
     --micro) micro="$2"; shift 2 ;;
     --priority) priority="$2"; shift 2 ;;
     --rounds) rounds="$2"; shift 2 ;;
     --reps) reps="$2"; shift 2 ;;
-    -h|--help) sed -n '2,23p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,24p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     -*) echo "unknown option $1" >&2; exit 2 ;;
     *) targets+=("$1"); shift ;;
   esac
@@ -92,12 +94,12 @@ rm -f "$tmp"
 
 variables="$(python3 -c '
 import json, sys
-base, targets, layouts, datasets, micro, priority, rounds, reps = sys.argv[1:]
+base, targets, layouts, cpp, datasets, micro, priority, rounds, reps = sys.argv[1:]
 split = lambda s: [x for x in s.replace(",", " ").split() if x]
 print(json.dumps({"entity_id": "script.qlbench_submit", "variables": {
-    "base": base, "targets": targets, "layouts": split(layouts),
+    "base": base, "targets": targets, "layouts": split(layouts), "cpp": split(cpp),
     "datasets": split(datasets), "micro": micro, "priority": int(priority),
     "rounds": int(rounds), "reps": int(reps)}}))' \
-  "$base" "${job_targets[*]}" "$layouts" "$datasets" "$micro" "$priority" "$rounds" "$reps")"
+  "$base" "${job_targets[*]}" "$layouts" "$cpp" "$datasets" "$micro" "$priority" "$rounds" "$reps")"
 ha script/turn_on "$variables"
 echo "submitted, the answer of the PC comes as a notification in Home Assistant"
