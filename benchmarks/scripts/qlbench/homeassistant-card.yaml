@@ -1,9 +1,13 @@
 # Dashboard card for qlbench, a list like the runs of GitHub Actions: the
 # running job with its step, progress and running time, the queue and the
-# last finished jobs with their ratios and duration, with buttons below. The
+# last finished jobs with their ratios and duration, with buttons below. New
+# job opens a form below the buttons, like "Run workflow" of GitHub Actions:
+# branch and base at the top, toggles for layouts, C++ standard and datasets,
+# the rarely changed options behind "More options", and Run only once the job
+# is complete (sensor.qlbench_form says what is missing). The
 # PC sends its state every 30 s while a job runs, the running time counts on
 # in Home Assistant. In a dashboard: Edit, Add card, Manual, paste this. Needs
-# sensor.qlbench and the scripts of homeassistant.yaml.
+# the package homeassistant.yaml.
 #
 # Ratios: green below 0.95 (faster than the base), red above 1.05 (slower),
 # grey in between (noise).
@@ -76,9 +80,10 @@ cards:
         name: New job
         icon: mdi:playlist-plus
         icon_height: 28px
-        entity: script.qlbench_submit
+        entity: input_boolean.qlbench_form_open
+        show_state: false
         tap_action:
-          action: more-info
+          action: toggle
       - type: button
         name: Wake PC
         icon: mdi:power
@@ -97,3 +102,157 @@ cards:
           perform_action: script.turn_on
           target:
             entity_id: script.qlbench_refresh
+  # The form, open while input_boolean.qlbench_form_open is on.
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: input_boolean.qlbench_form_open
+        state: "on"
+    card:
+      type: vertical-stack
+      cards:
+      - type: heading
+        heading: New job
+        icon: mdi:playlist-plus
+      - type: tile
+        entity: input_select.qlbench_target
+        name: Branch to measure
+        hide_state: true
+        features:
+          - type: select-options
+      - type: tile
+        entity: input_select.qlbench_base
+        name: Compared against
+        hide_state: true
+        features:
+          - type: select-options
+      - type: entities
+        entities:
+          - entity: input_text.qlbench_more_targets
+            name: More targets (local:<id>, upstream:<branch>)
+          - entity: input_text.qlbench_micro
+            name: Micro benchmarks (e.g. IdRefCompareBenchmark)
+      - type: heading
+        heading: Build
+        heading_style: subtitle
+        icon: mdi:hammer-wrench
+      - type: grid
+        columns: 2
+        square: false
+        cards:
+          - type: tile
+            entity: input_boolean.qlbench_legacy
+            hide_state: true
+            color: green
+            tap_action: {action: toggle}
+            icon_tap_action: {action: toggle}
+          - type: tile
+            entity: input_boolean.qlbench_split
+            hide_state: true
+            color: green
+            tap_action: {action: toggle}
+            icon_tap_action: {action: toggle}
+          - type: tile
+            entity: input_boolean.qlbench_cpp20
+            hide_state: true
+            color: green
+            tap_action: {action: toggle}
+            icon_tap_action: {action: toggle}
+          - type: tile
+            entity: input_boolean.qlbench_cpp17
+            hide_state: true
+            color: green
+            tap_action: {action: toggle}
+            icon_tap_action: {action: toggle}
+      - type: heading
+        heading: Datasets (Sparqloscope)
+        heading_style: subtitle
+        icon: mdi:database
+      - type: grid
+        columns: 2
+        square: false
+        cards:
+          - type: tile
+            entity: input_boolean.qlbench_dblp_medium
+            hide_state: true
+            color: green
+            tap_action: {action: toggle}
+            icon_tap_action: {action: toggle}
+          - type: tile
+            entity: input_boolean.qlbench_dblp_part
+            hide_state: true
+            color: green
+            tap_action: {action: toggle}
+            icon_tap_action: {action: toggle}
+          - type: tile
+            entity: input_boolean.qlbench_olympics
+            hide_state: true
+            color: green
+            tap_action: {action: toggle}
+            icon_tap_action: {action: toggle}
+          - type: tile
+            entity: input_boolean.qlbench_scientists
+            hide_state: true
+            color: green
+            tap_action: {action: toggle}
+            icon_tap_action: {action: toggle}
+      - type: grid
+        columns: 1
+        square: false
+        cards:
+          - type: tile
+            entity: input_boolean.qlbench_form_more
+            hide_state: true
+            color: grey
+            tap_action: {action: toggle}
+            icon_tap_action: {action: toggle}
+      - type: conditional
+        conditions:
+          - condition: state
+            entity: input_boolean.qlbench_form_more
+            state: "on"
+        card:
+          type: entities
+          entities:
+            - entity: input_boolean.qlbench_fresh_index
+            - entity: input_boolean.qlbench_fresh_base
+            - entity: input_number.qlbench_priority
+            - entity: input_number.qlbench_rounds
+            - entity: input_number.qlbench_reps
+      # What will be sent, or what is still missing.
+      - type: markdown
+        content: |
+          {%- set f = states.sensor.qlbench_form -%}
+          {%- if f is none %}
+          <ha-alert alert-type="error">sensor.qlbench_form is missing, is the package loaded?</ha-alert>
+          {%- elif f.state != 'ok' %}
+          <ha-alert alert-type="warning">{{ f.state }}</ha-alert>
+          {%- else %}
+          {%- set j = f.attributes.job %}
+          <ha-alert alert-type="info" title="{{ j.targets | join(', ') }} vs {{ j.base }}">
+          {{ j.layouts | join(', ') }} · C++{{ j.cpp | join('/') }}
+          {%- if j.datasets %} · {{ j.datasets | join(', ') }}, {{ j.rounds }} rounds{% endif %}
+          {%- if j.micro %} · {{ j.micro }}, {{ j.reps }} reps{% endif %}
+          · priority {{ j.priority }}
+          {%- if j.needs_fresh_index %} · own index{% endif %}
+          {%- if j.needs_fresh_base %} · base again{% endif %}
+          </ha-alert>
+          {%- endif %}
+      - type: conditional
+        conditions:
+          - condition: state
+            entity: sensor.qlbench_form
+            state: "ok"
+        card:
+          type: button
+          name: Run job
+          icon: mdi:play-circle
+          icon_height: 36px
+          show_state: false
+          tap_action:
+            action: perform-action
+            perform_action: script.turn_on
+            target:
+              entity_id: script.qlbench_submit_form
+            confirmation:
+              text: Wake the PC and queue this job?

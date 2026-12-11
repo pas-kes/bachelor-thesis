@@ -1,7 +1,14 @@
-# Home Assistant: a form that wakes the benchmark PC and hands it a job, and
-# the sensor sensor.qlbench with the state of the queue for the dashboard card
-# (homeassistant-card.yaml). Goes into configuration.yaml (or a package). The
-# key /config/.ssh/qlbench_ha may only run qlbench-enqueue on the PC, the
+# Home Assistant package for qlbench: the sensor sensor.qlbench with the state
+# of the queue, the helpers of the job form and the scripts that wake the
+# benchmark PC and hand it a job, all for the dashboard card
+# (homeassistant-card.yaml). It goes to /config/packages/qlbench.yaml and configuration.yaml only
+# includes it:
+#
+#   homeassistant:
+#     packages:
+#       qlbench: !include packages/qlbench.yaml
+#
+# The key /config/.ssh/qlbench_ha may only run qlbench-enqueue on the PC, the
 # webhook id is in secrets.yaml, see SETUP.md.
 #
 # The job is sent as base64 of its JSON, so no quote or space of a field can
@@ -11,6 +18,12 @@ shell_command:
   qlbench_enqueue: >-
     ssh -i /config/.ssh/qlbench_ha -o UserKnownHostsFile=/config/.ssh/known_hosts
     -o BatchMode=yes -o ConnectTimeout=10 bench@192.168.86.250 {{ job }}
+  # The branches of my fork from the GitHub API (without a token, 60 requests
+  # per hour are allowed), as a JSON list. Needs only the python3 of HA.
+  qlbench_branches: >-
+    python3 -c "import json, urllib.request;
+    r = urllib.request.urlopen('https://api.github.com/repos/pas-kes/qlever/branches?per_page=100', timeout=20);
+    print(json.dumps(sorted(b['name'] for b in json.load(r))))"
 
 # The PC sends its state to this webhook (at every step of a job, when a job
 # is queued and before it powers off). The sensor keeps the last state, also
@@ -34,43 +47,265 @@ template:
           disk: "{{ trigger.json.disk }}"
           updated: "{{ trigger.json.updated }}"
 
+  # The job of the form and whether it can be sent: the state is "ok" or the
+  # first problem, the card shows it and offers Run only with "ok".
+  - triggers:
+      - trigger: homeassistant
+        event: start
+      - trigger: event
+        event_type: event_template_reloaded
+      - trigger: state
+        entity_id:
+          - input_select.qlbench_target
+          - input_select.qlbench_base
+          - input_text.qlbench_more_targets
+          - input_text.qlbench_micro
+          - input_number.qlbench_priority
+          - input_number.qlbench_rounds
+          - input_number.qlbench_reps
+          - input_boolean.qlbench_legacy
+          - input_boolean.qlbench_split
+          - input_boolean.qlbench_cpp20
+          - input_boolean.qlbench_cpp17
+          - input_boolean.qlbench_dblp_medium
+          - input_boolean.qlbench_dblp_part
+          - input_boolean.qlbench_olympics
+          - input_boolean.qlbench_scientists
+          - input_boolean.qlbench_fresh_index
+          - input_boolean.qlbench_fresh_base
+    actions:
+      - variables:
+          picked: >-
+            {%- set t = states('input_select.qlbench_target') -%}
+            {{ ([] if t in ['(none)', 'unknown', 'unavailable'] else [t])
+               + states('input_text.qlbench_more_targets').replace(',', ' ').split() }}
+          base: "{{ states('input_select.qlbench_base') }}"
+          # The switched on toggles of the form, e.g. "dblp-medium", "cpp17".
+          enabled: >-
+            {{ states.input_boolean | selectattr('state', 'eq', 'on')
+               | map(attribute='object_id') | select('match', 'qlbench_')
+               | map('replace', 'qlbench_', '') | map('replace', '_', '-') | list }}
+          layouts: "{{ ['legacy', 'split'] | select('in', enabled) | list }}"
+          cpp: >-
+            {{ (['20'] if 'cpp20' in enabled else [])
+               + (['17'] if 'cpp17' in enabled else []) }}
+          datasets: >-
+            {{ ['dblp-medium', 'dblp-part', 'olympics', 'scientists']
+               | select('in', enabled) | list }}
+          micro: "{{ states('input_text.qlbench_micro').replace(',', ' ').split() }}"
+          problem: >-
+            {%- if not picked -%} Pick a branch to measure.
+            {%- elif base in picked -%} The base is also a target.
+            {%- elif not layouts -%} Pick a layout.
+            {%- elif not cpp -%} Pick a C++ standard.
+            {%- elif not (datasets or micro) -%} Pick a dataset or a micro benchmark.
+            {%- elif datasets and '17' in cpp -%} C++17 builds no server, so only micro benchmarks.
+            {%- endif -%}
+    sensor:
+      - name: qlbench form
+        unique_id: qlbench_form
+        icon: mdi:form-select
+        state: "{{ problem or 'ok' }}"
+        attributes:
+          job: >-
+            {{ {"base": base, "targets": picked, "layouts": layouts, "cpp": cpp,
+                "datasets": datasets, "micro": micro | join(' '),
+                "priority": states('input_number.qlbench_priority') | int(5),
+                "rounds": states('input_number.qlbench_rounds') | int(3),
+                "reps": states('input_number.qlbench_reps') | int(5),
+                "needs_fresh_index": 'fresh-index' in enabled,
+                "needs_fresh_base": 'fresh-base' in enabled} }}
+
+# The job form of the card. The branches and toggles keep their values across
+# restarts, so the form starts with the last job, the numbers start with their
+# defaults.
+input_select:
+  qlbench_target:
+    name: Branch to measure
+    icon: mdi:source-branch
+    options: ["(none)"]
+  qlbench_base:
+    name: Compared against
+    icon: mdi:source-branch-check
+    options: [master]
+
+input_text:
+  qlbench_more_targets:
+    name: More targets (local:<id>, upstream:<branch>)
+    icon: mdi:playlist-plus
+    max: 255
+  qlbench_micro:
+    name: Micro benchmarks (space separated)
+    icon: mdi:timer-outline
+    max: 255
+
+input_number:
+  qlbench_priority:
+    name: Priority (1 is the highest)
+    icon: mdi:sort-numeric-ascending
+    min: 1
+    max: 9
+    step: 1
+    mode: box
+    initial: 5
+  qlbench_rounds:
+    name: Sparqloscope rounds
+    icon: mdi:repeat
+    min: 1
+    max: 10
+    step: 1
+    mode: box
+    initial: 3
+  qlbench_reps:
+    name: Micro benchmark repetitions
+    icon: mdi:repeat-variant
+    min: 1
+    max: 20
+    step: 1
+    mode: box
+    initial: 5
+
+input_boolean:
+  qlbench_form_open:
+    name: New job
+    icon: mdi:playlist-plus
+  qlbench_form_more:
+    name: More options
+    icon: mdi:tune-variant
+  qlbench_legacy:
+    name: legacy
+    icon: mdi:table
+  qlbench_split:
+    name: split
+    icon: mdi:table-split-cell
+  qlbench_cpp20:
+    name: C++20
+    icon: mdi:language-cpp
+  qlbench_cpp17:
+    name: C++17 (GCC 8)
+    icon: mdi:language-cpp
+  qlbench_dblp_medium:
+    name: dblp-medium
+    icon: mdi:database
+  qlbench_dblp_part:
+    name: dblp-part
+    icon: mdi:database-outline
+  qlbench_olympics:
+    name: olympics
+    icon: mdi:database-outline
+  qlbench_scientists:
+    name: scientists
+    icon: mdi:database-outline
+  qlbench_fresh_index:
+    name: Own index for the targets
+    icon: mdi:database-refresh
+  qlbench_fresh_base:
+    name: Measure the base again
+    icon: mdi:refresh
+
+# Fills the branch lists of the form with the branches of my fork, at the
+# start of HA, every 30 minutes and with Refresh.
+automation:
+  - id: qlbench_branch_list
+    alias: "qlbench: branch list"
+    triggers:
+      - trigger: homeassistant
+        event: start
+      - trigger: time_pattern
+        minutes: /30
+    actions:
+      - action: shell_command.qlbench_branches
+        response_variable: result
+      - if: "{{ result.returncode != 0 }}"
+        then:
+          - stop: "{{ result.stderr }}"
+            error: true
+      # `master` is the one of ad-freiburg/qlever (see qlbench-enqueue), the
+      # master of the fork is left out. A selected branch stays selected.
+      - variables:
+          branches: >-
+            {{ ['master'] + result.stdout | from_json
+               | reject('eq', 'master') | list }}
+      - action: input_select.set_options
+        target:
+          entity_id: input_select.qlbench_target
+        data:
+          options: "{{ ['(none)'] + branches }}"
+      - action: input_select.set_options
+        target:
+          entity_id: input_select.qlbench_base
+        data:
+          options: "{{ branches }}"
+
 script:
   qlbench_refresh:
     alias: "qlbench: refresh status"
     sequence:
+      - action: automation.trigger
+        continue_on_error: true
+        target:
+          entity_id: automation.qlbench_branch_list
       - action: shell_command.qlbench_enqueue
         continue_on_error: true
         data:
           job: status
 
+  # Run of the card: hands the job of the form to qlbench_submit, which runs
+  # on in the background (waking the PC takes up to 5 minutes) and reports
+  # with a notification.
+  qlbench_submit_form:
+    alias: "qlbench: job of the form"
+    sequence:
+      - condition: state
+        entity_id: sensor.qlbench_form
+        state: "ok"
+      - action: script.turn_on
+        target:
+          entity_id: script.qlbench_submit
+        data:
+          variables: "{{ state_attr('sensor.qlbench_form', 'job') }}"
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.qlbench_form_open
+      - action: persistent_notification.create
+        data:
+          title: qlbench
+          message: >-
+            Job sent: {{ state_attr('sensor.qlbench_form', 'job').targets | join(', ') }}
+            vs {{ state_attr('sensor.qlbench_form', 'job').base }}. The PC is
+            woken, a second notification follows when it has queued the job.
+
+  # The job as an action, for qlbench-submit and the card.
   qlbench_submit:
     alias: "qlbench: benchmark job"
     mode: queued
     fields:
       targets:
-        name: Branches (space separated, local:<id> for an upload)
-        required: true
+        name: Branches to measure (space separated)
+        description: master is the one of ad-freiburg/qlever.
+        selector:
+          text:
+      uploads:
+        name: More targets
+        description: >-
+          Uploads of qlbench-submit (local:<id>) or upstream:<branch>,
+          separated by spaces.
+        default: ""
         selector:
           text:
       base:
-        name: Base
+        name: Compared against (base)
         default: master
         selector:
           text:
       layouts:
         name: Layouts
+        description: A split build is also compared against legacy.
         default: [legacy]
         selector:
           select:
             multiple: true
             options: [legacy, split]
-      cpp:
-        name: C++ standard (17 builds like the CI with GCC 8)
-        default: ["20"]
-        selector:
-          select:
-            multiple: true
-            options: ["20", "17"]
       datasets:
         name: Datasets (Sparqloscope)
         default: []
@@ -79,10 +314,42 @@ script:
             multiple: true
             options: [dblp-medium, dblp-part, olympics, scientists]
       micro:
-        name: Micro benchmarks (space separated)
-        default: ""
+        name: Micro benchmarks
+        description: Pick from the list or type the name of another one.
+        default: []
         selector:
-          text:
+          select:
+            multiple: true
+            custom_value: true
+            options:
+              - IdRefCompareBenchmark
+              - IdCompareThreeWayBenchmark
+              - IdColumnBenchmark
+              - TieVsArrayBenchmark
+              - JoinAlgorithmBenchmark
+              - BlockIndirectSortBenchmark
+              - GroupByHashMapBenchmark
+              - SparqlExpressionBenchmark
+      cpp:
+        name: C++ standard
+        description: 17 builds like the CI with GCC 8, only for micro benchmarks.
+        default: ["20"]
+        selector:
+          select:
+            multiple: true
+            options: ["20", "17"]
+      needs_fresh_index:
+        name: Own index for the targets
+        description: For branches that change the index build or its format.
+        default: false
+        selector:
+          boolean:
+      needs_fresh_base:
+        name: Measure the base again
+        description: Otherwise an earlier measurement of the same base is reused.
+        default: false
+        selector:
+          boolean:
       priority:
         name: Priority (1 is the highest)
         default: 5
@@ -98,27 +365,22 @@ script:
         default: 5
         selector:
           number: {min: 1, max: 20, mode: box}
-      needs_fresh_index:
-        name: Own index for the targets (branch changes the index)
-        default: false
-        selector:
-          boolean:
-      needs_fresh_base:
-        name: Measure the base again
-        default: false
-        selector:
-          boolean:
     sequence:
       # The defaults of the fields only fill the form. Called as an action,
       # a field that is not given is undefined, so every field gets its
       # default here.
+      # `targets` is a list from the form, or a text from qlbench-submit.
       - variables:
           job: >-
-            {{ {"base": base | default("master"), "targets": targets,
+            {%- set picked = targets | default([]) -%}
+            {%- set picked = picked.replace(",", " ").split() if picked is string
+                             else picked -%}
+            {%- set more = (uploads | default("")).replace(",", " ").split() -%}
+            {{ {"base": base | default("master"), "targets": picked + more,
                 "layouts": layouts | default(["legacy"]),
                 "cpp": cpp | default(["20"]),
                 "datasets": datasets | default([]),
-                "micro": micro | default(""),
+                "micro": micro | default([]),
                 "priority": priority | default(5) | int,
                 "rounds": rounds | default(3) | int,
                 "reps": reps | default(5) | int,

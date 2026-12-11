@@ -1,4 +1,4 @@
-# qlbench: setup steps
+    # qlbench: setup steps
 
 What I do once so that qlbench runs, in this order. What the scripts do is in `README.md`. `ssh qlbench-admin` is my own account on the PC, `ssh qlbench` the account `bench`.
 
@@ -95,7 +95,15 @@ chmod 600 /homeassistant/.ssh/qlbench_ha
 ssh-keyscan 192.168.86.250 > /homeassistant/.ssh/known_hosts
 ```
 
-The content of `homeassistant.yaml` goes into `configuration.yaml` (if `shell_command:` or `script:` are already there, the entries go under them), then restart HA. Test in the developer tools, Actions, `shell_command.qlbench_enqueue` with the data `job: status` and "Return response": the answer must be the (empty) queue, return code 0.
+`homeassistant.yaml` is a package: it goes to `packages/qlbench.yaml` in the config folder (`/homeassistant/packages/qlbench.yaml` in the Terminal add-on), and `configuration.yaml` only includes it (if `homeassistant:` is already there, `packages:` goes under it):
+
+```yaml
+homeassistant:
+  packages:
+    qlbench: !include packages/qlbench.yaml
+```
+
+Then restart HA. HA merges the package with the rest of the configuration, also with `script: !include scripts.yaml` and `automation: !include automations.yaml`. Test in the developer tools, Actions, `shell_command.qlbench_enqueue` with the data `job: status` and "Return response": the answer must be the (empty) queue, return code 0. The form of the card (New job) offers the branches of my fork in `input_select.qlbench_target` and `input_select.qlbench_base`, which the automation `qlbench: branch list` fills from the GitHub API (at the start of HA, every 30 minutes and with Refresh). If the list stays at `master`, its trace shows the error of `shell_command.qlbench_branches`.
 
 ## 5a. Status card in Home Assistant
 
