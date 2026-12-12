@@ -1,0 +1,42 @@
+{
+  "targets": {
+    "IdRefCompareBenchmark": {
+      "date": "2026-12-11 22:24",
+      "jobs": 10,
+      "seconds": 138
+    },
+    "IdCompareThreeWayBenchmark": {
+      "date": "2026-12-11 22:24",
+      "jobs": 10,
+      "seconds": 138
+    },
+    "qlever-index": {
+      "date": "2026-12-12 15:18",
+      "jobs": 10,
+      "seconds": 124
+    },
+    "qlever-server": {
+      "date": "2026-12-12 15:18",
+      "jobs": 10,
+      "seconds": 124
+    }
+  },
+  "key": "local-create_64bit_id_improve_id_ref_comparators-ac023665-20261211221257",
+  "layout": "split",
+  "image": "qlbench-builder:23d183c83ffd",
+  "gcc": "13.3.0",
+  "cpp": 20,
+  "cmake": [
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DLOGLEVEL=INFO",
+    "-D_NO_TIMING_TESTS=ON",
+    "-DCOMPILER_SUPPORTS_MARCH_NATIVE=FALSE",
+    "-DQLEVER_ENABLE_LTO=false",
+    "-DCMAKE_EXE_LINKER_FLAGS=-fuse-ld=mold",
+    "-DCMAKE_SHARED_LINKER_FLAGS=-fuse-ld=mold",
+    "-DCMAKE_GTEST_DISCOVER_TESTS_DISCOVERY_MODE=PRE_TEST",
+    "-DCMAKE_CXX_FLAGS=-Wno-psabi",
+    "-GNinja",
+    "-DUSE_SPLIT_LAYOUT=ON"
+  ]
+}
