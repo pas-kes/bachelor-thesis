@@ -19,11 +19,12 @@ Every script can also be run by hand, `--help` shows how.
 | `qlbench-index` | index of a dataset with one build, if it does not exist |
 | `qlbench-measure` | Sparqloscope rounds of a dataset over several builds |
 | `qlbench-micro` | micro benchmarks of several builds, 5 repetitions |
+| `qlbench-profile` | perf profiles of single Sparqloscope queries, per build |
 | `qlbench-report` | report.md, history rows and query rows of a run |
 | `qlbench-worker` | works through the queue with the scripts above, then powers off |
-| `qlbench-enqueue` | checks a job from Home Assistant and puts it into the queue |
+| `qlbench-enqueue` | checks a job from Home Assistant and puts it into the queue, once |
 | `qlbench-upload` | receives a local checkout from the Mac |
-| `qlbench-submit` | on the Mac: uploads local checkouts and submits a job through HA |
+| `qlbench-submit` | on the Mac: uploads local checkouts, submits a job through HA, checks over ssh that it is queued and else enqueues it directly |
 | `qlbench-data` | on the Mac: copies a dataset to the PC (once) |
 
 A job looks like this, only `targets` and one of `datasets` and `micro` are required:
@@ -35,6 +36,8 @@ A job looks like this, only `targets` and one of `datasets` and `micro` are requ
 ```
 
 `"cpp": [20, 17]` builds every layout also like the C++17 CI job (GCC 8, Boost 1.71, `using enum` rewritten, the C++17 options of the CI) as `legacy-cpp17` and `split-cpp17`, the default is `[20]`. A C++17 build has no `qlever-server` (the reduced feature set has no http library), so it only works for micro benchmarks.
+
+`"profile": ["optional-join-large-small"]` records perf profiles of these Sparqloscope queries for every build and dataset of the job, with `qlbench-profile` after the measurements. The server runs like in a Sparqloscope round, perf samples it from a second container on the client CPUs while the query runs again and again for about 10 s. Before that, the same number of runs under `perf stat` gives the hardware counters (instructions, cycles, branch, cache and TLB misses, frontend and backend stalls), so equal work with more cycles (alignment, branch prediction, caches) can be told apart from more work. Per query and build the run directory gets the runtime tree of QLever, `stat.csv`, the flat, inclusive and caller reports of perf and `annotate.txt` (instructions with addresses of the three hottest functions) in `profile/<dataset>/<query>/<build>/`, and the report gets a summary with the times, the counters per run (instructions, cycles, IPC, branch misses, L1i misses, frontend stalls), the slowest operations and the top symbols. With `"rounds": 0` the job only profiles. The job form of Home Assistant has no field for it, so a profile job comes from the Mac (`qlbench-submit --profile a,b`), where HA only wakes the PC.
 
 `master` and `upstream:<branch>` come from ad-freiburg/qlever, every other branch from my fork. The branches are resolved to their SHA when the job is submitted. Priority 1 is the highest.
 

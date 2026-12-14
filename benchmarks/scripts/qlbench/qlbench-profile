@@ -1,0 +1,406 @@
+#!/usr/bin/env python3
+"""perf profiles of single Sparqloscope queries of a dataset, per build.
+
+    qlbench-profile <dataset> <key>:<layout>[@<index key>]... --out <dir>
+                    --queries <name>... [--seconds 10] [--force]
+
+Per build: start the server like qlbench-measure (CPUs 6, 8 and 10, the same
+memory limit and arguments, on its index), then per query one warm run and
+the query repeated for about --seconds while `perf record` samples the
+server. Every run clears the cache of the server first. perf runs in a second
+container on the client CPUs 0, 2 and 4, in the pid namespace of the server,
+from the image of the build plus perf (built once per image).
+
+Before that, the same number of runs under `perf stat` gives the hardware
+counters (instructions, cycles, branch, cache and TLB misses, stalls).
+
+Output per query and build in <dir>/profile/<dataset>/<query>/<label>/:
+tree.json (runtime tree of QLever and the client times), stat.csv (counters),
+flat.txt (self time per symbol), inclusive.txt (time with callees),
+callers.txt and annotate.txt (instructions with addresses of the three hottest
+functions). The summary goes
+to <dir>/profile-<dataset>.md, which qlbench-report puts into the report, the
+times to <dir>/profile-<dataset>.json. The perf data itself is deleted after
+the reports. Without quiet CPUs the script stops, unless --force is given.
+"""
+import argparse
+import hashlib
+import json
+import math
+import re
+import shutil
+import subprocess
+import sys
+import time
+import urllib.parse
+import urllib.request
+
+import qlbench_common as c
+
+SERVER = "qlbench-server"
+PERF = "qlbench-perf"
+MAX_REPS = 200
+SAMPLE_HZ = 199
+# Hardware counters of `perf stat`. Equal instructions with more cycles point
+# at the CPU (alignment, branch prediction, caches) instead of more work. A
+# Zen+ core has 6 counters, perf multiplexes the rest and scales the values.
+STAT_EVENTS = ",".join([
+    "cycles", "instructions", "branches", "branch-misses",
+    "stalled-cycles-frontend", "stalled-cycles-backend",
+    "L1-icache-load-misses", "L1-dcache-load-misses", "iTLB-load-misses",
+    "cache-misses"])
+ANNOTATE_TOP = 3
+ANNOTATE_LINES = 400
+# The image of the build has the same libraries at the same paths as the
+# server, so perf resolves every symbol of its stacks.
+PERF_DOCKERFILE = """FROM {image}
+RUN apt-get update -qq \\
+ && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \\
+    --no-install-recommends linux-tools-generic binutils >/dev/null \\
+ && ln -s "$(ls /usr/lib/linux-tools/*/perf | head -1)" /usr/local/bin/perf \\
+ && rm -rf /var/lib/apt/lists/*
+"""
+REPORTS = {
+    "flat": ["--no-children", "--sort", "symbol", "--percent-limit", "1",
+             "-g", "none"],
+    "inclusive": ["--children", "--sort", "symbol", "--percent-limit", "5",
+                  "-g", "none"],
+    "callers": ["--no-children", "--sort", "symbol", "--percent-limit", "2",
+                "-g", "caller,0.5,callee,function,percent", "--max-stack",
+                "12"],
+}
+
+
+def perf_image(image, log):
+    """The image of the build plus perf, built once."""
+    dockerfile = PERF_DOCKERFILE.format(image=image)
+    tag = "qlbench-perf:" + hashlib.sha256(dockerfile.encode()).hexdigest()[:12]
+    if subprocess.run(["docker", "image", "inspect", tag],
+                      capture_output=True).returncode == 0:
+        return tag
+    c.say(f"building the image {tag}", log)
+    with open(log, "a") as f:
+        if subprocess.run(["docker", "build", "-t", tag, "-"],
+                          input=dockerfile.encode(), stdout=f,
+                          stderr=subprocess.STDOUT).returncode != 0:
+            sys.exit(f"building {tag} failed, see {log}")
+    return tag
+
+
+def http(params=None, data=None, timeout=900):
+    url = f"http://localhost:{c.PORT}/"
+    if params:
+        url += "?" + urllib.parse.urlencode(params)
+    request = urllib.request.Request(url, data=data)
+    request.add_header("Accept", "application/qlever-results+json")
+    with urllib.request.urlopen(request, timeout=timeout) as r:
+        return r.read()
+
+
+def run_query(sparql):
+    """Client time and answer of the query, on an empty cache."""
+    http({"cmd": "clear-cache"})
+    start = time.perf_counter()
+    body = http(data=urllib.parse.urlencode({"query": sparql}).encode())
+    return time.perf_counter() - start, json.loads(body)
+
+
+def perf_command(image, binaries, work, docker_args, perf_args):
+    """`docker run` of perf in its own container on the client CPUs."""
+    return ["docker", "run", "--name", PERF, *docker_args,
+            "--cpuset-cpus", c.CLIENT_CPUS,
+            "-v", f"{binaries}:/qlever/bin:ro", "-v", f"{work}:/perf",
+            "--entrypoint", "/usr/local/bin/perf", image, *perf_args]
+
+
+def under_perf(perf_args, sparql, reps, image, binaries, work, log):
+    """Run the query `reps` times while perf (`record` or `stat`) watches the
+    server, return the client times and the last answer."""
+    c.docker_rm(PERF)
+    # The server is the entry point of its container, so it is pid 1 in the
+    # pid namespace that perf shares.
+    c.run(perf_command(image, binaries, work,
+                       ["-d", "--privileged", "--pid", f"container:{SERVER}"],
+                       [*perf_args, "-p", "1"]), log)
+    time.sleep(2)
+    times, answer = [], None
+    try:
+        for _ in range(reps):
+            t, answer = run_query(sparql)
+            times.append(t)
+    finally:
+        subprocess.run(["docker", "kill", "-s", "INT", PERF],
+                       capture_output=True)
+        subprocess.run(["docker", "wait", PERF], capture_output=True,
+                       timeout=900)
+        with open(log, "a") as f:
+            subprocess.run(["docker", "logs", PERF], stdout=f,
+                           stderr=subprocess.STDOUT)
+        c.docker_rm(PERF)
+    return times, answer
+
+
+def perf_report(perf_args, image, binaries, work):
+    return subprocess.run(
+        perf_command(image, binaries, work, ["--rm"], perf_args),
+        capture_output=True, text=True, timeout=1800).stdout
+
+
+def read_stat(path, reps):
+    """The counters of `perf stat -x,` per query run. A counter that the CPU
+    does not have is missing."""
+    counters = {}
+    for line in path.read_text().splitlines() if path.exists() else []:
+        fields = line.split(",")
+        if len(fields) < 3 or line.startswith("#"):
+            continue
+        try:
+            counters[fields[2]] = float(fields[0]) / reps
+        except ValueError:  # <not supported> or <not counted>
+            pass
+    return counters
+
+
+def profile_query(sparql, image, binaries, work, out, args, log):
+    """Warm run, the query under `perf stat`, then under `perf record`, then
+    the reports. The two perf runs are separate because sampling with stacks
+    changes the counters."""
+    warm, _ = run_query(sparql)
+    reps = min(MAX_REPS, max(1, math.ceil(args.seconds / max(warm, 0.01))))
+    out.mkdir(parents=True, exist_ok=True)
+    stat_times, _ = under_perf(
+        ["stat", "-e", STAT_EVENTS, "-x", ",", "-o", "/perf/stat.csv"],
+        sparql, reps, image, binaries, work, log)
+    shutil.copy(work / "stat.csv", out / "stat.csv")
+    times, answer = under_perf(
+        ["record", "-e", "cpu-clock", "-F", str(SAMPLE_HZ), "--call-graph",
+         "dwarf,8192", "-N", "-o", "/perf/perf.data"],
+        sparql, reps, image, binaries, work, log)
+    c.write_json(out / "tree.json", {
+        "reps": reps, "warm_s": warm, "client_times": times,
+        "stat_client_times": stat_times, "time": answer.get("time"),
+        "runtimeInformation": answer.get("runtimeInformation")})
+    for name, options in REPORTS.items():
+        (out / f"{name}.txt").write_text(perf_report(
+            ["report", "-f", "-i", "/perf/perf.data", "--stdio", *options],
+            image, binaries, work))
+    # The instructions of the hottest functions with their addresses, to see
+    # which loop costs and whether it is aligned differently.
+    annotations = []
+    for _, symbol in top_symbols(out / "flat.txt", ANNOTATE_TOP, full=True):
+        text = perf_report(["annotate", "-f", "-i", "/perf/perf.data",
+                            "--stdio", "--no-source", "-s", symbol],
+                           image, binaries, work)
+        annotations.append(f"=== {symbol}\n"
+                           + "\n".join(text.splitlines()[:ANNOTATE_LINES]))
+    (out / "annotate.txt").write_text("\n\n".join(annotations) + "\n")
+    (work / "perf.data").unlink(missing_ok=True)
+    return {"min_s": min(times), "reps": reps, "warm_s": warm,
+            "stat": read_stat(out / "stat.csv", reps)}
+
+
+def profile_build(dataset, key, layout, index_key, sparql, args, out, log):
+    label = c.entry_label(key, layout)
+    info = c.build_info(key, layout)
+    image = perf_image(info["image"], log)
+    binaries = c.bin_dir(key, layout)
+    work = c.ROOT / "profile-tmp" / label
+    shutil.rmtree(work, ignore_errors=True)
+    (work / "server").mkdir(parents=True)
+    # Like qlbench-measure: the index read-only under /index, the server in a
+    # writable directory with links to the index files.
+    index = c.index_dir(dataset, index_key, layout)
+    for f in index.iterdir():
+        if f.name.startswith(dataset + "."):
+            (work / "server" / f.name).symlink_to(f"/index/{f.name}")
+    c.docker_rm(SERVER)
+    c.drop_caches(log)
+    c.run(["docker", "run", "-d", "--name", SERVER,
+           "--cpuset-cpus", c.MEASURE_CPUS, "--memory", c.MEMORY,
+           "--memory-swap", c.MEMORY, *c.WITH_IO_URING,
+           "-p", f"127.0.0.1:{c.PORT}:{c.PORT}",
+           "-v", f"{binaries}:/qlever/bin:ro", "-v", f"{index}:/index:ro",
+           "-v", f"{(work / 'server').resolve()}:/work", "-w", "/work",
+           "--entrypoint", "/qlever/bin/qlever-server",
+           info["image"], *args.server], log)
+    results = {"key": key, "layout": layout, "index_key": index_key,
+               "queries": {}}
+    try:
+        if not c.wait_for_server(SERVER):
+            logs = c.output(["docker", "logs", "--tail", "20", SERVER],
+                            check=False)
+            sys.exit(f"server {label} did not start:\n{logs}")
+        for i, query in enumerate(args.queries, 1):
+            c.say(f"profile {dataset} {label} {i}/{len(args.queries)}: "
+                  f"{query}", log)
+            out_query = out / "profile" / dataset / query / label
+            try:
+                results["queries"][query] = profile_query(
+                    sparql[query], image, binaries, work, out_query,
+                    args, log)
+            except Exception as error:  # the next query still runs
+                c.say(f"profile of {query} failed: {error!r}", log)
+                results["queries"][query] = {"error": repr(error)}
+    finally:
+        with open(out / "profile" / dataset / f"{label}.server-log.txt",
+                  "w") as f:
+            subprocess.run(["docker", "logs", SERVER], stdout=f,
+                           stderr=subprocess.STDOUT)
+        c.docker_rm(SERVER)
+        shutil.rmtree(work, ignore_errors=True)
+    return label, results
+
+
+def operations(node, path=""):
+    """(path, description, operation time in ms) of every node of the
+    runtime tree."""
+    description = node.get("description", "")
+    path = f"{path}/{description[:40]}"
+    yield path, description, float(node.get("operation_time", 0) or 0)
+    for i, child in enumerate(node.get("children", [])):
+        yield from operations(child, f"{path}#{i}")
+
+
+def short(symbol):
+    for _ in range(7):
+        symbol = re.sub(r"<[^<>]*>", "<>", symbol)
+    return symbol[:120]
+
+
+def top_symbols(path, n, full=False):
+    """(percent, symbol) of the first `n` symbols of a flat perf report, the
+    symbol shortened unless `full`."""
+    out = []
+    if path.exists():
+        for line in path.read_text().splitlines():
+            m = re.match(r"\s+([\d.]+)%\s+\[\.\]\s+(.*)", line)
+            if m:
+                # Newer perf versions append the IPC columns ("-  -").
+                symbol = re.sub(r"(\s+-)+\s*$", "", m.group(2)).strip()
+                out.append((m.group(1), symbol if full else short(symbol)))
+            if len(out) == n:
+                break
+    return out
+
+
+def counter_columns(stat):
+    """Instructions, cycles, IPC, branch misses, L1i misses and frontend
+    stalls of one query run, as text for the table."""
+    get = stat.get
+    instr, cycles = get("instructions"), get("cycles")
+
+    def rate(a, b, scale, digits=2):
+        return f"{scale * a / b:.{digits}f}" if a is not None and b else ""
+    return [f"{instr / 1e6:.0f}" if instr else "",
+            f"{cycles / 1e6:.0f}" if cycles else "",
+            rate(instr, cycles, 1),
+            rate(get("branch-misses"), get("branches"), 100),
+            rate(get("L1-icache-load-misses"), instr, 1000),
+            rate(get("stalled-cycles-frontend"), cycles, 100, 1)]
+
+
+def summary(dataset, result, out):
+    """profile-<dataset>.md: per query the times, the operations with the
+    largest time and the top symbols of every build."""
+    labels = list(result["builds"])
+    base = labels[0]
+    lines = [f"## Profiles {dataset}", "",
+             f"perf record (cpu-clock, {SAMPLE_HZ} Hz, DWARF stacks) of the "
+             f"server while the query runs for about {result['seconds']} s, "
+             "on an empty cache every time. Times are the fastest client "
+             "time of the profiled runs, ratio against "
+             f"`{base}`. The counters (perf stat, separate runs) are per "
+             "query run: instructions and cycles in millions, IPC, branch "
+             "misses in % of branches, L1i misses per 1000 instructions, "
+             "frontend stalls in % of cycles. Equal instructions with more "
+             "cycles mean the CPU runs the same code slower. The full "
+             "reports (also `annotate.txt` of the hottest functions and "
+             f"`stat.csv`) are in `profile/{dataset}/<query>/<build>/`.", ""]
+    for query in result["queries"]:
+        lines += [f"### `{query}`", "",
+                  "| Build | Time (s) | Ratio | Runs | Instr | Cycles | IPC "
+                  "| Branch miss | L1i miss | Frontend stall |",
+                  "|---" * 10 + "|"]
+        base_time = result["builds"][base]["queries"].get(query, {}).get("min_s")
+        for label in labels:
+            r = result["builds"][label]["queries"].get(query, {})
+            if "min_s" not in r:
+                lines.append(f"| {label} | failed |" + " |" * 8)
+                continue
+            ratio = f"{r['min_s'] / base_time:.2f}" if base_time else ""
+            lines.append(f"| {label} | {r['min_s']:.3f} | {ratio} | "
+                         f"{r['reps']} | "
+                         + " | ".join(counter_columns(r.get("stat", {})))
+                         + " |")
+        for label in labels:
+            d = out / "profile" / dataset / query / label
+            lines += ["", f"`{label}`:", ""]
+            tree_path = d / "tree.json"
+            if tree_path.exists():
+                tree = c.read_json(tree_path).get("runtimeInformation") or {}
+                ops = sorted(operations(tree.get("query_execution_tree", {})),
+                             key=lambda o: -o[2])[:4]
+                lines += [f"- operation {desc[:90]}: {t:.0f} ms"
+                          for _, desc, t in ops]
+            lines += [f"- {pct}% {symbol}"
+                      for pct, symbol in top_symbols(d / "flat.txt", 8)]
+        lines.append("")
+    (out / f"profile-{dataset}.md").write_text("\n".join(lines))
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("dataset", choices=c.DATASETS)
+    parser.add_argument("entries", nargs="+", metavar="key:layout[@key]")
+    parser.add_argument("--queries", nargs="+", required=True)
+    parser.add_argument("--out", required=True)
+    parser.add_argument("--seconds", type=float, default=10.0,
+                        help="profiled time per query and build")
+    parser.add_argument("--force", action="store_true",
+                        help="profile even if the CPU is not quiet")
+    parser.add_argument("--log", help="append the output to this file")
+    args = parser.parse_args()
+
+    entries = [c.parse_measure_entry(e) for e in args.entries]
+    out = c.Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    log = args.log or out / "profile.log"
+    state = c.require_quiet(args.force)
+    data = c.ROOT / "data" / args.dataset
+    sparql = {}
+    for line in (data / f"{args.dataset}.benchmark.tsv").read_text().splitlines():
+        name, _, query = line.partition("\t")
+        sparql[name.split(" [")[0].strip()] = query
+    for query in args.queries:
+        if not c.NAME_RE.match(query) or query not in sparql:
+            sys.exit(f"no query {query} in {args.dataset}.benchmark.tsv")
+    for key, layout, index_key in entries:
+        if not (c.index_dir(args.dataset, index_key, layout)
+                / "index-info.json").exists():
+            sys.exit(f"no index for {key}:{layout}, run qlbench-index first")
+        if not (c.bin_dir(key, layout) / "qlever-server").exists():
+            sys.exit(f"no qlever-server for {key}:{layout}, run qlbench-build")
+    args.server = c.server_args(data, args.dataset,
+                                c.qleverfile_timeout(data))
+    (out / "profile" / args.dataset).mkdir(parents=True, exist_ok=True)
+
+    result = {"dataset": args.dataset, "queries": args.queries,
+              "seconds": args.seconds, "sample_hz": SAMPLE_HZ,
+              "server_args": args.server, "cpus": c.MEASURE_CPUS,
+              "perf_cpus": c.CLIENT_CPUS, "memory": c.MEMORY,
+              "cpu_state": state, "quiet": c.is_quiet(state),
+              "environment": c.environment(), "builds": {}}
+    path = out / f"profile-{args.dataset}.json"
+    for key, layout, index_key in entries:
+        label, r = profile_build(args.dataset, key, layout, index_key, sparql,
+                                 args, out, log)
+        result["builds"][label] = r
+        c.write_json(path, result)
+    summary(args.dataset, result, out)
+    c.say(f"profiles in {out / 'profile' / args.dataset}", log)
+
+
+if __name__ == "__main__":
+    main()
