@@ -1,0 +1,832 @@
+=== BinSearchMap::successors(foldedValueId::ValueId) const
+ Percent |	Source code & Disassembly of qlever-server for cpu-clock (373 samples, percent: local period)
+-------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3       Disassembly of section .text:
+         :
+         : 5       000000000133cf30 <BinSearchMap::successors(foldedValueId::ValueId) const>:
+    0.27 :   133cf30:        endbr64
+    0.00 :   133cf34:        push   %r15
+    0.00 :   133cf36:        push   %r14
+    0.27 :   133cf38:        push   %r13
+    0.27 :   133cf3a:        push   %r12
+    0.00 :   133cf3c:        push   %rbp
+    0.00 :   133cf3d:        push   %rbx
+    0.00 :   133cf3e:        sub    $0x38,%rsp
+    0.00 :   133cf42:        mov    0x38(%rdi),%rax
+    0.00 :   133cf46:        mov    0x30(%rdi),%rcx
+    0.00 :   133cf4a:        mov    %rdi,0x8(%rsp)
+    0.00 :   133cf4f:        mov    %rsi,0x28(%rsp)
+    0.00 :   133cf54:        cmp    $0xffffffffffffffff,%rax
+    0.00 :   133cf58:        jne    133cf65 <BinSearchMap::successors(foldedValueId::ValueId) const+0x35>
+    0.00 :   133cf5a:        mov    0x8(%rdi),%rax
+    0.00 :   133cf5e:        mov    %rax,(%rsp)
+    0.00 :   133cf62:        sub    %rcx,%rax
+    0.00 :   133cf65:        mov    0x8(%rsp),%rdi
+    0.00 :   133cf6a:        shl    $0x3,%rax
+    0.00 :   133cf6e:        mov    %rax,%rbx
+    0.00 :   133cf71:        mov    (%rdi),%rdx
+    1.07 :   133cf74:        sar    $0x3,%rbx
+    0.00 :   133cf78:        lea    (%rdx,%rcx,8),%r14
+    0.27 :   133cf7c:        test   %rax,%rax
+    0.00 :   133cf7f:        jle    133d0e7 <BinSearchMap::successors(foldedValueId::ValueId) const+0x1b7>
+    0.00 :   133cf85:        mov    0x28(%rsp),%r12
+    0.00 :   133cf8a:        mov    %r12,%rax
+    0.00 :   133cf8d:        shr    $0x3c,%rax
+    0.00 :   133cf91:        mov    %rax,(%rsp)
+    0.00 :   133cf95:        lea    0x28(%rsp),%rax
+    0.54 :   133cf9a:        mov    %rax,0x10(%rsp)
+    0.27 :   133cf9f:        nop
+    0.80 :   133cfa0:        mov    %rbx,%rbp
+    0.00 :   133cfa3:        sar    $1,%rbp
+    1.07 :   133cfa6:        lea    0x0(,%rbp,8),%r13
+    3.22 :   133cfae:        lea    (%r14,%r13,1),%r15
+    0.54 :   133cfb2:        mov    (%r15),%rsi
+   19.84 :   133cfb5:        mov    %rsi,%rax
+    0.27 :   133cfb8:        shr    $0x3c,%rax
+    0.27 :   133cfbc:        cmp    $0x5,%rax
+    3.75 :   133cfc0:        je     133d0b8 <BinSearchMap::successors(foldedValueId::ValueId) const+0x188>
+    0.00 :   133cfc6:        cmpq   $0x5,(%rsp)
+    0.00 :   133cfcb:        je     133d118 <BinSearchMap::successors(foldedValueId::ValueId) const+0x1e8>
+    0.00 :   133cfd1:        cmp    %r12,%rsi
+    0.80 :   133cfd4:        jb     133d0cb <BinSearchMap::successors(foldedValueId::ValueId) const+0x19b>
+    0.00 :   133cfda:        cmp    %rsi,%r12
+   10.72 :   133cfdd:        jb     133d110 <BinSearchMap::successors(foldedValueId::ValueId) const+0x1e0>
+    0.00 :   133cfe3:        mov    %r13,%rbp
+    3.22 :   133cfe6:        sar    $0x3,%rbp
+    1.34 :   133cfea:        test   %r13,%r13
+    0.00 :   133cfed:        jle    133d26f <BinSearchMap::successors(foldedValueId::ValueId) const+0x33f>
+    0.00 :   133cff3:        cmpq   $0x5,(%rsp)
+    2.68 :   133cff8:        mov    %r14,%rcx
+    0.00 :   133cffb:        setne  %r9b
+    0.00 :   133cfff:        jmp    133d010 <BinSearchMap::successors(foldedValueId::ValueId) const+0xe0>
+    0.00 :   133d001:        nopl   0x0(%rax)
+    0.00 :   133d008:        mov    %rdx,%rbp
+    1.88 :   133d00b:        test   %rbp,%rbp
+    0.00 :   133d00e:        jle    133d04d <BinSearchMap::successors(foldedValueId::ValueId) const+0x11d>
+    0.27 :   133d010:        mov    %rbp,%rdx
+    0.54 :   133d013:        sar    $1,%rdx
+    0.27 :   133d016:        lea    (%rcx,%rdx,8),%r13
+    0.54 :   133d01a:        mov    0x0(%r13),%rax
+    2.68 :   133d01e:        mov    %rax,%rsi
+    0.00 :   133d021:        shr    $0x3c,%rsi
+    0.00 :   133d025:        cmp    $0x5,%rsi
+    0.54 :   133d029:        je     133d140 <BinSearchMap::successors(foldedValueId::ValueId) const+0x210>
+    0.00 :   133d02f:        test   %r9b,%r9b
+    0.27 :   133d032:        je     133d140 <BinSearchMap::successors(foldedValueId::ValueId) const+0x210>
+    0.00 :   133d038:        cmp    %r12,%rax
+    0.00 :   133d03b:        jae    133d008 <BinSearchMap::successors(foldedValueId::ValueId) const+0xd8>
+    0.00 :   133d03d:        sub    %rdx,%rbp
+    0.27 :   133d040:        lea    0x8(%r13),%rcx
+    0.00 :   133d044:        lea    -0x1(%rbp),%rbp
+    0.00 :   133d048:        test   %rbp,%rbp
+    0.00 :   133d04b:        jg     133d010 <BinSearchMap::successors(foldedValueId::ValueId) const+0xe0>
+    0.27 :   133d04d:        lea    (%r14,%rbx,8),%rax
+    2.68 :   133d051:        add    $0x8,%r15
+    0.00 :   133d055:        sub    %r15,%rax
+    0.00 :   133d058:        mov    %rax,%rbx
+    0.00 :   133d05b:        sar    $0x3,%rbx
+    0.00 :   133d05f:        test   %rax,%rax
+    0.27 :   133d062:        jle    133d1d0 <BinSearchMap::successors(foldedValueId::ValueId) const+0x2a0>
+    0.00 :   133d068:        cmpq   $0x5,(%rsp)
+    0.54 :   133d06d:        lea    0x28(%rsp),%r13
+    0.00 :   133d072:        jne    133d1a8 <BinSearchMap::successors(foldedValueId::ValueId) const+0x278>
+    0.00 :   133d078:        nopl   0x0(%rax,%rax,1)
+    0.00 :   133d080:        mov    %rbx,%rbp
+    0.00 :   133d083:        mov    %r13,%rdi
+    0.00 :   133d086:        mov    %rcx,(%rsp)
+    0.00 :   133d08a:        sar    $1,%rbp
+    0.00 :   133d08d:        lea    (%r15,%rbp,8),%r12
+    0.00 :   133d091:        mov    (%r12),%rsi
+    0.00 :   133d095:        call   133cbd0 <qlever::IdBase<foldedValueId::ValueId, unsigned long, unsigned long, unsigned char>::compareThreeWayWithLocalVocab(foldedValueId::ValueId const&) const [clone .isra.0]>
+    0.00 :   133d09a:        mov    (%rsp),%rcx
+    0.00 :   133d09e:        test   %al,%al
+    0.00 :   133d0a0:        jns    133d210 <BinSearchMap::successors(foldedValueId::ValueId) const+0x2e0>
+    0.00 :   133d0a6:        test   %rbp,%rbp
+    0.00 :   133d0a9:        je     133d1d0 <BinSearchMap::successors(foldedValueId::ValueId) const+0x2a0>
+    0.00 :   133d0af:        mov    %rbp,%rbx
+    0.00 :   133d0b2:        jmp    133d080 <BinSearchMap::successors(foldedValueId::ValueId) const+0x150>
+    0.00 :   133d0b4:        nopl   0x0(%rax)
+    0.00 :   133d0b8:        mov    %r12,%rsi
+    0.00 :   133d0bb:        mov    %r15,%rdi
+    0.00 :   133d0be:        call   133cbd0 <qlever::IdBase<foldedValueId::ValueId, unsigned long, unsigned long, unsigned char>::compareThreeWayWithLocalVocab(foldedValueId::ValueId const&) const [clone .isra.0]>
+    0.00 :   133d0c3:        test   %al,%al
+    0.00 :   133d0c5:        jns    133d227 <BinSearchMap::successors(foldedValueId::ValueId) const+0x2f7>
+    0.00 :   133d0cb:        sub    %rbp,%rbx
+   12.60 :   133d0ce:        lea    0x8(%r15),%r14
+    0.54 :   133d0d2:        sub    $0x1,%rbx
+    1.34 :   133d0d6:        test   %rbx,%rbx
+    4.02 :   133d0d9:        jg     133cfa0 <BinSearchMap::successors(foldedValueId::ValueId) const+0x70>
+    0.00 :   133d0df:        mov    0x8(%rsp),%rax
+    0.27 :   133d0e4:        mov    (%rax),%rdx
+    0.00 :   133d0e7:        mov    %r14,%rax
+    0.00 :   133d0ea:        sub    %rdx,%rax
+    0.00 :   133d0ed:        xor    %edx,%edx
+    0.00 :   133d0ef:        mov    0x8(%rsp),%rcx
+    1.07 :   133d0f4:        add    0x10(%rcx),%rax
+    1.34 :   133d0f8:        add    $0x38,%rsp
+    0.00 :   133d0fc:        pop    %rbx
+    0.00 :   133d0fd:        pop    %rbp
+    0.00 :   133d0fe:        pop    %r12
+    0.00 :   133d100:        pop    %r13
+    0.00 :   133d102:        pop    %r14
+    0.00 :   133d104:        pop    %r15
+    0.27 :   133d106:        ret
+    0.00 :   133d107:        nopw   0x0(%rax,%rax,1)
+    2.41 :   133d110:        mov    %rbp,%rbx
+    1.07 :   133d113:        jmp    133d0d6 <BinSearchMap::successors(foldedValueId::ValueId) const+0x1a6>
+    0.00 :   133d115:        nopl   (%rax)
+    0.00 :   133d118:        mov    %r12,%rsi
+    0.00 :   133d11b:        mov    %r15,%rdi
+    0.00 :   133d11e:        call   133cbd0 <qlever::IdBase<foldedValueId::ValueId, unsigned long, unsigned long, unsigned char>::compareThreeWayWithLocalVocab(foldedValueId::ValueId const&) const [clone .isra.0]>
+    0.00 :   133d123:        test   %al,%al
+    0.00 :   133d125:        js     133d0cb <BinSearchMap::successors(foldedValueId::ValueId) const+0x19b>
+    0.00 :   133d127:        mov    (%r15),%rsi
+    0.00 :   133d12a:        movq   $0x5,0x18(%rsp)
+    0.00 :   133d133:        jmp    133d24f <BinSearchMap::successors(foldedValueId::ValueId) const+0x31f>
+    0.00 :   133d138:        nopl   0x0(%rax,%rax,1)
+    0.00 :   133d140:        mov    %r12,%rsi
+    0.00 :   133d143:        mov    %r13,%rdi
+    0.00 :   133d146:        mov    %r9b,0x18(%rsp)
+    0.00 :   133d14b:        mov    %rdx,0x10(%rsp)
+    0.00 :   133d150:        mov    %rcx,0x20(%rsp)
+    0.00 :   133d155:        call   133cbd0 <qlever::IdBase<foldedValueId::ValueId, unsigned long, unsigned long, unsigned char>::compareThreeWayWithLocalVocab(foldedValueId::ValueId const&) const [clone .isra.0]>
+    0.00 :   133d15a:        mov    0x10(%rsp),%rdx
+    0.00 :   133d15f:        movzbl 0x18(%rsp),%r9d
+    0.00 :   133d165:        test   %al,%al
+    0.00 :   133d167:        js     133d03d <BinSearchMap::successors(foldedValueId::ValueId) const+0x10d>
+    0.00 :   133d16d:        mov    0x20(%rsp),%rcx
+    0.00 :   133d172:        jmp    133d008 <BinSearchMap::successors(foldedValueId::ValueId) const+0xd8>
+    0.00 :   133d177:        nopw   0x0(%rax,%rax,1)
+    0.00 :   133d180:        mov    %r13,%rdi
+    0.00 :   133d183:        mov    %rcx,(%rsp)
+    0.00 :   133d187:        call   133cbd0 <qlever::IdBase<foldedValueId::ValueId, unsigned long, unsigned long, unsigned char>::compareThreeWayWithLocalVocab(foldedValueId::ValueId const&) const [clone .isra.0]>
+    0.00 :   133d18c:        mov    (%rsp),%rcx
+    0.00 :   133d190:        test   %al,%al
+    0.00 :   133d192:        js     133d1c7 <BinSearchMap::successors(foldedValueId::ValueId) const+0x297>
+    0.00 :   133d194:        nopl   0x0(%rax)
+    0.00 :   133d198:        sub    %rbp,%rbx
+    0.80 :   133d19b:        lea    0x8(%r14),%r15
+    0.00 :   133d19f:        sub    $0x1,%rbx
+    0.80 :   133d1a3:        test   %rbx,%rbx
+    0.27 :   133d1a6:        jle    133d1d0 <BinSearchMap::successors(foldedValueId::ValueId) const+0x2a0>
+    0.54 :   133d1a8:        mov    %rbx,%rbp
+    0.27 :   133d1ab:        sar    $1,%rbp
+    0.00 :   133d1ae:        lea    (%r15,%rbp,8),%r14
+    0.27 :   133d1b2:        mov    (%r14),%rsi
+    3.75 :   133d1b5:        mov    %rsi,%rax
+    0.00 :   133d1b8:        shr    $0x3c,%rax
+    0.27 :   133d1bc:        cmp    $0x5,%rax
+    0.54 :   133d1c0:        je     133d180 <BinSearchMap::successors(foldedValueId::ValueId) const+0x250>
+    0.27 :   133d1c2:        cmp    %rsi,%r12
+    0.00 :   133d1c5:        jae    133d198 <BinSearchMap::successors(foldedValueId::ValueId) const+0x268>
+    0.00 :   133d1c7:        mov    %rbp,%rbx
+    0.00 :   133d1ca:        test   %rbx,%rbx
+    0.00 :   133d1cd:        jg     133d1a8 <BinSearchMap::successors(foldedValueId::ValueId) const+0x278>
+    0.00 :   133d1cf:        nop
+    0.00 :   133d1d0:        mov    0x8(%rsp),%rdi
+    0.54 :   133d1d5:        sub    %rcx,%r15
+    0.00 :   133d1d8:        mov    %rcx,%rax
+    0.00 :   133d1db:        mov    %r15,%rdx
+    0.27 :   133d1de:        sub    (%rdi),%rax
+    2.68 :   133d1e1:        sar    $0x3,%rdx
+    0.00 :   133d1e5:        mov    %rax,%rcx
+    0.00 :   133d1e8:        sar    $0x3,%rcx
+    0.00 :   133d1ec:        cmp    $0xffffffffffffffff,%rdx
+    0.00 :   133d1f0:        jne    133d0ef <BinSearchMap::successors(foldedValueId::ValueId) const+0x1bf>
+    0.00 :   133d1f6:        mov    0x18(%rdi),%rdi
+    0.00 :   133d1fa:        mov    %rdi,%rdx
+    0.00 :   133d1fd:        mov    %rdi,(%rsp)
+    0.00 :   133d201:        sub    %rcx,%rdx
+    0.00 :   133d204:        jmp    133d0ef <BinSearchMap::successors(foldedValueId::ValueId) const+0x1bf>
+    0.00 :   133d209:        nopl   0x0(%rax)
+    0.00 :   133d210:        sub    %rbp,%rbx
+    0.00 :   133d213:        lea    0x8(%r12),%r15
+    0.00 :   133d218:        sub    $0x1,%rbx
+    0.00 :   133d21c:        test   %rbx,%rbx
+    0.00 :   133d21f:        jg     133d080 <BinSearchMap::successors(foldedValueId::ValueId) const+0x150>
+    0.00 :   133d225:        jmp    133d1d0 <BinSearchMap::successors(foldedValueId::ValueId) const+0x2a0>
+    0.00 :   133d227:        cmpq   $0x5,(%rsp)
+    0.00 :   133d22c:        mov    (%r15),%rsi
+    0.00 :   133d22f:        je     133d12a <BinSearchMap::successors(foldedValueId::ValueId) const+0x1fa>
+    0.00 :   133d235:        mov    %rsi,%rax
+    0.00 :   133d238:        shr    $0x3c,%rax
+    0.00 :   133d23c:        cmp    $0x5,%rax
+    0.00 :   133d240:        jne    133cfda <BinSearchMap::successors(foldedValueId::ValueId) const+0xaa>
+    0.00 :   133d246:        mov    (%rsp),%rax
+    0.00 :   133d24a:        mov    %rax,0x18(%rsp)
+    0.00 :   133d24f:        mov    0x10(%rsp),%rdi
+    0.00 :   133d254:        call   133cbd0 <qlever::IdBase<foldedValueId::ValueId, unsigned long, unsigned long, unsigned char>::compareThreeWayWithLocalVocab(foldedValueId::ValueId const&) const [clone .isra.0]>
+    0.00 :   133d259:        test   %al,%al
+    0.00 :   133d25b:        js     133d110 <BinSearchMap::successors(foldedValueId::ValueId) const+0x1e0>
+    0.00 :   133d261:        mov    0x18(%rsp),%rax
+    0.00 :   133d266:        mov    %rax,(%rsp)
+    0.00 :   133d26a:        jmp    133cfe3 <BinSearchMap::successors(foldedValueId::ValueId) const+0xb3>
+    0.54 :   133d26f:        mov    %r14,%rcx
+    0.80 :   133d272:        jmp    133d04d <BinSearchMap::successors(foldedValueId::ValueId) const+0x11d>
+
+=== std::pair<std::__detail::_Node_iterator<foldedValueId::ValueId, true, true>, bool> std::_Hashtable<foldedValueId::ValueId, foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId>, std::__detail::_Identity, std::equal_to<foldedValueId::ValueId>, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, true, true> >::_M_insert_unique<foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > >(foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > const&) [clone .isra.0]
+ Percent |	Source code & Disassembly of qlever-server for cpu-clock (258 samples, percent: local period)
+-------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3       Disassembly of section .text:
+         :
+         : 5       000000000133ef40 <std::pair<std::__detail::_Node_iterator<foldedValueId::ValueId, true, true>, bool> std::_Hashtable<foldedValueId::ValueId, foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId>, std::__detail::_Identity, std::equal_to<foldedValueId::ValueId>, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, true, true> >::_M_insert_unique<foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > >(foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > const&) [clone .isra.0]>:
+    0.00 :   133ef40:        push   %r15
+    0.39 :   133ef42:        push   %r14
+    0.39 :   133ef44:        push   %r13
+    0.00 :   133ef46:        mov    %rdx,%r13
+    0.00 :   133ef49:        push   %r12
+    0.39 :   133ef4b:        mov    %rsi,%r12
+    0.00 :   133ef4e:        push   %rbp
+    0.00 :   133ef4f:        mov    %rdi,%rbp
+    0.00 :   133ef52:        push   %rbx
+    0.00 :   133ef53:        sub    $0x28,%rsp
+    0.39 :   133ef57:        mov    %fs:0x28,%rax
+    0.00 :   133ef60:        mov    %rax,0x18(%rsp)
+    0.39 :   133ef65:        xor    %eax,%eax
+    0.00 :   133ef67:        cmpq   $0x0,0x28(%rdi)
+    0.00 :   133ef6c:        jne    133eff0 <std::pair<std::__detail::_Node_iterator<foldedValueId::ValueId, true, true>, bool> std::_Hashtable<foldedValueId::ValueId, foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId>, std::__detail::_Identity, std::equal_to<foldedValueId::ValueId>, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, true, true> >::_M_insert_unique<foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > >(foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > const&) [clone .isra.0]+0xb0>
+    0.00 :   133ef72:        mov    0x20(%rdi),%rbx
+    0.00 :   133ef76:        test   %rbx,%rbx
+    0.00 :   133ef79:        jne    133ef9e <std::pair<std::__detail::_Node_iterator<foldedValueId::ValueId, true, true>, bool> std::_Hashtable<foldedValueId::ValueId, foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId>, std::__detail::_Identity, std::equal_to<foldedValueId::ValueId>, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, true, true> >::_M_insert_unique<foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > >(foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > const&) [clone .isra.0]+0x5e>
+    0.00 :   133ef7b:        jmp    133eff0 <std::pair<std::__detail::_Node_iterator<foldedValueId::ValueId, true, true>, bool> std::_Hashtable<foldedValueId::ValueId, foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId>, std::__detail::_Identity, std::equal_to<foldedValueId::ValueId>, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, true, true> >::_M_insert_unique<foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > >(foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > const&) [clone .isra.0]+0xb0>
+    0.00 :   133ef7d:        nopl   (%rax)
+    0.00 :   133ef80:        mov    %rsi,%rdx
+    0.00 :   133ef83:        shr    $0x3c,%rdx
+    0.00 :   133ef87:        cmp    $0x5,%rdx
+    0.00 :   133ef8b:        je     133f120 <std::pair<std::__detail::_Node_iterator<foldedValueId::ValueId, true, true>, bool> std::_Hashtable<foldedValueId::ValueId, foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId>, std::__detail::_Identity, std::equal_to<foldedValueId::ValueId>, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, true, true> >::_M_insert_unique<foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > >(foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > const&) [clone .isra.0]+0x1e0>
+    0.00 :   133ef91:        cmp    %rax,%rsi
+    0.00 :   133ef94:        je     133efbc <std::pair<std::__detail::_Node_iterator<foldedValueId::ValueId, true, true>, bool> std::_Hashtable<foldedValueId::ValueId, foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId>, std::__detail::_Identity, std::equal_to<foldedValueId::ValueId>, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, true, true> >::_M_insert_unique<foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > >(foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > const&) [clone .isra.0]+0x7c>
+    0.00 :   133ef96:        mov    (%rbx),%rbx
+    0.00 :   133ef99:        test   %rbx,%rbx
+    0.00 :   133ef9c:        je     133eff0 <std::pair<std::__detail::_Node_iterator<foldedValueId::ValueId, true, true>, bool> std::_Hashtable<foldedValueId::ValueId, foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId>, std::__detail::_Identity, std::equal_to<foldedValueId::ValueId>, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, true, true> >::_M_insert_unique<foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > >(foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > const&) [clone .isra.0]+0xb0>
+    0.00 :   133ef9e:        mov    (%r12),%rax
+    0.00 :   133efa2:        mov    0x8(%rbx),%rsi
+    0.00 :   133efa6:        mov    %rax,%rdx
+    0.00 :   133efa9:        shr    $0x3c,%rdx
+    0.00 :   133efad:        cmp    $0x5,%rdx
+    0.00 :   133efb1:        jne    133ef80 <std::pair<std::__detail::_Node_iterator<foldedValueId::ValueId, true, true>, bool> std::_Hashtable<foldedValueId::ValueId, foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId>, std::__detail::_Identity, std::equal_to<foldedValueId::ValueId>, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, true, true> >::_M_insert_unique<foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > >(foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > const&) [clone .isra.0]+0x40>
+    0.00 :   133efb3:        cmp    %rax,%rsi
+    0.00 :   133efb6:        jne    133f120 <std::pair<std::__detail::_Node_iterator<foldedValueId::ValueId, true, true>, bool> std::_Hashtable<foldedValueId::ValueId, foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId>, std::__detail::_Identity, std::equal_to<foldedValueId::ValueId>, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, true, true> >::_M_insert_unique<foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > >(foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > const&) [clone .isra.0]+0x1e0>
+    0.00 :   133efbc:        xor    %eax,%eax
+    0.00 :   133efbe:        movzbl %al,%edx
+    0.00 :   133efc1:        mov    0x18(%rsp),%rax
+    0.00 :   133efc6:        sub    %fs:0x28,%rax
+    0.00 :   133efcf:        jne    133f1ab <std::pair<std::__detail::_Node_iterator<foldedValueId::ValueId, true, true>, bool> std::_Hashtable<foldedValueId::ValueId, foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId>, std::__detail::_Identity, std::equal_to<foldedValueId::ValueId>, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, true, true> >::_M_insert_unique<foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > >(foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > const&) [clone .isra.0]+0x26b>
+    0.00 :   133efd5:        add    $0x28,%rsp
+    0.00 :   133efd9:        mov    %rbx,%rax
+    0.00 :   133efdc:        pop    %rbx
+    0.39 :   133efdd:        pop    %rbp
+    0.00 :   133efde:        pop    %r12
+    0.78 :   133efe0:        pop    %r13
+    0.00 :   133efe2:        pop    %r14
+    0.00 :   133efe4:        pop    %r15
+    0.39 :   133efe6:        ret
+    0.00 :   133efe7:        nopw   0x0(%rax,%rax,1)
+    0.00 :   133eff0:        mov    %r12,%rsi
+    0.00 :   133eff3:        lea    0x19e54c6(%rip),%rdi        # 2d244c0 <absl::lts_20260107::hash_internal::MixingHashState::kSeed>
+    0.00 :   133effa:        call   d4efd0 <absl::lts_20260107::hash_internal::MixingHashState qlever::AbslHashValue<absl::lts_20260107::hash_internal::MixingHashState>(absl::lts_20260107::hash_internal::MixingHashState, foldedValueId::ValueId const&)>
+    0.00 :   133efff:        xor    %edx,%edx
+    0.00 :   133f001:        mov    %rax,%r14
+    0.00 :   133f004:        divq   0x18(%rbp)
+   20.54 :   133f008:        cmpq   $0x0,0x28(%rbp)
+    0.00 :   133f00d:        mov    %rdx,%r8
+    0.00 :   133f010:        mov    %rdx,%r15
+    0.00 :   133f013:        je     133f088 <std::pair<std::__detail::_Node_iterator<foldedValueId::ValueId, true, true>, bool> std::_Hashtable<foldedValueId::ValueId, foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId>, std::__detail::_Identity, std::equal_to<foldedValueId::ValueId>, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, true, true> >::_M_insert_unique<foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > >(foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > const&) [clone .isra.0]+0x148>
+    0.00 :   133f015:        mov    0x10(%rbp),%rax
+    0.00 :   133f019:        mov    (%rax,%rdx,8),%r9
+    7.75 :   133f01d:        test   %r9,%r9
+    0.00 :   133f020:        je     133f088 <std::pair<std::__detail::_Node_iterator<foldedValueId::ValueId, true, true>, bool> std::_Hashtable<foldedValueId::ValueId, foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId>, std::__detail::_Identity, std::equal_to<foldedValueId::ValueId>, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, true, true> >::_M_insert_unique<foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > >(foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > const&) [clone .isra.0]+0x148>
+    0.00 :   133f022:        mov    (%r9),%rbx
+    6.20 :   133f025:        mov    0x10(%rbx),%rcx
+    2.71 :   133f029:        jmp    133f050 <std::pair<std::__detail::_Node_iterator<foldedValueId::ValueId, true, true>, bool> std::_Hashtable<foldedValueId::ValueId, foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId>, std::__detail::_Identity, std::equal_to<foldedValueId::ValueId>, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, true, true> >::_M_insert_unique<foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > >(foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > const&) [clone .isra.0]+0x110>
+    0.00 :   133f02b:        nopl   0x0(%rax,%rax,1)
+    0.00 :   133f030:        mov    (%rbx),%rsi
+    1.16 :   133f033:        test   %rsi,%rsi
+    1.16 :   133f036:        je     133f088 <std::pair<std::__detail::_Node_iterator<foldedValueId::ValueId, true, true>, bool> std::_Hashtable<foldedValueId::ValueId, foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId>, std::__detail::_Identity, std::equal_to<foldedValueId::ValueId>, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, true, true> >::_M_insert_unique<foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > >(foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > const&) [clone .isra.0]+0x148>
+    0.00 :   133f038:        mov    0x10(%rsi),%rcx
+    5.43 :   133f03c:        xor    %edx,%edx
+    0.00 :   133f03e:        mov    %rbx,%r9
+    0.00 :   133f041:        mov    %rcx,%rax
+    0.00 :   133f044:        divq   0x18(%rbp)
+   18.60 :   133f048:        cmp    %rdx,%r8
+    1.55 :   133f04b:        jne    133f088 <std::pair<std::__detail::_Node_iterator<foldedValueId::ValueId, true, true>, bool> std::_Hashtable<foldedValueId::ValueId, foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId>, std::__detail::_Identity, std::equal_to<foldedValueId::ValueId>, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, true, true> >::_M_insert_unique<foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > >(foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > const&) [clone .isra.0]+0x148>
+    0.00 :   133f04d:        mov    %rsi,%rbx
+    0.78 :   133f050:        cmp    %rcx,%r14
+    1.16 :   133f053:        jne    133f030 <std::pair<std::__detail::_Node_iterator<foldedValueId::ValueId, true, true>, bool> std::_Hashtable<foldedValueId::ValueId, foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId>, std::__detail::_Identity, std::equal_to<foldedValueId::ValueId>, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, true, true> >::_M_insert_unique<foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > >(foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > const&) [clone .isra.0]+0xf0>
+    0.00 :   133f055:        mov    0x8(%rbx),%rsi
+    0.00 :   133f059:        mov    %r12,%rdi
+    0.00 :   133f05c:        mov    %r9,(%rsp)
+    0.00 :   133f060:        mov    %r8,0x8(%rsp)
+    0.00 :   133f065:        call   133ccd0 <qlever::operator==(foldedValueId::ValueId const&, foldedValueId::ValueId const&) [clone .isra.0]>
+    0.00 :   133f06a:        mov    (%rsp),%r9
+    0.00 :   133f06e:        test   %al,%al
+    0.00 :   133f070:        je     133f110 <std::pair<std::__detail::_Node_iterator<foldedValueId::ValueId, true, true>, bool> std::_Hashtable<foldedValueId::ValueId, foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId>, std::__detail::_Identity, std::equal_to<foldedValueId::ValueId>, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, true, true> >::_M_insert_unique<foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > >(foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > const&) [clone .isra.0]+0x1d0>
+    0.00 :   133f076:        mov    (%r9),%rbx
+    0.00 :   133f079:        xor    %eax,%eax
+    0.00 :   133f07b:        test   %rbx,%rbx
+    0.00 :   133f07e:        jne    133efbe <std::pair<std::__detail::_Node_iterator<foldedValueId::ValueId, true, true>, bool> std::_Hashtable<foldedValueId::ValueId, foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId>, std::__detail::_Identity, std::equal_to<foldedValueId::ValueId>, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, true, true> >::_M_insert_unique<foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > >(foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > const&) [clone .isra.0]+0x7e>
+    0.00 :   133f084:        nopl   0x0(%rax)
+    0.00 :   133f088:        mov    0x0(%r13),%rbx
+    5.04 :   133f08c:        mov    $0x18,%esi
+    0.00 :   133f091:        mov    (%rbx),%rdi
+    0.39 :   133f094:        call   ad8b60 <ad_utility::detail::SharedMemoryLimit::reserveOrThrow(ad_utility::MemorySize)>
+    0.39 :   133f099:        mov    $0x18,%edi
+    0.00 :   133f09e:        call   aa3720 <_Znwm$plt>
+    0.00 :   133f0a3:        mov    %rax,%rbx
+    0.00 :   133f0a6:        mov    0x28(%rbp),%rdx
+    0.00 :   133f0aa:        mov    0x18(%rbp),%rsi
+    0.00 :   133f0ae:        lea    0x30(%rbp),%rdi
+    0.00 :   133f0b2:        movq   $0x0,(%rax)
+    1.55 :   133f0b9:        mov    (%r12),%rax
+    0.39 :   133f0bd:        mov    $0x1,%ecx
+    0.39 :   133f0c2:        mov    %rax,0x8(%rbx)
+    0.39 :   133f0c6:        mov    0x38(%rbp),%rax
+    0.00 :   133f0ca:        mov    %rax,0x10(%rsp)
+    0.00 :   133f0cf:        call   aa4cb0 <_ZNKSt8__detail20_Prime_rehash_policy14_M_need_rehashEmmm$plt>
+    0.78 :   133f0d4:        mov    %rdx,%rsi
+    0.00 :   133f0d7:        test   %al,%al
+    0.39 :   133f0d9:        jne    133f138 <std::pair<std::__detail::_Node_iterator<foldedValueId::ValueId, true, true>, bool> std::_Hashtable<foldedValueId::ValueId, foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId>, std::__detail::_Identity, std::equal_to<foldedValueId::ValueId>, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, true, true> >::_M_insert_unique<foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > >(foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > const&) [clone .isra.0]+0x1f8>
+    0.00 :   133f0db:        mov    0x10(%rbp),%rsi
+    0.39 :   133f0df:        mov    %r14,0x10(%rbx)
+    0.00 :   133f0e3:        lea    (%rsi,%r15,8),%rcx
+    0.00 :   133f0e7:        mov    (%rcx),%rax
+    3.49 :   133f0ea:        test   %rax,%rax
+    0.00 :   133f0ed:        je     133f158 <std::pair<std::__detail::_Node_iterator<foldedValueId::ValueId, true, true>, bool> std::_Hashtable<foldedValueId::ValueId, foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId>, std::__detail::_Identity, std::equal_to<foldedValueId::ValueId>, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, true, true> >::_M_insert_unique<foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > >(foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > const&) [clone .isra.0]+0x218>
+    0.00 :   133f0ef:        mov    (%rax),%rax
+    0.78 :   133f0f2:        mov    %rax,(%rbx)
+    0.00 :   133f0f5:        mov    (%rcx),%rax
+    0.00 :   133f0f8:        mov    %rbx,(%rax)
+    0.00 :   133f0fb:        addq   $0x1,0x28(%rbp)
+    0.00 :   133f100:        mov    $0x1,%eax
+    0.00 :   133f105:        jmp    133efbe <std::pair<std::__detail::_Node_iterator<foldedValueId::ValueId, true, true>, bool> std::_Hashtable<foldedValueId::ValueId, foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId>, std::__detail::_Identity, std::equal_to<foldedValueId::ValueId>, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, true, true> >::_M_insert_unique<foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > >(foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > const&) [clone .isra.0]+0x7e>
+    0.00 :   133f10a:        nopw   0x0(%rax,%rax,1)
+    0.00 :   133f110:        mov    0x8(%rsp),%r8
+    0.00 :   133f115:        jmp    133f030 <std::pair<std::__detail::_Node_iterator<foldedValueId::ValueId, true, true>, bool> std::_Hashtable<foldedValueId::ValueId, foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId>, std::__detail::_Identity, std::equal_to<foldedValueId::ValueId>, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, true, true> >::_M_insert_unique<foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > >(foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > const&) [clone .isra.0]+0xf0>
+    0.00 :   133f11a:        nopw   0x0(%rax,%rax,1)
+    0.00 :   133f120:        mov    %r12,%rdi
+    0.00 :   133f123:        call   133cbd0 <qlever::IdBase<foldedValueId::ValueId, unsigned long, unsigned long, unsigned char>::compareThreeWayWithLocalVocab(foldedValueId::ValueId const&) const [clone .isra.0]>
+    0.00 :   133f128:        test   %al,%al
+    0.00 :   133f12a:        jne    133ef96 <std::pair<std::__detail::_Node_iterator<foldedValueId::ValueId, true, true>, bool> std::_Hashtable<foldedValueId::ValueId, foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId>, std::__detail::_Identity, std::equal_to<foldedValueId::ValueId>, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, true, true> >::_M_insert_unique<foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > >(foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > const&) [clone .isra.0]+0x56>
+    0.00 :   133f130:        jmp    133efbc <std::pair<std::__detail::_Node_iterator<foldedValueId::ValueId, true, true>, bool> std::_Hashtable<foldedValueId::ValueId, foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId>, std::__detail::_Identity, std::equal_to<foldedValueId::ValueId>, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, true, true> >::_M_insert_unique<foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > >(foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > const&) [clone .isra.0]+0x7c>
+    0.00 :   133f135:        nopl   (%rax)
+    0.00 :   133f138:        lea    0x10(%rsp),%rdx
+    0.00 :   133f13d:        mov    %rbp,%rdi
+    0.00 :   133f140:        call   1346f10 <std::_Hashtable<foldedValueId::ValueId, foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId>, std::__detail::_Identity, std::equal_to<foldedValueId::ValueId>, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, true, true> >::_M_rehash(unsigned long, unsigned long const&)>
+    0.00 :   133f145:        mov    %r14,%rax
+    0.00 :   133f148:        xor    %edx,%edx
+    0.00 :   133f14a:        divq   0x18(%rbp)
+    0.00 :   133f14e:        mov    %rdx,%r15
+    0.00 :   133f151:        jmp    133f0db <std::pair<std::__detail::_Node_iterator<foldedValueId::ValueId, true, true>, bool> std::_Hashtable<foldedValueId::ValueId, foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId>, std::__detail::_Identity, std::equal_to<foldedValueId::ValueId>, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, true, true> >::_M_insert_unique<foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > >(foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > const&) [clone .isra.0]+0x19b>
+    0.00 :   133f153:        nopl   0x0(%rax,%rax,1)
+    0.00 :   133f158:        mov    0x20(%rbp),%rax
+    0.39 :   133f15c:        mov    %rbx,0x20(%rbp)
+    0.00 :   133f160:        mov    %rax,(%rbx)
+    0.00 :   133f163:        test   %rax,%rax
+    0.00 :   133f166:        je     133f176 <std::pair<std::__detail::_Node_iterator<foldedValueId::ValueId, true, true>, bool> std::_Hashtable<foldedValueId::ValueId, foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId>, std::__detail::_Identity, std::equal_to<foldedValueId::ValueId>, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, true, true> >::_M_insert_unique<foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > >(foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > const&) [clone .isra.0]+0x236>
+    0.00 :   133f168:        mov    0x10(%rax),%rax
+    0.00 :   133f16c:        xor    %edx,%edx
+    0.00 :   133f16e:        divq   0x18(%rbp)
+   11.24 :   133f172:        mov    %rbx,(%rsi,%rdx,8)
+    3.49 :   133f176:        lea    0x20(%rbp),%rax
+    0.00 :   133f17a:        mov    %rax,(%rcx)
+    0.00 :   133f17d:        jmp    133f0fb <std::pair<std::__detail::_Node_iterator<foldedValueId::ValueId, true, true>, bool> std::_Hashtable<foldedValueId::ValueId, foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId>, std::__detail::_Identity, std::equal_to<foldedValueId::ValueId>, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, true, true> >::_M_insert_unique<foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > >(foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > const&) [clone .isra.0]+0x1bb>
+    0.00 :   133f182:        endbr64
+    0.00 :   133f186:        mov    %rax,%rdi
+    0.00 :   133f189:        call   aa4930 <__cxa_begin_catch$plt>
+    0.00 :   133f18e:        mov    (%rbx),%rdi
+    0.00 :   133f191:        mov    $0x18,%esi
+    0.00 :   133f196:        call   ad6e90 <ad_utility::detail::SharedMemoryLimit::release(ad_utility::MemorySize)>
+    0.00 :   133f19b:        mov    0x18(%rsp),%rax
+    0.00 :   133f1a0:        sub    %fs:0x28,%rax
+    0.00 :   133f1a9:        je     133f1ea <std::pair<std::__detail::_Node_iterator<foldedValueId::ValueId, true, true>, bool> std::_Hashtable<foldedValueId::ValueId, foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId>, std::__detail::_Identity, std::equal_to<foldedValueId::ValueId>, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, true, true> >::_M_insert_unique<foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > >(foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > const&) [clone .isra.0]+0x2aa>
+    0.00 :   133f1ab:        call   aa5410 <__stack_chk_fail$plt>
+    0.00 :   133f1b0:        endbr64
+    0.00 :   133f1b4:        mov    $0x18,%esi
+    0.00 :   133f1b9:        mov    %rbx,%rdi
+    0.00 :   133f1bc:        mov    %rax,%r12
+    0.00 :   133f1bf:        call   aa3760 <_ZdlPvm$plt>
+    0.00 :   133f1c4:        mov    0x0(%rbp),%rdi
+    0.00 :   133f1c8:        mov    $0x18,%esi
+    0.00 :   133f1cd:        call   ad6e90 <ad_utility::detail::SharedMemoryLimit::release(ad_utility::MemorySize)>
+    0.00 :   133f1d2:        mov    0x18(%rsp),%rax
+    0.00 :   133f1d7:        sub    %fs:0x28,%rax
+    0.00 :   133f1e0:        jne    133f1ab <std::pair<std::__detail::_Node_iterator<foldedValueId::ValueId, true, true>, bool> std::_Hashtable<foldedValueId::ValueId, foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId>, std::__detail::_Identity, std::equal_to<foldedValueId::ValueId>, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, true, true> >::_M_insert_unique<foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > >(foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > const&) [clone .isra.0]+0x26b>
+    0.00 :   133f1e2:        mov    %r12,%rdi
+    0.00 :   133f1e5:        call   aa52c0 <_Unwind_Resume$plt>
+    0.00 :   133f1ea:        call   aa4e20 <__cxa_rethrow$plt>
+    0.00 :   133f1ef:        endbr64
+    0.00 :   133f1f3:        mov    %rax,%rbx
+    0.00 :   133f1f6:        call   aa5010 <__cxa_end_catch$plt>
+    0.00 :   133f1fb:        mov    0x18(%rsp),%rax
+    0.00 :   133f200:        sub    %fs:0x28,%rax
+    0.00 :   133f209:        jne    133f1ab <std::pair<std::__detail::_Node_iterator<foldedValueId::ValueId, true, true>, bool> std::_Hashtable<foldedValueId::ValueId, foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId>, std::__detail::_Identity, std::equal_to<foldedValueId::ValueId>, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, true, true> >::_M_insert_unique<foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > >(foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > const&) [clone .isra.0]+0x26b>
+    0.00 :   133f20b:        mov    %rbx,%rdi
+    0.00 :   133f20e:        call   aa52c0 <_Unwind_Resume$plt>
+
+=== std::unordered_set<foldedValueId::ValueId, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::equal_to<foldedValueId::ValueId>, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > qlever::graphSearch::depthFirstSearch<BinSearchMap, false>(qlever::graphSearch::GraphSearchProblem<BinSearchMap> const&, qlever::graphSearch::GraphSearchExecutionParams const&, bool)
+ Percent |	Source code & Disassembly of qlever-server for cpu-clock (257 samples, percent: local period)
+-------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3       Disassembly of section .text:
+         :
+         : 5       0000000001349270 <std::unordered_set<foldedValueId::ValueId, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::equal_to<foldedValueId::ValueId>, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > qlever::graphSearch::depthFirstSearch<BinSearchMap, false>(qlever::graphSearch::GraphSearchProblem<BinSearchMap> const&, qlever::graphSearch::GraphSearchExecutionParams const&, bool)>:
+    0.00 :   1349270:        endbr64
+    0.00 :   1349274:        push   %r15
+    0.00 :   1349276:        push   %r14
+    0.00 :   1349278:        mov    %rdi,%r14
+    0.00 :   134927b:        push   %r13
+    0.00 :   134927d:        push   %r12
+    0.00 :   134927f:        push   %rbp
+    0.00 :   1349280:        push   %rbx
+    0.00 :   1349281:        mov    %ecx,%ebx
+    0.00 :   1349283:        sub    $0x108,%rsp
+    0.00 :   134928a:        mov    %rdi,0x48(%rsp)
+    0.39 :   134928f:        lea    0xb8(%rsp),%rbp
+    0.00 :   1349297:        mov    %rsi,0x50(%rsp)
+    0.00 :   134929c:        mov    %rbp,%rdi
+    0.00 :   134929f:        mov    %rdx,0x28(%rsp)
+    0.00 :   13492a4:        mov    %fs:0x28,%rax
+    0.00 :   13492ad:        mov    %rax,0xf8(%rsp)
+    0.00 :   13492b5:        mov    0x10(%rdx),%rax
+    0.00 :   13492b9:        movq   $0x0,0xb8(%rsp)
+    0.00 :   13492c5:        mov    (%rax),%rdx
+    0.00 :   13492c8:        mov    0x8(%rax),%rsi
+    0.00 :   13492cc:        mov    %rdx,0xb0(%rsp)
+    0.00 :   13492d4:        call   133d280 <std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&) [clone .constprop.0] [clone .isra.0]>
+    0.00 :   13492d9:        mov    0xb0(%rsp),%rax
+    0.00 :   13492e1:        lea    0x8(%r14),%rdi
+    0.00 :   13492e5:        mov    0xb8(%rsp),%r12
+    0.00 :   13492ed:        movq   $0x0,0x8(%r14)
+    0.00 :   13492f5:        mov    %rax,(%r14)
+    0.00 :   13492f8:        mov    %r12,%rsi
+    0.00 :   13492fb:        call   133d2d0 <std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&) [clone .isra.0]>
+    0.00 :   1349300:        test   %r12,%r12
+    0.00 :   1349303:        je     134930d <std::unordered_set<foldedValueId::ValueId, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::equal_to<foldedValueId::ValueId>, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > qlever::graphSearch::depthFirstSearch<BinSearchMap, false>(qlever::graphSearch::GraphSearchProblem<BinSearchMap> const&, qlever::graphSearch::GraphSearchExecutionParams const&, bool)+0x9d>
+    0.00 :   1349305:        mov    %r12,%rdi
+    0.00 :   1349308:        call   ab17a0 <std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()>
+    0.00 :   134930d:        mov    0x48(%rsp),%rcx
+    0.00 :   1349312:        mov    0x28(%rsp),%r14
+    0.00 :   1349317:        lea    0x88(%rsp),%rdi
+    0.00 :   134931f:        movq   $0x0,0x88(%rsp)
+    0.00 :   134932b:        lea    0x40(%rcx),%rax
+    0.00 :   134932f:        movq   $0x1,0x18(%rcx)
+    0.00 :   1349337:        mov    %rax,0x10(%rcx)
+    0.00 :   134933b:        mov    0x10(%r14),%rax
+    0.00 :   134933f:        movq   $0x0,0x20(%rcx)
+    0.00 :   1349347:        movq   $0x0,0x28(%rcx)
+    0.00 :   134934f:        mov    (%rax),%rdx
+    0.00 :   1349352:        movl   $0x3f800000,0x30(%rcx)
+    0.00 :   1349359:        mov    0x8(%rax),%rsi
+    0.00 :   134935d:        lea    0x80(%rsp),%rax
+    0.00 :   1349365:        movq   $0x0,0x38(%rcx)
+    0.00 :   134936d:        movq   $0x0,0x40(%rcx)
+    0.00 :   1349375:        mov    %rdx,0x80(%rsp)
+    0.00 :   134937d:        mov    %rax,0x58(%rsp)
+    0.00 :   1349382:        call   133d280 <std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&) [clone .constprop.0] [clone .isra.0]>
+    0.00 :   1349387:        mov    0x10(%r14),%rax
+    0.00 :   134938b:        pxor   %xmm0,%xmm0
+    0.00 :   134938f:        mov    %rbp,%rdi
+    0.00 :   1349392:        movaps %xmm0,0xb0(%rsp)
+    0.00 :   134939a:        mov    (%rax),%rdx
+    0.00 :   134939d:        mov    0x8(%rax),%rsi
+    0.00 :   13493a1:        movaps %xmm0,0x90(%rsp)
+    0.00 :   13493a9:        movq   $0x0,0xa0(%rsp)
+    0.00 :   13493b5:        mov    %rdx,0xb0(%rsp)
+    0.00 :   13493bd:        call   133d2d0 <std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&) [clone .isra.0]>
+    0.00 :   13493c2:        lea    -0xd037e9(%rip),%rax        # 645be0 <boost::unordered::detail::foa::dummy_groups<boost::unordered::detail::foa::group15<boost::unordered::detail::foa::plain_integral>, 2ul>()::storage>
+    0.00 :   13493c9:        pxor   %xmm0,%xmm0
+    0.00 :   13493cd:        movdqa -0x8aa1d5(%rip),%xmm1        # a9f200 <.LC10>
+    0.00 :   13493d5:        movq   $0x0,0xd8(%rsp)
+    0.00 :   13493e1:        mov    %rax,0xd0(%rsp)
+    0.00 :   13493e9:        movaps %xmm1,0xc0(%rsp)
+    0.00 :   13493f1:        movaps %xmm0,0xe0(%rsp)
+    0.00 :   13493f9:        test   %bl,%bl
+    0.00 :   13493fb:        jne    13499c0 <std::unordered_set<foldedValueId::ValueId, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::equal_to<foldedValueId::ValueId>, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > qlever::graphSearch::depthFirstSearch<BinSearchMap, false>(qlever::graphSearch::GraphSearchProblem<BinSearchMap> const&, qlever::graphSearch::GraphSearchExecutionParams const&, bool)+0x750>
+    0.00 :   1349401:        mov    0x58(%rsp),%rdi
+    0.00 :   1349406:        lea    0xb0(%rsp),%rax
+    0.00 :   134940e:        mov    $0x1,%esi
+    0.00 :   1349413:        mov    %rax,0x8(%rsp)
+    0.00 :   1349418:        call   af26d0 <ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId>::allocate(unsigned long)>
+    0.00 :   134941d:        mov    %rax,%r15
+    0.00 :   1349420:        mov    0x50(%rsp),%rax
+    0.00 :   1349425:        lea    0x8(%r15),%rbx
+    0.00 :   1349429:        mov    %r15,0x90(%rsp)
+    0.00 :   1349431:        mov    0x8(%rax),%rax
+    0.00 :   1349435:        mov    %rbx,0x98(%rsp)
+    0.00 :   134943d:        mov    %rbx,0xa0(%rsp)
+    0.00 :   1349445:        mov    %rax,(%r15)
+    0.00 :   1349448:        nopl   0x0(%rax,%rax,1)
+    0.00 :   1349450:        cmp    %r15,%rbx
+    0.00 :   1349453:        je     1349831 <std::unordered_set<foldedValueId::ValueId, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::equal_to<foldedValueId::ValueId>, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > qlever::graphSearch::depthFirstSearch<BinSearchMap, false>(qlever::graphSearch::GraphSearchProblem<BinSearchMap> const&, qlever::graphSearch::GraphSearchExecutionParams const&, bool)+0x5c1>
+    0.00 :   1349459:        nopl   0x0(%rax)
+    0.78 :   1349460:        mov    0x28(%rsp),%rax
+    0.78 :   1349465:        mov    (%rax),%rbp
+    1.95 :   1349468:        mov    0x0(%rbp),%ebx
+    1.95 :   134946b:        test   %ebx,%ebx
+    0.78 :   134946d:        jne    1349928 <std::unordered_set<foldedValueId::ValueId, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::equal_to<foldedValueId::ValueId>, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > qlever::graphSearch::depthFirstSearch<BinSearchMap, false>(qlever::graphSearch::GraphSearchProblem<BinSearchMap> const&, qlever::graphSearch::GraphSearchExecutionParams const&, bool)+0x6b8>
+    0.78 :   1349473:        mov    0x98(%rsp),%rbx
+    0.00 :   134947b:        lea    0x70(%rsp),%rsi
+    0.00 :   1349480:        lea    0x19db039(%rip),%rdi        # 2d244c0 <absl::lts_20260107::hash_internal::MixingHashState::kSeed>
+    0.00 :   1349487:        mov    %rsi,0x20(%rsp)
+    0.00 :   134948c:        mov    -0x8(%rbx),%rax
+    1.95 :   1349490:        sub    $0x8,%rbx
+    0.00 :   1349494:        mov    %rbx,0x98(%rsp)
+    0.39 :   134949c:        mov    %rax,0x70(%rsp)
+    0.00 :   13494a1:        lea    0xb0(%rsp),%rax
+    0.00 :   13494a9:        mov    %rax,0x8(%rsp)
+    0.00 :   13494ae:        call   d4efd0 <absl::lts_20260107::hash_internal::MixingHashState qlever::AbslHashValue<absl::lts_20260107::hash_internal::MixingHashState>(absl::lts_20260107::hash_internal::MixingHashState, foldedValueId::ValueId const&)>
+    0.00 :   13494b3:        lea    -0xd0415a(%rip),%r14        # 645360 <boost::unordered::detail::foa::group15<boost::unordered::detail::foa::plain_integral>::match_word(unsigned long)::word>
+    0.00 :   13494ba:        movabs $0x9e3779b97f4a7c15,%rdi
+    0.00 :   13494c4:        mov    0xc0(%rsp),%rcx
+    0.00 :   13494cc:        movq   $0x0,0x30(%rsp)
+    1.17 :   13494d5:        mul    %rdi
+    4.28 :   13494d8:        mov    %rdx,%rbp
+    0.00 :   13494db:        xor    %rax,%rbp
+    2.72 :   13494de:        movzbl %bpl,%eax
+    1.56 :   13494e2:        mov    %rbp,%r13
+    0.00 :   13494e5:        movd   (%r14,%rax,4),%xmm3
+    8.17 :   13494eb:        shr    %cl,%r13
+    0.00 :   13494ee:        pshufd $0x0,%xmm3,%xmm2
+    0.78 :   13494f3:        movaps %xmm2,0x10(%rsp)
+    1.56 :   13494f8:        mov    0xd0(%rsp),%r12
+    0.00 :   1349500:        mov    %r13,%rdx
+    0.39 :   1349503:        movdqa 0x10(%rsp),%xmm0
+   10.51 :   1349509:        shl    $0x4,%rdx
+    0.00 :   134950d:        add    %rdx,%r12
+    0.00 :   1349510:        pcmpeqb (%r12),%xmm0
+    2.33 :   1349516:        pmovmskb %xmm0,%eax
+    1.56 :   134951a:        and    $0x7fff,%eax
+    6.61 :   134951f:        mov    %eax,%r15d
+    0.00 :   1349522:        jne    13497d0 <std::unordered_set<foldedValueId::ValueId, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::equal_to<foldedValueId::ValueId>, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > qlever::graphSearch::depthFirstSearch<BinSearchMap, false>(qlever::graphSearch::GraphSearchProblem<BinSearchMap> const&, qlever::graphSearch::GraphSearchExecutionParams const&, bool)+0x560>
+    0.39 :   1349528:        mov    %rbp,%rax
+    0.78 :   134952b:        lea    -0xd03dd2(%rip),%r15        # 645760 <boost::unordered::detail::foa::group15<boost::unordered::detail::foa::plain_integral>::is_not_overflowed(unsigned long) const::shift>
+    0.78 :   1349532:        and    $0x7,%eax
+    0.00 :   1349535:        movzbl (%r15,%rax,1),%eax
+    0.39 :   134953a:        and    0xf(%r12),%al
+    0.00 :   134953f:        jne    1349990 <std::unordered_set<foldedValueId::ValueId, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::equal_to<foldedValueId::ValueId>, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > qlever::graphSearch::depthFirstSearch<BinSearchMap, false>(qlever::graphSearch::GraphSearchProblem<BinSearchMap> const&, qlever::graphSearch::GraphSearchExecutionParams const&, bool)+0x720>
+    0.00 :   1349545:        mov    0x20(%rsp),%rsi
+    0.39 :   134954a:        lea    0xb0(%rsp),%rax
+    0.39 :   1349552:        lea    0x19daf67(%rip),%rdi        # 2d244c0 <absl::lts_20260107::hash_internal::MixingHashState::kSeed>
+    0.00 :   1349559:        mov    %rax,0x8(%rsp)
+    0.00 :   134955e:        call   d4efd0 <absl::lts_20260107::hash_internal::MixingHashState qlever::AbslHashValue<absl::lts_20260107::hash_internal::MixingHashState>(absl::lts_20260107::hash_internal::MixingHashState, foldedValueId::ValueId const&)>
+    0.00 :   1349563:        movabs $0x9e3779b97f4a7c15,%rsi
+    0.00 :   134956d:        mov    0xc0(%rsp),%rcx
+    0.00 :   1349575:        movq   $0x0,0x40(%rsp)
+    0.00 :   134957e:        mul    %rsi
+    0.39 :   1349581:        xor    %rax,%rdx
+    0.39 :   1349584:        movzbl %dl,%eax
+    0.39 :   1349587:        mov    %rdx,%r12
+    0.00 :   134958a:        mov    %rdx,%r13
+    0.00 :   134958d:        mov    (%r14,%rax,4),%eax
+    0.78 :   1349591:        shr    %cl,%r12
+    0.00 :   1349594:        mov    %r12,%r14
+    0.00 :   1349597:        movd   %eax,%xmm5
+    0.00 :   134959b:        mov    %eax,0x30(%rsp)
+    1.17 :   134959f:        pshufd $0x0,%xmm5,%xmm4
+    0.78 :   13495a4:        movaps %xmm4,0x10(%rsp)
+    0.00 :   13495a9:        mov    0xd0(%rsp),%rbp
+    0.00 :   13495b1:        mov    %r14,%rdx
+    0.00 :   13495b4:        movdqa 0x10(%rsp),%xmm0
+    4.28 :   13495ba:        shl    $0x4,%rdx
+    0.00 :   13495be:        add    %rdx,%rbp
+    0.00 :   13495c1:        pcmpeqb 0x0(%rbp),%xmm0
+    0.39 :   13495c6:        pmovmskb %xmm0,%eax
+    0.39 :   13495ca:        and    $0x7fff,%eax
+    3.11 :   13495cf:        mov    %eax,0x38(%rsp)
+    0.00 :   13495d3:        jne    1349ba8 <std::unordered_set<foldedValueId::ValueId, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::equal_to<foldedValueId::ValueId>, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > qlever::graphSearch::depthFirstSearch<BinSearchMap, false>(qlever::graphSearch::GraphSearchProblem<BinSearchMap> const&, qlever::graphSearch::GraphSearchExecutionParams const&, bool)+0x938>
+    0.39 :   13495d9:        mov    %r13,%rax
+    0.00 :   13495dc:        and    $0x7,%eax
+    0.00 :   13495df:        movzbl (%r15,%rax,1),%eax
+    0.00 :   13495e4:        and    0xf(%rbp),%al
+    0.00 :   13495e7:        jne    1349cec <std::unordered_set<foldedValueId::ValueId, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::equal_to<foldedValueId::ValueId>, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > qlever::graphSearch::depthFirstSearch<BinSearchMap, false>(qlever::graphSearch::GraphSearchProblem<BinSearchMap> const&, qlever::graphSearch::GraphSearchExecutionParams const&, bool)+0xa7c>
+    0.00 :   13495ed:        mov    0xe8(%rsp),%rsi
+    0.00 :   13495f5:        cmp    0xe0(%rsp),%rsi
+    0.39 :   13495fd:        jae    1349d17 <std::unordered_set<foldedValueId::ValueId, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::equal_to<foldedValueId::ValueId>, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > qlever::graphSearch::depthFirstSearch<BinSearchMap, false>(qlever::graphSearch::GraphSearchProblem<BinSearchMap> const&, qlever::graphSearch::GraphSearchExecutionParams const&, bool)+0xaa7>
+    0.39 :   1349603:        mov    0x70(%rsp),%r8
+    0.39 :   1349608:        mov    0xd0(%rsp),%r9
+    0.00 :   1349610:        xor    %r10d,%r10d
+    0.00 :   1349613:        pxor   %xmm1,%xmm1
+    0.00 :   1349617:        mov    %r12,%rdx
+    0.00 :   134961a:        movdqa %xmm1,%xmm0
+    0.39 :   134961e:        shl    $0x4,%rdx
+    0.00 :   1349622:        lea    (%r9,%rdx,1),%rdi
+    0.39 :   1349626:        pcmpeqb (%rdi),%xmm0
+    0.00 :   134962a:        pmovmskb %xmm0,%eax
+    0.00 :   134962e:        and    $0x7fff,%eax
+    0.78 :   1349633:        je     1349d39 <std::unordered_set<foldedValueId::ValueId, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::equal_to<foldedValueId::ValueId>, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > qlever::graphSearch::depthFirstSearch<BinSearchMap, false>(qlever::graphSearch::GraphSearchProblem<BinSearchMap> const&, qlever::graphSearch::GraphSearchExecutionParams const&, bool)+0xac9>
+    0.39 :   1349639:        mov    0xd8(%rsp),%rcx
+    0.39 :   1349641:        tzcnt  %eax,%eax
+    0.39 :   1349645:        sub    %r12,%rdx
+    0.78 :   1349648:        add    $0x1,%rsi
+    0.00 :   134964c:        add    %rax,%rdx
+    0.00 :   134964f:        mov    %r8,(%rcx,%rdx,8)
+    1.56 :   1349653:        movzbl 0x30(%rsp),%ecx
+    0.00 :   1349658:        mov    %cl,(%rdi,%rax,1)
+    0.00 :   134965b:        mov    %rsi,0xe8(%rsp)
+    0.00 :   1349663:        mov    0x48(%rsp),%rdi
+    0.00 :   1349668:        mov    0x20(%rsp),%rsi
+    0.00 :   134966d:        lea    0x78(%rsp),%rdx
+    0.39 :   1349672:        lea    0xb0(%rsp),%rax
+    0.00 :   134967a:        mov    %rax,0x8(%rsp)
+    0.78 :   134967f:        mov    %rdi,0x78(%rsp)
+    0.00 :   1349684:        call   133ef40 <std::pair<std::__detail::_Node_iterator<foldedValueId::ValueId, true, true>, bool> std::_Hashtable<foldedValueId::ValueId, foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId>, std::__detail::_Identity, std::equal_to<foldedValueId::ValueId>, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, true, true> >::_M_insert_unique<foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > >(foldedValueId::ValueId const&, foldedValueId::ValueId const&, std::__detail::_AllocNode<ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<std::__detail::_Hash_node<foldedValueId::ValueId, true> > > const&) [clone .isra.0]>
+    0.39 :   1349689:        mov    0x50(%rsp),%rax
+    0.00 :   134968e:        mov    0x70(%rsp),%rsi
+    0.78 :   1349693:        mov    (%rax),%rdi
+    0.00 :   1349696:        lea    0xb0(%rsp),%rax
+    0.78 :   134969e:        mov    %rax,0x8(%rsp)
+    0.00 :   13496a3:        call   133cf30 <BinSearchMap::successors(foldedValueId::ValueId) const>
+    0.00 :   13496a8:        mov    %rax,%rbp
+    0.00 :   13496ab:        lea    (%rax,%rdx,8),%rax
+    0.78 :   13496af:        mov    0x90(%rsp),%r15
+    0.78 :   13496b7:        mov    %rax,0x10(%rsp)
+    0.00 :   13496bc:        cmp    %rbp,%rax
+    0.00 :   13496bf:        je     1349450 <std::unordered_set<foldedValueId::ValueId, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::equal_to<foldedValueId::ValueId>, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > qlever::graphSearch::depthFirstSearch<BinSearchMap, false>(qlever::graphSearch::GraphSearchProblem<BinSearchMap> const&, qlever::graphSearch::GraphSearchExecutionParams const&, bool)+0x1e0>
+    0.00 :   13496c5:        mov    0xa0(%rsp),%r14
+    0.00 :   13496cd:        jmp    13496ee <std::unordered_set<foldedValueId::ValueId, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::equal_to<foldedValueId::ValueId>, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > qlever::graphSearch::depthFirstSearch<BinSearchMap, false>(qlever::graphSearch::GraphSearchProblem<BinSearchMap> const&, qlever::graphSearch::GraphSearchExecutionParams const&, bool)+0x47e>
+    0.00 :   13496cf:        nop
+    0.00 :   13496d0:        mov    %r12,(%rbx)
+    0.39 :   13496d3:        add    $0x8,%rbx
+    0.00 :   13496d7:        mov    %rbx,0x98(%rsp)
+    0.00 :   13496df:        add    $0x8,%rbp
+    0.00 :   13496e3:        cmp    %rbp,0x10(%rsp)
+    0.39 :   13496e8:        je     1349450 <std::unordered_set<foldedValueId::ValueId, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::equal_to<foldedValueId::ValueId>, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > qlever::graphSearch::depthFirstSearch<BinSearchMap, false>(qlever::graphSearch::GraphSearchProblem<BinSearchMap> const&, qlever::graphSearch::GraphSearchExecutionParams const&, bool)+0x1e0>
+    0.00 :   13496ee:        mov    0x0(%rbp),%r12
+    8.95 :   13496f2:        cmp    %r14,%rbx
+    0.00 :   13496f5:        jne    13496d0 <std::unordered_set<foldedValueId::ValueId, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::equal_to<foldedValueId::ValueId>, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > qlever::graphSearch::depthFirstSearch<BinSearchMap, false>(qlever::graphSearch::GraphSearchProblem<BinSearchMap> const&, qlever::graphSearch::GraphSearchExecutionParams const&, bool)+0x460>
+    0.00 :   13496f7:        movabs $0xfffffffffffffff,%rsi
+    0.00 :   1349701:        mov    %rbx,%rax
+    0.00 :   1349704:        sub    %r15,%rax
+    0.00 :   1349707:        mov    %rax,0x30(%rsp)
+    0.00 :   134970c:        sar    $0x3,%rax
+    0.00 :   1349710:        cmp    %rsi,%rax
+    0.00 :   1349713:        je     1349dc9 <std::unordered_set<foldedValueId::ValueId, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::equal_to<foldedValueId::ValueId>, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > qlever::graphSearch::depthFirstSearch<BinSearchMap, false>(qlever::graphSearch::GraphSearchProblem<BinSearchMap> const&, qlever::graphSearch::GraphSearchExecutionParams const&, bool)+0xb59>
+    0.00 :   1349719:        cmp    %r15,%rbx
+    0.00 :   134971c:        je     1349b20 <std::unordered_set<foldedValueId::ValueId, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::equal_to<foldedValueId::ValueId>, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > qlever::graphSearch::depthFirstSearch<BinSearchMap, false>(qlever::graphSearch::GraphSearchProblem<BinSearchMap> const&, qlever::graphSearch::GraphSearchExecutionParams const&, bool)+0x8b0>
+    0.00 :   1349722:        lea    (%rax,%rax,1),%rdi
+    0.00 :   1349726:        mov    %rdi,0x20(%rsp)
+    0.00 :   134972b:        cmp    %rax,%rdi
+    0.00 :   134972e:        jb     1349b90 <std::unordered_set<foldedValueId::ValueId, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::equal_to<foldedValueId::ValueId>, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > qlever::graphSearch::depthFirstSearch<BinSearchMap, false>(qlever::graphSearch::GraphSearchProblem<BinSearchMap> const&, qlever::graphSearch::GraphSearchExecutionParams const&, bool)+0x920>
+    0.00 :   1349734:        test   %rdi,%rdi
+    0.00 :   1349737:        jne    1349d5d <std::unordered_set<foldedValueId::ValueId, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::equal_to<foldedValueId::ValueId>, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > qlever::graphSearch::depthFirstSearch<BinSearchMap, false>(qlever::graphSearch::GraphSearchProblem<BinSearchMap> const&, qlever::graphSearch::GraphSearchExecutionParams const&, bool)+0xaed>
+    0.00 :   134973d:        mov    0x30(%rsp),%rax
+    0.00 :   1349742:        xor    %r13d,%r13d
+    0.00 :   1349745:        mov    %r12,(%rax)
+    0.00 :   1349748:        sub    %r15,%rbx
+    0.00 :   134974b:        mov    %r13,%rax
+    0.00 :   134974e:        mov    %r15,%rdx
+    0.00 :   1349751:        add    %r13,%rbx
+    0.00 :   1349754:        nopl   0x0(%rax)
+    0.00 :   1349758:        mov    (%rdx),%rcx
+    0.00 :   134975b:        add    $0x8,%rax
+    0.00 :   134975f:        add    $0x8,%rdx
+    0.00 :   1349763:        mov    %rcx,-0x8(%rax)
+    0.00 :   1349767:        cmp    %rbx,%rax
+    0.00 :   134976a:        jne    1349758 <std::unordered_set<foldedValueId::ValueId, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::equal_to<foldedValueId::ValueId>, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > qlever::graphSearch::depthFirstSearch<BinSearchMap, false>(qlever::graphSearch::GraphSearchProblem<BinSearchMap> const&, qlever::graphSearch::GraphSearchExecutionParams const&, bool)+0x4e8>
+    0.00 :   134976c:        lea    0x8(%rax),%rbx
+    0.00 :   1349770:        test   %r15,%r15
+    0.00 :   1349773:        je     13497a0 <std::unordered_set<foldedValueId::ValueId, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::equal_to<foldedValueId::ValueId>, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > qlever::graphSearch::depthFirstSearch<BinSearchMap, false>(qlever::graphSearch::GraphSearchProblem<BinSearchMap> const&, qlever::graphSearch::GraphSearchExecutionParams const&, bool)+0x530>
+    0.00 :   1349775:        sub    %r15,%r14
+    0.00 :   1349778:        mov    %r15,%rdi
+    0.00 :   134977b:        mov    %r14,%rsi
+    0.00 :   134977e:        call   aa3760 <_ZdlPvm$plt>
+    0.00 :   1349783:        mov    0x80(%rsp),%rdi
+    0.00 :   134978b:        lea    0xb0(%rsp),%rax
+    0.00 :   1349793:        mov    %r14,%rsi
+    0.00 :   1349796:        mov    %rax,0x8(%rsp)
+    0.00 :   134979b:        call   ad6e90 <ad_utility::detail::SharedMemoryLimit::release(ad_utility::MemorySize)>
+    0.00 :   13497a0:        mov    0x20(%rsp),%r14
+    0.00 :   13497a5:        mov    %r13,0x90(%rsp)
+    0.00 :   13497ad:        mov    %r13,%r15
+    0.00 :   13497b0:        mov    %rbx,0x98(%rsp)
+    0.00 :   13497b8:        add    %r13,%r14
+    0.00 :   13497bb:        mov    %r14,0xa0(%rsp)
+    0.00 :   13497c3:        jmp    13496df <std::unordered_set<foldedValueId::ValueId, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::equal_to<foldedValueId::ValueId>, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > qlever::graphSearch::depthFirstSearch<BinSearchMap, false>(qlever::graphSearch::GraphSearchProblem<BinSearchMap> const&, qlever::graphSearch::GraphSearchExecutionParams const&, bool)+0x46f>
+    0.00 :   13497c8:        nopl   0x0(%rax,%rax,1)
+    2.33 :   13497d0:        mov    0xd8(%rsp),%rax
+    2.72 :   13497d8:        sub    %r13,%rdx
+    0.00 :   13497db:        lea    (%rax,%rdx,8),%rax
+    0.00 :   13497df:        prefetcht0 (%rax)
+    0.78 :   13497e2:        mov    %rax,0x38(%rsp)
+    0.00 :   13497e7:        lea    0xb0(%rsp),%rax
+    0.00 :   13497ef:        mov    %rax,0x40(%rsp)
+    0.00 :   13497f4:        mov    0x38(%rsp),%rdi
+    1.17 :   13497f9:        xor    %eax,%eax
+    0.00 :   13497fb:        tzcnt  %r15d,%eax
+    0.00 :   1349800:        mov    (%rdi,%rax,8),%rsi
+    3.89 :   1349804:        mov    0x40(%rsp),%rax
+    0.00 :   1349809:        mov    0x20(%rsp),%rdi
+    0.00 :   134980e:        mov    %rax,0x8(%rsp)
+    0.00 :   1349813:        call   133ccd0 <qlever::operator==(foldedValueId::ValueId const&, foldedValueId::ValueId const&) [clone .isra.0]>
+    0.00 :   1349818:        test   %al,%al
+    0.00 :   134981a:        je     1349cc0 <std::unordered_set<foldedValueId::ValueId, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::equal_to<foldedValueId::ValueId>, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > qlever::graphSearch::depthFirstSearch<BinSearchMap, false>(qlever::graphSearch::GraphSearchProblem<BinSearchMap> const&, qlever::graphSearch::GraphSearchExecutionParams const&, bool)+0xa50>
+    0.00 :   1349820:        mov    0x90(%rsp),%r15
+    0.00 :   1349828:        cmp    %r15,%rbx
+    0.00 :   134982b:        jne    1349460 <std::unordered_set<foldedValueId::ValueId, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::equal_to<foldedValueId::ValueId>, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > qlever::graphSearch::depthFirstSearch<BinSearchMap, false>(qlever::graphSearch::GraphSearchProblem<BinSearchMap> const&, qlever::graphSearch::GraphSearchExecutionParams const&, bool)+0x1f0>
+    0.00 :   1349831:        mov    0xb8(%rsp),%rbx
+    0.00 :   1349839:        mov    0xb0(%rsp),%rbp
+    0.00 :   1349841:        test   %rbx,%rbx
+    0.00 :   1349844:        je     1349c10 <std::unordered_set<foldedValueId::ValueId, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::equal_to<foldedValueId::ValueId>, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > qlever::graphSearch::depthFirstSearch<BinSearchMap, false>(qlever::graphSearch::GraphSearchProblem<BinSearchMap> const&, qlever::graphSearch::GraphSearchExecutionParams const&, bool)+0x9a0>
+    0.00 :   134984a:        cmpb   $0x0,0x1aa9e8f(%rip)        # 2df36e0 <__libc_single_threaded@GLIBC_2.32>
+    0.00 :   1349851:        je     1349af8 <std::unordered_set<foldedValueId::ValueId, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::equal_to<foldedValueId::ValueId>, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > qlever::graphSearch::depthFirstSearch<BinSearchMap, false>(qlever::graphSearch::GraphSearchProblem<BinSearchMap> const&, qlever::graphSearch::GraphSearchExecutionParams const&, bool)+0x888>
+    0.00 :   1349857:        mov    0xd8(%rsp),%rdi
+    0.00 :   134985f:        addl   $0x1,0x8(%rbx)
+    0.00 :   1349863:        test   %rdi,%rdi
+    0.00 :   1349866:        je     134989e <std::unordered_set<foldedValueId::ValueId, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::equal_to<foldedValueId::ValueId>, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > qlever::graphSearch::depthFirstSearch<BinSearchMap, false>(qlever::graphSearch::GraphSearchProblem<BinSearchMap> const&, qlever::graphSearch::GraphSearchExecutionParams const&, bool)+0x62e>
+    0.00 :   1349868:        mov    0xc8(%rsp),%rax
+    0.00 :   1349870:        lea    0x1(%rax),%rcx
+    0.00 :   1349874:        add    $0x2,%rax
+    0.00 :   1349878:        mov    %rcx,%rdx
+    0.00 :   134987b:        shl    $0x4,%rax
+    0.00 :   134987f:        shl    $0x4,%rdx
+    0.00 :   1349883:        sub    %rcx,%rdx
+    0.00 :   1349886:        lea    -0x8(%rax,%rdx,8),%r12
+    0.00 :   134988b:        mov    %r12,%rsi
+    0.00 :   134988e:        call   aa3760 <_ZdlPvm$plt>
+    0.00 :   1349893:        mov    %r12,%rsi
+    0.00 :   1349896:        mov    %rbp,%rdi
+    0.00 :   1349899:        call   ad6e90 <ad_utility::detail::SharedMemoryLimit::release(ad_utility::MemorySize)>
+    0.00 :   134989e:        mov    %rbx,%rdi
+    0.00 :   13498a1:        call   ab17a0 <std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()>
+    0.00 :   13498a6:        mov    0xb8(%rsp),%rdi
+    0.00 :   13498ae:        test   %rdi,%rdi
+    0.00 :   13498b1:        je     13498b8 <std::unordered_set<foldedValueId::ValueId, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::equal_to<foldedValueId::ValueId>, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > qlever::graphSearch::depthFirstSearch<BinSearchMap, false>(qlever::graphSearch::GraphSearchProblem<BinSearchMap> const&, qlever::graphSearch::GraphSearchExecutionParams const&, bool)+0x648>
+    0.00 :   13498b3:        call   ab17a0 <std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()>
+    0.00 :   13498b8:        test   %r15,%r15
+    0.00 :   13498bb:        je     13498e3 <std::unordered_set<foldedValueId::ValueId, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::equal_to<foldedValueId::ValueId>, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > qlever::graphSearch::depthFirstSearch<BinSearchMap, false>(qlever::graphSearch::GraphSearchProblem<BinSearchMap> const&, qlever::graphSearch::GraphSearchExecutionParams const&, bool)+0x673>
+    0.00 :   13498bd:        mov    0xa0(%rsp),%rbx
+    0.00 :   13498c5:        mov    %r15,%rdi
+    0.00 :   13498c8:        sub    %r15,%rbx
+    0.00 :   13498cb:        mov    %rbx,%rsi
+    0.00 :   13498ce:        call   aa3760 <_ZdlPvm$plt>
+    0.00 :   13498d3:        mov    0x80(%rsp),%rdi
+    0.00 :   13498db:        mov    %rbx,%rsi
+    0.00 :   13498de:        call   ad6e90 <ad_utility::detail::SharedMemoryLimit::release(ad_utility::MemorySize)>
+    0.00 :   13498e3:        mov    0x88(%rsp),%rdi
+    0.00 :   13498eb:        test   %rdi,%rdi
+    0.00 :   13498ee:        je     13498f5 <std::unordered_set<foldedValueId::ValueId, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::equal_to<foldedValueId::ValueId>, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > qlever::graphSearch::depthFirstSearch<BinSearchMap, false>(qlever::graphSearch::GraphSearchProblem<BinSearchMap> const&, qlever::graphSearch::GraphSearchExecutionParams const&, bool)+0x685>
+    0.00 :   13498f0:        call   ab17a0 <std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()>
+    0.00 :   13498f5:        mov    0xf8(%rsp),%rax
+    0.00 :   13498fd:        sub    %fs:0x28,%rax
+    0.00 :   1349906:        jne    1349e1f <std::unordered_set<foldedValueId::ValueId, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::equal_to<foldedValueId::ValueId>, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > qlever::graphSearch::depthFirstSearch<BinSearchMap, false>(qlever::graphSearch::GraphSearchProblem<BinSearchMap> const&, qlever::graphSearch::GraphSearchExecutionParams const&, bool)+0xbaf>
+    0.00 :   134990c:        mov    0x48(%rsp),%rax
+    0.00 :   1349911:        add    $0x108,%rsp
+    0.00 :   1349918:        pop    %rbx
+    0.00 :   1349919:        pop    %rbp
+    0.00 :   134991a:        pop    %r12
+    0.00 :   134991c:        pop    %r13
+    0.00 :   134991e:        pop    %r14
+    0.00 :   1349920:        pop    %r15
+    0.00 :   1349922:        ret
+    0.00 :   1349923:        nopl   0x0(%rax,%rax,1)
+    0.00 :   1349928:        cmp    $0x2,%ebx
+    0.00 :   134992b:        jg     1349df5 <std::unordered_set<foldedValueId::ValueId, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::equal_to<foldedValueId::ValueId>, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > qlever::graphSearch::depthFirstSearch<BinSearchMap, false>(qlever::graphSearch::GraphSearchProblem<BinSearchMap> const&, qlever::graphSearch::GraphSearchExecutionParams const&, bool)+0xb85>
+    0.00 :   1349931:        lea    0xb0(%rsp),%rax
+    0.00 :   1349939:        lea    0x1a43730(%rip),%rcx        # 2d8d070 <DW.ref._ZTIN10ad_utility14LazyJsonParser5ErrorE+0x2988>
+    0.00 :   1349940:        mov    $0x48,%esi
+    0.00 :   1349945:        mov    $0x1,%edi
+    0.00 :   134994a:        lea    -0xac37b1(%rip),%rdx        # 8861a0 <.LC1>
+    0.00 :   1349951:        mov    %rax,0x8(%rsp)
+    0.00 :   1349956:        call   ab2a60 <void ad_utility::detail::adCorrectnessCheckImpl<>(bool, std::basic_string_view<char, std::char_traits<char> >, std::source_location)>
+    0.00 :   134995b:        xor    %edx,%edx
+    0.00 :   134995d:        mov    %ebx,%eax
+    0.00 :   134995f:        lock cmpxchg %edx,0x0(%rbp)
+    0.00 :   1349964:        sete   %dil
+    0.00 :   1349968:        cmp    $0x2,%eax
+    0.00 :   134996b:        setle  %sil
+    0.00 :   134996f:        test   %eax,%eax
+    0.00 :   1349971:        movzbl %dil,%edi
+    0.00 :   1349975:        setne  %cl
+    0.00 :   1349978:        test   %cl,%sil
+    0.00 :   134997b:        je     1349473 <std::unordered_set<foldedValueId::ValueId, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::equal_to<foldedValueId::ValueId>, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > qlever::graphSearch::depthFirstSearch<BinSearchMap, false>(qlever::graphSearch::GraphSearchProblem<BinSearchMap> const&, qlever::graphSearch::GraphSearchExecutionParams const&, bool)+0x203>
+    0.00 :   1349981:        test   %edi,%edi
+    0.00 :   1349983:        jne    1349473 <std::unordered_set<foldedValueId::ValueId, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::equal_to<foldedValueId::ValueId>, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > qlever::graphSearch::depthFirstSearch<BinSearchMap, false>(qlever::graphSearch::GraphSearchProblem<BinSearchMap> const&, qlever::graphSearch::GraphSearchExecutionParams const&, bool)+0x203>
+    0.00 :   1349989:        jmp    134995f <std::unordered_set<foldedValueId::ValueId, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::equal_to<foldedValueId::ValueId>, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > qlever::graphSearch::depthFirstSearch<BinSearchMap, false>(qlever::graphSearch::GraphSearchProblem<BinSearchMap> const&, qlever::graphSearch::GraphSearchExecutionParams const&, bool)+0x6ef>
+    0.00 :   134998b:        nopl   0x0(%rax,%rax,1)
+    0.00 :   1349990:        addq   $0x1,0x30(%rsp)
+    0.00 :   1349996:        mov    0x30(%rsp),%rsi
+    0.00 :   134999b:        mov    0xc8(%rsp),%rax
+    0.00 :   13499a3:        add    %rsi,%r13
+    0.00 :   13499a6:        and    %rax,%r13
+    0.00 :   13499a9:        cmp    %rsi,%rax
+    0.00 :   13499ac:        jae    13494f8 <std::unordered_set<foldedValueId::ValueId, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::equal_to<foldedValueId::ValueId>, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > qlever::graphSearch::depthFirstSearch<BinSearchMap, false>(qlever::graphSearch::GraphSearchProblem<BinSearchMap> const&, qlever::graphSearch::GraphSearchExecutionParams const&, bool)+0x288>
+    0.00 :   13499b2:        jmp    1349545 <std::unordered_set<foldedValueId::ValueId, absl::lts_20260107::hash_internal::Hash<foldedValueId::ValueId>, std::equal_to<foldedValueId::ValueId>, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > qlever::graphSearch::depthFirstSearch<BinSearchMap, false>(qlever::graphSearch::GraphSearchProblem<BinSearchMap> const&, qlever::graphSearch::GraphSearchExecutionParams const&, bool)+0x2d5>
+    0.00 :   13499b7:        nopw   0x0(%rax,%rax,1)
+    0.00 :   13499c0:        mov    0x50(%rsp),%rax
+    0.00 :   13499c5:        mov    0x8(%rax),%rsi
+    0.00 :   13499c9:        mov    (%rax),%rdi
+    0.00 :   13499cc:        lea    0xb0(%rsp),%rax
+    0.00 :   13499d4:        mov    %rax,0x8(%rsp)
+    0.00 :   13499d9:        call   133cf30 <BinSearchMap::successors(foldedValueId::ValueId) const>
+    0.00 :   13499de:        lea    (%rax,%rdx,8),%r13
+    0.00 :   13499e2:        mov    %rax,%rbp
+    0.00 :   13499e5:        xor    %r15d,%r15d
+    0.00 :   13499e8:        cmp    %r13,%rax

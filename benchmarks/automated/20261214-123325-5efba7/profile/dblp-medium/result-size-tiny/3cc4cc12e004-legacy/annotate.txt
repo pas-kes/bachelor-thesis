@@ -1,0 +1,52 @@
+=== 0x00000000000778ed
+
+
+=== 0x0000000000077923
+
+
+=== operator new(unsigned long)
+ Percent |	Source code & Disassembly of libjemalloc.so.2 for cpu-clock (3 samples, percent: local period)
+--------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3     Disassembly of section .text:
+         :
+         : 5     00000000000b5000 <operator new(unsigned long)@@Base>:
+    0.00 :   b5000:  endbr64
+    0.00 :   b5004:  cmp    $0x1000,%rdi
+    0.00 :   b500b:  ja     b5090 <operator new(unsigned long)@@Base+0x90>
+    0.00 :   b5011:  lea    0x7(%rdi),%rax
+    0.00 :   b5015:  lea    0x18364(%rip),%rdx        # cd380 <je_test_hooks_arena_new_hook@@Base+0x48>
+    0.00 :   b501c:  mov    0x14f7d(%rip),%rcx        # c9fa0 <operator delete[](void*, unsigned long, std::align_val_t)@@Base+0x14a10>
+    0.00 :   b5023:  shr    $0x3,%rax
+    0.00 :   b5027:  lea    0x16412(%rip),%rsi        # cb440 <operator delete[](void*, unsigned long, std::align_val_t)@@Base+0x15eb0>
+    0.00 :   b502e:  movzbl (%rdx,%rax,1),%eax
+    0.00 :   b5032:  mov    %fs:0x338(%rcx),%rdx
+   33.33 :   b503a:  add    (%rsi,%rax,8),%rdx
+   33.33 :   b503e:  cmp    %fs:0x340(%rcx),%rdx
+    0.00 :   b5046:  jae    b5090 <operator new(unsigned long)@@Base+0x90>
+    0.00 :   b5048:  lea    (%rax,%rax,2),%rsi
+    0.00 :   b504c:  mov    %fs:0x0,%rax
+    0.00 :   b5055:  lea    (%rax,%rsi,8),%rax
+    0.00 :   b5059:  add    %rcx,%rax
+    0.00 :   b505c:  mov    0x360(%rax),%rsi
+    0.00 :   b5063:  mov    (%rsi),%r9
+   33.33 :   b5066:  lea    0x8(%rsi),%r8
+    0.00 :   b506a:  cmp    0x370(%rax),%si
+    0.00 :   b5071:  je     b5098 <operator new(unsigned long)@@Base+0x98>
+    0.00 :   b5073:  mov    %r8,0x360(%rax)
+    0.00 :   b507a:  mov    %rdx,%fs:0x338(%rcx)
+    0.00 :   b5082:  addq   $0x1,0x368(%rax)
+    0.00 :   b508a:  mov    %r9,%rax
+    0.00 :   b508d:  ret
+    0.00 :   b508e:  xchg   %ax,%ax
+    0.00 :   b5090:  jmp    b4fd0 <operator delete[](void*, unsigned long)@@Base+0xfac0>
+    0.00 :   b5095:  nopl   (%rax)
+    0.00 :   b5098:  cmp    0x374(%rax),%si
+    0.00 :   b509f:  je     b5090 <operator new(unsigned long)@@Base+0x90>
+    0.00 :   b50a1:  mov    %r8,0x360(%rax)
+    0.00 :   b50a8:  mov    %r8w,0x370(%rax)
+    0.00 :   b50b0:  mov    %rdx,%fs:0x338(%rcx)
+    0.00 :   b50b8:  addq   $0x1,0x368(%rax)
+    0.00 :   b50c0:  jmp    b508a <operator new(unsigned long)@@Base+0x8a>
