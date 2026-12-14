@@ -1,0 +1,148 @@
+{
+  "reps": 9,
+  "warm_s": 1.1112085329987167,
+  "client_times": [
+    1.1125721159987734,
+    1.108254452001347,
+    1.1071372740007064,
+    1.1100362180004595,
+    1.1093701489990053,
+    1.1064610480007104,
+    1.108859255000425,
+    1.1104077149993827,
+    1.0994765049999842
+  ],
+  "stat_client_times": [
+    1.1074469710001722,
+    1.123621880000428,
+    1.1249264010002662,
+    1.113041685999633,
+    1.1142123170011473,
+    1.1093298879986833,
+    1.1153550149992952,
+    1.1010078220006108,
+    1.0984938029996556
+  ],
+  "time": {
+    "computeResult": "1097ms",
+    "total": "1098ms"
+  },
+  "runtimeInformation": {
+    "meta": {
+      "query_planning": [
+        {
+          "algorithm": "dynamic-programming",
+          "budget": 1500,
+          "num_candidate_plans": 0,
+          "num_connected_subgraphs": 1,
+          "num_nodes": 1
+        },
+        {
+          "algorithm": "dynamic-programming",
+          "budget": 1500,
+          "num_candidate_plans": 0,
+          "num_connected_subgraphs": 1,
+          "num_nodes": 1
+        },
+        {
+          "algorithm": "dynamic-programming",
+          "budget": 1500,
+          "num_candidate_plans": 0,
+          "num_connected_subgraphs": 1,
+          "num_nodes": 1
+        }
+      ],
+      "time_query_planning": 0
+    },
+    "query_execution_tree": {
+      "cache_status": "computed",
+      "children": [
+        {
+          "cache_status": "computed",
+          "children": [
+            {
+              "cache_status": "computed",
+              "children": [],
+              "column_names": [
+                "?s"
+              ],
+              "description": "IndexScan PSO ?s <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+              "details": null,
+              "estimated_column_multiplicities": [
+                1.9826401472091675
+              ],
+              "estimated_operation_cost": 132411268,
+              "estimated_size": 132411268,
+              "estimated_total_cost": 132411268,
+              "operation_time": 8,
+              "original_operation_time": 8,
+              "original_total_time": 8,
+              "result_cols": 1,
+              "result_rows": 132411268,
+              "status": "lazily materialized completed",
+              "total_time": 8
+            },
+            {
+              "cache_status": "computed",
+              "children": [],
+              "column_names": [
+                "?s"
+              ],
+              "description": "IndexScan PSO ?s <https://dblp.org/rdf/schema#hasSignature>",
+              "details": null,
+              "estimated_column_multiplicities": [
+                3.5271568298339844
+              ],
+              "estimated_operation_cost": 30796404,
+              "estimated_size": 30796404,
+              "estimated_total_cost": 30796404,
+              "operation_time": 3,
+              "original_operation_time": 3,
+              "original_total_time": 3,
+              "result_cols": 1,
+              "result_rows": 30796404,
+              "status": "lazily materialized completed",
+              "total_time": 3
+            }
+          ],
+          "column_names": [
+            "?s"
+          ],
+          "description": "Minus",
+          "details": null,
+          "estimated_column_multiplicities": [
+            1.9826401472091675
+          ],
+          "estimated_operation_cost": 163207672,
+          "estimated_size": 132411268,
+          "estimated_total_cost": 326415344,
+          "operation_time": 1079,
+          "original_operation_time": 1079,
+          "original_total_time": 1091,
+          "result_cols": 1,
+          "result_rows": 114948816,
+          "status": "lazily materialized completed",
+          "total_time": 1091
+        }
+      ],
+      "column_names": [
+        "?count (U)"
+      ],
+      "description": "GroupBy (implicit)",
+      "details": null,
+      "estimated_column_multiplicities": [
+        1.0
+      ],
+      "estimated_operation_cost": 0,
+      "estimated_size": 1,
+      "estimated_total_cost": 326415344,
+      "operation_time": 5,
+      "original_operation_time": 0,
+      "original_total_time": 0,
+      "result_cols": 1,
+      "result_rows": 1,
+      "status": "fully materialized completed",
+      "total_time": 1097
+    }
+  }
+}
