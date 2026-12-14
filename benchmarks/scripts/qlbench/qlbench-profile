@@ -12,10 +12,13 @@ container on the client CPUs 0, 2 and 4, in the pid namespace of the server,
 from the image of the build plus perf (built once per image).
 
 Before that, the same number of runs under `perf stat` gives the hardware
-counters (instructions, cycles, branch, cache and TLB misses, stalls).
+counters (instructions, cycles, branch, cache and TLB misses, stalls), and
+another run the counters of the load/store unit of Zen (loads, stores, store
+to load forwarding and loads that had to wait for an older store).
 
 Output per query and build in <dir>/profile/<dataset>/<query>/<label>/:
-tree.json (runtime tree of QLever and the client times), stat.csv (counters),
+tree.json (runtime tree of QLever and the client times), stat.csv and
+stat-ls.csv (counters),
 flat.txt (self time per symbol), inclusive.txt (time with callees),
 callers.txt and annotate.txt (instructions with addresses of the three hottest
 functions). The summary goes
@@ -49,6 +52,14 @@ STAT_EVENTS = ",".join([
     "stalled-cycles-frontend", "stalled-cycles-backend",
     "L1-icache-load-misses", "L1-dcache-load-misses", "iTLB-load-misses",
     "cache-misses"])
+# Raw counters of the load/store unit of Zen (family 17h, PPR): PMCx029 loads
+# and stores dispatched, PMCx035 store to load forwarding (STLF), PMCx024
+# umask 2 store to load interlock (STLI, a load that waits because an older
+# store to a possibly equal address cannot forward), PMCx047 misaligned
+# accesses. Five counters, so perf does not multiplex them. A real dependency
+# through memory shows as STLF, a slow one as STLI.
+LS_EVENTS = {"r0129": "loads", "r0229": "stores", "r35": "stlf",
+             "r0224": "stli", "r47": "misaligned"}
 ANNOTATE_TOP = 3
 ANNOTATE_LINES = 400
 # The image of the build has the same libraries at the same paths as the
@@ -172,6 +183,9 @@ def profile_query(sparql, image, binaries, work, out, args, log):
         ["stat", "-e", STAT_EVENTS, "-x", ",", "-o", "/perf/stat.csv"],
         sparql, reps, image, binaries, work, log)
     shutil.copy(work / "stat.csv", out / "stat.csv")
+    under_perf(["stat", "-e", ",".join(LS_EVENTS), "-x", ",", "-o",
+                "/perf/stat-ls.csv"], sparql, reps, image, binaries, work, log)
+    shutil.copy(work / "stat-ls.csv", out / "stat-ls.csv")
     times, answer = under_perf(
         ["record", "-e", "cpu-clock", "-F", str(SAMPLE_HZ), "--call-graph",
          "dwarf,8192", "-N", "-o", "/perf/perf.data"],
@@ -196,7 +210,10 @@ def profile_query(sparql, image, binaries, work, out, args, log):
     (out / "annotate.txt").write_text("\n\n".join(annotations) + "\n")
     (work / "perf.data").unlink(missing_ok=True)
     return {"min_s": min(times), "reps": reps, "warm_s": warm,
-            "stat": read_stat(out / "stat.csv", reps)}
+            "stat": read_stat(out / "stat.csv", reps),
+            "stat_ls": {LS_EVENTS[k]: v for k, v in
+                        read_stat(out / "stat-ls.csv", reps).items()
+                        if k in LS_EVENTS}}
 
 
 def profile_build(dataset, key, layout, index_key, sparql, args, out, log):
@@ -299,6 +316,20 @@ def counter_columns(stat):
             rate(get("stalled-cycles-frontend"), cycles, 100, 1)]
 
 
+def ls_columns(stat):
+    """Loads and stores in millions, and STLF, STLI and misaligned accesses
+    per 1000 loads, of one query run."""
+    loads = stat.get("loads")
+
+    def per_load(name):
+        value = stat.get(name)
+        return f"{1000 * value / loads:.2f}" if value is not None and loads \
+            else ""
+    return [f"{loads / 1e6:.0f}" if loads else "",
+            f"{stat['stores'] / 1e6:.0f}" if stat.get("stores") else "",
+            per_load("stlf"), per_load("stli"), per_load("misaligned")]
+
+
 def summary(dataset, result, out):
     """profile-<dataset>.md: per query the times, the operations with the
     largest time and the top symbols of every build."""
@@ -313,7 +344,11 @@ def summary(dataset, result, out):
              "query run: instructions and cycles in millions, IPC, branch "
              "misses in % of branches, L1i misses per 1000 instructions, "
              "frontend stalls in % of cycles. Equal instructions with more "
-             "cycles mean the CPU runs the same code slower. The full "
+             "cycles mean the CPU runs the same code slower. The second "
+             "table has the load/store unit of Zen (another perf stat run): "
+             "loads and stores in millions, store to load forwarding (STLF), "
+             "loads that waited for an older store (STLI) and misaligned "
+             "accesses, each per 1000 loads. The full "
              "reports (also `annotate.txt` of the hottest functions and "
              f"`stat.csv`) are in `profile/{dataset}/<query>/<build>/`.", ""]
     for query in result["queries"]:
@@ -332,6 +367,13 @@ def summary(dataset, result, out):
                          f"{r['reps']} | "
                          + " | ".join(counter_columns(r.get("stat", {})))
                          + " |")
+        lines += ["", "| Build | Loads | Stores | STLF | STLI | Misaligned |",
+                  "|---" * 6 + "|"]
+        for label in labels:
+            r = result["builds"][label]["queries"].get(query, {})
+            if r.get("stat_ls"):
+                lines.append(f"| {label} | "
+                             + " | ".join(ls_columns(r["stat_ls"])) + " |")
         for label in labels:
             d = out / "profile" / dataset / query / label
             lines += ["", f"`{label}`:", ""]
