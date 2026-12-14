@@ -1,0 +1,583 @@
+{
+  "dataset": "dblp-medium",
+  "queries": [
+    "join-2-large-large",
+    "join-2-largest-result",
+    "join-2-large-large-with-large-result",
+    "optional-join-large-small",
+    "optional-join-large-large",
+    "exists-join-small-large",
+    "exists-join-large-small",
+    "exists-join-large-large",
+    "exists-join-2-large-large-with-small-join-result-2",
+    "union-constraint-from-star",
+    "union-constraint-large-join",
+    "group-by-implicit-numeric-max",
+    "transitive-path-large-join-and-plus",
+    "result-size-tiny",
+    "numeric-filter-bin-search-ninetyfive-five"
+  ],
+  "seconds": 10.0,
+  "sample_hz": 199,
+  "server_args": [
+    "-i",
+    "dblp-medium",
+    "-j",
+    "3",
+    "-p",
+    "7099",
+    "-m",
+    "11G",
+    "-c",
+    "1G",
+    "-e",
+    "1G",
+    "-k",
+    "200",
+    "-s",
+    "180s",
+    "--index-description",
+    "DBLP computer science bibliography + citations from OpenCitations, data from https://sparql.dblp.org/download/dblp_KG_with_associated_data.tar, version 24.11.2026 17:19"
+  ],
+  "cpus": "6,8,10",
+  "perf_cpus": "0,2,4",
+  "memory": "13g",
+  "cpu_state": {
+    "boost": "0",
+    "smt": "off",
+    "governor": "performance"
+  },
+  "quiet": true,
+  "environment": {
+    "kernel": "6.12.121+deb13-amd64",
+    "qlever_cli": "qlever 0.7.0",
+    "docker": "26.1.5+dfsg1",
+    "cpu": "AMD Ryzen 5 2600 Six-Core Processor"
+  },
+  "builds": {
+    "3cc4cc12e004-legacy": {
+      "key": "3cc4cc12e004",
+      "layout": "legacy",
+      "index_key": "0fd8ce244039",
+      "queries": {
+        "join-2-large-large": {
+          "min_s": 0.2596846380001807,
+          "reps": 36,
+          "warm_s": 0.27846144000068307,
+          "stat": {
+            "cycles": 2014307484.4444444,
+            "instructions": 5715473863.416667,
+            "branches": 1166007128.2222223,
+            "branch-misses": 19035913.583333332,
+            "stalled-cycles-frontend": 28109401.694444444,
+            "stalled-cycles-backend": 534204439.6111111,
+            "L1-icache-load-misses": 3434241.611111111,
+            "L1-dcache-load-misses": 17072290.972222224,
+            "iTLB-load-misses": 3850.0,
+            "cache-misses": 6928074.833333333
+          }
+        },
+        "join-2-largest-result": {
+          "min_s": 0.34059362699917983,
+          "reps": 29,
+          "warm_s": 0.349053226000251,
+          "stat": {
+            "cycles": 2489006187.827586,
+            "instructions": 6291432356.4827585,
+            "branches": 1337314539.4827585,
+            "branch-misses": 29783081.172413792,
+            "stalled-cycles-frontend": 42296157.172413796,
+            "stalled-cycles-backend": 474298248.0689655,
+            "L1-icache-load-misses": 5408221.862068965,
+            "L1-dcache-load-misses": 22463276.068965517,
+            "iTLB-load-misses": 5756.862068965517,
+            "cache-misses": 10297740.413793104
+          }
+        },
+        "join-2-large-large-with-large-result": {
+          "min_s": 0.34354122299919254,
+          "reps": 30,
+          "warm_s": 0.34282615799747873,
+          "stat": {
+            "cycles": 2490596923.866667,
+            "instructions": 6319139602.066667,
+            "branches": 1330569492.8333333,
+            "branch-misses": 29806037.233333334,
+            "stalled-cycles-frontend": 42832333.766666666,
+            "stalled-cycles-backend": 475846449.76666665,
+            "L1-icache-load-misses": 5484591.366666666,
+            "L1-dcache-load-misses": 22379936.833333332,
+            "iTLB-load-misses": 4725.766666666666,
+            "cache-misses": 9937692.0
+          }
+        },
+        "optional-join-large-small": {
+          "min_s": 0.5223448960023234,
+          "reps": 19,
+          "warm_s": 0.5527218640017963,
+          "stat": {
+            "cycles": 5082401187.052631,
+            "instructions": 15749747053.368422,
+            "branches": 2250235265.0526314,
+            "branch-misses": 3520736.052631579,
+            "stalled-cycles-frontend": 19993300.736842107,
+            "stalled-cycles-backend": 2861232809.263158,
+            "L1-icache-load-misses": 5926415.7894736845,
+            "L1-dcache-load-misses": 61268146.2631579,
+            "iTLB-load-misses": 9448.263157894737,
+            "cache-misses": 14501808.52631579
+          }
+        },
+        "optional-join-large-large": {
+          "min_s": 1.216472297997825,
+          "reps": 8,
+          "warm_s": 1.3031320500012953,
+          "stat": {
+            "cycles": 8547384674.75,
+            "instructions": 23907526319.75,
+            "branches": 3903282038.625,
+            "branch-misses": 27743884.75,
+            "stalled-cycles-frontend": 58963662.375,
+            "stalled-cycles-backend": 4017896817.75,
+            "L1-icache-load-misses": 9899548.75,
+            "L1-dcache-load-misses": 92210741.0,
+            "iTLB-load-misses": 60347.625,
+            "cache-misses": 25423734.75
+          }
+        },
+        "exists-join-small-large": {
+          "min_s": 0.20250488099918584,
+          "reps": 49,
+          "warm_s": 0.2045661990014196,
+          "stat": {
+            "cycles": 1971035991.8979592,
+            "instructions": 5741960599.653061,
+            "branches": 904699299.6530613,
+            "branch-misses": 1078288.306122449,
+            "stalled-cycles-frontend": 6825605.653061224,
+            "stalled-cycles-backend": 1202645036.8367348,
+            "L1-icache-load-misses": 1345037.142857143,
+            "L1-dcache-load-misses": 13733040.122448979,
+            "iTLB-load-misses": 7987.7959183673465,
+            "cache-misses": 3160002.224489796
+          }
+        },
+        "exists-join-large-small": {
+          "min_s": 0.7770475950019318,
+          "reps": 14,
+          "warm_s": 0.7603541720018256,
+          "stat": {
+            "cycles": 7438401259.071428,
+            "instructions": 22672978732.857143,
+            "branches": 3759059680.0,
+            "branch-misses": 31488660.14285714,
+            "stalled-cycles-frontend": 78164816.14285715,
+            "stalled-cycles-backend": 3565852847.357143,
+            "L1-icache-load-misses": 7761446.857142857,
+            "L1-dcache-load-misses": 88877777.64285715,
+            "iTLB-load-misses": 25810.071428571428,
+            "cache-misses": 19110901.92857143
+          }
+        },
+        "exists-join-large-large": {
+          "min_s": 1.250808599001175,
+          "reps": 9,
+          "warm_s": 1.2455374479977763,
+          "stat": {
+            "cycles": 10990348019.88889,
+            "instructions": 31683800042.555557,
+            "branches": 5112258972.666667,
+            "branch-misses": 55614453.44444445,
+            "stalled-cycles-frontend": 117621915.55555555,
+            "stalled-cycles-backend": 5099368587.0,
+            "L1-icache-load-misses": 10607910.222222222,
+            "L1-dcache-load-misses": 128159374.44444445,
+            "iTLB-load-misses": 38012.666666666664,
+            "cache-misses": 26931165.777777776
+          }
+        },
+        "exists-join-2-large-large-with-small-join-result-2": {
+          "min_s": 0.09023446699939086,
+          "reps": 100,
+          "warm_s": 0.10097641399988788,
+          "stat": {
+            "cycles": 905154645.58,
+            "instructions": 2935900366.67,
+            "branches": 453194270.28,
+            "branch-misses": 1619550.9,
+            "stalled-cycles-frontend": 7281008.38,
+            "stalled-cycles-backend": 487329101.82,
+            "L1-icache-load-misses": 721506.05,
+            "L1-dcache-load-misses": 7698743.05,
+            "iTLB-load-misses": 5425.22,
+            "cache-misses": 1742124.06
+          }
+        },
+        "union-constraint-from-star": {
+          "min_s": 1.0510319439999876,
+          "reps": 10,
+          "warm_s": 1.0239258839974354,
+          "stat": {
+            "cycles": 9669003922.8,
+            "instructions": 34158107295.5,
+            "branches": 6164870787.4,
+            "branch-misses": 19975065.9,
+            "stalled-cycles-frontend": 58419875.0,
+            "stalled-cycles-backend": 4366810945.6,
+            "L1-icache-load-misses": 10230544.2,
+            "L1-dcache-load-misses": 70837881.4,
+            "iTLB-load-misses": 14957.2,
+            "cache-misses": 21662294.9
+          }
+        },
+        "union-constraint-large-join": {
+          "min_s": 0.6077623050005059,
+          "reps": 17,
+          "warm_s": 0.6064115910012333,
+          "stat": {
+            "cycles": 4524743690.882353,
+            "instructions": 12089681110.82353,
+            "branches": 2518642924.8235292,
+            "branch-misses": 48953668.88235294,
+            "stalled-cycles-frontend": 71719628.70588236,
+            "stalled-cycles-backend": 1013880215.4117647,
+            "L1-icache-load-misses": 9309188.647058824,
+            "L1-dcache-load-misses": 40359710.11764706,
+            "iTLB-load-misses": 9345.882352941177,
+            "cache-misses": 17529492.82352941
+          }
+        },
+        "group-by-implicit-numeric-max": {
+          "min_s": 0.08892708600251353,
+          "reps": 110,
+          "warm_s": 0.09102071300003445,
+          "stat": {
+            "cycles": 630145389.4363636,
+            "instructions": 2238626384.490909,
+            "branches": 451874008.1181818,
+            "branch-misses": 1621954.1454545455,
+            "stalled-cycles-frontend": 3301734.590909091,
+            "stalled-cycles-backend": 272355301.6181818,
+            "L1-icache-load-misses": 633992.9454545454,
+            "L1-dcache-load-misses": 3430695.1636363636,
+            "iTLB-load-misses": 4688.181818181818,
+            "cache-misses": 1175788.018181818
+          }
+        },
+        "transitive-path-large-join-and-plus": {
+          "min_s": 0.22770313799992437,
+          "reps": 44,
+          "warm_s": 0.2320219930006715,
+          "stat": {
+            "cycles": 960240298.2045455,
+            "instructions": 1525414615.1136363,
+            "branches": 286067688.02272725,
+            "branch-misses": 9247930.386363637,
+            "stalled-cycles-frontend": 22024897.454545453,
+            "stalled-cycles-backend": 301507072.8181818,
+            "L1-icache-load-misses": 5859601.4772727275,
+            "L1-dcache-load-misses": 20001923.454545453,
+            "iTLB-load-misses": 11816.568181818182,
+            "cache-misses": 2432756.1818181816
+          }
+        },
+        "result-size-tiny": {
+          "min_s": 0.0024550159978389274,
+          "reps": 200,
+          "warm_s": 0.005037140999775147,
+          "stat": {
+            "cycles": 17099335.57,
+            "instructions": 38211744.28,
+            "branches": 5640202.895,
+            "branch-misses": 63363.2,
+            "stalled-cycles-frontend": 413712.175,
+            "stalled-cycles-backend": 8626293.745,
+            "L1-icache-load-misses": 119217.975,
+            "L1-dcache-load-misses": 190244.025,
+            "iTLB-load-misses": 2164.5,
+            "cache-misses": 202367.225
+          }
+        },
+        "numeric-filter-bin-search-ninetyfive-five": {
+          "min_s": 0.008029545002500527,
+          "reps": 200,
+          "warm_s": 0.016452741998364218,
+          "stat": {
+            "cycles": 61859945.76,
+            "instructions": 143708133.945,
+            "branches": 24867293.375,
+            "branch-misses": 100340.255,
+            "stalled-cycles-frontend": 3198689.06,
+            "stalled-cycles-backend": 30783123.015,
+            "L1-icache-load-misses": 195989.955,
+            "L1-dcache-load-misses": 1567646.41,
+            "iTLB-load-misses": 3016.38,
+            "cache-misses": 416021.635
+          }
+        }
+      }
+    },
+    "local-qlever-dab39461-20261214123235-legacy": {
+      "key": "local-qlever-dab39461-20261214123235",
+      "layout": "legacy",
+      "index_key": "0fd8ce244039",
+      "queries": {
+        "join-2-large-large": {
+          "min_s": 0.27866453000024194,
+          "reps": 34,
+          "warm_s": 0.3016173619980691,
+          "stat": {
+            "cycles": 2092535737.0294118,
+            "instructions": 5704023879.411765,
+            "branches": 1163925183.3823528,
+            "branch-misses": 19108301.67647059,
+            "stalled-cycles-frontend": 28896025.38235294,
+            "stalled-cycles-backend": 543024214.0588236,
+            "L1-icache-load-misses": 3401255.6470588236,
+            "L1-dcache-load-misses": 17125886.20588235,
+            "iTLB-load-misses": 6047.470588235294,
+            "cache-misses": 7071479.794117647
+          }
+        },
+        "join-2-largest-result": {
+          "min_s": 0.3590275259994087,
+          "reps": 28,
+          "warm_s": 0.36616449400025886,
+          "stat": {
+            "cycles": 2563471969.785714,
+            "instructions": 6311965609.0,
+            "branches": 1327807037.357143,
+            "branch-misses": 29767510.75,
+            "stalled-cycles-frontend": 43997536.10714286,
+            "stalled-cycles-backend": 486919729.9285714,
+            "L1-icache-load-misses": 5453063.107142857,
+            "L1-dcache-load-misses": 22308513.64285714,
+            "iTLB-load-misses": 4177.0,
+            "cache-misses": 10107956.0
+          }
+        },
+        "join-2-large-large-with-large-result": {
+          "min_s": 0.36033883900017827,
+          "reps": 28,
+          "warm_s": 0.36022452999895904,
+          "stat": {
+            "cycles": 2562312741.285714,
+            "instructions": 6312531683.964286,
+            "branches": 1329719838.8214285,
+            "branch-misses": 29773212.39285714,
+            "stalled-cycles-frontend": 43806365.178571425,
+            "stalled-cycles-backend": 486224100.96428573,
+            "L1-icache-load-misses": 5496898.178571428,
+            "L1-dcache-load-misses": 22386951.0,
+            "iTLB-load-misses": 4851.892857142857,
+            "cache-misses": 10317766.57142857
+          }
+        },
+        "optional-join-large-small": {
+          "min_s": 0.8765435489985975,
+          "reps": 11,
+          "warm_s": 0.9211422049993416,
+          "stat": {
+            "cycles": 6500842052.181818,
+            "instructions": 15789606428.181818,
+            "branches": 2257542929.818182,
+            "branch-misses": 4449937.181818182,
+            "stalled-cycles-frontend": 24687508.09090909,
+            "stalled-cycles-backend": 4441076275.545455,
+            "L1-icache-load-misses": 7919702.909090909,
+            "L1-dcache-load-misses": 62740676.36363637,
+            "iTLB-load-misses": 7775.454545454545,
+            "cache-misses": 19021733.272727273
+          }
+        },
+        "optional-join-large-large": {
+          "min_s": 1.489909173000342,
+          "reps": 7,
+          "warm_s": 1.5762943330009875,
+          "stat": {
+            "cycles": 9745354417.857143,
+            "instructions": 23957502885.142857,
+            "branches": 3911745409.285714,
+            "branch-misses": 28961922.42857143,
+            "stalled-cycles-frontend": 63398067.0,
+            "stalled-cycles-backend": 5301731501.142858,
+            "L1-icache-load-misses": 11960099.285714285,
+            "L1-dcache-load-misses": 93823625.85714285,
+            "iTLB-load-misses": 56769.142857142855,
+            "cache-misses": 30105808.714285713
+          }
+        },
+        "exists-join-small-large": {
+          "min_s": 0.2000377229996957,
+          "reps": 50,
+          "warm_s": 0.20248398799958522,
+          "stat": {
+            "cycles": 1977118260.28,
+            "instructions": 5578159538.82,
+            "branches": 879228586.94,
+            "branch-misses": 1069895.4,
+            "stalled-cycles-frontend": 6846649.3,
+            "stalled-cycles-backend": 1261721530.94,
+            "L1-icache-load-misses": 1336638.34,
+            "L1-dcache-load-misses": 13784167.84,
+            "iTLB-load-misses": 8747.0,
+            "cache-misses": 3245946.08
+          }
+        },
+        "exists-join-large-small": {
+          "min_s": 0.8172278929996537,
+          "reps": 13,
+          "warm_s": 0.7865431729987904,
+          "stat": {
+            "cycles": 7660803638.461538,
+            "instructions": 22608778069.0,
+            "branches": 3758820052.769231,
+            "branch-misses": 30929022.769230768,
+            "stalled-cycles-frontend": 74964406.92307693,
+            "stalled-cycles-backend": 3171111387.923077,
+            "L1-icache-load-misses": 7702430.230769231,
+            "L1-dcache-load-misses": 88648470.15384616,
+            "iTLB-load-misses": 27019.153846153848,
+            "cache-misses": 19141656.384615384
+          }
+        },
+        "exists-join-large-large": {
+          "min_s": 1.2721861460013315,
+          "reps": 8,
+          "warm_s": 1.2847858929999347,
+          "stat": {
+            "cycles": 11193572958.875,
+            "instructions": 31388475212.75,
+            "branches": 5063997531.125,
+            "branch-misses": 55727725.25,
+            "stalled-cycles-frontend": 114805531.0,
+            "stalled-cycles-backend": 4855969896.0,
+            "L1-icache-load-misses": 10546319.75,
+            "L1-dcache-load-misses": 128281371.625,
+            "iTLB-load-misses": 40747.875,
+            "cache-misses": 27335833.0
+          }
+        },
+        "exists-join-2-large-large-with-small-join-result-2": {
+          "min_s": 0.09318414299923461,
+          "reps": 100,
+          "warm_s": 0.10044108000147389,
+          "stat": {
+            "cycles": 919343408.58,
+            "instructions": 2899359448.07,
+            "branches": 447910684.02,
+            "branch-misses": 1613686.35,
+            "stalled-cycles-frontend": 5392690.31,
+            "stalled-cycles-backend": 496124066.13,
+            "L1-icache-load-misses": 686507.57,
+            "L1-dcache-load-misses": 7473898.03,
+            "iTLB-load-misses": 4947.24,
+            "cache-misses": 1702842.25
+          }
+        },
+        "union-constraint-from-star": {
+          "min_s": 1.0946351860002324,
+          "reps": 10,
+          "warm_s": 1.0827911649976159,
+          "stat": {
+            "cycles": 9838057642.2,
+            "instructions": 34195477051.4,
+            "branches": 6164962633.8,
+            "branch-misses": 20102805.4,
+            "stalled-cycles-frontend": 59384541.8,
+            "stalled-cycles-backend": 4682872890.4,
+            "L1-icache-load-misses": 10502560.6,
+            "L1-dcache-load-misses": 71120561.9,
+            "iTLB-load-misses": 15093.7,
+            "cache-misses": 22371341.2
+          }
+        },
+        "union-constraint-large-join": {
+          "min_s": 0.6408507749983983,
+          "reps": 16,
+          "warm_s": 0.638249398998596,
+          "stat": {
+            "cycles": 4666674097.1875,
+            "instructions": 12002846422.1875,
+            "branches": 2490778062.875,
+            "branch-misses": 48961419.6875,
+            "stalled-cycles-frontend": 73622493.0625,
+            "stalled-cycles-backend": 1044030922.9375,
+            "L1-icache-load-misses": 8918087.75,
+            "L1-dcache-load-misses": 39953258.0,
+            "iTLB-load-misses": 8033.625,
+            "cache-misses": 17660449.0
+          }
+        },
+        "group-by-implicit-numeric-max": {
+          "min_s": 0.09581533600066905,
+          "reps": 102,
+          "warm_s": 0.09841740200135973,
+          "stat": {
+            "cycles": 655273377.5098039,
+            "instructions": 2237531775.372549,
+            "branches": 452036646.54901963,
+            "branch-misses": 1625787.6764705882,
+            "stalled-cycles-frontend": 3312390.9901960786,
+            "stalled-cycles-backend": 171518193.89215687,
+            "L1-icache-load-misses": 652199.725490196,
+            "L1-dcache-load-misses": 3424027.5392156863,
+            "iTLB-load-misses": 4640.254901960784,
+            "cache-misses": 1229782.656862745
+          }
+        },
+        "transitive-path-large-join-and-plus": {
+          "min_s": 0.23180329800015897,
+          "reps": 43,
+          "warm_s": 0.236382652001339,
+          "stat": {
+            "cycles": 981219921.1627907,
+            "instructions": 1530472278.7209303,
+            "branches": 284818582.9302326,
+            "branch-misses": 9199365.860465117,
+            "stalled-cycles-frontend": 24117791.558139537,
+            "stalled-cycles-backend": 293987492.7209302,
+            "L1-icache-load-misses": 5788211.674418605,
+            "L1-dcache-load-misses": 20303570.279069766,
+            "iTLB-load-misses": 6199.372093023256,
+            "cache-misses": 2383793.418604651
+          }
+        },
+        "result-size-tiny": {
+          "min_s": 0.0024227149988291785,
+          "reps": 200,
+          "warm_s": 0.006910740001330851,
+          "stat": {
+            "cycles": 17633948.72,
+            "instructions": 39400004.285,
+            "branches": 5792181.51,
+            "branch-misses": 66875.49,
+            "stalled-cycles-frontend": 441980.885,
+            "stalled-cycles-backend": 8745314.785,
+            "L1-icache-load-misses": 117875.415,
+            "L1-dcache-load-misses": 195770.59,
+            "iTLB-load-misses": 2332.155,
+            "cache-misses": 205699.82
+          }
+        },
+        "numeric-filter-bin-search-ninetyfive-five": {
+          "min_s": 0.007907402999990154,
+          "reps": 200,
+          "warm_s": 0.016097515002911678,
+          "stat": {
+            "cycles": 60939943.03,
+            "instructions": 143780745.15,
+            "branches": 24841901.305,
+            "branch-misses": 95138.65,
+            "stalled-cycles-frontend": 805844.025,
+            "stalled-cycles-backend": 34201285.105,
+            "L1-icache-load-misses": 189433.155,
+            "L1-dcache-load-misses": 1573360.295,
+            "iTLB-load-misses": 2985.5,
+            "cache-misses": 411623.925
+          }
+        }
+      }
+    }
+  }
+}

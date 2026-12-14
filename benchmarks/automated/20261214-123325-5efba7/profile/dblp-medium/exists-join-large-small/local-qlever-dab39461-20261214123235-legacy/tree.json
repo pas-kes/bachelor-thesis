@@ -1,0 +1,219 @@
+{
+  "reps": 13,
+  "warm_s": 0.7865431729987904,
+  "client_times": [
+    0.820152539999981,
+    0.8523183569996036,
+    0.8381610700016608,
+    0.8337492159989779,
+    0.8408152949996293,
+    0.8172278929996537,
+    0.8399970099999337,
+    0.8326687029984896,
+    0.8334431779985607,
+    0.8288148249994265,
+    0.8221302739984822,
+    0.8266226380001171,
+    0.8410770839982433
+  ],
+  "stat_client_times": [
+    0.8228747680004744,
+    0.8453200279982411,
+    0.8322832539997762,
+    0.8555767680009012,
+    0.8230313579988433,
+    0.8290848129981896,
+    0.8229121889999078,
+    0.8259352509994642,
+    0.8364876689993253,
+    0.8232491779999691,
+    0.8320347859989852,
+    0.8265154289983911,
+    0.8134037050003826
+  ],
+  "time": {
+    "computeResult": "839ms",
+    "total": "840ms"
+  },
+  "runtimeInformation": {
+    "meta": {
+      "query_planning": [
+        {
+          "algorithm": "dynamic-programming",
+          "budget": 1500,
+          "num_candidate_plans": 0,
+          "num_connected_subgraphs": 3,
+          "num_nodes": 1
+        }
+      ],
+      "time_query_planning": 0
+    },
+    "query_execution_tree": {
+      "cache_status": "computed",
+      "children": [
+        {
+          "cache_status": "computed",
+          "children": [
+            {
+              "cache_status": "computed",
+              "children": [
+                {
+                  "cache_status": "computed",
+                  "children": [
+                    {
+                      "cache_status": "computed",
+                      "children": [
+                        {
+                          "cache_status": "computed",
+                          "children": [],
+                          "column_names": [
+                            "?s",
+                            "?o1"
+                          ],
+                          "description": "IndexScan PSO ?s <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ?o1",
+                          "details": null,
+                          "estimated_column_multiplicities": [
+                            1.9826401472091675,
+                            3152649.25
+                          ],
+                          "estimated_operation_cost": 132411268,
+                          "estimated_size": 132411268,
+                          "estimated_total_cost": 132411268,
+                          "operation_time": 173,
+                          "original_operation_time": 173,
+                          "original_total_time": 173,
+                          "result_cols": 2,
+                          "result_rows": 132411268,
+                          "status": "lazily materialized completed",
+                          "total_time": 173
+                        },
+                        {
+                          "cache_status": "computed",
+                          "children": [],
+                          "column_names": [
+                            "?s",
+                            "?o2"
+                          ],
+                          "description": "IndexScan PSO ?s <https://dblp.org/rdf/schema#formerStreamTitle> ?o2",
+                          "details": null,
+                          "estimated_column_multiplicities": [
+                            1.2236686944961548,
+                            1.0
+                          ],
+                          "estimated_operation_cost": 415,
+                          "estimated_size": 415,
+                          "estimated_total_cost": 415,
+                          "operation_time": 0,
+                          "original_operation_time": 0,
+                          "original_total_time": 0,
+                          "result_cols": 2,
+                          "result_rows": 1034,
+                          "status": "lazily materialized completed",
+                          "total_time": 0
+                        }
+                      ],
+                      "column_names": [
+                        "?s",
+                        "?o1",
+                        "?ql_internal_exists_128"
+                      ],
+                      "description": "Exists Join",
+                      "details": null,
+                      "estimated_column_multiplicities": [
+                        1.9826401472091675,
+                        3152649.25,
+                        1.0
+                      ],
+                      "estimated_operation_cost": 132411683,
+                      "estimated_size": 132411268,
+                      "estimated_total_cost": 264823366,
+                      "operation_time": 189,
+                      "original_operation_time": 189,
+                      "original_total_time": 362,
+                      "result_cols": 3,
+                      "result_rows": 132411268,
+                      "status": "lazily materialized completed",
+                      "total_time": 362
+                    }
+                  ],
+                  "column_names": [
+                    "?ql_internal_exists_128",
+                    "?s"
+                  ],
+                  "description": "Strip Columns",
+                  "details": null,
+                  "estimated_column_multiplicities": [
+                    1.0,
+                    1.9826401472091675
+                  ],
+                  "estimated_operation_cost": 0,
+                  "estimated_size": 132411268,
+                  "estimated_total_cost": 264823366,
+                  "operation_time": 9,
+                  "original_operation_time": 9,
+                  "original_total_time": 372,
+                  "result_cols": 2,
+                  "result_rows": 132411268,
+                  "status": "lazily materialized completed",
+                  "total_time": 372
+                }
+              ],
+              "column_names": [
+                "_",
+                "?s"
+              ],
+              "description": "Filter EXISTS { ?s dblp:formerStreamTitle ?o2 }",
+              "details": null,
+              "estimated_column_multiplicities": [
+                1.0,
+                1.9826401472091675
+              ],
+              "estimated_operation_cost": 132411268,
+              "estimated_size": 132411268,
+              "estimated_total_cost": 397234634,
+              "operation_time": 465,
+              "original_operation_time": 465,
+              "original_total_time": 838,
+              "result_cols": 2,
+              "result_rows": 1690,
+              "status": "lazily materialized completed",
+              "total_time": 838
+            }
+          ],
+          "column_names": [],
+          "description": "Strip Columns",
+          "details": null,
+          "estimated_column_multiplicities": [],
+          "estimated_operation_cost": 0,
+          "estimated_size": 132411268,
+          "estimated_total_cost": 397234634,
+          "operation_time": 0,
+          "original_operation_time": 0,
+          "original_total_time": 838,
+          "result_cols": 0,
+          "result_rows": 1690,
+          "status": "lazily materialized completed",
+          "total_time": 838
+        }
+      ],
+      "column_names": [
+        "?count (U)"
+      ],
+      "description": "GroupBy (implicit)",
+      "details": null,
+      "estimated_column_multiplicities": [
+        1.0
+      ],
+      "estimated_operation_cost": 0,
+      "estimated_size": 1,
+      "estimated_total_cost": 397234634,
+      "operation_time": 0,
+      "original_operation_time": 0,
+      "original_total_time": 0,
+      "result_cols": 1,
+      "result_rows": 1,
+      "status": "fully materialized completed",
+      "total_time": 839
+    }
+  }
+}
