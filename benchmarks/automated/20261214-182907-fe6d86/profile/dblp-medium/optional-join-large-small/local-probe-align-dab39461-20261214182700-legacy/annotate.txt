@@ -1,0 +1,124 @@
+=== ad_utility::AddCombinedRowToIdTable::addOptionalRow(unsigned long)
+ Percent |	Source code & Disassembly of qlever-server for cpu-clock (1515 samples, percent: local period)
+--------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3       Disassembly of section .text:
+         :
+         : 5       000000000105b1d0 <ad_utility::AddCombinedRowToIdTable::addOptionalRow(unsigned long)>:
+    1.32 :   105b1d0:        endbr64
+    0.07 :   105b1d4:        push   %r15
+    0.00 :   105b1d6:        movq   %rsi,%xmm1
+    3.83 :   105b1db:        push   %r14
+    0.00 :   105b1dd:        push   %r13
+    0.07 :   105b1df:        push   %r12
+    0.40 :   105b1e1:        push   %rbp
+    0.86 :   105b1e2:        push   %rbx
+    0.00 :   105b1e3:        mov    %rdi,%rbx
+    0.07 :   105b1e6:        sub    $0x18,%rsp
+    3.63 :   105b1ea:        mov    0x428(%rdi),%rax
+   33.73 :   105b1f1:        movq   0x440(%rdi),%xmm0
+    4.16 :   105b1f9:        punpcklqdq %xmm1,%xmm0
+    4.22 :   105b1fd:        cmp    0x430(%rdi),%rax
+    0.99 :   105b204:        je     105b260 <ad_utility::AddCombinedRowToIdTable::addOptionalRow(unsigned long)+0x90>
+    0.00 :   105b206:        movups %xmm0,(%rax)
+   15.64 :   105b209:        add    $0x10,%rax
+    0.00 :   105b20d:        mov    %rax,0x428(%rdi)
+    0.00 :   105b214:        mov    0x440(%rbx),%rax
+    1.19 :   105b21b:        add    $0x1,%rax
+    0.00 :   105b21f:        mov    %rax,0x440(%rbx)
+    0.00 :   105b226:        cmp    0x448(%rbx),%rax
+    0.66 :   105b22d:        jae    105b240 <ad_utility::AddCombinedRowToIdTable::addOptionalRow(unsigned long)+0x70>
+    0.00 :   105b22f:        add    $0x18,%rsp
+    0.40 :   105b233:        pop    %rbx
+   26.73 :   105b234:        pop    %rbp
+    0.20 :   105b235:        pop    %r12
+    0.79 :   105b237:        pop    %r13
+    0.46 :   105b239:        pop    %r14
+    0.40 :   105b23b:        pop    %r15
+    0.20 :   105b23d:        ret
+    0.00 :   105b23e:        xchg   %ax,%ax
+    0.00 :   105b240:        add    $0x18,%rsp
+    0.00 :   105b244:        mov    %rbx,%rdi
+    0.00 :   105b247:        pop    %rbx
+    0.00 :   105b248:        pop    %rbp
+    0.00 :   105b249:        pop    %r12
+    0.00 :   105b24b:        pop    %r13
+    0.00 :   105b24d:        pop    %r14
+    0.00 :   105b24f:        pop    %r15
+    0.00 :   105b251:        jmp    105a000 <ad_utility::AddCombinedRowToIdTable::flush()>
+    0.00 :   105b256:        cs nopw 0x0(%rax,%rax,1)
+    0.00 :   105b260:        mov    0x420(%rdi),%r14
+    0.00 :   105b267:        mov    %rax,%r13
+    0.00 :   105b26a:        movabs $0x7ffffffffffffff,%rcx
+    0.00 :   105b274:        sub    %r14,%r13
+    0.00 :   105b277:        mov    %r13,%rdx
+    0.00 :   105b27a:        sar    $0x4,%rdx
+    0.00 :   105b27e:        cmp    %rcx,%rdx
+    0.00 :   105b281:        je     105b37e <ad_utility::AddCombinedRowToIdTable::addOptionalRow(unsigned long)+0x1ae>
+    0.00 :   105b287:        cmp    %r14,%rax
+    0.00 :   105b28a:        je     105b308 <ad_utility::AddCombinedRowToIdTable::addOptionalRow(unsigned long)+0x138>
+    0.00 :   105b28c:        lea    (%rdx,%rdx,1),%rax
+    0.00 :   105b290:        cmp    %rdx,%rax
+    0.00 :   105b293:        jb     105b348 <ad_utility::AddCombinedRowToIdTable::addOptionalRow(unsigned long)+0x178>
+    0.00 :   105b299:        test   %rax,%rax
+    0.00 :   105b29c:        jne    105b364 <ad_utility::AddCombinedRowToIdTable::addOptionalRow(unsigned long)+0x194>
+    0.00 :   105b2a2:        xor    %ebp,%ebp
+    0.00 :   105b2a4:        xor    %r12d,%r12d
+    0.00 :   105b2a7:        movups %xmm0,(%r12,%r13,1)
+    0.00 :   105b2ac:        lea    0x10(%r12,%r13,1),%r15
+    0.00 :   105b2b1:        test   %r13,%r13
+    0.00 :   105b2b4:        jg     105b2e0 <ad_utility::AddCombinedRowToIdTable::addOptionalRow(unsigned long)+0x110>
+    0.00 :   105b2b6:        test   %r14,%r14
+    0.00 :   105b2b9:        jne    105b358 <ad_utility::AddCombinedRowToIdTable::addOptionalRow(unsigned long)+0x188>
+    0.00 :   105b2bf:        mov    %r12,0x420(%rbx)
+    0.00 :   105b2c6:        mov    %r15,0x428(%rbx)
+    0.00 :   105b2cd:        mov    %rbp,0x430(%rbx)
+    0.00 :   105b2d4:        jmp    105b214 <ad_utility::AddCombinedRowToIdTable::addOptionalRow(unsigned long)+0x44>
+    0.00 :   105b2d9:        nopl   0x0(%rax)
+    0.00 :   105b2e0:        mov    %r14,%rsi
+    0.00 :   105b2e3:        mov    %r13,%rdx
+    0.00 :   105b2e6:        mov    %r12,%rdi
+    0.00 :   105b2e9:        call   aa5550 <memmove$plt>
+    0.00 :   105b2ee:        mov    0x430(%rbx),%rsi
+    0.00 :   105b2f5:        sub    %r14,%rsi
+    0.00 :   105b2f8:        mov    %r14,%rdi
+    0.00 :   105b2fb:        call   aa36e0 <_ZdlPvm$plt>
+    0.00 :   105b300:        jmp    105b2bf <ad_utility::AddCombinedRowToIdTable::addOptionalRow(unsigned long)+0xef>
+    0.00 :   105b302:        nopw   0x0(%rax,%rax,1)
+    0.00 :   105b308:        add    $0x1,%rdx
+    0.00 :   105b30c:        jb     105b348 <ad_utility::AddCombinedRowToIdTable::addOptionalRow(unsigned long)+0x178>
+    0.00 :   105b30e:        movabs $0x7ffffffffffffff,%rax
+    0.00 :   105b318:        cmp    %rax,%rdx
+    0.00 :   105b31b:        cmovbe %rdx,%rax
+    0.00 :   105b31f:        mov    %rax,%rbp
+    0.00 :   105b322:        shl    $0x4,%rbp
+    0.00 :   105b326:        mov    %rbp,%rdi
+    0.00 :   105b329:        movaps %xmm0,(%rsp)
+    0.00 :   105b32d:        call   aa36a0 <_Znwm$plt>
+    0.00 :   105b332:        movdqa (%rsp),%xmm0
+    0.00 :   105b337:        mov    %rax,%r12
+    0.00 :   105b33a:        add    %rax,%rbp
+    0.00 :   105b33d:        jmp    105b2a7 <ad_utility::AddCombinedRowToIdTable::addOptionalRow(unsigned long)+0xd7>
+    0.00 :   105b342:        nopw   0x0(%rax,%rax,1)
+    0.00 :   105b348:        movabs $0x7ffffffffffffff0,%rbp
+    0.00 :   105b352:        jmp    105b326 <ad_utility::AddCombinedRowToIdTable::addOptionalRow(unsigned long)+0x156>
+    0.00 :   105b354:        nopl   0x0(%rax)
+    0.00 :   105b358:        mov    0x430(%rbx),%rsi
+    0.00 :   105b35f:        sub    %r14,%rsi
+    0.00 :   105b362:        jmp    105b2f8 <ad_utility::AddCombinedRowToIdTable::addOptionalRow(unsigned long)+0x128>
+    0.00 :   105b364:        movabs $0x7ffffffffffffff,%rdx
+    0.00 :   105b36e:        cmp    %rdx,%rax
+    0.00 :   105b371:        cmova  %rdx,%rax
+    0.00 :   105b375:        shl    $0x4,%rax
+    0.00 :   105b379:        mov    %rax,%rbp
+    0.00 :   105b37c:        jmp    105b326 <ad_utility::AddCombinedRowToIdTable::addOptionalRow(unsigned long)+0x156>
+    0.00 :   105b37e:        lea    -0x94007a(%rip),%rdi        # 71b30b <.LC0>
+    0.00 :   105b385:        call   aa4250 <_ZSt20__throw_length_errorPKc$plt>
+
+=== 0x00000000000778ed
+
+
+=== 0x0000000000077923
+
