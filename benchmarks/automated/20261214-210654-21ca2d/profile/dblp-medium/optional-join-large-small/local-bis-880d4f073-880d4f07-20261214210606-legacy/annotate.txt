@@ -1,0 +1,124 @@
+=== ad_utility::AddCombinedRowToIdTable::addOptionalRow(unsigned long)
+ Percent |	Source code & Disassembly of qlever-server for cpu-clock (1599 samples, percent: local period)
+--------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3      Disassembly of section .text:
+         :
+         : 5      0000000000ff94f0 <ad_utility::AddCombinedRowToIdTable::addOptionalRow(unsigned long)>:
+    1.25 :   ff94f0: endbr64
+    0.00 :   ff94f4: push   %r15
+    0.00 :   ff94f6: movq   %rsi,%xmm1
+    3.94 :   ff94fb: push   %r14
+    0.00 :   ff94fd: push   %r13
+    0.00 :   ff94ff: push   %r12
+    0.13 :   ff9501: push   %rbp
+    0.38 :   ff9502: push   %rbx
+    0.00 :   ff9503: mov    %rdi,%rbx
+    0.00 :   ff9506: sub    $0x18,%rsp
+    4.00 :   ff950a: mov    0x428(%rdi),%rax
+    0.06 :   ff9511: movq   0x438(%rdi),%xmm0
+   21.70 :   ff9519: punpcklqdq %xmm1,%xmm0
+    4.82 :   ff951d: cmp    0x430(%rdi),%rax
+    1.25 :   ff9524: je     ff9580 <ad_utility::AddCombinedRowToIdTable::addOptionalRow(unsigned long)+0x90>
+    0.00 :   ff9526: movups %xmm0,(%rax)
+    4.19 :   ff9529: add    $0x10,%rax
+    0.06 :   ff952d: mov    %rax,0x428(%rdi)
+    0.00 :   ff9534: mov    0x438(%rbx),%rax
+    0.38 :   ff953b: add    $0x1,%rax
+    0.00 :   ff953f: mov    %rax,0x438(%rbx)
+    0.25 :   ff9546: cmp    0x440(%rbx),%rax
+    0.25 :   ff954d: jae    ff9560 <ad_utility::AddCombinedRowToIdTable::addOptionalRow(unsigned long)+0x70>
+    0.00 :   ff954f: add    $0x18,%rsp
+    1.69 :   ff9553: pop    %rbx
+   54.72 :   ff9554: pop    %rbp
+    0.00 :   ff9555: pop    %r12
+    0.13 :   ff9557: pop    %r13
+    0.06 :   ff9559: pop    %r14
+    0.31 :   ff955b: pop    %r15
+    0.44 :   ff955d: ret
+    0.00 :   ff955e: xchg   %ax,%ax
+    0.00 :   ff9560: add    $0x18,%rsp
+    0.00 :   ff9564: mov    %rbx,%rdi
+    0.00 :   ff9567: pop    %rbx
+    0.00 :   ff9568: pop    %rbp
+    0.00 :   ff9569: pop    %r12
+    0.00 :   ff956b: pop    %r13
+    0.00 :   ff956d: pop    %r14
+    0.00 :   ff956f: pop    %r15
+    0.00 :   ff9571: jmp    ff8690 <ad_utility::AddCombinedRowToIdTable::flush()>
+    0.00 :   ff9576: cs nopw 0x0(%rax,%rax,1)
+    0.00 :   ff9580: mov    0x420(%rdi),%r14
+    0.00 :   ff9587: mov    %rax,%r13
+    0.00 :   ff958a: movabs $0x7ffffffffffffff,%rcx
+    0.00 :   ff9594: sub    %r14,%r13
+    0.00 :   ff9597: mov    %r13,%rdx
+    0.00 :   ff959a: sar    $0x4,%rdx
+    0.00 :   ff959e: cmp    %rcx,%rdx
+    0.00 :   ff95a1: je     ff969e <ad_utility::AddCombinedRowToIdTable::addOptionalRow(unsigned long)+0x1ae>
+    0.00 :   ff95a7: cmp    %r14,%rax
+    0.00 :   ff95aa: je     ff9628 <ad_utility::AddCombinedRowToIdTable::addOptionalRow(unsigned long)+0x138>
+    0.00 :   ff95ac: lea    (%rdx,%rdx,1),%rax
+    0.00 :   ff95b0: cmp    %rdx,%rax
+    0.00 :   ff95b3: jb     ff9668 <ad_utility::AddCombinedRowToIdTable::addOptionalRow(unsigned long)+0x178>
+    0.00 :   ff95b9: test   %rax,%rax
+    0.00 :   ff95bc: jne    ff9684 <ad_utility::AddCombinedRowToIdTable::addOptionalRow(unsigned long)+0x194>
+    0.00 :   ff95c2: xor    %ebp,%ebp
+    0.00 :   ff95c4: xor    %r12d,%r12d
+    0.00 :   ff95c7: movups %xmm0,(%r12,%r13,1)
+    0.00 :   ff95cc: lea    0x10(%r12,%r13,1),%r15
+    0.00 :   ff95d1: test   %r13,%r13
+    0.00 :   ff95d4: jg     ff9600 <ad_utility::AddCombinedRowToIdTable::addOptionalRow(unsigned long)+0x110>
+    0.00 :   ff95d6: test   %r14,%r14
+    0.00 :   ff95d9: jne    ff9678 <ad_utility::AddCombinedRowToIdTable::addOptionalRow(unsigned long)+0x188>
+    0.00 :   ff95df: mov    %r12,0x420(%rbx)
+    0.00 :   ff95e6: mov    %r15,0x428(%rbx)
+    0.00 :   ff95ed: mov    %rbp,0x430(%rbx)
+    0.00 :   ff95f4: jmp    ff9534 <ad_utility::AddCombinedRowToIdTable::addOptionalRow(unsigned long)+0x44>
+    0.00 :   ff95f9: nopl   0x0(%rax)
+    0.00 :   ff9600: mov    %r14,%rsi
+    0.00 :   ff9603: mov    %r13,%rdx
+    0.00 :   ff9606: mov    %r12,%rdi
+    0.00 :   ff9609: call   a918c0 <memmove$plt>
+    0.00 :   ff960e: mov    0x430(%rbx),%rsi
+    0.00 :   ff9615: sub    %r14,%rsi
+    0.00 :   ff9618: mov    %r14,%rdi
+    0.00 :   ff961b: call   a8fa30 <_ZdlPvm$plt>
+    0.00 :   ff9620: jmp    ff95df <ad_utility::AddCombinedRowToIdTable::addOptionalRow(unsigned long)+0xef>
+    0.00 :   ff9622: nopw   0x0(%rax,%rax,1)
+    0.00 :   ff9628: add    $0x1,%rdx
+    0.00 :   ff962c: jb     ff9668 <ad_utility::AddCombinedRowToIdTable::addOptionalRow(unsigned long)+0x178>
+    0.00 :   ff962e: movabs $0x7ffffffffffffff,%rax
+    0.00 :   ff9638: cmp    %rax,%rdx
+    0.00 :   ff963b: cmovbe %rdx,%rax
+    0.00 :   ff963f: mov    %rax,%rbp
+    0.00 :   ff9642: shl    $0x4,%rbp
+    0.00 :   ff9646: mov    %rbp,%rdi
+    0.00 :   ff9649: movaps %xmm0,(%rsp)
+    0.00 :   ff964d: call   a8f9e0 <_Znwm$plt>
+    0.00 :   ff9652: movdqa (%rsp),%xmm0
+    0.00 :   ff9657: mov    %rax,%r12
+    0.00 :   ff965a: add    %rax,%rbp
+    0.00 :   ff965d: jmp    ff95c7 <ad_utility::AddCombinedRowToIdTable::addOptionalRow(unsigned long)+0xd7>
+    0.00 :   ff9662: nopw   0x0(%rax,%rax,1)
+    0.00 :   ff9668: movabs $0x7ffffffffffffff0,%rbp
+    0.00 :   ff9672: jmp    ff9646 <ad_utility::AddCombinedRowToIdTable::addOptionalRow(unsigned long)+0x156>
+    0.00 :   ff9674: nopl   0x0(%rax)
+    0.00 :   ff9678: mov    0x430(%rbx),%rsi
+    0.00 :   ff967f: sub    %r14,%rsi
+    0.00 :   ff9682: jmp    ff9618 <ad_utility::AddCombinedRowToIdTable::addOptionalRow(unsigned long)+0x128>
+    0.00 :   ff9684: movabs $0x7ffffffffffffff,%rdx
+    0.00 :   ff968e: cmp    %rdx,%rax
+    0.00 :   ff9691: cmova  %rdx,%rax
+    0.00 :   ff9695: shl    $0x4,%rax
+    0.00 :   ff9699: mov    %rax,%rbp
+    0.00 :   ff969c: jmp    ff9646 <ad_utility::AddCombinedRowToIdTable::addOptionalRow(unsigned long)+0x156>
+    0.00 :   ff969e: lea    -0x8efbc5(%rip),%rdi        # 709ae0 <.LC0>
+    0.00 :   ff96a5: call   a905b0 <_ZSt20__throw_length_errorPKc$plt>
+
+=== 0x00000000000778ed
+
+
+=== 0x0000000000077923
+
