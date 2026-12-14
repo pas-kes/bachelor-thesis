@@ -1,0 +1,68 @@
+#!/bin/bash
+# Compile one translation unit of several QLever checkouts to assembler with
+# GCC 13 on x86_64, with the flags of the qlbench PC (-O3 -DNDEBUG, no
+# -march=native).
+#
+#   asm-gcc13 [options] <file> <name>=<checkout> [<name>=<checkout> ...]
+#
+# <file> is relative to the checkout, e.g. benchmark/IdRefCompareBenchmark.cpp
+# or src/index/LocatedTriples.cpp. For every checkout the result is
+# <out>/<name>-<layout>-<basename of file>.s.
+#
+# Options:
+#   --split        build with -DQLEVER_USE_SPLIT_LAYOUT (default: legacy)
+#   --deps <dir>   the _deps of a configured build dir, for the headers of the
+#                  third-party libraries [the first build-*/_deps of the checkouts]
+#   --out <dir>    output dir [.]
+#
+# The checkouts are mounted read-only, so a worktree or a copy of the sources
+# works. The image is built from the Dockerfile next to this script if it does
+# not exist yet. Docker Desktop must be running.
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+image=qlgcc13-amd64-asm
+layout=legacy; def=""; deps=""; out="$PWD"
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --split) layout=split; def="-DQLEVER_USE_SPLIT_LAYOUT"; shift ;;
+    --deps) deps="$2"; shift 2 ;;
+    --out) out="$2"; shift 2 ;;
+    -h|--help) sed -n '2,23p' "$0"; exit 0 ;;
+    *) break ;;
+  esac
+done
+[ $# -ge 2 ] || { sed -n '2,23p' "$0"; exit 1; }
+file="$1"; shift
+mkdir -p "$out"; out="$(cd "$out" && pwd)"
+if [ -z "$deps" ]; then
+  for arg in "$@"; do
+    for d in "${arg#*=}"/build-*/_deps; do
+      [ -d "$d" ] && { deps="$d"; break 2; }
+    done
+  done
+  [ -n "$deps" ] || { echo "no build-*/_deps in the checkouts, use --deps" >&2; exit 1; }
+fi
+docker image inspect "$image" >/dev/null 2>&1 ||
+  docker build --platform linux/amd64 -t "$image" "$here"
+
+mounts=(-v "$deps:/d:ro" -v "$out:/o")
+cmds="pids=(); "
+for arg in "$@"; do
+  name="${arg%%=*}"; src="$(cd "${arg#*=}" && pwd)"
+  mounts+=(-v "$src:/c/$name:ro")
+  cmds+="g++ -std=gnu++20 -O3 -DNDEBUG -Wno-psabi $def \
+    -DRANGE_V3_COMBINE_WITH_STD -DJSON_USE_IMPLICIT_CONVERSIONS=0 \
+    -DQUERY_CANCELLATION_MODE=ENABLED -DQLEVER_COMPILETIME_LOGLEVEL=4 \
+    -DURI_NO_UNICODE -DURI_STATIC_BUILD -I/c/$name/src -I/c/$name \
+    -isystem /d/ctre-src/single-header -isystem /d/fsst-src \
+    -isystem /d/range-v3-src/include -isystem /d/abseil-src -isystem /d/re2-src \
+    -isystem /d/nlohmann-json-src/include -isystem /d/uriparser-src/include \
+    -isystem /d/antlr-src/runtime/Cpp/runtime/src \
+    -isystem /d/googletest-src/googletest/include \
+    -isystem /d/googletest-src/googlemock/include \
+    -S -o /o/$name-$layout-$(basename "${file%.*}").s /c/$name/$file & pids+=(\$!)
+"
+done
+docker run --rm --platform linux/amd64 "${mounts[@]}" "$image" \
+  bash -c "${cmds}rc=0; for p in \${pids[@]}; do wait \$p || rc=1; done; exit \$rc"
+ls -1 "$out"/*-$layout-$(basename "${file%.*}").s

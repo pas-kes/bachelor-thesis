@@ -1,0 +1,24 @@
+# Benchmark job for local states
+
+How I benchmark a local, possibly uncommitted state on the qlbench PC. Q is this folder.
+
+1. A side needs a checkout on disk. A worktree with uncommitted changes is fine. For another commit: `git worktree add --detach <path> <commit>`, then copy changed files in if needed.
+2. Submit. Base and target can each be a branch of my fork, `master` or a local path. A path is uploaded with its HEAD and a hash of the uncommitted changes.
+   ```bash
+   "$Q/qlbench-submit" --base <path or branch> --layouts legacy,split \
+     --micro IdRefCompareBenchmark,IdCompareThreeWayBenchmark --reps 9 <path>
+   # Sparqloscope instead: --datasets dblp-medium --rounds 3
+   # Only perf profiles of some queries: --datasets dblp-medium --rounds 0 --profile optional-join-large-small
+   ```
+   Then the script checks over ssh that the job is in the queue. If Home Assistant has not queued it 90 s after the PC answers, the script enqueues the same job directly. The last line has the job id (`queued by Home Assistant: <id>`, `queued <id>` or `already queued <id>`). If the PC does not answer at all, it prints the ssh command to enqueue the job by hand.
+3. The report comes on the branch `automated-results` of this repo (micro benchmarks about 45 to 60 min, `dblp-medium` about 4 h):
+   ```bash
+   git fetch origin automated-results
+   git show origin/automated-results:benchmarks/automated/<job-id>/report.md
+   ```
+
+Pitfalls:
+- The report matches measurements by name. A measurement that only one side has gets no ratio, the report lists it under its table and warns at the top of the micro section. For a new benchmark the base needs it too (old code plus the new benchmark file).
+- Fewer than 9 repetitions are too noisy for differences of 10 to 20 %.
+- Never build, measure or profile on the PC over ssh by hand, only through the queue.
+- For the assembler of the PC (GCC 13, x86_64) on the Mac see `../asm-gcc13/README.md`.

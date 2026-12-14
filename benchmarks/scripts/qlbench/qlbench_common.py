@@ -17,9 +17,12 @@ import csv
 import json
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import sys
+import time
+import urllib.error
 import urllib.request
 from datetime import datetime
 from pathlib import Path
@@ -160,6 +163,46 @@ def qlever_show(args, cwd):
         if line.strip():
             commands.append(line)
     return commands
+
+
+def qleverfile_timeout(data):
+    """The TIMEOUT of the Qleverfile in `data`."""
+    for line in (data / "Qleverfile").read_text().splitlines():
+        if line.split("=")[0].strip() == "TIMEOUT":
+            return line.split("=", 1)[1].strip()
+    sys.exit("no TIMEOUT in the Qleverfile")
+
+
+def server_args(data, dataset, timeout):
+    """The arguments that `qlever start` would pass to `qlever-server`."""
+    commands = qlever_show(["start", "--name", dataset, "--server-binary",
+                            "/qlever/bin/qlever-server", "--port", str(PORT),
+                            "--memory-for-queries", MEMORY_FOR_QUERIES,
+                            "--num-threads", str(MEASURE_THREADS),
+                            "--timeout", timeout], data)
+    for line in commands:
+        words = shlex.split(line)
+        if "/qlever/bin/qlever-server" in words:
+            args = words[words.index("/qlever/bin/qlever-server") + 1:]
+            return args[:args.index(">")] if ">" in args else args
+    sys.exit(f"no qlever-server in the commands of `qlever start`: {commands}")
+
+
+def wait_for_server(name):
+    """Any HTTP answer means that the server has loaded the index."""
+    for _ in range(900):
+        try:
+            urllib.request.urlopen(f"http://localhost:{PORT}/", timeout=1)
+            return True
+        except urllib.error.HTTPError:
+            return True
+        except OSError:
+            pass
+        if output(["docker", "inspect", "-f", "{{.State.Running}}", name],
+                  check=False) != "true":
+            return False
+        time.sleep(1)
+    return False
 
 
 def read_json(path):

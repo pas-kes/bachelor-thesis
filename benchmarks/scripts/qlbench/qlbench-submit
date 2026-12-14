@@ -6,8 +6,13 @@
 # A target, like the base, is a branch of my fork, `master`,
 # `upstream:<branch>`, or the path of a local checkout. A local checkout is
 # uploaded first (the files that the Dockerfile copies, without .git),
-# together with its HEAD and a hash of its uncommitted changes. Then Home Assistant wakes the PC and hands the job to
-# qlbench-enqueue. The answer of the PC comes as a notification in HA.
+# together with its HEAD and a hash of its uncommitted changes. Then Home
+# Assistant wakes the PC and hands the job to qlbench-enqueue.
+#
+# Afterwards the script checks over ssh (home network, else Tailscale) that
+# the job is in the queue. If HA has not queued it 90 s after the PC answers,
+# it enqueues the same job directly over ssh. In both cases it prints the job
+# id. qlbench-enqueue does not queue a job twice, so a late HA does no harm.
 #
 # Options (defaults in brackets):
 #   --base <target>        [master]
@@ -16,11 +21,17 @@
 #   --datasets a,b         dblp-medium, dblp-part, olympics, scientists
 #   --micro A,B            micro benchmarks, e.g. IdCompareThreeWayBenchmark
 #   --priority 1..9        1 is the highest [5]
-#   --rounds N             Sparqloscope rounds [3]
+#   --rounds N             Sparqloscope rounds, 0 only with --profile [3]
 #   --reps N               repetitions of a micro benchmark [5]
+#   --profile a,b          perf profiles of these Sparqloscope queries
+#
+# The job form of Home Assistant has no field for profiles. With --profile, HA
+# only wakes the PC and the job goes directly over ssh to qlbench-enqueue.
 #
 # Needs the HA token in the keychain (qlbench-ha-token) and the host
-# `qlbench-upload` in ~/.ssh/config (see README.md).
+# `qlbench-upload` in ~/.ssh/config (see README.md). QLBENCH_SSH_HOSTS
+# (hosts for the check, in order) and QLBENCH_HA_WAIT (seconds) override the
+# defaults below.
 set -euo pipefail
 
 # HA in the home network, otherwise over Tailscale.
@@ -31,7 +42,11 @@ if [[ -z "$HA_URL" ]]; then
     || HA_URL=https://homeassistant.edmontosaurus-chimera.ts.net
 fi
 WOL_BUTTON="button.buro_wake_on_lan_00_d8_61_2e_e1_d2"
+SSH_HOSTS="${QLBENCH_SSH_HOSTS:-bench@192.168.86.250 qlbench-tailscale qlbench}"
+HA_WAIT="${QLBENCH_HA_WAIT:-90}"
+ENQUEUE='~/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-enqueue'
 base=master layouts=legacy cpp=20 datasets="" micro="" priority=5 rounds=3 reps=5
+profile=""
 targets=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -43,7 +58,8 @@ while [[ $# -gt 0 ]]; do
     --priority) priority="$2"; shift 2 ;;
     --rounds) rounds="$2"; shift 2 ;;
     --reps) reps="$2"; shift 2 ;;
-    -h|--help) sed -n '2,24p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    --profile) profile="$2"; shift 2 ;;
+    -h|--help) sed -n '2,34p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     -*) echo "unknown option $1" >&2; exit 2 ;;
     *) targets+=("$1"); shift ;;
   esac
@@ -82,7 +98,7 @@ upload() {
   echo "uploading $dir as $id ..." >&2
   COPYFILE_DISABLE=1 tar -c --no-xattrs -C "$dir" Dockerfile CMakeLists.txt CompilationInfo.cmake \
       GitVersion.cmake src test e2e benchmark -C "$meta" .qlbench-source.json \
-    | ssh qlbench-upload "$id"
+    | ssh qlbench-upload "$id" >&2  # its "uploaded <id>" must not end up in the job
   rm -rf "$meta"
   echo "local:$id"
 }
@@ -98,14 +114,92 @@ for t in "${targets[@]}"; do
 done
 rm -f "$tmp"
 
-variables="$(python3 -c '
+# Line 1: the call of the HA script, line 2: the same job for qlbench-enqueue.
+calls="$(python3 -c '
 import json, sys
-base, targets, layouts, cpp, datasets, micro, priority, rounds, reps = sys.argv[1:]
+base, targets, layouts, cpp, datasets, micro, priority, rounds, reps, profile = sys.argv[1:]
 split = lambda s: [x for x in s.replace(",", " ").split() if x]
+job = {"base": base, "targets": split(targets), "layouts": split(layouts),
+       "cpp": split(cpp), "datasets": split(datasets), "micro": split(micro),
+       "priority": int(priority), "rounds": int(rounds), "reps": int(reps)}
 print(json.dumps({"entity_id": "script.qlbench_submit", "variables": {
-    "base": base, "targets": targets, "layouts": split(layouts), "cpp": split(cpp),
-    "datasets": split(datasets), "micro": micro, "priority": int(priority),
-    "rounds": int(rounds), "reps": int(reps)}}))' \
-  "$base" "${job_targets[*]}" "$layouts" "$cpp" "$datasets" "$micro" "$priority" "$rounds" "$reps")"
-ha script/turn_on "$variables"
-echo "submitted, the answer of the PC comes as a notification in Home Assistant"
+    **job, "targets": targets, "micro": micro}}))
+if split(profile):
+    job["profile"] = split(profile)
+print(json.dumps(job))' \
+  "$base" "${job_targets[*]}" "$layouts" "$cpp" "$datasets" "$micro" "$priority" "$rounds" "$reps" "$profile")"
+variables="$(sed -n 1p <<< "$calls")"
+job="$(sed -n 2p <<< "$calls")"
+
+# How the job shows up on the PC: qlbench-enqueue names a side `local-<id>`.
+want="${base/#local:/local-}"
+for t in "${job_targets[@]}"; do want+=" ${t/#local:/local-}"; done
+since=$(( $(date +%s) - 120 ))  # the clocks of Mac and PC may differ a bit
+
+if [[ -n "$profile" ]]; then
+  # HA would queue the job without the profiles, so HA only wakes the PC.
+  [[ "$woken" == yes ]] || ha button/press "{\"entity_id\": \"$WOL_BUTTON\"}"
+  echo "profile job, enqueuing it over ssh when the PC answers ..."
+  HA_WAIT=0
+elif ha script/turn_on "$variables"; then
+  echo "submitted to Home Assistant, waiting for the job in the queue ..."
+else
+  echo "Home Assistant did not take the job, enqueuing it over ssh" >&2
+  HA_WAIT=0
+fi
+
+ssh_pc() {  # ssh_pc <host> <command>...
+  ssh -o BatchMode=yes -o ConnectTimeout=5 "$@"
+}
+
+# The jobs on the PC submitted since $since with the sides of this one, as
+# "<folder> <id>".
+find_job() {
+  ssh_pc "$1" "python3 - $since $(printf %q "$want")" <<'EOF'
+import json, sys
+from datetime import datetime
+from pathlib import Path
+since, want = int(sys.argv[1]), sys.argv[2]
+for folder in ("queue", "running", "done", "failed"):
+    for path in (Path.home() / "qlbench" / folder).glob("*.json"):
+        try:
+            job = json.loads(path.read_text())
+            sides = " ".join(s["branch"] for s in [job["base"], *job["targets"]])
+            submitted = datetime.fromisoformat(job["submitted"]).timestamp()
+        except (OSError, ValueError, KeyError, TypeError):
+            continue  # a file that moves just now, or an old format
+        if sides == want and submitted >= since:
+            print(folder, job["id"])
+EOF
+}
+
+host="" answered=0 give_up=$(( $(date +%s) + 420 ))  # HA tries for 5 minutes
+while true; do
+  if [[ -z "$host" ]]; then
+    for h in $SSH_HOSTS; do
+      if ssh_pc -n "$h" true 2>/dev/null; then host="$h" answered=$(date +%s); break; fi
+    done
+  fi
+  if [[ -n "$host" ]]; then
+    found="$(find_job "$host")" || echo "could not read the queue on $host" >&2
+    if [[ -n "$found" ]]; then
+      read -r folder id <<< "$(tail -1 <<< "$found")"
+      echo "queued by Home Assistant: $id ($folder)"
+      exit 0
+    fi
+    if (( $(date +%s) - answered >= HA_WAIT )); then break; fi
+  elif (( $(date +%s) > give_up )); then
+    echo "the PC does not answer over ssh ($SSH_HOSTS), the job is not checked." >&2
+    echo "Enqueue it by hand when the PC is up:" >&2
+    echo "  ssh qlbench \"$ENQUEUE $(printf '%s' "$job" | base64 | tr -d '\n')\"" >&2
+    exit 1
+  fi
+  sleep 10
+done
+
+echo "Home Assistant has not queued the job after ${HA_WAIT} s, enqueuing it over ssh ($host)"
+if ! answer="$(ssh_pc "$host" "$ENQUEUE $(printf '%s' "$job" | base64 | tr -d '\n')" < /dev/null)"; then
+  echo "the job is not queued (see the answer above)" >&2
+  exit 1
+fi
+echo "$answer"  # "queued <id>" or "already queued <id>"

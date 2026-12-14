@@ -28,12 +28,8 @@ qlbench-report. Without quiet CPUs the script stops, unless --force is given.
 import argparse
 import hashlib
 import json
-import shlex
 import subprocess
 import sys
-import time
-import urllib.error
-import urllib.request
 
 from datetime import datetime, timedelta
 
@@ -58,39 +54,6 @@ def read_results(path):
     first_line = open(c.QLEVER).readline().strip()
     python = first_line[2:] if first_line.startswith("#!") else sys.executable
     return json.loads(c.output([python, "-c", READ_YAML, path]))
-
-
-def server_args(data, dataset, timeout):
-    """The arguments that `qlever start` would pass to `qlever-server`."""
-    commands = c.qlever_show(["start", "--name", dataset, "--server-binary",
-                              "/qlever/bin/qlever-server", "--port",
-                              str(c.PORT), "--memory-for-queries",
-                              c.MEMORY_FOR_QUERIES, "--num-threads",
-                              str(c.MEASURE_THREADS), "--timeout", timeout],
-                             data)
-    for line in commands:
-        words = shlex.split(line)
-        if "/qlever/bin/qlever-server" in words:
-            args = words[words.index("/qlever/bin/qlever-server") + 1:]
-            return args[:args.index(">")] if ">" in args else args
-    sys.exit(f"no qlever-server in the commands of `qlever start`: {commands}")
-
-
-def wait_for_server(name):
-    """Any HTTP answer means that the server has loaded the index."""
-    for _ in range(900):
-        try:
-            urllib.request.urlopen(f"http://localhost:{c.PORT}/", timeout=1)
-            return True
-        except urllib.error.HTTPError:
-            return True
-        except OSError:
-            pass
-        if c.output(["docker", "inspect", "-f", "{{.State.Running}}", name],
-                    check=False) != "true":
-            return False
-        time.sleep(1)
-    return False
 
 
 def fingerprint(dataset, key, layout, index_key, data, result):
@@ -154,7 +117,7 @@ def one_round(dataset, key, layout, rnd, data, args, out, log, index_key):
            info["image"], *args.server], log)
     result = {"round": rnd, "load_before": load, "dropped_caches": dropped}
     try:
-        if not wait_for_server(name):
+        if not c.wait_for_server(name):
             logs = c.output(["docker", "logs", "--tail", "20", name], check=False)
             sys.exit(f"server {label} did not start:\n{logs}")
         pid = c.output(["docker", "inspect", "-f", "{{.State.Pid}}", name])
@@ -207,13 +170,8 @@ def main():
             sys.exit(f"no index {index}, run qlbench-index first")
         if not (c.bin_dir(key, layout) / "qlever-server").exists():
             sys.exit(f"no qlever-server for {key}:{layout}, run qlbench-build")
-    args.timeout = None
-    for line in (data / "Qleverfile").read_text().splitlines():
-        if line.split("=")[0].strip() == "TIMEOUT":
-            args.timeout = line.split("=", 1)[1].strip()
-    if not args.timeout:
-        sys.exit("no TIMEOUT in the Qleverfile")
-    args.server = server_args(data, args.dataset, args.timeout)
+    args.timeout = c.qleverfile_timeout(data)
+    args.server = c.server_args(data, args.dataset, args.timeout)
 
     result = {"dataset": args.dataset, "rounds": args.rounds,
               "timeout": args.timeout, "server_args": args.server,

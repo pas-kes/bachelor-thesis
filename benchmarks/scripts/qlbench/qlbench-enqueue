@@ -19,9 +19,15 @@ SSH_ORIGINAL_COMMAND. A job looks like this, only `targets` and one of
 `"cpp": [20, 17]` also builds like the C++17 CI job (GCC 8), only for micro
 benchmarks.
 
+`"profile": ["<query>", ...]` records perf profiles of these Sparqloscope
+queries for every build and dataset (qlbench-profile). With `"rounds": 0` the
+job only profiles and measures no Sparqloscope rounds.
+
 Branches are resolved to their SHA now, so the job measures what was
 submitted, even if it waits in the queue for hours. Anything that does not
-fit the format is rejected with exit code 2.
+fit the format is rejected with exit code 2. A job that is already queued or
+running with the same content is not queued again, the answer is then
+`already queued <id>` (exit code 0).
 """
 import base64
 import binascii
@@ -37,7 +43,7 @@ import qlbench_common as c
 DEFAULTS = {"priority": 5, "base": "master", "layouts": ["legacy"],
             "datasets": [], "micro": [], "rounds": 3, "reps": 5,
             "needs_fresh_index": False, "needs_fresh_base": False,
-            "cpp": [20]}
+            "cpp": [20], "profile": []}
 ALLOWED = set(DEFAULTS) | {"targets"}
 
 
@@ -83,11 +89,13 @@ def check(job):
             reject(f"{field} must be a number")
     if not 1 <= job["priority"] <= 9:
         reject("priority must be between 1 (highest) and 9")
-    if not 1 <= job["rounds"] <= 10 or not 1 <= job["reps"] <= 20:
-        reject("rounds must be 1 to 10, reps 1 to 20")
     job["targets"] = as_list(job.get("targets", []), "targets")
-    for field in ("layouts", "datasets", "micro"):
+    for field in ("layouts", "datasets", "micro", "profile"):
         job[field] = as_list(job[field], field)
+    # Without Sparqloscope rounds only a profile job makes sense.
+    min_rounds = 0 if job["profile"] else 1
+    if not min_rounds <= job["rounds"] <= 10 or not 1 <= job["reps"] <= 20:
+        reject(f"rounds must be {min_rounds} to 10, reps 1 to 20")
     if not job["targets"]:
         reject("no targets")
     if not job["layouts"] or set(job["layouts"]) - set(c.LAYOUTS):
@@ -112,6 +120,11 @@ def check(job):
     for name in job["micro"]:
         if not c.NAME_RE.match(name):
             reject(f"invalid benchmark name {name}")
+    if job["profile"] and not job["datasets"]:
+        reject("profiles need a dataset")
+    for name in job["profile"]:
+        if not c.NAME_RE.match(name):
+            reject(f"invalid query name {name}")
     for field in ("needs_fresh_index", "needs_fresh_base"):
         if not isinstance(job[field], bool):
             reject(f"{field} must be true or false")
@@ -145,6 +158,25 @@ def resolve(name):
     return {"branch": name, "sha": sha, "key": sha[:12]}
 
 
+def same_job(job):
+    """The id of a queued or running job with the same content, or None.
+    qlbench-submit enqueues a job directly when Home Assistant is too slow, so
+    the same job can come twice."""
+    times = ("id", "submitted", "started", "finished")
+
+    def content(j):
+        return json.dumps({**{k: v for k, v in j.items() if k not in times},
+                           "base": j["base"]["key"],
+                           "targets": [t["key"] for t in j["targets"]]},
+                          sort_keys=True)
+    for folder in ("queue", "running"):
+        for path in (c.ROOT / folder).glob("*.json"):
+            other = c.read_json(path)
+            if content(other) == content(job):
+                return other["id"]
+    return None
+
+
 def status():
     for folder in ("running", "queue"):
         for path in sorted((c.ROOT / folder).glob("*.json")):
@@ -161,11 +193,15 @@ def main():
         c.report_status()
         return
     job = check(parse(text))
+    job["base"] = resolve(job["base"])
+    job["targets"] = [resolve(t) for t in job["targets"]]
+    duplicate = same_job(job)
+    if duplicate:
+        print(f"already queued {duplicate}")
+        return
     now = datetime.now()
     job["id"] = f"{now:%Y%m%d-%H%M%S}-{uuid.uuid4().hex[:6]}"
     job["submitted"] = now.isoformat(timespec="seconds")
-    job["base"] = resolve(job["base"])
-    job["targets"] = [resolve(t) for t in job["targets"]]
     queue = c.ROOT / "queue"
     queue.mkdir(parents=True, exist_ok=True)
     # The worker takes the smallest file name first: priority, then time.

@@ -13,8 +13,9 @@ oldest). A running job is never interrupted. Per job:
    legacy layout for the second ratio. Sparqloscope needs qlever-index and
    qlever-server, micro benchmarks only those that the commit defines.
 3. Lock file, wait for running uploads, `sudo bench-cpu quiet`.
-4. qlbench-index for every dataset and build, qlbench-measure per dataset,
-   qlbench-micro.
+4. qlbench-index for every dataset and build, qlbench-measure per dataset
+   (not with `"rounds": 0`), qlbench-micro, qlbench-profile per dataset for
+   the queries of `"profile"`.
 5. `sudo bench-cpu normal`, lock file away.
 6. qlbench-report, then the run directory (report, every query of every
    round, raw output, logs, build and index info) to
@@ -129,8 +130,11 @@ def run_job(job, run, log):
     # Units of the progress in Home Assistant, see running_progress.
     per_dataset = job["rounds"] * len(entries)
     micro_units = job["reps"] * sum(len(micro[k]) for k, _ in entries)
+    profile = job.get("profile", [])
+    profile_units = len(entries) if profile else 0
     progress = {"done": 0, "total": len(builds) + len(job["datasets"])
-                * len(entries) * (1 + job["rounds"]) + micro_units + 1}
+                * (len(entries) * (1 + job["rounds"]) + profile_units)
+                + micro_units + 1}
 
     def step(text, kind, units, dataset=""):
         """Tell Home Assistant the step that starts now, then count its
@@ -177,12 +181,14 @@ def run_job(job, run, log):
                 progress["done"] += units
                 touch(c.index_dir(dataset, key, layout))
         reuse = [] if job.get("needs_fresh_base") else ["--reuse", base]
-        for dataset in job["datasets"]:
-            labels = [f"{key}:{layout}@{index_key[(dataset, key, layout)]}"
-                      for key, layout in entries]
+
+        def labels(dataset):
+            return [f"{key}:{layout}@{index_key[(dataset, key, layout)]}"
+                    for key, layout in entries]
+        for dataset in job["datasets"] if job["rounds"] else []:
             units = step(f"Sparqloscope {dataset}, {job['rounds']} rounds",
                          "measure", per_dataset, dataset)
-            script("qlbench-measure", dataset, *labels, "--out", run,
+            script("qlbench-measure", dataset, *labels(dataset), "--out", run,
                    "--rounds", job["rounds"], *reuse, "--log", log, log=log)
             progress["done"] += units
         wanted = sorted({b for bs in micro.values() for b in bs})
@@ -193,6 +199,12 @@ def run_job(job, run, log):
             script("qlbench-micro", *(f"{k}:{l}" for k, l in entries),
                    "--benchmarks", *wanted,
                    "--out", run, "--reps", job["reps"], "--log", log, log=log)
+            progress["done"] += units
+        for dataset in job["datasets"] if profile else []:
+            units = step(f"profiles {dataset}, {len(profile)} queries",
+                         "profile", profile_units, dataset)
+            script("qlbench-profile", dataset, *labels(dataset), "--queries",
+                   *profile, "--out", run, "--log", log, log=log)
             progress["done"] += units
     finally:
         c.run(["sudo", "/usr/local/sbin/bench-cpu", "normal"], log, check=False)

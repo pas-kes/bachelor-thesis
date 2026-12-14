@@ -9,7 +9,9 @@ build gets two ratios against the base: against the base in the same layout
 and against the base in the legacy layout. A query that failed counts with
 twice the timeout (like in sparqloscope_ab.py). A run is valid if the CPUs
 were quiet, the page cache was emptied before every round and no server died.
-The load average is only recorded, it does not make a run invalid.
+The load average is only recorded, it does not make a run invalid. The
+summaries of qlbench-profile (profile-<dataset>.md) go into the report as they
+are.
 """
 import argparse
 import csv
@@ -263,13 +265,39 @@ def query_rows(dataset, res, ratios_of, builds, quiet):
 
 # Micro benchmarks
 
+def unmatched(entries, b, builds):
+    """Lines for the measurements of benchmark `b` that a build and its base
+    in the same layout do not both have. They are matched by name, so these
+    get no ratio."""
+    lines = []
+    for l, e in entries.items():
+        base_label = builds.base_label(e["layout"])
+        base = entries.get(base_label)
+        if l == base_label or base is None or b not in e["benchmarks"]:
+            continue
+        own, theirs = e["benchmarks"][b], base["benchmarks"].get(b)
+        name = f"`{builds.branch(e['key'])} {e['layout']}`"
+        if theirs is None:
+            lines.append(f"- {name}: the base has no {b}, so no ratio at all")
+            continue
+        parts = [f"{what} {', '.join(f'`{m}`' for m in sorted(ms))}"
+                 for what, ms in (("only here:", set(own) - set(theirs)),
+                                  ("only in the base:", set(theirs) - set(own)))
+                 if ms]
+        if parts:
+            lines.append(f"- {name}: " + "; ".join(parts))
+    return lines
+
+
 def micro_section(data, builds, quiet):
     lines, rows = ["## Micro benchmarks", "",
                    f"Median of {data['reps']} repetitions in seconds, ratio "
-                   "against the base in the same layout. A benchmark that the "
-                   "base does not have has no ratio.", ""], []
+                   "against the base in the same layout. Measurements are "
+                   "matched by name, one without a counterpart in the base "
+                   "has no ratio and is listed under its table.", ""], []
     entries = data["entries"]
     names = sorted({b for e in entries.values() for b in e["benchmarks"]})
+    missing = []
     for b in names:
         labels = [l for l, e in entries.items() if b in e["benchmarks"]]
         lines += [f"### {b}", "", "| Measurement | " + " | ".join(
@@ -287,10 +315,11 @@ def micro_section(data, builds, quiet):
                 legacy = entries.get(builds.base_label(c.legacy_of(e["layout"])), {}) \
                     .get("benchmarks", {}).get(b, {}).get(m)
                 ratio = value / base if value is not None and base else None
-                cells.append("" if value is None else
-                             f"{value:.4g}" + (f" ({ratio:.2f})" if ratio and
-                                               l != builds.base_label(e["layout"])
-                                               else ""))
+                is_base = l == builds.base_label(e["layout"])
+                cells.append("not measured" if value is None else
+                             f"{value:.4g}" + ("" if is_base else
+                                               f" ({ratio:.2f})" if ratio else
+                                               " (no base)"))
                 if value is None:
                     continue
                 rows.append({
@@ -301,9 +330,19 @@ def micro_section(data, builds, quiet):
                     "time_s": f"{value:.6g}", "ratio_same_layout": fmt(ratio),
                     "ratio_vs_legacy": fmt(value / legacy) if legacy else "",
                     "load_min": data["load_min"], "load_max": data["load_max"],
-                    "valid": quiet})
+                    "valid": quiet,
+                    "note": "" if is_base or ratio else
+                    "no measurement of this name in the base"})
             lines.append(f"| {m} | " + " | ".join(cells) + " |")
+        notes = unmatched(entries, b, builds)
+        if notes:
+            missing.append(b)
+            lines += ["", "Without a counterpart, so without a ratio:", *notes]
         lines.append("")
+    if missing:
+        lines[4:4] = ["WARNING: some measurements have no counterpart in the "
+                      "base (" + ", ".join(missing) + "), see the notes under "
+                      "the tables.", ""]
     return lines, rows
 
 
@@ -323,7 +362,10 @@ def main():
 
     results = sorted(run.glob("sparqloscope-*.json"))
     micro = run / "micro.json"
-    first = c.read_json(results[0]) if results else c.read_json(micro)
+    profiles = sorted(run.glob("profile-*.json"))
+    # Machine and CPU state come from whatever the job measured first.
+    measured = [*results, *([micro] if micro.exists() else []), *profiles]
+    first = c.read_json(measured[0])
     quiet = first["quiet"]
     env = first["environment"]
     lines = [f"# Automated benchmark {job['id']}", "",
@@ -355,6 +397,8 @@ def main():
         section, r = micro_section(c.read_json(micro), builds, quiet)
         lines += section
         rows += r
+    for path in sorted(run.glob("profile-*.md")):
+        lines += ["", path.read_text().rstrip(), ""]
 
     (run / "report.md").write_text("\n".join(lines).rstrip() + "\n")
     common = {"date": f"{job['id'][:4]}-{job['id'][4:6]}-{job['id'][6:8]}",
