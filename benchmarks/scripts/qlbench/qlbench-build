@@ -16,7 +16,10 @@ instead of building with other flags. The only additions are ccache (it does
 not change the compiler output) and USE_SPLIT_LAYOUT=ON for split.
 
 Every build starts in an empty build directory, so no cmake setting of an
-older commit can stay behind. ccache keeps that fast. If the kernel kills a
+older commit can stay behind. ccache keeps that fast. The sources that cmake
+fetches (FetchContent) are kept in ~/qlbench/cache/deps/<hash>, where the
+hash covers all `FetchContent_Declare` blocks of CMakeLists.txt. A build with
+the same hash gets a fresh copy of them instead of cloning them again. If the kernel kills a
 compiler for lack of memory, the build goes on with fewer jobs (ninja keeps
 the files that are done).
 
@@ -33,6 +36,7 @@ ENABLE_EXPENSIVE_CHECKS, which the CI sets for its tests).
 """
 import argparse
 import hashlib
+import re
 import shutil
 import subprocess
 import sys
@@ -169,6 +173,51 @@ def rewrite_using_enum(src, layout, log):
     return copy
 
 
+DEPS_KEEP = 3  # cached dependency sets
+
+
+def deps_cache(src):
+    """The cache dir of the FetchContent sources of `src`."""
+    text = (src / "CMakeLists.txt").read_text()
+    blocks = re.findall(r"FetchContent_Declare\((?:[^()]|\([^()]*\))*\)", text)
+    key = hashlib.sha256("\n".join(blocks).encode()).hexdigest()[:16]
+    return c.ROOT / "cache" / "deps" / key
+
+
+def restore_deps(cache, build, log):
+    """Copy the cached sources into the build dir and return the cmake
+    options that make FetchContent use them."""
+    if not cache.is_dir():
+        return []
+    options = []
+    for d in sorted(cache.glob("*-src")):
+        shutil.copytree(d, build / "_deps-cache" / d.name, symlinks=True)
+        name = d.name[:-len("-src")].upper()
+        options.append(f"-DFETCHCONTENT_SOURCE_DIR_{name}="
+                       f"/build/_deps-cache/{d.name}")
+    cache.touch()  # the newest sets are kept, see save_deps
+    c.say(f"dependencies from {cache}", log)
+    return options
+
+
+def save_deps(build, cache, log):
+    """Keep the sources that cmake fetched, the newest DEPS_KEEP sets."""
+    tmp = cache.with_name(cache.name + ".tmp")
+    try:
+        shutil.rmtree(tmp, ignore_errors=True)
+        tmp.mkdir(parents=True)
+        for d in (build / "_deps").glob("*-src"):
+            shutil.copytree(d, tmp / d.name, symlinks=True)
+        tmp.rename(cache)
+        old = sorted((d for d in cache.parent.iterdir() if d.suffix != ".tmp"),
+                     key=lambda d: d.stat().st_mtime)[:-DEPS_KEEP]
+        for d in old:
+            shutil.rmtree(d)
+        c.say(f"dependencies cached in {cache}", log)
+    except OSError as error:
+        c.say(f"dependencies not cached: {error}", log)
+
+
 def in_container(name, image, src, build, args, log):
     """Run `args` in the image with the sources, the build dir and the ccache
     volume. Returns (exit code, number of processes the kernel killed for lack
@@ -232,13 +281,17 @@ def main():
     # mold is not in Ubuntu 20.04, the CI then uses the default linker.
     flags = CMAKE_ARGS if cpp == 20 else \
         [a for a in CMAKE_ARGS if "mold" not in a] + CPP17_ARGS
+    cache = deps_cache(src)
+    cached = restore_deps(cache, build, log)
     code, _ = in_container(name, image, src, build,
-                           ["cmake", *flags, *split,
+                           ["cmake", *flags, *split, *cached,
                             "-DCMAKE_CXX_COMPILER_LAUNCHER=ccache",
                             "-DCMAKE_C_COMPILER_LAUNCHER=ccache",
                             "-S", "/qlever", "-B", "/build"], log)
     if code != 0:
         sys.exit(f"cmake failed, see {log}")
+    if not cached:
+        save_deps(build, cache, log)
     # A commit without the option would silently build the legacy layout.
     has_split = "QLEVER_USE_SPLIT_LAYOUT" in (build / "build.ninja").read_text()
     if has_split != c.is_split(args.layout):
