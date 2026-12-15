@@ -1,0 +1,46 @@
+=== 0x00000000000778ed
+
+
+=== 0x0000000000077923
+
+
+=== std::vector<bool, std::allocator<bool> >::at(unsigned long)
+ Percent |	Source code & Disassembly of qlever-server for cpu-clock (230 samples, percent: local period)
+-------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3      Disassembly of section .text:
+         :
+         : 5      0000000000e34c60 <std::vector<bool, std::allocator<bool> >::at(unsigned long)>:
+   10.43 :   e34c60: endbr64
+    0.43 :   e34c64: mov    (%rdi),%rdx
+   32.17 :   e34c67: mov    0x10(%rdi),%rax
+    6.96 :   e34c6b: mov    0x18(%rdi),%ecx
+    4.35 :   e34c6e: sub    %rdx,%rax
+    0.43 :   e34c71: lea    (%rcx,%rax,8),%rax
+    6.96 :   e34c75: cmp    %rax,%rsi
+   20.43 :   e34c78: jae    e34cb8 <std::vector<bool, std::allocator<bool> >::at(unsigned long)+0x58>
+    0.00 :   e34c7a: test   %rsi,%rsi
+    0.00 :   e34c7d: lea    0x3f(%rsi),%rax
+    0.00 :   e34c81: cmovns %rsi,%rax
+    0.43 :   e34c85: sar    $0x6,%rax
+    0.00 :   e34c89: lea    (%rdx,%rax,8),%rdi
+    0.43 :   e34c8d: mov    %rsi,%rax
+    0.00 :   e34c90: sar    $0x3f,%rax
+    0.00 :   e34c94: shr    $0x3a,%rax
+   10.43 :   e34c98: lea    (%rsi,%rax,1),%rcx
+    0.00 :   e34c9c: and    $0x3f,%ecx
+    0.00 :   e34c9f: sub    %rax,%rcx
+    0.00 :   e34ca2: jns    e34cac <std::vector<bool, std::allocator<bool> >::at(unsigned long)+0x4c>
+    0.00 :   e34ca4: add    $0x40,%rcx
+    0.00 :   e34ca8: sub    $0x8,%rdi
+    6.52 :   e34cac: mov    $0x1,%edx
+    0.00 :   e34cb1: mov    %rdi,%rax
+    0.00 :   e34cb4: shl    %cl,%rdx
+    0.00 :   e34cb7: ret
+    0.00 :   e34cb8: push   %rdx
+    0.00 :   e34cb9: lea    -0x488908(%rip),%rdi        # 9ac3b8 <.LC102>
+    0.00 :   e34cc0: mov    %rax,%rdx
+    0.00 :   e34cc3: xor    %eax,%eax
+    0.00 :   e34cc5: call   aacae0 <_ZSt24__throw_out_of_range_fmtPKcz$plt>
