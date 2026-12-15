@@ -1,0 +1,557 @@
+{
+  "dataset": "dblp-medium",
+  "queries": [
+    "union-constraint-from-star",
+    "union-constraint-large-join",
+    "join-2-large-large",
+    "multicolumn-join-large",
+    "join-3-star-largest-sum-of-join-sizes"
+  ],
+  "seconds": 10.0,
+  "sample_hz": 199,
+  "server_args": [
+    "-i",
+    "dblp-medium",
+    "-j",
+    "3",
+    "-p",
+    "7099",
+    "-m",
+    "11G",
+    "-c",
+    "1G",
+    "-e",
+    "1G",
+    "-k",
+    "200",
+    "-s",
+    "180s",
+    "--index-description",
+    "DBLP computer science bibliography + citations from OpenCitations, data from https://sparql.dblp.org/download/dblp_KG_with_associated_data.tar, version 24.11.2026 17:19"
+  ],
+  "cpus": "6,8,10",
+  "perf_cpus": "0,2,4",
+  "memory": "13g",
+  "cpu_state": {
+    "boost": "0",
+    "smt": "off",
+    "governor": "performance"
+  },
+  "quiet": true,
+  "environment": {
+    "kernel": "6.12.121+deb13-amd64",
+    "qlever_cli": "qlever 0.7.0",
+    "docker": "26.1.5+dfsg1",
+    "cpu": "AMD Ryzen 5 2600 Six-Core Processor"
+  },
+  "builds": {
+    "local-ifnot-base-b18e8c44-20261215153303-legacy": {
+      "key": "local-ifnot-base-b18e8c44-20261215153303",
+      "layout": "legacy",
+      "index_key": "0e53c022fc1f",
+      "queries": {
+        "union-constraint-from-star": {
+          "min_s": 0.9037021699987235,
+          "reps": 12,
+          "warm_s": 0.8735739859985188,
+          "stat": {
+            "cycles": 8772321262.583334,
+            "instructions": 30575473950.083332,
+            "branches": 4841981937.166667,
+            "branch-misses": 18865464.166666668,
+            "stalled-cycles-frontend": 57005207.333333336,
+            "stalled-cycles-backend": 3974164462.75,
+            "L1-icache-load-misses": 8898722.166666666,
+            "L1-dcache-load-misses": 69760208.08333333,
+            "iTLB-load-misses": 33154.833333333336,
+            "cache-misses": 19328596.25
+          },
+          "stat_ls": {
+            "loads": 7325759985.666667,
+            "stores": 3106410419.8333335,
+            "stlf": 2568109060.3333335,
+            "stli": 443374226.3333333,
+            "misaligned": 273727270.3333333
+          }
+        },
+        "union-constraint-large-join": {
+          "min_s": 0.4092994619986712,
+          "reps": 24,
+          "warm_s": 0.4300012629992125,
+          "stat": {
+            "cycles": 3596030822.625,
+            "instructions": 9381512686.291666,
+            "branches": 1541044013.5833333,
+            "branch-misses": 47813828.958333336,
+            "stalled-cycles-frontend": 71982004.0,
+            "stalled-cycles-backend": 1008415313.5416666,
+            "L1-icache-load-misses": 8064735.833333333,
+            "L1-dcache-load-misses": 39530939.791666664,
+            "iTLB-load-misses": 25037.25,
+            "cache-misses": 15868048.583333334
+          },
+          "stat_ls": {
+            "loads": 2625421307.75,
+            "stores": 1155214046.4166667,
+            "stlf": 684588124.0,
+            "stli": 91121735.58333333,
+            "misaligned": 99874397.08333333
+          }
+        },
+        "join-2-large-large": {
+          "min_s": 0.17598605599960138,
+          "reps": 54,
+          "warm_s": 0.1877953709990834,
+          "stat": {
+            "cycles": 1647904521.148148,
+            "instructions": 4515638967.037037,
+            "branches": 736611741.1851852,
+            "branch-misses": 18877405.444444444,
+            "stalled-cycles-frontend": 28047184.12962963,
+            "stalled-cycles-backend": 525347936.7222222,
+            "L1-icache-load-misses": 2981842.4814814813,
+            "L1-dcache-load-misses": 16852817.092592593,
+            "iTLB-load-misses": 11483.25925925926,
+            "cache-misses": 6089039.944444444
+          },
+          "stat_ls": {
+            "loads": 1221178844.4444444,
+            "stores": 557721497.0555556,
+            "stlf": 341861339.3333333,
+            "stli": 47290997.333333336,
+            "misaligned": 44080459.12962963
+          }
+        },
+        "multicolumn-join-large": {
+          "min_s": 2.2775650050007243,
+          "reps": 5,
+          "warm_s": 2.3056868980002037,
+          "stat": {
+            "cycles": 11533529066.6,
+            "instructions": 31740165156.8,
+            "branches": 5295233220.6,
+            "branch-misses": 40592557.2,
+            "stalled-cycles-frontend": 75446672.0,
+            "stalled-cycles-backend": 4590165366.6,
+            "L1-icache-load-misses": 4873443.0,
+            "L1-dcache-load-misses": 276198879.6,
+            "iTLB-load-misses": 14797.6,
+            "cache-misses": 22195444.0
+          },
+          "stat_ls": {
+            "loads": 9764423185.2,
+            "stores": 3573519325.0,
+            "stlf": 1809700785.2,
+            "stli": 151569508.8,
+            "misaligned": 166527977.4
+          }
+        },
+        "join-3-star-largest-sum-of-join-sizes": {
+          "min_s": 1.142017214999214,
+          "reps": 9,
+          "warm_s": 1.159234368999023,
+          "stat": {
+            "cycles": 8427571230.888889,
+            "instructions": 27481629918.11111,
+            "branches": 4444245639.222222,
+            "branch-misses": 24458597.555555556,
+            "stalled-cycles-frontend": 66524160.44444445,
+            "stalled-cycles-backend": 3362949691.111111,
+            "L1-icache-load-misses": 10577976.888888888,
+            "L1-dcache-load-misses": 113909930.55555555,
+            "iTLB-load-misses": 76706.0,
+            "cache-misses": 26720809.444444444
+          },
+          "stat_ls": {
+            "loads": 6752073670.333333,
+            "stores": 2960326232.888889,
+            "stlf": 2262382768.4444447,
+            "stli": 335289309.0,
+            "misaligned": 221153945.44444445
+          }
+        }
+      }
+    },
+    "local-ifnot-base-b18e8c44-20261215153303-split": {
+      "key": "local-ifnot-base-b18e8c44-20261215153303",
+      "layout": "split",
+      "index_key": "0e53c022fc1f",
+      "queries": {
+        "union-constraint-from-star": {
+          "min_s": 1.376992355000766,
+          "reps": 8,
+          "warm_s": 1.3359191909985384,
+          "stat": {
+            "cycles": 11295726575.875,
+            "instructions": 36583732597.875,
+            "branches": 5629273960.25,
+            "branch-misses": 21411004.875,
+            "stalled-cycles-frontend": 60778962.625,
+            "stalled-cycles-backend": 6091452634.875,
+            "L1-icache-load-misses": 12817879.25,
+            "L1-dcache-load-misses": 80608031.375,
+            "iTLB-load-misses": 58083.125,
+            "cache-misses": 28439383.75
+          },
+          "stat_ls": {
+            "loads": 11004169209.875,
+            "stores": 4809581951.25,
+            "stlf": 3558190836.375,
+            "stli": 445795634.5,
+            "misaligned": 283799466.5
+          }
+        },
+        "union-constraint-large-join": {
+          "min_s": 0.597428201999719,
+          "reps": 17,
+          "warm_s": 0.6029108469992934,
+          "stat": {
+            "cycles": 4505578615.0,
+            "instructions": 11859061311.0,
+            "branches": 1929886769.0588236,
+            "branch-misses": 48500178.76470588,
+            "stalled-cycles-frontend": 75314571.58823529,
+            "stalled-cycles-backend": 1345835158.7058823,
+            "L1-icache-load-misses": 9512745.0,
+            "L1-dcache-load-misses": 44835770.47058824,
+            "iTLB-load-misses": 39122.76470588235,
+            "cache-misses": 19697256.23529412
+          },
+          "stat_ls": {
+            "loads": 4133501898.529412,
+            "stores": 1698559789.5294118,
+            "stlf": 1012226161.7058823,
+            "stli": 93194180.23529412,
+            "misaligned": 110375756.29411764
+          }
+        },
+        "join-2-large-large": {
+          "min_s": 0.26941957300005015,
+          "reps": 37,
+          "warm_s": 0.2748005869998451,
+          "stat": {
+            "cycles": 2081192951.9729729,
+            "instructions": 5692722673.189189,
+            "branches": 919189926.2972972,
+            "branch-misses": 19333475.37837838,
+            "stalled-cycles-frontend": 30919360.972972974,
+            "stalled-cycles-backend": 728429867.8378378,
+            "L1-icache-load-misses": 3751051.756756757,
+            "L1-dcache-load-misses": 19206061.18918919,
+            "iTLB-load-misses": 17175.324324324323,
+            "cache-misses": 7944185.702702703
+          },
+          "stat_ls": {
+            "loads": 1948233603.8648648,
+            "stores": 804062391.8108108,
+            "stlf": 491340538.4864865,
+            "stli": 48845248.4054054,
+            "misaligned": 51022080.675675675
+          }
+        },
+        "multicolumn-join-large": {
+          "min_s": 3.844965467998918,
+          "reps": 3,
+          "warm_s": 3.829013821999979,
+          "stat": {
+            "cycles": 17679091867.333332,
+            "instructions": 37291970171.333336,
+            "branches": 5802959135.0,
+            "branch-misses": 56557761.0,
+            "stalled-cycles-frontend": 120009324.66666667,
+            "stalled-cycles-backend": 11255689712.0,
+            "L1-icache-load-misses": 5734561.333333333,
+            "L1-dcache-load-misses": 318932532.0,
+            "iTLB-load-misses": 27562.333333333332,
+            "cache-misses": 25482347.666666668
+          },
+          "stat_ls": {
+            "loads": 13410159678.0,
+            "stores": 5433926410.666667,
+            "stlf": 2943607034.0,
+            "stli": 1168120774.3333333,
+            "misaligned": 151746656.66666666
+          }
+        },
+        "join-3-star-largest-sum-of-join-sizes": {
+          "min_s": 1.7242246260011598,
+          "reps": 6,
+          "warm_s": 1.7355432420008583,
+          "stat": {
+            "cycles": 10909608259.0,
+            "instructions": 33917425908.0,
+            "branches": 5230831204.833333,
+            "branch-misses": 26005286.333333332,
+            "stalled-cycles-frontend": 76363351.16666667,
+            "stalled-cycles-backend": 5859437652.333333,
+            "L1-icache-load-misses": 12484856.5,
+            "L1-dcache-load-misses": 124812866.83333333,
+            "iTLB-load-misses": 137302.83333333334,
+            "cache-misses": 32657506.166666668
+          },
+          "stat_ls": {
+            "loads": 10480322280.5,
+            "stores": 4693812141.166667,
+            "stlf": 3229100513.5,
+            "stli": 335755661.0,
+            "misaligned": 230670545.0
+          }
+        }
+      }
+    },
+    "local-optional_join_add_optional_rows-b18e8c44-20261215153348-legacy": {
+      "key": "local-optional_join_add_optional_rows-b18e8c44-20261215153348",
+      "layout": "legacy",
+      "index_key": "0e53c022fc1f",
+      "queries": {
+        "union-constraint-from-star": {
+          "min_s": 0.8828896969989728,
+          "reps": 12,
+          "warm_s": 0.8927699260002555,
+          "stat": {
+            "cycles": 8741876507.916666,
+            "instructions": 30160785115.75,
+            "branches": 4991128162.5,
+            "branch-misses": 18822208.5,
+            "stalled-cycles-frontend": 54363748.0,
+            "stalled-cycles-backend": 3973269137.0,
+            "L1-icache-load-misses": 8999452.916666666,
+            "L1-dcache-load-misses": 69915099.25,
+            "iTLB-load-misses": 13949.416666666666,
+            "cache-misses": 19236516.083333332
+          },
+          "stat_ls": {
+            "loads": 7276993723.666667,
+            "stores": 3039573164.0,
+            "stlf": 2574343325.4166665,
+            "stli": 443500917.5,
+            "misaligned": 273685728.0833333
+          }
+        },
+        "union-constraint-large-join": {
+          "min_s": 0.4324245179996069,
+          "reps": 23,
+          "warm_s": 0.4400517679987388,
+          "stat": {
+            "cycles": 3704767365.9565215,
+            "instructions": 9584264987.782608,
+            "branches": 1676689417.0434783,
+            "branch-misses": 48274969.43478261,
+            "stalled-cycles-frontend": 71939056.73913044,
+            "stalled-cycles-backend": 1050196817.5652174,
+            "L1-icache-load-misses": 8494270.695652174,
+            "L1-dcache-load-misses": 39752772.47826087,
+            "iTLB-load-misses": 8271.478260869566,
+            "cache-misses": 16435867.304347826
+          },
+          "stat_ls": {
+            "loads": 2633009669.9130435,
+            "stores": 1124267705.3913043,
+            "stlf": 675029761.826087,
+            "stli": 91256228.3478261,
+            "misaligned": 99853532.30434783
+          }
+        },
+        "join-2-large-large": {
+          "min_s": 0.18740305599931162,
+          "reps": 50,
+          "warm_s": 0.20012751700051012,
+          "stat": {
+            "cycles": 1687726341.76,
+            "instructions": 4599303992.06,
+            "branches": 800394195.36,
+            "branch-misses": 18957929.64,
+            "stalled-cycles-frontend": 27728953.6,
+            "stalled-cycles-backend": 556288768.62,
+            "L1-icache-load-misses": 3079622.02,
+            "L1-dcache-load-misses": 17037489.18,
+            "iTLB-load-misses": 4948.74,
+            "cache-misses": 6348883.44
+          },
+          "stat_ls": {
+            "loads": 1229092522.9,
+            "stores": 544399758.56,
+            "stlf": 335859660.0,
+            "stli": 47352667.94,
+            "misaligned": 44086280.02
+          }
+        },
+        "multicolumn-join-large": {
+          "min_s": 2.136884354000358,
+          "reps": 5,
+          "warm_s": 2.126038383999912,
+          "stat": {
+            "cycles": 10976473213.4,
+            "instructions": 31984489108.4,
+            "branches": 5366185297.8,
+            "branch-misses": 55176663.6,
+            "stalled-cycles-frontend": 103675638.6,
+            "stalled-cycles-backend": 4025557949.2,
+            "L1-icache-load-misses": 4917290.0,
+            "L1-dcache-load-misses": 300094398.0,
+            "iTLB-load-misses": 14875.6,
+            "cache-misses": 22085398.6
+          },
+          "stat_ls": {
+            "loads": 9971170388.4,
+            "stores": 3385638152.6,
+            "stlf": 1840274610.2,
+            "stli": 54524942.8,
+            "misaligned": 147824675.8
+          }
+        },
+        "join-3-star-largest-sum-of-join-sizes": {
+          "min_s": 1.1381963739986531,
+          "reps": 9,
+          "warm_s": 1.147578057998544,
+          "stat": {
+            "cycles": 8358415155.777778,
+            "instructions": 27270150865.333332,
+            "branches": 4619354499.888889,
+            "branch-misses": 25072221.666666668,
+            "stalled-cycles-frontend": 72295926.44444445,
+            "stalled-cycles-backend": 3298828995.4444447,
+            "L1-icache-load-misses": 10488690.111111112,
+            "L1-dcache-load-misses": 113493347.55555555,
+            "iTLB-load-misses": 40447.22222222222,
+            "cache-misses": 26177586.888888888
+          },
+          "stat_ls": {
+            "loads": 6689069782.333333,
+            "stores": 2873769058.4444447,
+            "stlf": 2260665504.111111,
+            "stli": 335347247.4444444,
+            "misaligned": 220981286.0
+          }
+        }
+      }
+    },
+    "local-optional_join_add_optional_rows-b18e8c44-20261215153348-split": {
+      "key": "local-optional_join_add_optional_rows-b18e8c44-20261215153348",
+      "layout": "split",
+      "index_key": "0e53c022fc1f",
+      "queries": {
+        "union-constraint-from-star": {
+          "min_s": 1.206838718999279,
+          "reps": 9,
+          "warm_s": 1.1694538020001346,
+          "stat": {
+            "cycles": 10583318995.444445,
+            "instructions": 34548825740.0,
+            "branches": 5718133780.0,
+            "branch-misses": 20808376.444444444,
+            "stalled-cycles-frontend": 56905560.11111111,
+            "stalled-cycles-backend": 3963680426.5555553,
+            "L1-icache-load-misses": 12158206.888888888,
+            "L1-dcache-load-misses": 79968156.77777778,
+            "iTLB-load-misses": 16244.777777777777,
+            "cache-misses": 26877373.777777776
+          },
+          "stat_ls": {
+            "loads": 9366180543.666666,
+            "stores": 3639878939.3333335,
+            "stlf": 3355073887.7777777,
+            "stli": 445334688.8888889,
+            "misaligned": 283769499.7777778
+          }
+        },
+        "union-constraint-large-join": {
+          "min_s": 0.6454066599999351,
+          "reps": 16,
+          "warm_s": 0.6614834900010464,
+          "stat": {
+            "cycles": 4728987492.75,
+            "instructions": 11717311546.5625,
+            "branches": 2018367947.625,
+            "branch-misses": 51553781.0,
+            "stalled-cycles-frontend": 77260305.1875,
+            "stalled-cycles-backend": 1072413584.125,
+            "L1-icache-load-misses": 9733965.625,
+            "L1-dcache-load-misses": 44973294.75,
+            "iTLB-load-misses": 7524.9375,
+            "cache-misses": 19193193.6875
+          },
+          "stat_ls": {
+            "loads": 3597045404.375,
+            "stores": 1403606946.75,
+            "stlf": 1070522923.125,
+            "stli": 93207754.75,
+            "misaligned": 110423225.375
+          }
+        },
+        "join-2-large-large": {
+          "min_s": 0.2689596120017086,
+          "reps": 37,
+          "warm_s": 0.27462785100033216,
+          "stat": {
+            "cycles": 2075437766.7837837,
+            "instructions": 5535826465.027027,
+            "branches": 957040150.1081082,
+            "branch-misses": 19228665.18918919,
+            "stalled-cycles-frontend": 29586202.486486487,
+            "stalled-cycles-backend": 543882016.2162162,
+            "L1-icache-load-misses": 3730452.054054054,
+            "L1-dcache-load-misses": 19222226.783783782,
+            "iTLB-load-misses": 5528.27027027027,
+            "cache-misses": 7980825.108108108
+          },
+          "stat_ls": {
+            "loads": 1595453685.4864864,
+            "stores": 633831542.4594594,
+            "stlf": 487665263.2432432,
+            "stli": 48868208.37837838,
+            "misaligned": 51041652.94594595
+          }
+        },
+        "multicolumn-join-large": {
+          "min_s": 3.5778855369990197,
+          "reps": 3,
+          "warm_s": 3.583596205999129,
+          "stat": {
+            "cycles": 16625463658.666666,
+            "instructions": 35380666606.333336,
+            "branches": 5721029663.666667,
+            "branch-misses": 41608788.0,
+            "stalled-cycles-frontend": 81606090.0,
+            "stalled-cycles-backend": 10353708886.0,
+            "L1-icache-load-misses": 6212978.666666667,
+            "L1-dcache-load-misses": 293028998.0,
+            "iTLB-load-misses": 19948.333333333332,
+            "cache-misses": 25189975.666666668
+          },
+          "stat_ls": {
+            "loads": 12667655325.0,
+            "stores": 4764063468.333333,
+            "stlf": 2778713869.6666665,
+            "stli": 1139358766.3333333,
+            "misaligned": 148298201.0
+          }
+        },
+        "join-3-star-largest-sum-of-join-sizes": {
+          "min_s": 1.5817194640003436,
+          "reps": 7,
+          "warm_s": 1.590579052000976,
+          "stat": {
+            "cycles": 10254293127.857143,
+            "instructions": 31759766286.0,
+            "branches": 5327358232.0,
+            "branch-misses": 25244073.85714286,
+            "stalled-cycles-frontend": 70104420.28571428,
+            "stalled-cycles-backend": 3579137759.571429,
+            "L1-icache-load-misses": 12360487.57142857,
+            "L1-dcache-load-misses": 124838464.28571428,
+            "iTLB-load-misses": 83242.0,
+            "cache-misses": 31618680.42857143
+          },
+          "stat_ls": {
+            "loads": 8761122817.857143,
+            "stores": 3470998659.285714,
+            "stlf": 2961075158.571429,
+            "stli": 335858024.71428573,
+            "misaligned": 230675067.2857143
+          }
+        }
+      }
+    }
+  }
+}
