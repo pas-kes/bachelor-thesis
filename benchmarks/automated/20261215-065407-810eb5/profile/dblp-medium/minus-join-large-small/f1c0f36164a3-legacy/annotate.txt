@@ -1,0 +1,466 @@
+=== std::vector<unsigned long, std::allocator<unsigned long> >::push_back(unsigned long const&)
+ Percent |	Source code & Disassembly of qlever-server for cpu-clock (1015 samples, percent: local period)
+--------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3      Disassembly of section .text:
+         :
+         : 5      0000000000b1bf20 <std::vector<unsigned long, std::allocator<unsigned long> >::push_back(unsigned long const&)>:
+    0.69 :   b1bf20: endbr64
+    0.00 :   b1bf24: push   %r15
+    1.38 :   b1bf26: push   %r14
+    0.69 :   b1bf28: push   %r13
+    0.20 :   b1bf2a: push   %r12
+    2.56 :   b1bf2c: push   %rbp
+    0.59 :   b1bf2d: push   %rbx
+    0.99 :   b1bf2e: mov    %rdi,%rbx
+    0.00 :   b1bf31: sub    $0x18,%rsp
+    1.38 :   b1bf35: mov    0x8(%rdi),%rax
+   19.90 :   b1bf39: cmp    0x10(%rdi),%rax
+    3.84 :   b1bf3d: je     b1bf60 <std::vector<unsigned long, std::allocator<unsigned long> >::push_back(unsigned long const&)+0x40>
+    0.00 :   b1bf3f: mov    (%rsi),%rdx
+   22.96 :   b1bf42: add    $0x8,%rax
+    0.20 :   b1bf46: mov    %rdx,-0x8(%rax)
+   27.88 :   b1bf4a: mov    %rax,0x8(%rdi)
+    0.00 :   b1bf4e: add    $0x18,%rsp
+    0.00 :   b1bf52: pop    %rbx
+   10.44 :   b1bf53: pop    %rbp
+    3.65 :   b1bf54: pop    %r12
+    0.99 :   b1bf56: pop    %r13
+    0.30 :   b1bf58: pop    %r14
+    0.00 :   b1bf5a: pop    %r15
+    1.38 :   b1bf5c: ret
+    0.00 :   b1bf5d: nopl   (%rax)
+    0.00 :   b1bf60: movabs $0xfffffffffffffff,%rcx
+    0.00 :   b1bf6a: mov    (%rdi),%r13
+    0.00 :   b1bf6d: mov    %rax,%r14
+    0.00 :   b1bf70: sub    %r13,%r14
+    0.00 :   b1bf73: mov    %r14,%rdx
+    0.00 :   b1bf76: sar    $0x3,%rdx
+    0.00 :   b1bf7a: cmp    %rcx,%rdx
+    0.00 :   b1bf7d: je     b1c074 <std::vector<unsigned long, std::allocator<unsigned long> >::push_back(unsigned long const&)+0x154>
+    0.00 :   b1bf83: cmp    %r13,%rax
+    0.00 :   b1bf86: je     b1c000 <std::vector<unsigned long, std::allocator<unsigned long> >::push_back(unsigned long const&)+0xe0>
+    0.00 :   b1bf88: lea    (%rdx,%rdx,1),%rax
+    0.00 :   b1bf8c: cmp    %rdx,%rax
+    0.00 :   b1bf8f: jb     b1c040 <std::vector<unsigned long, std::allocator<unsigned long> >::push_back(unsigned long const&)+0x120>
+    0.00 :   b1bf95: test   %rax,%rax
+    0.00 :   b1bf98: jne    b1c059 <std::vector<unsigned long, std::allocator<unsigned long> >::push_back(unsigned long const&)+0x139>
+    0.00 :   b1bf9e: xor    %ebp,%ebp
+    0.00 :   b1bfa0: xor    %r12d,%r12d
+    0.00 :   b1bfa3: mov    (%rsi),%rax
+    0.00 :   b1bfa6: lea    0x8(%r12,%r14,1),%r15
+    0.00 :   b1bfab: mov    %rax,(%r12,%r14,1)
+    0.00 :   b1bfaf: test   %r14,%r14
+    0.00 :   b1bfb2: jg     b1bfe0 <std::vector<unsigned long, std::allocator<unsigned long> >::push_back(unsigned long const&)+0xc0>
+    0.00 :   b1bfb4: test   %r13,%r13
+    0.00 :   b1bfb7: jne    b1c050 <std::vector<unsigned long, std::allocator<unsigned long> >::push_back(unsigned long const&)+0x130>
+    0.00 :   b1bfbd: mov    %r12,(%rbx)
+    0.00 :   b1bfc0: mov    %r15,0x8(%rbx)
+    0.00 :   b1bfc4: mov    %rbp,0x10(%rbx)
+    0.00 :   b1bfc8: add    $0x18,%rsp
+    0.00 :   b1bfcc: pop    %rbx
+    0.00 :   b1bfcd: pop    %rbp
+    0.00 :   b1bfce: pop    %r12
+    0.00 :   b1bfd0: pop    %r13
+    0.00 :   b1bfd2: pop    %r14
+    0.00 :   b1bfd4: pop    %r15
+    0.00 :   b1bfd6: ret
+    0.00 :   b1bfd7: nopw   0x0(%rax,%rax,1)
+    0.00 :   b1bfe0: mov    %r13,%rsi
+    0.00 :   b1bfe3: mov    %r14,%rdx
+    0.00 :   b1bfe6: mov    %r12,%rdi
+    0.00 :   b1bfe9: call   aacf00 <memmove$plt>
+    0.00 :   b1bfee: mov    0x10(%rbx),%rsi
+    0.00 :   b1bff2: sub    %r13,%rsi
+    0.00 :   b1bff5: mov    %r13,%rdi
+    0.00 :   b1bff8: call   aab090 <_ZdlPvm$plt>
+    0.00 :   b1bffd: jmp    b1bfbd <std::vector<unsigned long, std::allocator<unsigned long> >::push_back(unsigned long const&)+0x9d>
+    0.00 :   b1bfff: nop
+    0.00 :   b1c000: add    $0x1,%rdx
+    0.00 :   b1c004: jb     b1c040 <std::vector<unsigned long, std::allocator<unsigned long> >::push_back(unsigned long const&)+0x120>
+    0.00 :   b1c006: movabs $0xfffffffffffffff,%rax
+    0.00 :   b1c010: cmp    %rax,%rdx
+    0.00 :   b1c013: cmovbe %rdx,%rax
+    0.00 :   b1c017: mov    %rax,%rbp
+    0.00 :   b1c01a: shl    $0x3,%rbp
+    0.00 :   b1c01e: mov    %rbp,%rdi
+    0.00 :   b1c021: mov    %rsi,0x8(%rsp)
+    0.00 :   b1c026: call   aab050 <_Znwm$plt>
+    0.00 :   b1c02b: mov    0x8(%rsp),%rsi
+    0.00 :   b1c030: mov    %rax,%r12
+    0.00 :   b1c033: add    %rax,%rbp
+    0.00 :   b1c036: jmp    b1bfa3 <std::vector<unsigned long, std::allocator<unsigned long> >::push_back(unsigned long const&)+0x83>
+    0.00 :   b1c03b: nopl   0x0(%rax,%rax,1)
+    0.00 :   b1c040: movabs $0x7ffffffffffffff8,%rbp
+    0.00 :   b1c04a: jmp    b1c01e <std::vector<unsigned long, std::allocator<unsigned long> >::push_back(unsigned long const&)+0xfe>
+    0.00 :   b1c04c: nopl   0x0(%rax)
+    0.00 :   b1c050: mov    0x10(%rbx),%rsi
+    0.00 :   b1c054: sub    %r13,%rsi
+    0.00 :   b1c057: jmp    b1bff5 <std::vector<unsigned long, std::allocator<unsigned long> >::push_back(unsigned long const&)+0xd5>
+    0.00 :   b1c059: movabs $0xfffffffffffffff,%rdx
+    0.00 :   b1c063: cmp    %rdx,%rax
+    0.00 :   b1c066: cmova  %rdx,%rax
+    0.00 :   b1c06a: lea    0x0(,%rax,8),%rbp
+    0.00 :   b1c072: jmp    b1c01e <std::vector<unsigned long, std::allocator<unsigned long> >::push_back(unsigned long const&)+0xfe>
+    0.00 :   b1c074: lea    -0x3fe4ef(%rip),%rdi        # 71db8c <.LC0>
+    0.00 :   b1c07b: call   aabc00 <_ZSt20__throw_length_errorPKc$plt>
+
+=== 0x00000000000778ed
+
+
+=== ad_utility::MinusRowHandler::handle()
+ Percent |	Source code & Disassembly of qlever-server for cpu-clock (350 samples, percent: local period)
+-------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3       Disassembly of section .text:
+         :
+         : 5       0000000001181c10 <ad_utility::MinusRowHandler::handle()>:
+    0.00 :   1181c10:        endbr64
+    0.00 :   1181c14:        push   %r15
+    0.00 :   1181c16:        push   %r14
+    0.00 :   1181c18:        push   %r13
+    0.00 :   1181c1a:        push   %r12
+    0.00 :   1181c1c:        push   %rbp
+    0.00 :   1181c1d:        push   %rbx
+    0.00 :   1181c1e:        lea    0xe0(%rdi),%rbx
+    0.00 :   1181c25:        sub    $0xb8,%rsp
+    0.00 :   1181c2c:        mov    0x278(%rdi),%r15
+    0.00 :   1181c33:        mov    0x320(%rdi),%r13
+    0.00 :   1181c3a:        mov    %rdi,0x10(%rsp)
+    0.00 :   1181c3f:        sub    0x318(%rdi),%r13
+    0.00 :   1181c46:        sar    $0x3,%r13
+    0.00 :   1181c4a:        add    %r15,%r13
+    0.00 :   1181c4d:        mov    %fs:0x28,%rax
+    0.00 :   1181c56:        mov    %rax,0xa8(%rsp)
+    0.00 :   1181c5e:        xor    %eax,%eax
+    0.00 :   1181c60:        mov    0xd8(%rdi),%rax
+    0.00 :   1181c67:        test   $0x1,%al
+    0.00 :   1181c69:        je     1181c72 <ad_utility::MinusRowHandler::handle()+0x62>
+    0.00 :   1181c6b:        mov    0xe0(%rdi),%rbx
+    0.00 :   1181c72:        shr    $1,%rax
+    0.00 :   1181c75:        lea    0x0(,%r13,8),%r8
+    0.00 :   1181c7d:        lea    (%rax,%rax,4),%rax
+    0.00 :   1181c81:        lea    (%rbx,%rax,8),%rbp
+    0.00 :   1181c85:        cmp    %rbp,%rbx
+    0.00 :   1181c88:        je     1181cfe <ad_utility::MinusRowHandler::handle()+0xee>
+    0.00 :   1181c8a:        mov    %r15,0x8(%rsp)
+    0.00 :   1181c8f:        mov    %rbp,%rcx
+    0.00 :   1181c92:        mov    %r13,%r15
+    0.00 :   1181c95:        jmp    1181cb1 <ad_utility::MinusRowHandler::handle()+0xa1>
+    0.00 :   1181c97:        cmp    %rax,%r15
+    0.00 :   1181c9a:        jae    1181ca8 <ad_utility::MinusRowHandler::handle()+0x98>
+    0.00 :   1181c9c:        add    %r8,%r12
+    0.00 :   1181c9f:        cmp    %r12,%r14
+    0.00 :   1181ca2:        je     1181ca8 <ad_utility::MinusRowHandler::handle()+0x98>
+    0.00 :   1181ca4:        mov    %r12,0x18(%rbx)
+    0.00 :   1181ca8:        add    $0x28,%rbx
+    0.00 :   1181cac:        cmp    %rbx,%rcx
+    0.00 :   1181caf:        je     1181cf6 <ad_utility::MinusRowHandler::handle()+0xe6>
+    0.00 :   1181cb1:        mov    0x18(%rbx),%r14
+    0.00 :   1181cb5:        mov    0x10(%rbx),%r12
+    0.00 :   1181cb9:        mov    %r14,%rbp
+    0.00 :   1181cbc:        sub    %r12,%rbp
+    0.00 :   1181cbf:        mov    %rbp,%rax
+    0.00 :   1181cc2:        sar    $0x3,%rax
+    0.00 :   1181cc6:        cmp    %r15,%rax
+    0.00 :   1181cc9:        jae    1181c97 <ad_utility::MinusRowHandler::handle()+0x87>
+    0.00 :   1181ccb:        mov    0x20(%rbx),%rsi
+    0.00 :   1181ccf:        mov    %r15,%rdi
+    0.00 :   1181cd2:        sub    %rax,%rdi
+    0.00 :   1181cd5:        sub    %r14,%rsi
+    0.00 :   1181cd8:        sar    $0x3,%rsi
+    0.00 :   1181cdc:        cmp    %rdi,%rsi
+    0.00 :   1181cdf:        jb     1182008 <ad_utility::MinusRowHandler::handle()+0x3f8>
+    0.00 :   1181ce5:        lea    (%r14,%rdi,8),%rax
+    0.00 :   1181ce9:        add    $0x28,%rbx
+    0.00 :   1181ced:        mov    %rax,-0x10(%rbx)
+    0.00 :   1181cf1:        cmp    %rbx,%rcx
+    0.00 :   1181cf4:        jne    1181cb1 <ad_utility::MinusRowHandler::handle()+0xa1>
+    0.00 :   1181cf6:        mov    %r15,%r13
+    0.00 :   1181cf9:        mov    0x8(%rsp),%r15
+    0.00 :   1181cfe:        mov    0x10(%rsp),%rax
+    0.00 :   1181d03:        cmpb   $0x0,0xd0(%rax)
+    0.00 :   1181d0a:        mov    %r13,0x278(%rax)
+    0.00 :   1181d11:        je     118214e <ad_utility::MinusRowHandler::handle()+0x53e>
+    0.00 :   1181d17:        mov    %rax,%rbp
+    0.00 :   1181d1a:        mov    0xb0(%rax),%rax
+    0.00 :   1181d21:        lea    0x70(%rsp),%r12
+    0.00 :   1181d26:        lea    0x50(%rsp),%rdi
+    0.00 :   1181d2b:        movq   $0x0,0x70(%rsp)
+    0.00 :   1181d34:        mov    %r12,%rsi
+    0.00 :   1181d37:        mov    %rax,0x78(%rsp)
+    0.00 :   1181d3c:        lea    0x8(%rbp),%rax
+    0.00 :   1181d40:        mov    %rax,0x80(%rsp)
+    0.00 :   1181d48:        call   115d420 <std::vector<std::span<foldedValueId::ValueId const, 18446744073709551615ul>, std::allocator<std::span<foldedValueId::ValueId const, 18446744073709551615ul> > > ranges::detail::to_container::fn<ranges::detail::from_range<std::vector> >::impl<std::vector<std::span<foldedValueId::ValueId const, 18446744073709551615ul>, std::allocator<std::span<foldedValueId::ValueId const, 18446744073709551615ul> > >, std::ranges::transform_view<std::ranges::iota_view<unsigned long, unsigned long>, columnBasedIdTable::IdTable<foldedValueId::ValueId, 0, std::vector<foldedValueId::ValueId, ad_utility::default_init_allocator<foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > >, (columnBasedIdTable::IsView)0>::getColumnsImpl<columnBasedIdTable::IdTable<foldedValueId::ValueId, 0, std::vector<foldedValueId::ValueId, ad_utility::default_init_allocator<foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > >, (columnBasedIdTable::IsView)0>&>(columnBasedIdTable::IdTable<foldedValueId::ValueId, 0, std::vector<foldedValueId::ValueId, ad_utility::default_init_allocator<foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > >, (columnBasedIdTable::IsView)0>&)::{lambda(unsigned long)#1}>>(std::integral_constant<ranges::detail::to_kind, (ranges::detail::to_kind)3>, std::ranges::transform_view<std::ranges::iota_view<unsigned long, unsigned long>, columnBasedIdTable::IdTable<foldedValueId::ValueId, 0, std::vector<foldedValueId::ValueId, ad_utility::default_init_allocator<foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > >, (columnBasedIdTable::IsView)0>::getColumnsImpl<columnBasedIdTable::IdTable<foldedValueId::ValueId, 0, std::vector<foldedValueId::ValueId, ad_utility::default_init_allocator<foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > >, (columnBasedIdTable::IsView)0>&>(columnBasedIdTable::IdTable<foldedValueId::ValueId, 0, std::vector<foldedValueId::ValueId, ad_utility::default_init_allocator<foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > >, (columnBasedIdTable::IsView)0>&)::{lambda(unsigned long)#1}>&&) [clone .isra.0]>
+    0.00 :   1181d4d:        mov    0x58(%rsp),%rax
+    0.00 :   1181d52:        pxor   %xmm0,%xmm0
+    0.00 :   1181d56:        mov    %r12,%rsi
+    0.00 :   1181d59:        lea    0x30(%rsp),%rdi
+    0.00 :   1181d5e:        mov    0x50(%rsp),%r14
+    0.00 :   1181d63:        mov    0x60(%rsp),%rbx
+    0.00 :   1181d68:        movq   $0x0,0x70(%rsp)
+    0.00 :   1181d71:        mov    %rax,0x18(%rsp)
+    0.00 :   1181d76:        mov    0x270(%rbp),%rax
+    0.00 :   1181d7d:        movq   $0x0,0x60(%rsp)
+    0.00 :   1181d86:        mov    %rax,0x78(%rsp)
+    0.00 :   1181d8b:        lea    0xd8(%rbp),%rax
+    0.00 :   1181d92:        mov    %rax,0x80(%rsp)
+    0.00 :   1181d9a:        movaps %xmm0,0x50(%rsp)
+    0.00 :   1181d9f:        call   115d600 <std::vector<std::span<foldedValueId::ValueId, 18446744073709551615ul>, std::allocator<std::span<foldedValueId::ValueId, 18446744073709551615ul> > > ranges::detail::to_container::fn<ranges::detail::from_range<std::vector> >::impl<std::vector<std::span<foldedValueId::ValueId, 18446744073709551615ul>, std::allocator<std::span<foldedValueId::ValueId, 18446744073709551615ul> > >, std::ranges::transform_view<std::ranges::iota_view<unsigned long, unsigned long>, columnBasedIdTable::IdTable<foldedValueId::ValueId, 0, std::vector<foldedValueId::ValueId, ad_utility::default_init_allocator<foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > >, (columnBasedIdTable::IsView)1>::getColumnsImpl<columnBasedIdTable::IdTable<foldedValueId::ValueId, 0, std::vector<foldedValueId::ValueId, ad_utility::default_init_allocator<foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > >, (columnBasedIdTable::IsView)1>&>(columnBasedIdTable::IdTable<foldedValueId::ValueId, 0, std::vector<foldedValueId::ValueId, ad_utility::default_init_allocator<foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > >, (columnBasedIdTable::IsView)1>&)::{lambda(unsigned long)#1}>>(std::integral_constant<ranges::detail::to_kind, (ranges::detail::to_kind)3>, std::ranges::transform_view<std::ranges::iota_view<unsigned long, unsigned long>, columnBasedIdTable::IdTable<foldedValueId::ValueId, 0, std::vector<foldedValueId::ValueId, ad_utility::default_init_allocator<foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > >, (columnBasedIdTable::IsView)1>::getColumnsImpl<columnBasedIdTable::IdTable<foldedValueId::ValueId, 0, std::vector<foldedValueId::ValueId, ad_utility::default_init_allocator<foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > >, (columnBasedIdTable::IsView)1>&>(columnBasedIdTable::IdTable<foldedValueId::ValueId, 0, std::vector<foldedValueId::ValueId, ad_utility::default_init_allocator<foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> > >, (columnBasedIdTable::IsView)1>&)::{lambda(unsigned long)#1}>&&) [clone .isra.0]>
+    0.00 :   1181da4:        mov    0x18(%rsp),%rsi
+    0.00 :   1181da9:        mov    0x30(%rsp),%rax
+    0.00 :   1181dae:        movq   %r14,%xmm1
+    0.00 :   1181db3:        mov    0x38(%rsp),%rdi
+    0.00 :   1181db8:        movq   %rsi,%xmm3
+    0.00 :   1181dbd:        movq   %rax,%xmm2
+    0.00 :   1181dc2:        mov    %rax,0x8(%rsp)
+    0.00 :   1181dc7:        punpcklqdq %xmm3,%xmm1
+    0.00 :   1181dcb:        movq   %rdi,%xmm0
+    0.00 :   1181dd0:        mov    %rdi,0x20(%rsp)
+    0.00 :   1181dd5:        movups %xmm1,0x78(%rsp)
+    0.00 :   1181dda:        movq   %rbx,%xmm1
+    0.00 :   1181ddf:        movhps 0x40(%rsp),%xmm0
+    0.00 :   1181de4:        punpcklqdq %xmm2,%xmm1
+    0.00 :   1181de8:        movups %xmm0,0x98(%rsp)
+    0.00 :   1181df0:        movups %xmm1,0x88(%rsp)
+    0.00 :   1181df8:        cmp    %rsi,%r14
+    0.00 :   1181dfb:        je     1181f03 <ad_utility::MinusRowHandler::handle()+0x2f3>
+    0.00 :   1181e01:        cmp    %rdi,%rax
+    0.00 :   1181e04:        je     1181f03 <ad_utility::MinusRowHandler::handle()+0x2f3>
+    0.00 :   1181e0a:        lea    0x0(,%r15,8),%rax
+    0.00 :   1181e12:        mov    %rax,0x28(%rsp)
+    0.00 :   1181e17:        nopw   0x0(%rax,%rax,1)
+    0.00 :   1181e20:        mov    0x10(%rsp),%rdi
+    0.00 :   1181e25:        mov    0x8(%rsp),%rax
+    0.00 :   1181e2a:        mov    0x28(%rsp),%rbx
+    0.00 :   1181e2f:        mov    0x320(%rdi),%r15
+    0.00 :   1181e36:        mov    0x318(%rdi),%rbp
+    0.00 :   1181e3d:        add    (%rax),%rbx
+    0.00 :   1181e40:        mov    %r15,%rax
+    0.00 :   1181e43:        sub    %rbp,%rax
+    0.00 :   1181e46:        cmp    $0xc34f8,%rax
+    0.00 :   1181e4c:        jle    1181f9e <ad_utility::MinusRowHandler::handle()+0x38e>
+    0.00 :   1181e52:        mov    0x350(%rdi),%r13
+    0.00 :   1181e59:        nopl   0x0(%rax)
+    0.00 :   1181e60:        mov    (%r14),%rcx
+    0.00 :   1181e63:        mov    %rbp,%rsi
+    0.00 :   1181e66:        xor    %eax,%eax
+    0.00 :   1181e68:        add    $0xc3500,%rbp
+    0.00 :   1181e6f:        nop
+    0.00 :   1181e70:        mov    (%rsi,%rax,1),%rdx
+    0.00 :   1181e74:        mov    (%rcx,%rdx,8),%rdx
+    0.00 :   1181e78:        mov    %rdx,(%rbx,%rax,1)
+    0.00 :   1181e7c:        add    $0x8,%rax
+    0.00 :   1181e80:        cmp    $0xc3500,%rax
+    0.00 :   1181e86:        jne    1181e70 <ad_utility::MinusRowHandler::handle()+0x260>
+    0.00 :   1181e88:        mov    0x0(%r13),%r12d
+    0.00 :   1181e8c:        add    $0xc3500,%rbx
+    0.00 :   1181e93:        test   %r12d,%r12d
+    0.00 :   1181e96:        jne    1181f40 <ad_utility::MinusRowHandler::handle()+0x330>
+    0.00 :   1181e9c:        mov    %r15,%rax
+    0.00 :   1181e9f:        sub    %rbp,%rax
+    0.00 :   1181ea2:        cmp    $0xc34f8,%rax
+    0.00 :   1181ea8:        jg     1181e60 <ad_utility::MinusRowHandler::handle()+0x250>
+    0.00 :   1181eaa:        sar    $0x3,%rax
+    0.00 :   1181eae:        test   %rax,%rax
+    0.00 :   1181eb1:        jle    1181ed6 <ad_utility::MinusRowHandler::handle()+0x2c6>
+    0.00 :   1181eb3:        mov    (%r14),%rsi
+    0.00 :   1181eb6:        lea    0x0(,%rax,8),%rdx
+    0.00 :   1181ebe:        xor    %eax,%eax
+    0.00 :   1181ec0:        mov    0x0(%rbp,%rax,1),%rcx
+    8.00 :   1181ec5:        mov    (%rsi,%rcx,8),%rcx
+   51.71 :   1181ec9:        mov    %rcx,(%rbx,%rax,1)
+    4.00 :   1181ecd:        add    $0x8,%rax
+    0.57 :   1181ed1:        cmp    %rdx,%rax
+    4.00 :   1181ed4:        jne    1181ec0 <ad_utility::MinusRowHandler::handle()+0x2b0>
+    0.00 :   1181ed6:        mov    0x0(%r13),%ebx
+    0.00 :   1181eda:        test   %ebx,%ebx
+    0.00 :   1181edc:        jne    1181fae <ad_utility::MinusRowHandler::handle()+0x39e>
+    0.00 :   1181ee2:        addq   $0x10,0x8(%rsp)
+    0.00 :   1181ee8:        add    $0x10,%r14
+    0.00 :   1181eec:        mov    0x8(%rsp),%rax
+    0.00 :   1181ef1:        cmp    %rax,0x20(%rsp)
+    0.00 :   1181ef6:        je     1181f03 <ad_utility::MinusRowHandler::handle()+0x2f3>
+    0.00 :   1181ef8:        cmp    %r14,0x18(%rsp)
+    0.00 :   1181efd:        jne    1181e20 <ad_utility::MinusRowHandler::handle()+0x210>
+    0.00 :   1181f03:        lea    0x78(%rsp),%rdi
+    0.00 :   1181f08:        call   117e150 <std::_Tuple_impl<0ul, ranges::owning_view<std::vector<std::span<foldedValueId::ValueId, 18446744073709551615ul>, std::allocator<std::span<foldedValueId::ValueId, 18446744073709551615ul> > > >, ranges::owning_view<std::vector<std::span<foldedValueId::ValueId const, 18446744073709551615ul>, std::allocator<std::span<foldedValueId::ValueId const, 18446744073709551615ul> > > > >::~_Tuple_impl()>
+    0.00 :   1181f0d:        mov    0xa8(%rsp),%rax
+    0.00 :   1181f15:        sub    %fs:0x28,%rax
+    0.00 :   1181f1e:        jne    11820fe <ad_utility::MinusRowHandler::handle()+0x4ee>
+    0.00 :   1181f24:        add    $0xb8,%rsp
+    0.00 :   1181f2b:        pop    %rbx
+    0.00 :   1181f2c:        pop    %rbp
+    0.00 :   1181f2d:        pop    %r12
+    0.00 :   1181f2f:        pop    %r13
+    0.00 :   1181f31:        pop    %r14
+    0.00 :   1181f33:        pop    %r15
+    0.00 :   1181f35:        ret
+    0.00 :   1181f36:        cs nopw 0x0(%rax,%rax,1)
+    0.00 :   1181f40:        cmp    $0x2,%r12d
+    0.00 :   1181f44:        jg     11820cf <ad_utility::MinusRowHandler::handle()+0x4bf>
+    0.00 :   1181f4a:        lea    0x1c0d93f(%rip),%rcx        # 2d8f890 <DW.ref._ZTIZZZN10ad_utility31generatorFromActionWithCallbackIN6Result16IdTableVocabPairEZN6qlever11joinHelpers32runLazyJoinAndConvertToGeneratorIZNK8JoinImpl35computeResultForIndexScanAndIdTableILb1EEES1_bSt10shared_ptrIKS1_ES8_I9IndexScanEEUlSt8functionIFvR7IdTableR10LocalVocabEEE_EENS_20InputRangeTypeErasedIS2_N7cppcoro9NoDetailsEEET_St8optionalISt6vectorImSaImEEEEUlN4absl12lts_2026010711FunctionRefIFvS2_EEEE_EENSL_ISP_SN_EET0_EN22CallbackToRangeAdapter11startThreadEvENKUlvE_clEvE39FinishedBecauseOuterIsFinishedException+0x18c8>
+    0.00 :   1181f51:        mov    $0x48,%esi
+    0.00 :   1181f56:        mov    $0x1,%edi
+    0.00 :   1181f5b:        lea    -0x8f6fea(%rip),%rdx        # 88af78 <.LC1>
+    0.00 :   1181f62:        call   aba390 <void ad_utility::detail::adCorrectnessCheckImpl<>(bool, std::basic_string_view<char, std::char_traits<char> >, std::source_location)>
+    0.00 :   1181f67:        mov    %r12d,%eax
+    0.00 :   1181f6a:        xor    %edi,%edi
+    0.00 :   1181f6c:        lock cmpxchg %edi,0x0(%r13)
+    0.00 :   1181f72:        sete   %sil
+    0.00 :   1181f76:        test   %eax,%eax
+    0.00 :   1181f78:        setne  %cl
+    0.00 :   1181f7b:        cmp    $0x2,%eax
+    0.00 :   1181f7e:        movzbl %sil,%esi
+    0.00 :   1181f82:        setle  %dl
+    0.00 :   1181f85:        test   %dl,%cl
+    0.00 :   1181f87:        je     1181f8d <ad_utility::MinusRowHandler::handle()+0x37d>
+    0.00 :   1181f89:        test   %esi,%esi
+    0.00 :   1181f8b:        je     1181f6a <ad_utility::MinusRowHandler::handle()+0x35a>
+    0.00 :   1181f8d:        mov    0x10(%rsp),%rax
+    0.00 :   1181f92:        mov    0x350(%rax),%r13
+    0.00 :   1181f99:        jmp    1181e9c <ad_utility::MinusRowHandler::handle()+0x28c>
+    0.00 :   1181f9e:        mov    0x350(%rdi),%r13
+    0.00 :   1181fa5:        sar    $0x3,%rax
+    0.00 :   1181fa9:        jmp    1181eae <ad_utility::MinusRowHandler::handle()+0x29e>
+    0.00 :   1181fae:        cmp    $0x2,%ebx
+    0.00 :   1181fb1:        jg     118219f <ad_utility::MinusRowHandler::handle()+0x58f>
+    0.00 :   1181fb7:        lea    0x1c0d8d2(%rip),%rcx        # 2d8f890 <DW.ref._ZTIZZZN10ad_utility31generatorFromActionWithCallbackIN6Result16IdTableVocabPairEZN6qlever11joinHelpers32runLazyJoinAndConvertToGeneratorIZNK8JoinImpl35computeResultForIndexScanAndIdTableILb1EEES1_bSt10shared_ptrIKS1_ES8_I9IndexScanEEUlSt8functionIFvR7IdTableR10LocalVocabEEE_EENS_20InputRangeTypeErasedIS2_N7cppcoro9NoDetailsEEET_St8optionalISt6vectorImSaImEEEEUlN4absl12lts_2026010711FunctionRefIFvS2_EEEE_EENSL_ISP_SN_EET0_EN22CallbackToRangeAdapter11startThreadEvENKUlvE_clEvE39FinishedBecauseOuterIsFinishedException+0x18c8>
+    0.00 :   1181fbe:        mov    $0x48,%esi
+    0.00 :   1181fc3:        mov    $0x1,%edi
+    0.00 :   1181fc8:        lea    -0x8f7057(%rip),%rdx        # 88af78 <.LC1>
+    0.00 :   1181fcf:        call   aba390 <void ad_utility::detail::adCorrectnessCheckImpl<>(bool, std::basic_string_view<char, std::char_traits<char> >, std::source_location)>
+    0.00 :   1181fd4:        xor    %edx,%edx
+    0.00 :   1181fd6:        mov    %ebx,%eax
+    0.00 :   1181fd8:        lock cmpxchg %edx,0x0(%r13)
+    0.00 :   1181fde:        mov    %eax,%ebx
+    0.00 :   1181fe0:        sete   %al
+    0.00 :   1181fe3:        cmp    $0x2,%ebx
+    0.00 :   1181fe6:        movzbl %al,%eax
+    0.00 :   1181fe9:        setle  %sil
+    0.00 :   1181fed:        test   %ebx,%ebx
+    0.00 :   1181fef:        setne  %cl
+    0.00 :   1181ff2:        test   %cl,%sil
+    0.00 :   1181ff5:        je     1181ee2 <ad_utility::MinusRowHandler::handle()+0x2d2>
+    0.00 :   1181ffb:        test   %eax,%eax
+    0.00 :   1181ffd:        jne    1181ee2 <ad_utility::MinusRowHandler::handle()+0x2d2>
+    0.00 :   1182003:        jmp    1181fd6 <ad_utility::MinusRowHandler::handle()+0x3c6>
+    0.00 :   1182005:        nopl   (%rax)
+    0.00 :   1182008:        movabs $0xfffffffffffffff,%rsi
+    0.00 :   1182012:        sub    %rax,%rsi
+    0.00 :   1182015:        cmp    %rdi,%rsi
+    0.00 :   1182018:        jb     1182103 <ad_utility::MinusRowHandler::handle()+0x4f3>
+    0.00 :   118201e:        cmp    %rdi,%rax
+    0.00 :   1182021:        lea    (%rax,%rax,1),%r13
+    0.00 :   1182025:        mov    %rbx,%rdi
+    0.00 :   1182028:        movabs $0xfffffffffffffff,%rax
+    0.00 :   1182032:        cmovb  %r15,%r13
+    0.00 :   1182036:        mov    %r8,0x20(%rsp)
+    0.00 :   118203b:        mov    %rcx,0x18(%rsp)
+    0.00 :   1182040:        cmp    %rax,%r13
+    0.00 :   1182043:        cmova  %rax,%r13
+    0.00 :   1182047:        mov    %r13,%rsi
+    0.00 :   118204a:        call   afa000 <ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId>::allocate(unsigned long)>
+    0.00 :   118204f:        mov    0x18(%rsp),%rcx
+    0.00 :   1182054:        mov    0x20(%rsp),%r8
+    0.00 :   1182059:        mov    %rax,%r9
+    0.00 :   118205c:        xor    %eax,%eax
+    0.00 :   118205e:        cmp    %r12,%r14
+    0.00 :   1182061:        je     11820c8 <ad_utility::MinusRowHandler::handle()+0x4b8>
+    0.00 :   1182063:        mov    (%r12,%rax,1),%rsi
+   27.71 :   1182067:        mov    %rsi,(%r9,%rax,1)
+    1.71 :   118206b:        add    $0x8,%rax
+    0.00 :   118206f:        cmp    %rax,%rbp
+    2.29 :   1182072:        jne    1182063 <ad_utility::MinusRowHandler::handle()+0x453>
+    0.00 :   1182074:        mov    0x20(%rbx),%rbp
+    0.00 :   1182078:        mov    %r12,%rdi
+    0.00 :   118207b:        mov    %r8,0x28(%rsp)
+    0.00 :   1182080:        mov    %rcx,0x20(%rsp)
+    0.00 :   1182085:        sub    %r12,%rbp
+    0.00 :   1182088:        mov    %r9,0x18(%rsp)
+    0.00 :   118208d:        mov    %rbp,%rsi
+    0.00 :   1182090:        call   aab090 <_ZdlPvm$plt>
+    0.00 :   1182095:        mov    (%rbx),%rdi
+    0.00 :   1182098:        mov    %rbp,%rsi
+    0.00 :   118209b:        call   ade7c0 <ad_utility::detail::SharedMemoryLimit::release(ad_utility::MemorySize)>
+    0.00 :   11820a0:        mov    0x28(%rsp),%r8
+    0.00 :   11820a5:        mov    0x20(%rsp),%rcx
+    0.00 :   11820aa:        mov    0x18(%rsp),%r9
+    0.00 :   11820af:        lea    (%r9,%r8,1),%rax
+    0.00 :   11820b3:        mov    %r9,0x10(%rbx)
+    0.00 :   11820b7:        mov    %rax,0x18(%rbx)
+    0.00 :   11820bb:        lea    (%r9,%r13,8),%rax
+    0.00 :   11820bf:        mov    %rax,0x20(%rbx)
+    0.00 :   11820c3:        jmp    1181ca8 <ad_utility::MinusRowHandler::handle()+0x98>
+    0.00 :   11820c8:        test   %r12,%r12
+    0.00 :   11820cb:        je     11820af <ad_utility::MinusRowHandler::handle()+0x49f>
+    0.00 :   11820cd:        jmp    1182074 <ad_utility::MinusRowHandler::handle()+0x464>
+    0.00 :   11820cf:        mov    $0x30,%edi
+    0.00 :   11820d4:        call   aac400 <__cxa_allocate_exception$plt>
+    0.00 :   11820d9:        mov    %r12d,%esi
+    0.00 :   11820dc:        mov    %rax,%rdi
+    0.00 :   11820df:        mov    %rax,%rbp
+    0.00 :   11820e2:        call   b22570 <ad_utility::CancellationException::CancellationException(ad_utility::CancellationState)>
+    0.00 :   11820e7:        mov    0xa8(%rsp),%rax
+    0.00 :   11820ef:        sub    %fs:0x28,%rax
+    0.00 :   11820f8:        je     11821e3 <ad_utility::MinusRowHandler::handle()+0x5d3>
+    0.00 :   11820fe:        call   aacd40 <__stack_chk_fail$plt>
+    0.00 :   1182103:        mov    0xa8(%rsp),%rax
+    0.00 :   118210b:        sub    %fs:0x28,%rax
+    0.00 :   1182114:        jne    11820fe <ad_utility::MinusRowHandler::handle()+0x4ee>
+    0.00 :   1182116:        lea    -0xa5debd(%rip),%rdi        # 724260 <.LC100>
+    0.00 :   118211d:        call   aabc00 <_ZSt20__throw_length_errorPKc$plt>
+    0.00 :   1182122:        endbr64
+    0.00 :   1182126:        mov    %rax,%rbx
+    0.00 :   1182129:        lea    0x78(%rsp),%rdi
+    0.00 :   118212e:        call   117e150 <std::_Tuple_impl<0ul, ranges::owning_view<std::vector<std::span<foldedValueId::ValueId, 18446744073709551615ul>, std::allocator<std::span<foldedValueId::ValueId, 18446744073709551615ul> > > >, ranges::owning_view<std::vector<std::span<foldedValueId::ValueId const, 18446744073709551615ul>, std::allocator<std::span<foldedValueId::ValueId const, 18446744073709551615ul> > > > >::~_Tuple_impl()>
+    0.00 :   1182133:        mov    0xa8(%rsp),%rax
+    0.00 :   118213b:        sub    %fs:0x28,%rax
+    0.00 :   1182144:        jne    11820fe <ad_utility::MinusRowHandler::handle()+0x4ee>
+    0.00 :   1182146:        mov    %rbx,%rdi
+    0.00 :   1182149:        call   aacbf0 <_Unwind_Resume$plt>
+    0.00 :   118214e:        mov    0xa8(%rsp),%rax
+    0.00 :   1182156:        sub    %fs:0x28,%rax
+    0.00 :   118215f:        jne    11820fe <ad_utility::MinusRowHandler::handle()+0x4ee>
+    0.00 :   1182161:        call   ade752 <std::__throw_bad_optional_access()>
+    0.00 :   1182166:        endbr64
+    0.00 :   118216a:        mov    %rbx,%rsi
+    0.00 :   118216d:        mov    %rax,%rbp
+    0.00 :   1182170:        sub    %r14,%rsi
+    0.00 :   1182173:        test   %r14,%r14
+    0.00 :   1182176:        je     1182180 <ad_utility::MinusRowHandler::handle()+0x570>
+    0.00 :   1182178:        mov    %r14,%rdi
+    0.00 :   118217b:        call   aab090 <_ZdlPvm$plt>
+    0.00 :   1182180:        mov    0xa8(%rsp),%rax
+    0.00 :   1182188:        sub    %fs:0x28,%rax
+    0.00 :   1182191:        jne    11820fe <ad_utility::MinusRowHandler::handle()+0x4ee>
+    0.00 :   1182197:        mov    %rbp,%rdi
+    0.00 :   118219a:        call   aacbf0 <_Unwind_Resume$plt>
+    0.00 :   118219f:        mov    $0x30,%edi
+    0.00 :   11821a4:        call   aac400 <__cxa_allocate_exception$plt>
+    0.00 :   11821a9:        mov    %ebx,%esi
+    0.00 :   11821ab:        mov    %rax,%rdi
+    0.00 :   11821ae:        mov    %rax,%rbp
+    0.00 :   11821b1:        call   b22570 <ad_utility::CancellationException::CancellationException(ad_utility::CancellationState)>
+    0.00 :   11821b6:        mov    0xa8(%rsp),%rax
+    0.00 :   11821be:        sub    %fs:0x28,%rax
+    0.00 :   11821c7:        jne    11820fe <ad_utility::MinusRowHandler::handle()+0x4ee>
+    0.00 :   11821cd:        lea    -0x66b3a4(%rip),%rdx        # b16e30 <ad_utility::CancellationException::~CancellationException()>
+    0.00 :   11821d4:        lea    0x1b98d2d(%rip),%rsi        # 2d1af08 <vtable for __cxxabiv1::__si_class_type_info@CXXABI_1.3>
+    0.00 :   11821db:        mov    %rbp,%rdi
+    0.00 :   11821de:        call   aac1e0 <__cxa_throw$plt>
+    0.00 :   11821e3:        lea    -0x66b3ba(%rip),%rdx        # b16e30 <ad_utility::CancellationException::~CancellationException()>
+    0.00 :   11821ea:        lea    0x1b98d17(%rip),%rsi        # 2d1af08 <vtable for __cxxabiv1::__si_class_type_info@CXXABI_1.3>
+    0.00 :   11821f1:        mov    %rbp,%rdi
+    0.00 :   11821f4:        call   aac1e0 <__cxa_throw$plt>
+    0.00 :   11821f9:        endbr64
+    0.00 :   11821fd:        mov    %rbp,%rdi
+    0.00 :   1182200:        mov    %rax,%rbx
+    0.00 :   1182203:        call   aac9b0 <__cxa_free_exception$plt>
+    0.00 :   1182208:        jmp    1182129 <ad_utility::MinusRowHandler::handle()+0x519>
+    0.00 :   118220d:        endbr64
+    0.00 :   1182211:        jmp    11821fd <ad_utility::MinusRowHandler::handle()+0x5ed>
