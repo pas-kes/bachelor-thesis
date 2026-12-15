@@ -1,0 +1,194 @@
+{
+  "reps": 37,
+  "warm_s": 0.276578265002172,
+  "client_times": [
+    0.2672785840004508,
+    0.26898005100156297,
+    0.27223526099987794,
+    0.2695966479986964,
+    0.2648332050011959,
+    0.2713382959991577,
+    0.266990211999655,
+    0.267633688999922,
+    0.2698053960011748,
+    0.2716883440007223,
+    0.26802353599850903,
+    0.26944649800134357,
+    0.26810456499879365,
+    0.2701987440013909,
+    0.26660878399707144,
+    0.26464369499808527,
+    0.2687287029984873,
+    0.2730095770020853,
+    0.26592181000160053,
+    0.2711777570002596,
+    0.2721819329999562,
+    0.2713856560003478,
+    0.2679667660013365,
+    0.2648265959978744,
+    0.269963804003055,
+    0.2671182919984858,
+    0.26914363900141325,
+    0.2681501860024582,
+    0.2703184729980421,
+    0.2685584930004552,
+    0.26922779999949853,
+    0.26886573099909583,
+    0.2708348299966019,
+    0.26947377800024697,
+    0.26899115000196616,
+    0.26709939200009103,
+    0.26914458100145566
+  ],
+  "stat_client_times": [
+    0.27478437299942016,
+    0.27343060500061256,
+    0.2760082790009619,
+    0.27639597700181184,
+    0.2721679030000814,
+    0.2748941760000889,
+    0.27386519300125656,
+    0.2744947890023468,
+    0.27436380899962387,
+    0.2775800800009165,
+    0.27480271700187586,
+    0.2772473730001366,
+    0.27335777600092115,
+    0.27393202199891675,
+    0.27729709199775243,
+    0.2745338780005113,
+    0.2757314709997445,
+    0.2768237339987536,
+    0.2769094260002021,
+    0.2765926659994875,
+    0.2735065950000717,
+    0.27546839200294926,
+    0.27264407799884793,
+    0.2715267359999416,
+    0.27069952099918737,
+    0.27617805899717496,
+    0.27749060100177303,
+    0.27610864999951445,
+    0.27280060699922615,
+    0.2771297750005033,
+    0.2758810599989374,
+    0.27209349300028407,
+    0.27330747499945574,
+    0.2731655870011309,
+    0.2722537599984207,
+    0.27475457699983963,
+    0.27557749299739953
+  ],
+  "time": {
+    "computeResult": "267ms",
+    "total": "268ms"
+  },
+  "runtimeInformation": {
+    "meta": {
+      "query_planning": [
+        {
+          "algorithm": "dynamic-programming",
+          "budget": 1500,
+          "num_candidate_plans": 8,
+          "num_connected_subgraphs": 3,
+          "num_nodes": 2
+        }
+      ],
+      "time_query_planning": 0
+    },
+    "query_execution_tree": {
+      "cache_status": "computed",
+      "children": [
+        {
+          "cache_status": "computed",
+          "children": [
+            {
+              "cache_status": "computed",
+              "children": [],
+              "column_names": [
+                "?s"
+              ],
+              "description": "IndexScan PSO ?s <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+              "details": {
+                "num-blocks-all": 4240,
+                "num-blocks-read": 565,
+                "num-elements-read": 17628500
+              },
+              "estimated_column_multiplicities": [
+                1.9826401472091675
+              ],
+              "estimated_operation_cost": 132411268,
+              "estimated_size": 132411268,
+              "estimated_total_cost": 132411268,
+              "operation_time": 2,
+              "original_operation_time": 0,
+              "original_total_time": 0,
+              "result_cols": 1,
+              "result_rows": 17628500,
+              "status": "lazily materialized completed",
+              "total_time": 2
+            },
+            {
+              "cache_status": "computed",
+              "children": [],
+              "column_names": [
+                "?s"
+              ],
+              "description": "IndexScan PSO ?s <https://dblp.org/rdf/schema#hasSignature>",
+              "details": {
+                "num-blocks-all": 986,
+                "num-blocks-read": 986,
+                "num-elements-read": 30796404
+              },
+              "estimated_column_multiplicities": [
+                3.5271568298339844
+              ],
+              "estimated_operation_cost": 30796404,
+              "estimated_size": 30796404,
+              "estimated_total_cost": 30796404,
+              "operation_time": 3,
+              "original_operation_time": 0,
+              "original_total_time": 0,
+              "result_cols": 1,
+              "result_rows": 30796404,
+              "status": "lazily materialized completed",
+              "total_time": 3
+            }
+          ],
+          "column_names": [],
+          "description": "Join on ?s",
+          "details": null,
+          "estimated_column_multiplicities": [],
+          "estimated_operation_cost": 205948400,
+          "estimated_size": 42740728,
+          "estimated_total_cost": 369156072,
+          "operation_time": 259,
+          "original_operation_time": 259,
+          "original_total_time": 266,
+          "result_cols": 0,
+          "result_rows": 61592808,
+          "status": "lazily materialized completed",
+          "total_time": 266
+        }
+      ],
+      "column_names": [
+        "?count (U)"
+      ],
+      "description": "GroupBy (implicit)",
+      "details": null,
+      "estimated_column_multiplicities": [
+        1.0
+      ],
+      "estimated_operation_cost": 0,
+      "estimated_size": 1,
+      "estimated_total_cost": 369156072,
+      "operation_time": 0,
+      "original_operation_time": 0,
+      "original_total_time": 0,
+      "result_cols": 1,
+      "result_rows": 1,
+      "status": "fully materialized completed",
+      "total_time": 267
+    }
+  }
+}
