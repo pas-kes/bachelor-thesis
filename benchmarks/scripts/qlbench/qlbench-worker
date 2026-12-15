@@ -181,6 +181,11 @@ def run_job(job, run, log):
                 progress["done"] += units
                 touch(c.index_dir(dataset, key, layout))
         reuse = [] if job.get("needs_fresh_base") else ["--reuse", base]
+        query_filter = [
+            *(["--queries", ",".join(job["queries"])]
+              if job.get("queries") else []),
+            *(["--skip-queries", ",".join(job["skip_queries"])]
+              if job.get("skip_queries") else [])]
 
         def labels(dataset):
             return [f"{key}:{layout}@{index_key[(dataset, key, layout)]}"
@@ -189,7 +194,8 @@ def run_job(job, run, log):
             units = step(f"Sparqloscope {dataset}, {job['rounds']} rounds",
                          "measure", per_dataset, dataset)
             script("qlbench-measure", dataset, *labels(dataset), "--out", run,
-                   "--rounds", job["rounds"], *reuse, "--log", log, log=log)
+                   "--rounds", job["rounds"], *reuse, *query_filter,
+                   "--log", log, log=log)
             progress["done"] += units
         wanted = sorted({b for bs in micro.values() for b in bs})
         if wanted:

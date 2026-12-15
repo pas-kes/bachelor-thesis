@@ -24,9 +24,13 @@
 #   --rounds N             Sparqloscope rounds, 0 only with --profile [3]
 #   --reps N               repetitions of a micro benchmark [5]
 #   --profile a,b          perf profiles of these Sparqloscope queries
+#   --queries a,b          only Sparqloscope queries matching these patterns
+#   --skip-queries a,b     leave out the queries matching these patterns,
+#                          e.g. 'regex-*,str*,group-by-string-*'
 #
-# The job form of Home Assistant has no field for profiles. With --profile, HA
-# only wakes the PC and the job goes directly over ssh to qlbench-enqueue.
+# The job form of Home Assistant has no field for profiles and query filters.
+# With one of them, HA only wakes the PC and the job goes directly over ssh to
+# qlbench-enqueue.
 #
 # Needs the HA token in the keychain (qlbench-ha-token) and the host
 # `qlbench-upload` in ~/.ssh/config (see README.md). QLBENCH_SSH_HOSTS
@@ -46,7 +50,7 @@ SSH_HOSTS="${QLBENCH_SSH_HOSTS:-bench@192.168.86.250 qlbench-tailscale qlbench}"
 HA_WAIT="${QLBENCH_HA_WAIT:-90}"
 ENQUEUE='~/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-enqueue'
 base=master layouts=legacy cpp=20 datasets="" micro="" priority=5 rounds=3 reps=5
-profile=""
+profile="" queries="" skip_queries=""
 targets=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -59,7 +63,9 @@ while [[ $# -gt 0 ]]; do
     --rounds) rounds="$2"; shift 2 ;;
     --reps) reps="$2"; shift 2 ;;
     --profile) profile="$2"; shift 2 ;;
-    -h|--help) sed -n '2,34p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    --queries) queries="$2"; shift 2 ;;
+    --skip-queries) skip_queries="$2"; shift 2 ;;
+    -h|--help) sed -n '2,38p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     -*) echo "unknown option $1" >&2; exit 2 ;;
     *) targets+=("$1"); shift ;;
   esac
@@ -117,17 +123,20 @@ rm -f "$tmp"
 # Line 1: the call of the HA script, line 2: the same job for qlbench-enqueue.
 calls="$(python3 -c '
 import json, sys
-base, targets, layouts, cpp, datasets, micro, priority, rounds, reps, profile = sys.argv[1:]
+(base, targets, layouts, cpp, datasets, micro, priority, rounds, reps, profile,
+ queries, skip_queries) = sys.argv[1:]
 split = lambda s: [x for x in s.replace(",", " ").split() if x]
 job = {"base": base, "targets": split(targets), "layouts": split(layouts),
        "cpp": split(cpp), "datasets": split(datasets), "micro": split(micro),
        "priority": int(priority), "rounds": int(rounds), "reps": int(reps)}
 print(json.dumps({"entity_id": "script.qlbench_submit", "variables": {
     **job, "targets": targets, "micro": micro}}))
-if split(profile):
-    job["profile"] = split(profile)
+for field, value in (("profile", profile), ("queries", queries),
+                     ("skip_queries", skip_queries)):
+    if split(value):
+        job[field] = split(value)
 print(json.dumps(job))' \
-  "$base" "${job_targets[*]}" "$layouts" "$cpp" "$datasets" "$micro" "$priority" "$rounds" "$reps" "$profile")"
+  "$base" "${job_targets[*]}" "$layouts" "$cpp" "$datasets" "$micro" "$priority" "$rounds" "$reps" "$profile" "$queries" "$skip_queries")"
 variables="$(sed -n 1p <<< "$calls")"
 job="$(sed -n 2p <<< "$calls")"
 
@@ -136,8 +145,8 @@ want="${base/#local:/local-}"
 for t in "${job_targets[@]}"; do want+=" ${t/#local:/local-}"; done
 since=$(( $(date +%s) - 120 ))  # the clocks of Mac and PC may differ a bit
 
-if [[ -n "$profile" ]]; then
-  # HA would queue the job without the profiles, so HA only wakes the PC.
+if [[ -n "$profile$queries$skip_queries" ]]; then
+  # HA would queue the job without these fields, so HA only wakes the PC.
   [[ "$woken" == yes ]] || ha button/press "{\"entity_id\": \"$WOL_BUTTON\"}"
   echo "profile job, enqueuing it over ssh when the PC answers ..."
   HA_WAIT=0

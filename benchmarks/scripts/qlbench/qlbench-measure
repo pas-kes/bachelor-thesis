@@ -3,6 +3,7 @@
 
     qlbench-measure <dataset> <key>:<layout>[@<index key>]... --out <dir>
                     [--rounds 3] [--reuse <key>] [--force]
+                    [--queries <patterns>] [--skip-queries <patterns>]
 
 For every round and build (the order is rotated in every round): empty the
 page cache, start the server of the build on its index (CPUs 6, 8 and 10, 3
@@ -26,6 +27,7 @@ Everything goes to <dir>/sparqloscope-<dataset>.json, the raw result files of
 qlbench-report. Without quiet CPUs the script stops, unless --force is given.
 """
 import argparse
+import fnmatch
 import hashlib
 import json
 import subprocess
@@ -56,13 +58,37 @@ def read_results(path):
     return json.loads(c.output([python, "-c", READ_YAML, path]))
 
 
-def fingerprint(dataset, key, layout, index_key, data, result):
+def query_file(dataset, data, out, args):
+    """The query file to measure: the one of the dataset, or, with
+    `--queries` or `--skip-queries`, a copy in `out` with only the queries
+    whose names (without the description in brackets) match."""
+    tsv = data / f"{dataset}.benchmark.tsv"
+    if not args.queries and not args.skip_queries:
+        return tsv
+    only = [p for p in (args.queries or "").split(",") if p]
+    skip = [p for p in (args.skip_queries or "").split(",") if p]
+    lines, used = [], set()
+    for line in tsv.read_text().splitlines():
+        name = line.partition("\t")[0].split(" [")[0].strip()
+        hits = {p for p in only + skip if fnmatch.fnmatchcase(name, p)}
+        used |= hits
+        if (not only or hits & set(only)) and not hits & set(skip):
+            lines.append(line)
+    if set(only + skip) - used:
+        sys.exit(f"no query matches {sorted(set(only + skip) - used)}")
+    if not lines:
+        sys.exit("the query filter leaves no query")
+    path = out / f"{dataset}.benchmark.tsv"
+    path.write_text("\n".join(lines) + "\n")
+    return path
+
+
+def fingerprint(dataset, key, layout, index_key, tsv, result):
     """Everything that could change the measured times of a build."""
     build = c.build_info(key, layout)
     index = c.read_json(c.index_dir(dataset, index_key, layout)
                         / "index-info.json")
-    return {"queries": hashlib.sha256(
-                (data / f"{dataset}.benchmark.tsv").read_bytes()).hexdigest(),
+    return {"queries": hashlib.sha256(tsv.read_bytes()).hexdigest(),
             "image": build["image"],
             "server_built": build["targets"]["qlever-server"]["date"],
             "index": [index["key"], index["date"]],
@@ -71,13 +97,15 @@ def fingerprint(dataset, key, layout, index_key, data, result):
                                       "environment")}}
 
 
-def stored(dataset, key, layout):
-    return c.ROOT / "measurements" / f"{dataset}-{c.entry_label(key, layout)}.json"
+def stored(dataset, key, layout, suffix=""):
+    """`suffix` keeps measurements of a subset of the queries apart."""
+    return c.ROOT / "measurements" / \
+        f"{dataset}-{c.entry_label(key, layout)}{suffix}.json"
 
 
-def reusable(dataset, key, layout, print_, rounds):
+def reusable(dataset, key, layout, print_, rounds, suffix):
     """A stored measurement of the build that can stand for a new one."""
-    path = stored(dataset, key, layout)
+    path = stored(dataset, key, layout, suffix)
     if not path.exists():
         return None
     old = c.read_json(path)
@@ -123,7 +151,7 @@ def one_round(dataset, key, layout, rnd, data, args, out, log, index_key):
         pid = c.output(["docker", "inspect", "-f", "{{.State.Pid}}", name])
         stem = f"{dataset}.{label}-r{rnd}"
         c.run(["taskset", "-c", c.CLIENT_CPUS, c.QLEVER, "benchmark-queries",
-               "--queries-tsv", data / f"{dataset}.benchmark.tsv",
+               "--queries-tsv", args.tsv,
                "--clear-cache", "yes", "--host-name", "localhost",
                "--port", str(c.PORT), "--timeout", args.timeout,
                "--results-dir", out / "raw", "--result-file", stem],
@@ -156,6 +184,11 @@ def main():
     parser.add_argument("--force", action="store_true",
                         help="measure even if the CPU is not quiet")
     parser.add_argument("--log", help="append the output to this file")
+    parser.add_argument("--queries", metavar="PATTERNS",
+                        help="only the queries whose names match one of "
+                        "these comma-separated fnmatch patterns")
+    parser.add_argument("--skip-queries", metavar="PATTERNS",
+                        help="leave out the queries that match one of these")
     args = parser.parse_args()
 
     entries = [c.parse_measure_entry(e) for e in args.entries]
@@ -170,6 +203,9 @@ def main():
             sys.exit(f"no index {index}, run qlbench-index first")
         if not (c.bin_dir(key, layout) / "qlever-server").exists():
             sys.exit(f"no qlever-server for {key}:{layout}, run qlbench-build")
+    args.tsv = query_file(args.dataset, data, out, args)
+    suffix = "" if args.tsv.parent == data else \
+        "-q" + hashlib.sha256(args.tsv.read_bytes()).hexdigest()[:8]
     args.timeout = c.qleverfile_timeout(data)
     args.server = c.server_args(data, args.dataset, args.timeout)
 
@@ -181,10 +217,10 @@ def main():
     prints, todo = {}, []
     for key, layout, index_key in entries:
         label = c.entry_label(key, layout)
-        prints[label] = fingerprint(args.dataset, key, layout, index_key, data,
-                                    result)
+        prints[label] = fingerprint(args.dataset, key, layout, index_key,
+                                    args.tsv, result)
         old = reusable(args.dataset, key, layout, prints[label],
-                       args.rounds) if key == args.reuse else None
+                       args.rounds, suffix) if key == args.reuse else None
         if old:
             result["entries"][label] = old
             for rnd in range(1, args.rounds + 1):
@@ -212,7 +248,7 @@ def main():
     (c.ROOT / "measurements").mkdir(exist_ok=True)
     for key, layout, _ in todo:
         label = c.entry_label(key, layout)
-        c.write_json(stored(args.dataset, key, layout), {
+        c.write_json(stored(args.dataset, key, layout, suffix), {
             "job": out.name, "date": datetime.now().isoformat(timespec="seconds"),
             "fingerprint": prints[label], "entry": result["entries"][label]})
     c.say(f"results in {path}", log)
