@@ -1,15 +1,17 @@
 # Automated benchmark 20261216-121726-2fdc7e
 
+Builds of this job: #4142 is based on #4141, the branch `create_64bit_id_idReadMixin` is 12 commits behind master and was measured with master merged. All builds contain master `0e53c022fc1f`.
+
 Submitted 2026-12-16T12:17:26, finished 2026-12-16 15:42, priority 5. Base `master` at `0e53c022fc1f`.
 
 | Build | Commit |
 |---|---|
 | master | `0e53c022fc1f` |
-| local-bench-mixin-b1501784-20261216120216 | `b15017844a24 (local)` |
-| optional_join_add_optional_rows | `18d8b66f7304` |
-| create_64bit_id_improve_id_ref_comparators | `df35425250b9` |
-| local-bench-mixin-opt-c2d2c3d4-20261216120301 | `c2d2c3d43374 (local)` |
-| local-bench-cmp-opt-6beea642-20261216120344 | `6beea642c3be (local)` |
+| create_64bit_id_idReadMixin (#4141) + merged master | `b15017844a24` |
+| optional_join_add_optional_rows (#4198) | `18d8b66f7304` |
+| create_64bit_id_improve_id_ref_comparators (#4142) | `df35425250b9` |
+| create_64bit_id_idReadMixin (#4141) + merged master + merged optional_join_add_optional_rows (#4198) | `c2d2c3d43374` |
+| create_64bit_id_improve_id_ref_comparators (#4142) + merged optional_join_add_optional_rows (#4198) | `6beea642c3be` |
 
 Machine: AMD Ryzen 5 2600 Six-Core Processor, kernel 6.12.121+deb13-amd64, Docker 26.1.5+dfsg1. Measured on CPUs 6,8,10 with 3 server threads and a memory limit of 13g, boost 0, SMT off, governor performance. Scripts at `c80accfa07cd`.
 
@@ -20,37 +22,37 @@ Machine: AMD Ryzen 5 2600 Six-Core Processor, kernel 6.12.121+deb13-amd64, Docke
 | Build | Layout | Commit | Failed | Geomean (s) | Ratio same layout | Ratio vs legacy base | Median ratio | Min / max ratio | Queries > 2 | Queries > 1.5 | Index (s) | Index peak (MB) | Server peak (MB) | Load |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | master | legacy | `0e53c022fc1f` | 0 | 0.364 | 1.000 | 1.000 | 1.000 | 1.00 / 1.00 | 0 | 0 | 1061 | 5714 | 4508 | 0.81 to 1.73 |
-| local-bench-mixin-b1501784-20261216120216 | legacy | `b15017844a24 (local)` | 0 | 0.362 | 0.992 | 0.992 | 0.996 | 0.88 / 1.50 | 0 | 1 | base | base | 4594 | 1.28 to 1.33 |
-| optional_join_add_optional_rows | legacy | `18d8b66f7304` | 0 | 0.355 | 0.973 | 0.973 | 0.988 | 0.67 / 1.05 | 0 | 0 | base | base | 4542 | 1.27 to 1.32 |
-| create_64bit_id_improve_id_ref_comparators | legacy | `df35425250b9` | 0 | 0.343 | 0.941 | 0.941 | 0.989 | 0.53 / 1.52 | 0 | 1 | base | base | 4493 | 1.13 to 1.40 |
-| local-bench-mixin-opt-c2d2c3d4-20261216120301 | legacy | `c2d2c3d43374 (local)` | 0 | 0.366 | 1.004 | 1.004 | 1.001 | 0.65 / 1.34 | 0 | 0 | base | base | 4422 | 1.31 to 1.44 |
-| local-bench-cmp-opt-6beea642-20261216120344 | legacy | `6beea642c3be (local)` | 0 | 0.336 | 0.923 | 0.923 | 0.988 | 0.53 / 1.11 | 0 | 0 | base | base | 4498 | 1.25 to 1.35 |
+| create_64bit_id_idReadMixin (#4141) + merged master | legacy | `b15017844a24` | 0 | 0.362 | 0.992 | 0.992 | 0.996 | 0.88 / 1.50 | 0 | 1 | base | base | 4594 | 1.28 to 1.33 |
+| optional_join_add_optional_rows (#4198) | legacy | `18d8b66f7304` | 0 | 0.355 | 0.973 | 0.973 | 0.988 | 0.67 / 1.05 | 0 | 0 | base | base | 4542 | 1.27 to 1.32 |
+| create_64bit_id_improve_id_ref_comparators (#4142) | legacy | `df35425250b9` | 0 | 0.343 | 0.941 | 0.941 | 0.989 | 0.53 / 1.52 | 0 | 1 | base | base | 4493 | 1.13 to 1.40 |
+| create_64bit_id_idReadMixin (#4141) + merged master + merged optional_join_add_optional_rows (#4198) | legacy | `c2d2c3d43374` | 0 | 0.366 | 1.004 | 1.004 | 1.001 | 0.65 / 1.34 | 0 | 0 | base | base | 4422 | 1.31 to 1.44 |
+| create_64bit_id_improve_id_ref_comparators (#4142) + merged optional_join_add_optional_rows (#4198) | legacy | `6beea642c3be` | 0 | 0.336 | 0.923 | 0.923 | 0.988 | 0.53 / 1.11 | 0 | 0 | base | base | 4498 | 1.25 to 1.35 |
 
-Without an own index (same IndexFormatVersion.h, and the job did not ask for a fresh index): local-bench-mixin-b1501784-20261216120216 legacy on the index of 0e53c022fc1f, optional_join_add_optional_rows legacy on the index of 0e53c022fc1f, create_64bit_id_improve_id_ref_comparators legacy on the index of 0e53c022fc1f, local-bench-mixin-opt-c2d2c3d4-20261216120301 legacy on the index of 0e53c022fc1f, local-bench-cmp-opt-6beea642-20261216120344 legacy on the index of 0e53c022fc1f.
+Without an own index (same IndexFormatVersion.h, and the job did not ask for a fresh index): create_64bit_id_idReadMixin (#4141) + merged master legacy on the index of 0e53c022fc1f, optional_join_add_optional_rows (#4198) legacy on the index of 0e53c022fc1f, create_64bit_id_improve_id_ref_comparators (#4142) legacy on the index of 0e53c022fc1f, create_64bit_id_idReadMixin (#4141) + merged master + merged optional_join_add_optional_rows (#4198) legacy on the index of 0e53c022fc1f, create_64bit_id_improve_id_ref_comparators (#4142) + merged optional_join_add_optional_rows (#4198) legacy on the index of 0e53c022fc1f.
 
 Representative queries, ratio against the base in the same layout:
 
 | Build | Layout | A | B | C | D | E | F | G |
 |---|---|---|---|---|---|---|---|---|
-| local-bench-mixin-b1501784-20261216120216 | legacy | 0.88 | 1.01 | 1.01 | 1.00 | 0.99 | 1.02 | 0.97 |
-| optional_join_add_optional_rows | legacy | 0.89 | 1.00 | 0.99 | 1.00 | 1.00 | 0.98 | 0.99 |
-| create_64bit_id_improve_id_ref_comparators | legacy | 0.65 | 0.88 | 0.87 | 0.99 | 1.00 | 1.00 | 0.53 |
-| local-bench-mixin-opt-c2d2c3d4-20261216120301 | legacy | 1.18 | 1.00 | 1.04 | 1.02 | 1.00 | 1.01 | 1.14 |
-| local-bench-cmp-opt-6beea642-20261216120344 | legacy | 0.64 | 0.87 | 0.90 | 0.99 | 1.00 | 1.01 | 0.53 |
+| create_64bit_id_idReadMixin (#4141) + merged master | legacy | 0.88 | 1.01 | 1.01 | 1.00 | 0.99 | 1.02 | 0.97 |
+| optional_join_add_optional_rows (#4198) | legacy | 0.89 | 1.00 | 0.99 | 1.00 | 1.00 | 0.98 | 0.99 |
+| create_64bit_id_improve_id_ref_comparators (#4142) | legacy | 0.65 | 0.88 | 0.87 | 0.99 | 1.00 | 1.00 | 0.53 |
+| create_64bit_id_idReadMixin (#4141) + merged master + merged optional_join_add_optional_rows (#4198) | legacy | 1.18 | 1.00 | 1.04 | 1.02 | 1.00 | 1.01 | 1.14 |
+| create_64bit_id_improve_id_ref_comparators (#4142) + merged optional_join_add_optional_rows (#4198) | legacy | 0.64 | 0.87 | 0.90 | 0.99 | 1.00 | 1.01 | 0.53 |
 
-Slowest queries of local-bench-mixin-b1501784-20261216120216 (legacy): `optional-join-large-small` 1.50, `optional-join-large-large` 1.18, `group-by-implicit-numeric-baseline` 1.06, `multicolumn-join-small` 1.05, `regex-prefix-1` 1.04
+Slowest queries of create_64bit_id_idReadMixin (#4141) + merged master (legacy): `optional-join-large-small` 1.50, `optional-join-large-large` 1.18, `group-by-implicit-numeric-baseline` 1.06, `multicolumn-join-small` 1.05, `regex-prefix-1` 1.04
 
-Slowest queries of optional_join_add_optional_rows (legacy): `union-constraint-small-join` 1.05, `group-by-implicit-string-baseline` 1.04, `group-by-implicit-numeric-baseline` 1.04, `multicolumn-join-small` 1.03, `exists-join-large-large` 1.03
+Slowest queries of optional_join_add_optional_rows (#4198) (legacy): `union-constraint-small-join` 1.05, `group-by-implicit-string-baseline` 1.04, `group-by-implicit-numeric-baseline` 1.04, `multicolumn-join-small` 1.03, `exists-join-large-large` 1.03
 
-Slowest queries of create_64bit_id_improve_id_ref_comparators (legacy): `optional-join-large-small` 1.52, `minus-join-large-small` 1.27, `optional-join-large-large` 1.10, `minus-join-large-large` 1.04, `group-by-implicit-string-baseline` 1.04
+Slowest queries of create_64bit_id_improve_id_ref_comparators (#4142) (legacy): `optional-join-large-small` 1.52, `minus-join-large-small` 1.27, `optional-join-large-large` 1.10, `minus-join-large-large` 1.04, `group-by-implicit-string-baseline` 1.04
 
-Slowest queries of local-bench-mixin-opt-c2d2c3d4-20261216120301 (legacy): `union-constraint-from-star` 1.34, `union-constraint-small-join` 1.31, `join-2-large-large` 1.18, `join-3-star-largest-sum-of-join-sizes` 1.16, `union-constraint-large-join` 1.15
+Slowest queries of create_64bit_id_idReadMixin (#4141) + merged master + merged optional_join_add_optional_rows (#4198) (legacy): `union-constraint-from-star` 1.34, `union-constraint-small-join` 1.31, `join-2-large-large` 1.18, `join-3-star-largest-sum-of-join-sizes` 1.16, `union-constraint-large-join` 1.15
 
-Slowest queries of local-bench-cmp-opt-6beea642-20261216120344 (legacy): `result-size-tiny` 1.11, `numeric-filter-bin-search-ninetyfive-five` 1.03, `group-by-implicit-numeric-baseline` 1.03, `regex-prefix-1` 1.03, `group-by-implicit-string-baseline` 1.02
+Slowest queries of create_64bit_id_improve_id_ref_comparators (#4142) + merged optional_join_add_optional_rows (#4198) (legacy): `result-size-tiny` 1.11, `numeric-filter-bin-search-ninetyfive-five` 1.03, `group-by-implicit-numeric-baseline` 1.03, `regex-prefix-1` 1.03, `group-by-implicit-string-baseline` 1.02
 
 <details><summary>All queries (median time in s, ratio against the base in the same layout)</summary>
 
-| Query | Result size | master legacy | local-bench-mixin-b1501784-20261216120216 legacy | optional_join_add_optional_rows legacy | create_64bit_id_improve_id_ref_comparators legacy | local-bench-mixin-opt-c2d2c3d4-20261216120301 legacy | local-bench-cmp-opt-6beea642-20261216120344 legacy |
+| Query | Result size | master legacy | create_64bit_id_idReadMixin (#4141) + merged master legacy | optional_join_add_optional_rows (#4198) legacy | create_64bit_id_improve_id_ref_comparators (#4142) legacy | create_64bit_id_idReadMixin (#4141) + merged master + merged optional_join_add_optional_rows (#4198) legacy | create_64bit_id_improve_id_ref_comparators (#4142) + merged optional_join_add_optional_rows (#4198) legacy |
 |---|---|---|---|---|---|---|---|
 | `join-2-small-large` | 1 | 0.024 | 0.023 (0.99) | 0.024 (1.01) | 0.024 (1.00) | 0.025 (1.04) | 0.024 (1.01) |
 | `join-2-large-small` | 1 | 0.012 | 0.012 (0.99) | 0.012 (1.00) | 0.012 (0.99) | 0.012 (1.00) | 0.012 (0.99) |
