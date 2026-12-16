@@ -2,12 +2,16 @@
 """perf profiles of single Sparqloscope queries of a dataset, per build.
 
     qlbench-profile <dataset> <key>:<layout>[@<index key>]... --out <dir>
-                    --queries <name>... [--seconds 10] [--force]
+                    --queries <name>... [--seconds 10] [--reps N]
+                    [--event cpu-clock|instructions] [--addresses 0x...]
+                    [--force]
 
 Per build: start the server like qlbench-measure (CPUs 6, 8 and 10, the same
 memory limit and arguments, on its index), then per query one warm run and
-the query repeated for about --seconds while `perf record` samples the
-server. Every run clears the cache of the server first. perf runs in a second
+the query repeated for about --seconds (or exactly --reps times) while
+`perf record` samples the server. With --event instructions it samples every
+INSTRUCTION_PERIOD instructions instead of 199 times per second of CPU time,
+so the samples are distributed like the instructions. Every run clears the cache of the server first. perf runs in a second
 container on the client CPUs 0, 2 and 4, in the pid namespace of the server,
 from the image of the build plus perf (built once per image).
 
@@ -21,7 +25,9 @@ tree.json (runtime tree of QLever and the client times), stat.csv and
 stat-ls.csv (counters),
 flat.txt (self time per symbol), inclusive.txt (time with callees),
 callers.txt and annotate.txt (instructions with addresses of the three hottest
-functions). The summary goes
+functions), dso.txt (self time per library and symbol) and with --addresses
+addresses.txt (library, nearest symbol and disassembly of each address, for
+symbols that perf cannot resolve). The summary goes
 to <dir>/profile-<dataset>.md, which qlbench-report puts into the report, the
 times to <dir>/profile-<dataset>.json. The perf data itself is deleted after
 the reports. Without quiet CPUs the script stops, unless --force is given.
@@ -44,6 +50,9 @@ SERVER = "qlbench-server"
 PERF = "qlbench-perf"
 MAX_REPS = 200
 SAMPLE_HZ = 199
+# One sample per this many instructions with --event instructions.
+INSTRUCTION_PERIOD = 1_000_000
+MAX_EXPLICIT_REPS = 100_000
 # Hardware counters of `perf stat`. Equal instructions with more cycles point
 # at the CPU (alignment, branch prediction, caches) instead of more work. A
 # Zen+ core has 6 counters, perf multiplexes the rest and scales the values.
@@ -79,7 +88,36 @@ REPORTS = {
     "callers": ["--no-children", "--sort", "symbol", "--percent-limit", "2",
                 "-g", "caller,0.5,callee,function,percent", "--max-stack",
                 "12"],
+    "dso": ["--no-children", "--sort", "dso,symbol", "--percent-limit", "1",
+            "-g", "none"],
 }
+# Resolve an address of a library in the perf container: the library by its
+# name (ldconfig, else a search), the nearest symbol below the address, the
+# line if there is debug information, and the instructions around it.
+RESOLVE_SCRIPT = r'''
+dso="$1"; addr="$2"
+case "$dso" in
+  /*) path="$dso" ;;
+  qlever-server) path=/qlever/bin/qlever-server ;;
+  *) path=$(ldconfig -p | awk -v n="$dso" '$1 == n {print $NF; exit}')
+     [ -n "$path" ] || path=$(find / -xdev -name "$dso" -type f 2>/dev/null | head -1) ;;
+esac
+echo "library: $dso ${path:-(not found)}"
+[ -n "$path" ] || exit 0
+a=$((addr))
+bv=-1; bs=""
+while read -r v t n; do
+  # Only code: no absolute symbols like the version names of glibc.
+  case "$t" in [TtWwi]) ;; *) continue ;; esac
+  x=$((16#$v))
+  if [ "$x" -le "$a" ] && [ "$x" -gt "$bv" ]; then bv=$x; bs=$n; fi
+done < <({ nm -D --defined-only "$path"; nm --defined-only "$path"; } 2>/dev/null)
+[ -n "$bs" ] && best=$(printf '%s+0x%x' "$bs" $((a - bv)))
+echo "nearest symbol: ${best:-(none)}"
+echo "addr2line: $(addr2line -f -C -e "$path" "$addr" | tr '\n' ' ')"
+objdump -d -C --no-show-raw-insn --start-address=$((a - 96)) \
+  --stop-address=$((a + 96)) "$path" | sed -n '/^ *[0-9a-f]*:/p'
+'''
 
 
 def perf_image(image, log):
@@ -116,12 +154,13 @@ def run_query(sparql):
     return time.perf_counter() - start, json.loads(body)
 
 
-def perf_command(image, binaries, work, docker_args, perf_args):
+def perf_command(image, binaries, work, docker_args, perf_args,
+                 entrypoint="/usr/local/bin/perf"):
     """`docker run` of perf in its own container on the client CPUs."""
     return ["docker", "run", "--name", PERF, *docker_args,
             "--cpuset-cpus", c.CLIENT_CPUS,
             "-v", f"{binaries}:/qlever/bin:ro", "-v", f"{work}:/perf",
-            "--entrypoint", "/usr/local/bin/perf", image, *perf_args]
+            "--entrypoint", entrypoint, image, *perf_args]
 
 
 def under_perf(perf_args, sparql, reps, image, binaries, work, log):
@@ -157,6 +196,33 @@ def perf_report(perf_args, image, binaries, work):
         capture_output=True, text=True, timeout=1800).stdout
 
 
+def resolve_addresses(addresses, dso_report, image, binaries, work):
+    """addresses.txt: per address its share in dso.txt, its library, the
+    nearest symbol and the instructions around it."""
+    rows = []
+    for line in dso_report.splitlines():
+        m = re.match(r"\s*([\d.]+)%\s+(\S+)\s+\[.\]\s+(0x[0-9a-f]+)\s*$",
+                     line)
+        if m:
+            rows.append((m.group(1), m.group(2), int(m.group(3), 16)))
+    parts = []
+    for address in addresses:
+        value = int(address, 16)
+        hits = [(pct, dso) for pct, dso, a in rows if a == value]
+        if not hits:
+            parts.append(f"=== {address}: not among the symbols of dso.txt")
+            continue
+        for pct, dso in hits:
+            text = subprocess.run(
+                perf_command(image, binaries, work, ["--rm"],
+                             ["-c", RESOLVE_SCRIPT, "resolve", dso,
+                              hex(value)], entrypoint="/bin/bash"),
+                capture_output=True, text=True, timeout=600)
+            parts.append(f"=== {address} ({pct} %)\n{text.stdout}"
+                         f"{text.stderr[-2000:]}")
+    return "\n\n".join(parts) + "\n"
+
+
 def read_stat(path, reps):
     """The counters of `perf stat -x,` per query run. A counter that the CPU
     does not have is missing."""
@@ -177,7 +243,11 @@ def profile_query(sparql, image, binaries, work, out, args, log):
     the reports. The two perf runs are separate because sampling with stacks
     changes the counters."""
     warm, _ = run_query(sparql)
-    reps = min(MAX_REPS, max(1, math.ceil(args.seconds / max(warm, 0.01))))
+    reps = args.reps or min(MAX_REPS,
+                            max(1, math.ceil(args.seconds / max(warm, 0.01))))
+    sampling = (["-e", "instructions", "-c", str(INSTRUCTION_PERIOD)]
+                if args.event == "instructions"
+                else ["-e", "cpu-clock", "-F", str(SAMPLE_HZ)])
     out.mkdir(parents=True, exist_ok=True)
     stat_times, _ = under_perf(
         ["stat", "-e", STAT_EVENTS, "-x", ",", "-o", "/perf/stat.csv"],
@@ -187,8 +257,8 @@ def profile_query(sparql, image, binaries, work, out, args, log):
                 "/perf/stat-ls.csv"], sparql, reps, image, binaries, work, log)
     shutil.copy(work / "stat-ls.csv", out / "stat-ls.csv")
     times, answer = under_perf(
-        ["record", "-e", "cpu-clock", "-F", str(SAMPLE_HZ), "--call-graph",
-         "dwarf,8192", "-N", "-o", "/perf/perf.data"],
+        ["record", *sampling, "--call-graph", "dwarf,8192", "-N", "-o",
+         "/perf/perf.data"],
         sparql, reps, image, binaries, work, log)
     c.write_json(out / "tree.json", {
         "reps": reps, "warm_s": warm, "client_times": times,
@@ -208,6 +278,10 @@ def profile_query(sparql, image, binaries, work, out, args, log):
         annotations.append(f"=== {symbol}\n"
                            + "\n".join(text.splitlines()[:ANNOTATE_LINES]))
     (out / "annotate.txt").write_text("\n\n".join(annotations) + "\n")
+    if args.addresses:
+        (out / "addresses.txt").write_text(resolve_addresses(
+            args.addresses, (out / "dso.txt").read_text(), image, binaries,
+            work))
     (work / "perf.data").unlink(missing_ok=True)
     return {"min_s": min(times), "reps": reps, "warm_s": warm,
             "stat": read_stat(out / "stat.csv", reps),
@@ -330,14 +404,26 @@ def ls_columns(stat):
             per_load("stlf"), per_load("stli"), per_load("misaligned")]
 
 
+def sampling_text(result):
+    if result.get("event") == "instructions":
+        return f"one sample per {result['instruction_period']:,} instructions"
+    return f"cpu-clock, {result['sample_hz']} Hz"
+
+
+def runs_text(result):
+    if result.get("reps"):
+        return f"{result['reps']} times"
+    return f"for about {result['seconds']} s"
+
+
 def summary(dataset, result, out):
     """profile-<dataset>.md: per query the times, the operations with the
     largest time and the top symbols of every build."""
     labels = list(result["builds"])
     base = labels[0]
     lines = [f"## Profiles {dataset}", "",
-             f"perf record (cpu-clock, {SAMPLE_HZ} Hz, DWARF stacks) of the "
-             f"server while the query runs for about {result['seconds']} s, "
+             f"perf record ({sampling_text(result)}, DWARF stacks) of the "
+             f"server while the query runs {runs_text(result)}, "
              "on an empty cache every time. Times are the fastest client "
              "time of the profiled runs, ratio against "
              f"`{base}`. The counters (perf stat, separate runs) are per "
@@ -400,10 +486,23 @@ def main():
     parser.add_argument("--out", required=True)
     parser.add_argument("--seconds", type=float, default=10.0,
                         help="profiled time per query and build")
+    parser.add_argument("--reps", type=int, default=0,
+                        help="run each query exactly this often instead of "
+                             "for about --seconds")
+    parser.add_argument("--event", choices=["cpu-clock", "instructions"],
+                        default="cpu-clock", help="what perf record samples")
+    parser.add_argument("--addresses", nargs="+", default=[],
+                        metavar="0xHEX", help="resolve these addresses of "
+                        "dso.txt to library, symbol and instructions")
     parser.add_argument("--force", action="store_true",
                         help="profile even if the CPU is not quiet")
     parser.add_argument("--log", help="append the output to this file")
     args = parser.parse_args()
+    if not 0 <= args.reps <= MAX_EXPLICIT_REPS:
+        sys.exit(f"--reps must be 0 to {MAX_EXPLICIT_REPS}")
+    for address in args.addresses:
+        if not re.fullmatch(r"0x[0-9a-fA-F]{1,16}", address):
+            sys.exit(f"invalid address {address}, expected 0x<hex>")
 
     entries = [c.parse_measure_entry(e) for e in args.entries]
     out = c.Path(args.out)
@@ -430,6 +529,8 @@ def main():
 
     result = {"dataset": args.dataset, "queries": args.queries,
               "seconds": args.seconds, "sample_hz": SAMPLE_HZ,
+              "event": args.event, "instruction_period": INSTRUCTION_PERIOD,
+              "reps": args.reps, "addresses": args.addresses,
               "server_args": args.server, "cpus": c.MEASURE_CPUS,
               "perf_cpus": c.CLIENT_CPUS, "memory": c.MEMORY,
               "cpu_state": state, "quiet": c.is_quiet(state),

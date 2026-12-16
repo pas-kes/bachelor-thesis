@@ -209,8 +209,13 @@ def run_job(job, run, log):
         for dataset in job["datasets"] if profile else []:
             units = step(f"profiles {dataset}, {len(profile)} queries",
                          "profile", profile_units, dataset)
+            options = ["--event", job.get("profile_event", "cpu-clock")]
+            if job.get("profile_reps"):
+                options += ["--reps", str(job["profile_reps"])]
+            if job.get("profile_addresses"):
+                options += ["--addresses", *job["profile_addresses"]]
             script("qlbench-profile", dataset, *labels(dataset), "--queries",
-                   *profile, "--out", run, "--log", log, log=log)
+                   *profile, *options, "--out", run, "--log", log, log=log)
             progress["done"] += units
     finally:
         c.run(["sudo", "/usr/local/sbin/bench-cpu", "normal"], log, check=False)

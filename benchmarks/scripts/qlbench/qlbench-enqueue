@@ -21,7 +21,10 @@ benchmarks.
 
 `"profile": ["<query>", ...]` records perf profiles of these Sparqloscope
 queries for every build and dataset (qlbench-profile). With `"rounds": 0` the
-job only profiles and measures no Sparqloscope rounds.
+job only profiles and measures no Sparqloscope rounds. `"profile_event":
+"instructions"` samples instructions instead of CPU time, `"profile_reps": N`
+runs each query exactly N times, `"profile_addresses": ["0x778ed"]` resolves
+these unresolved addresses to library, symbol and instructions.
 
 `"queries": ["join-*", ...]` measures only the Sparqloscope queries whose
 names match one of these patterns (`fnmatch`), `"skip_queries"` leaves out
@@ -48,7 +51,9 @@ import qlbench_common as c
 DEFAULTS = {"priority": 5, "base": "master", "layouts": ["legacy"],
             "datasets": [], "micro": [], "rounds": 3, "reps": 5,
             "needs_fresh_index": False, "needs_fresh_base": False,
-            "cpp": [20], "profile": [], "queries": [], "skip_queries": []}
+            "cpp": [20], "profile": [], "queries": [], "skip_queries": [],
+            "profile_event": "cpu-clock", "profile_reps": 0,
+            "profile_addresses": []}
 ALLOWED = set(DEFAULTS) | {"targets"}
 
 
@@ -96,7 +101,7 @@ def check(job):
         reject("priority must be between 1 (highest) and 9")
     job["targets"] = as_list(job.get("targets", []), "targets")
     for field in ("layouts", "datasets", "micro", "profile", "queries",
-                  "skip_queries"):
+                  "skip_queries", "profile_addresses"):
         job[field] = as_list(job[field], field)
     for pattern in job["queries"] + job["skip_queries"]:
         if not re.fullmatch(r"[A-Za-z0-9_*?-]{1,100}", pattern):
@@ -129,6 +134,14 @@ def check(job):
     for name in job["micro"]:
         if not c.NAME_RE.match(name):
             reject(f"invalid benchmark name {name}")
+    if job["profile_event"] not in ("cpu-clock", "instructions"):
+        reject("profile_event must be cpu-clock or instructions")
+    if not isinstance(job["profile_reps"], int) \
+            or not 0 <= job["profile_reps"] <= 100_000:
+        reject("profile_reps must be 0 to 100000")
+    for address in job["profile_addresses"]:
+        if not re.fullmatch(r"0x[0-9a-fA-F]{1,16}", address):
+            reject(f"invalid address {address!r}")
     if job["profile"] and not job["datasets"]:
         reject("profiles need a dataset")
     for name in job["profile"]:

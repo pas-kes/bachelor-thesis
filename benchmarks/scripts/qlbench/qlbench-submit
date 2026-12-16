@@ -24,6 +24,9 @@
 #   --rounds N             Sparqloscope rounds, 0 only with --profile [3]
 #   --reps N               repetitions of a micro benchmark [5]
 #   --profile a,b          perf profiles of these Sparqloscope queries
+#   --profile-event E      cpu-clock or instructions [cpu-clock]
+#   --profile-reps N       run each profiled query exactly N times
+#   --profile-addresses a,b  resolve these unresolved addresses (0x...)
 #   --queries a,b          only Sparqloscope queries matching these patterns
 #   --skip-queries a,b     leave out the queries matching these patterns,
 #                          e.g. 'regex-*,str*,group-by-string-*'
@@ -50,7 +53,7 @@ SSH_HOSTS="${QLBENCH_SSH_HOSTS:-bench@192.168.86.250 qlbench-tailscale qlbench}"
 HA_WAIT="${QLBENCH_HA_WAIT:-90}"
 ENQUEUE='~/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-enqueue'
 base=master layouts=legacy cpp=20 datasets="" micro="" priority=5 rounds=3 reps=5
-profile="" queries="" skip_queries=""
+profile="" queries="" skip_queries="" profile_event="" profile_reps="" profile_addresses=""
 targets=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -63,9 +66,12 @@ while [[ $# -gt 0 ]]; do
     --rounds) rounds="$2"; shift 2 ;;
     --reps) reps="$2"; shift 2 ;;
     --profile) profile="$2"; shift 2 ;;
+    --profile-event) profile_event="$2"; shift 2 ;;
+    --profile-reps) profile_reps="$2"; shift 2 ;;
+    --profile-addresses) profile_addresses="$2"; shift 2 ;;
     --queries) queries="$2"; shift 2 ;;
     --skip-queries) skip_queries="$2"; shift 2 ;;
-    -h|--help) sed -n '2,38p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,41p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     -*) echo "unknown option $1" >&2; exit 2 ;;
     *) targets+=("$1"); shift ;;
   esac
@@ -124,7 +130,8 @@ rm -f "$tmp"
 calls="$(python3 -c '
 import json, sys
 (base, targets, layouts, cpp, datasets, micro, priority, rounds, reps, profile,
- queries, skip_queries) = sys.argv[1:]
+ queries, skip_queries, profile_event, profile_reps,
+ profile_addresses) = sys.argv[1:]
 split = lambda s: [x for x in s.replace(",", " ").split() if x]
 job = {"base": base, "targets": split(targets), "layouts": split(layouts),
        "cpp": split(cpp), "datasets": split(datasets), "micro": split(micro),
@@ -135,8 +142,14 @@ for field, value in (("profile", profile), ("queries", queries),
                      ("skip_queries", skip_queries)):
     if split(value):
         job[field] = split(value)
+if profile_event:
+    job["profile_event"] = profile_event
+if profile_reps:
+    job["profile_reps"] = int(profile_reps)
+if split(profile_addresses):
+    job["profile_addresses"] = split(profile_addresses)
 print(json.dumps(job))' \
-  "$base" "${job_targets[*]}" "$layouts" "$cpp" "$datasets" "$micro" "$priority" "$rounds" "$reps" "$profile" "$queries" "$skip_queries")"
+  "$base" "${job_targets[*]}" "$layouts" "$cpp" "$datasets" "$micro" "$priority" "$rounds" "$reps" "$profile" "$queries" "$skip_queries" "$profile_event" "$profile_reps" "$profile_addresses")"
 variables="$(sed -n 1p <<< "$calls")"
 job="$(sed -n 2p <<< "$calls")"
 
