@@ -1,0 +1,642 @@
+name: Dblp-medium
+description: Dblp-medium benchmark ran using qlever benchmark-queries
+queries:
+- name: optional-join-small-large [OPTIONAL JOIN of a small and a large predicate]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:formerStreamTitle ?o1 .
+      OPTIONAL {
+        ?s rdf:type ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.024749040603637695
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"2068"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: optional-join-large-small [OPTIONAL JOIN of a large and a small predicate]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s rdf:type ?o1 .
+      OPTIONAL {
+        ?s dblp:formerStreamTitle ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.5670063495635986
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"132411646"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: optional-join-large-large [OPTIONAL JOIN of two large predicates]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s rdf:type ?o1 .
+      OPTIONAL {
+        ?s dblp:hasSignature ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 1.2042806148529053
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"176541624"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: optional-join-2-large-large-with-large-result [OPTIONAL JOIN of two large
+    predicates with a reasonably large join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:hasSignature ?o1 .
+      OPTIONAL {
+        ?s dblp:createdBy ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 1.200411081314087
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"160312350"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: optional-join-2-large-large-with-small-join-result-1 [OPTIONAL JOIN of two
+    large predicates with a small join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:publishedAsPartOf ?o1 .
+      OPTIONAL {
+        ?s dblp:publishedInJournalVolume ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.05464601516723633
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"4072573"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: optional-join-2-large-large-with-small-join-result-2 [OPTIONAL JOIN of two
+    large predicates with a small join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:publishedInJournalVolume ?o1 .
+      OPTIONAL {
+        ?s dblp:publishedAsPartOf ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.04928326606750488
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"4529421"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: optional-join-3-star-1 [OPTIONAL JOIN star of three large predicates with
+    the largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:signatureOrdinal ?o1 .
+      ?s rdf:type ?o2 .
+      OPTIONAL {
+        ?s dblp:signatureDblpName ?o3 .
+      }
+    }
+  runtime_info:
+    client_time: 2.3522865772247314
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"61592808"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: optional-join-3-star-2 [OPTIONAL JOIN star of three large predicates with
+    the largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:signatureOrdinal ?o1 .
+      OPTIONAL {
+        ?s rdf:type ?o2 .
+        ?s dblp:signatureDblpName ?o3 .
+      }
+    }
+  runtime_info:
+    client_time: 1.689682960510254
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"61592808"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: optional-join-3-chain-1 [OPTIONAL JOIN chain of three large predicates with
+    the largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?a dblp:signaturePublication ?b .
+      ?b rdf:type ?c .
+      OPTIONAL {
+        ?c rdfs:subClassOf ?d .
+      }
+    }
+  runtime_info:
+    client_time: 1.890974760055542
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"324233028"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: optional-join-3-chain-2 [OPTIONAL JOIN chain of three large predicates with
+    the largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?a dblp:signaturePublication ?b .
+      OPTIONAL {
+        ?b rdf:type ?c .
+        ?c rdfs:subClassOf ?d .
+      }
+    }
+  runtime_info:
+    client_time: 10.433029174804688
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"324233028"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: minus-join-small-large [MINUS JOIN of a small and a large predicate]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:formerStreamTitle ?o1 .
+      MINUS {
+        ?s rdf:type ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.0830388069152832
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: minus-join-large-small [MINUS JOIN of a large and a small predicate]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s rdf:type ?o1 .
+      MINUS {
+        ?s dblp:formerStreamTitle ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.8281724452972412
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"132409578"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: minus-join-large-large [MINUS JOIN of two large predicates]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s rdf:type ?o1 .
+      MINUS {
+        ?s dblp:hasSignature ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.938317060470581
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"114948816"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: minus-join-2-large-large-with-large-result [MINUS JOIN of two large predicates
+    with a reasonably large join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:hasSignature ?o1 .
+      MINUS {
+        ?s dblp:createdBy ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.45711326599121094
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: minus-join-2-large-large-with-small-join-result-1 [MINUS JOIN of two large
+    predicates with a small join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:publishedAsPartOf ?o1 .
+      MINUS {
+        ?s dblp:publishedInJournalVolume ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.0777738094329834
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"4070423"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: minus-join-2-large-large-with-small-join-result-2 [MINUS JOIN of two large
+    predicates with a small join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:publishedInJournalVolume ?o1 .
+      MINUS {
+        ?s dblp:publishedAsPartOf ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.08565044403076172
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"4527271"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: minus-join-3-star-1 [MINUS JOIN star of three large predicates with the largest
+    sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:signatureOrdinal ?o1 .
+      ?s rdf:type ?o2 .
+      MINUS {
+        ?s dblp:signatureDblpName ?o3 .
+      }
+    }
+  runtime_info:
+    client_time: 1.7182316780090332
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: minus-join-3-star-2 [MINUS JOIN star of three large predicates with the largest
+    sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:signatureOrdinal ?o1 .
+      MINUS {
+        ?s rdf:type ?o2 .
+        ?s dblp:signatureDblpName ?o3 .
+      }
+    }
+  runtime_info:
+    client_time: 1.6054425239562988
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: minus-join-3-chain-1 [MINUS JOIN chain of three large predicates with the
+    largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?a dblp:signaturePublication ?b .
+      ?b rdf:type ?c .
+      MINUS {
+        ?c rdfs:subClassOf ?d .
+      }
+    }
+  runtime_info:
+    client_time: 1.964834451675415
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: minus-join-3-chain-2 [MINUS JOIN chain of three large predicates with the
+    largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?a dblp:signaturePublication ?b .
+      MINUS {
+        ?b rdf:type ?c .
+        ?c rdfs:subClassOf ?d .
+      }
+    }
+  runtime_info:
+    client_time: 11.694961786270142
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"0"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: exists-join-small-large [EXISTS JOIN of a small and a large predicate]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:formerStreamTitle ?o1 .
+      FILTER EXISTS {
+        ?s rdf:type ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.17536330223083496
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"1034"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: exists-join-large-small [EXISTS JOIN of a large and a small predicate]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s rdf:type ?o1 .
+      FILTER EXISTS {
+        ?s dblp:formerStreamTitle ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 2.7283880710601807
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"1690"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: exists-join-large-large [EXISTS JOIN of two large predicates]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s rdf:type ?o1 .
+      FILTER EXISTS {
+        ?s dblp:hasSignature ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 3.024435520172119
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"17462452"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: exists-join-2-large-large-with-large-result [EXISTS JOIN of two large predicates
+    with a reasonably large join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:hasSignature ?o1 .
+      FILTER EXISTS {
+        ?s dblp:createdBy ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 1.1760897636413574
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"30796404"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: exists-join-2-large-large-with-small-join-result-1 [EXISTS JOIN of two large
+    predicates with a small join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:publishedAsPartOf ?o1 .
+      FILTER EXISTS {
+        ?s dblp:publishedInJournalVolume ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.1478290557861328
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"2150"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: exists-join-2-large-large-with-small-join-result-2 [EXISTS JOIN of two large
+    predicates with a small join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:publishedInJournalVolume ?o1 .
+      FILTER EXISTS {
+        ?s dblp:publishedAsPartOf ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.1595613956451416
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"2150"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: exists-join-3-star-1 [EXISTS JOIN star of three large predicates with the
+    largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:signatureOrdinal ?o1 .
+      ?s rdf:type ?o2 .
+      FILTER EXISTS {
+        ?s dblp:signatureDblpName ?o3 .
+      }
+    }
+  runtime_info:
+    client_time: 3.709995985031128
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"61592808"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: exists-join-3-star-2 [EXISTS JOIN star of three large predicates with the
+    largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:signatureOrdinal ?o1 .
+      FILTER EXISTS {
+        ?s rdf:type ?o2 .
+        ?s dblp:signatureDblpName ?o3 .
+      }
+    }
+  runtime_info:
+    client_time: 2.813406229019165
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"30796404"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: exists-join-3-chain-1 [EXISTS JOIN chain of three large predicates with the
+    largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?a dblp:signaturePublication ?b .
+      ?b rdf:type ?c .
+      FILTER EXISTS {
+        ?c rdfs:subClassOf ?d .
+      }
+    }
+  runtime_info:
+    client_time: 4.162147283554077
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"61592808"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: exists-join-3-chain-2 [EXISTS JOIN chain of three large predicates with the
+    largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?a dblp:signaturePublication ?b .
+      FILTER EXISTS {
+        ?b rdf:type ?c .
+        ?c rdfs:subClassOf ?d .
+      }
+    }
+  runtime_info:
+    client_time: 14.3408842086792
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"30796404"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: transitive-path-plus [Transitive path with plus]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:relatedStream+ ?o .
+    }
+  runtime_info:
+    client_time: 0.20632052421569824
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"789107"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: transitive-path-plus-fixed-subject [Transitive path with plus and a fixed
+    subject]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      <https://dblp.org/streams/conf/damp> dblp:relatedStream+ ?o .
+    }
+  runtime_info:
+    client_time: 0.012518644332885742
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"1088"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: transitive-path-large-join-and-plus [Transitive path with a large join and
+    plus]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:publishedInStream/dblp:relatedStream+ ?o .
+    }
+  runtime_info:
+    client_time: 0.2777066230773926
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"445221186"^^<http://www.w3.org/2001/XMLSchema#int>'
+- name: transitive-path-small-join-and-plus [Transitive path with a small join and
+    plus]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:subStream/dblp:relatedStream+ ?o .
+    }
+  runtime_info:
+    client_time: 0.21449542045593262
+  server_restarted: false
+  result_size: 1
+  headers:
+  - count
+  results:
+  - - '"789507"^^<http://www.w3.org/2001/XMLSchema#int>'
+timeout: 180
+index_time: null
+index_size: null
