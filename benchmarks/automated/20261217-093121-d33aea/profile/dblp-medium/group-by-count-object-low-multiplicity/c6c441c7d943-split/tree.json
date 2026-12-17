@@ -1,0 +1,139 @@
+{
+  "reps": 5,
+  "warm_s": 2.043680812000275,
+  "client_times": [
+    2.077226028000041,
+    2.071173495999574,
+    2.070248931000606,
+    2.061349185999461,
+    2.0688694010004838
+  ],
+  "stat_client_times": [
+    2.0841635799997675,
+    2.0617059460000746,
+    2.0613219510005365,
+    2.0630869590004295,
+    2.066898406999826
+  ],
+  "time": {
+    "computeResult": "2067ms",
+    "total": "2067ms"
+  },
+  "runtimeInformation": {
+    "meta": {
+      "query_planning": [
+        {
+          "algorithm": "dynamic-programming",
+          "budget": 1500,
+          "num_candidate_plans": 0,
+          "num_connected_subgraphs": 1,
+          "num_nodes": 1
+        }
+      ],
+      "time_query_planning": 0
+    },
+    "query_execution_tree": {
+      "cache_status": "computed",
+      "children": [
+        {
+          "cache_status": "computed",
+          "children": [
+            {
+              "cache_status": "computed",
+              "children": [
+                {
+                  "cache_status": "computed",
+                  "children": [],
+                  "column_names": [
+                    "?object",
+                    "?subject"
+                  ],
+                  "description": "IndexScan POS ?subject <https://dblp.org/rdf/schema#hasSignature> ?object",
+                  "details": null,
+                  "estimated_column_multiplicities": [
+                    1.0,
+                    3.5271568298339844
+                  ],
+                  "estimated_operation_cost": 30796404,
+                  "estimated_size": 30796404,
+                  "estimated_total_cost": 30796404,
+                  "operation_time": 0,
+                  "original_operation_time": 0,
+                  "original_total_time": 0,
+                  "result_cols": 2,
+                  "result_rows": 0,
+                  "status": "optimized out",
+                  "total_time": 0
+                }
+              ],
+              "column_names": [
+                "?object",
+                "?count (U)"
+              ],
+              "description": "GroupBy on ?object",
+              "details": null,
+              "estimated_column_multiplicities": [
+                1.0,
+                1.0
+              ],
+              "estimated_operation_cost": 0,
+              "estimated_size": 30796404,
+              "estimated_total_cost": 30796404,
+              "operation_time": 914,
+              "original_operation_time": 0,
+              "original_total_time": 0,
+              "result_cols": 2,
+              "result_rows": 30796404,
+              "status": "fully materialized completed",
+              "total_time": 914
+            }
+          ],
+          "column_names": [
+            "?object",
+            "?count (U)"
+          ],
+          "description": "OrderBy on DESC(?count)",
+          "details": {
+            "not-written-to-cache-because-child-of-limit": false
+          },
+          "estimated_column_multiplicities": [
+            1.0,
+            1.0
+          ],
+          "estimated_operation_cost": 739113696,
+          "estimated_size": 30796404,
+          "estimated_total_cost": 769910100,
+          "operation_time": 1153,
+          "original_operation_time": 0,
+          "original_total_time": 0,
+          "result_cols": 2,
+          "result_rows": 30796404,
+          "status": "fully materialized completed",
+          "total_time": 2067
+        }
+      ],
+      "column_names": [
+        "?object",
+        "?count (U)"
+      ],
+      "description": "LIMIT 10",
+      "details": {
+        "executed-implicitly-during-query-export": true
+      },
+      "estimated_column_multiplicities": [
+        1.0,
+        1.0
+      ],
+      "estimated_operation_cost": 0,
+      "estimated_size": 10,
+      "estimated_total_cost": 769910100,
+      "operation_time": 0,
+      "original_operation_time": 0,
+      "original_total_time": 0,
+      "result_cols": 2,
+      "result_rows": 10,
+      "status": "fully materialized completed",
+      "total_time": 2067
+    }
+  }
+}

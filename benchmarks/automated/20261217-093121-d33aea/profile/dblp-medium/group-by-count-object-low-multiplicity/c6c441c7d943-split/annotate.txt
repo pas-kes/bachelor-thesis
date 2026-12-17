@@ -1,0 +1,806 @@
+=== CompressedRelationReader::getDistinctColIdsAndCounts(unsigned long, CompressedRelationReader::ScanSpecAndBlocks const&, std::shared_ptr<ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0> > const&, LocatedTriplesPerBlock const&, boost::asio::any_io_executor, LimitOffsetClause const&) const::{lambda(IdTable const&)#1}::operator()(IdTable const&) const [clone .isra.0]
+ Percent |	Source code & Disassembly of qlever-server for cpu-clock (1910 samples, percent: local period)
+--------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3       Disassembly of section .text:
+         :
+         : 5       0000000002547530 <CompressedRelationReader::getDistinctColIdsAndCounts(unsigned long, CompressedRelationReader::ScanSpecAndBlocks const&, std::shared_ptr<ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0> > const&, LocatedTriplesPerBlock const&, boost::asio::any_io_executor, LimitOffsetClause const&) const::{lambda(IdTable const&)#1}::operator()(IdTable const&) const [clone .isra.0]>:
+    0.00 :   2547530:        push   %r15
+    0.00 :   2547532:        push   %r14
+    0.00 :   2547534:        push   %r13
+    0.00 :   2547536:        push   %r12
+    0.00 :   2547538:        push   %rbp
+    0.00 :   2547539:        mov    %rdx,%rbp
+    0.00 :   254753c:        push   %rbx
+    0.00 :   254753d:        mov    %rdi,%rbx
+    0.00 :   2547540:        sub    $0x248,%rsp
+    0.00 :   2547547:        mov    %rdi,0x8(%rsp)
+    0.00 :   254754c:        lea    0x58(%rsp),%rdi
+    0.00 :   2547551:        lea    0x88(%rsp),%r15
+    0.00 :   2547559:        mov    %fs:0x28,%rax
+    0.00 :   2547562:        mov    %rax,0x238(%rsp)
+    0.00 :   254756a:        xor    %eax,%eax
+    0.00 :   254756c:        mov    (%rsi),%rax
+    0.00 :   254756f:        mov    0x8(%rsi),%rsi
+    0.00 :   2547573:        movq   $0x0,0x58(%rsp)
+    0.00 :   254757c:        mov    %rax,0x50(%rsp)
+    0.00 :   2547581:        call   253f160 <std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&) [clone .constprop.0] [clone .isra.0]>
+    0.00 :   2547586:        mov    0x58(%rsp),%r13
+    0.00 :   254758b:        mov    0x50(%rsp),%rax
+    0.00 :   2547590:        lea    0x68(%rsp),%rdi
+    0.00 :   2547595:        movq   $0x0,0x68(%rsp)
+    0.00 :   254759e:        mov    %r13,%rsi
+    0.00 :   25475a1:        mov    %rax,0x60(%rsp)
+    0.00 :   25475a6:        call   253f160 <std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&) [clone .constprop.0] [clone .isra.0]>
+    0.00 :   25475ab:        mov    0x60(%rsp),%rax
+    0.00 :   25475b0:        mov    0x68(%rsp),%r14
+    0.00 :   25475b5:        movq   $0x0,(%rbx)
+    0.00 :   25475bc:        movdqa -0x1a3e5e4(%rip),%xmm0        # b08fe0 <.LC0>
+    0.00 :   25475c4:        lea    0x3e0(%rbx),%rdi
+    0.00 :   25475cb:        movq   $0x0,0x3e0(%rbx)
+    0.00 :   25475d6:        mov    %rax,0x3d8(%rbx)
+    0.00 :   25475dd:        mov    %r14,%rsi
+    0.00 :   25475e0:        movups %xmm0,0x3c8(%rbx)
+    0.00 :   25475e7:        call   253f1b0 <std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&) [clone .isra.0]>
+    0.00 :   25475ec:        mov    0x3d8(%rbx),%rax
+    0.00 :   25475f3:        lea    0x78(%rsp),%rdi
+    0.00 :   25475f8:        mov    0x3e0(%rbx),%rsi
+    0.00 :   25475ff:        movq   $0x0,0x78(%rsp)
+    0.00 :   2547608:        mov    %rax,0x70(%rsp)
+    0.00 :   254760d:        call   253f160 <std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&) [clone .constprop.0] [clone .isra.0]>
+    0.00 :   2547612:        mov    0x78(%rsp),%rbx
+    0.00 :   2547617:        mov    0x70(%rsp),%r12
+    0.00 :   254761c:        lea    0x98(%rsp),%rdi
+    0.00 :   2547624:        movq   $0x0,0x98(%rsp)
+    0.00 :   2547630:        mov    %rbx,%rsi
+    0.00 :   2547633:        mov    %r12,0x90(%rsp)
+    0.00 :   254763b:        call   253f1b0 <std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&) [clone .isra.0]>
+    0.00 :   2547640:        mov    %rbx,%rsi
+    0.00 :   2547643:        mov    %r15,%rdi
+    0.00 :   2547646:        movq   $0x0,0x88(%rsp)
+    0.00 :   2547652:        mov    %r12,0x80(%rsp)
+    0.00 :   254765a:        call   253f160 <std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&) [clone .constprop.0] [clone .isra.0]>
+    0.00 :   254765f:        mov    0x80(%rsp),%rax
+    0.00 :   2547667:        lea    0xa8(%rsp),%rdi
+    0.00 :   254766f:        movq   $0x0,0xa8(%rsp)
+    0.00 :   254767b:        mov    %rax,0xa0(%rsp)
+    0.00 :   2547683:        mov    0x88(%rsp),%rax
+    0.00 :   254768b:        mov    %rax,%rsi
+    0.00 :   254768e:        mov    %rax,(%rsp)
+    0.00 :   2547692:        call   253f1b0 <std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&) [clone .isra.0]>
+    0.00 :   2547697:        mov    (%rsp),%rax
+    0.00 :   254769b:        pxor   %xmm0,%xmm0
+    0.00 :   254769f:        movq   $0x0,0xc0(%rsp)
+    0.00 :   25476ab:        movaps %xmm0,0xb0(%rsp)
+    0.00 :   25476b3:        test   %rax,%rax
+    0.00 :   25476b6:        je     25476c0 <CompressedRelationReader::getDistinctColIdsAndCounts(unsigned long, CompressedRelationReader::ScanSpecAndBlocks const&, std::shared_ptr<ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0> > const&, LocatedTriplesPerBlock const&, boost::asio::any_io_executor, LimitOffsetClause const&) const::{lambda(IdTable const&)#1}::operator()(IdTable const&) const [clone .isra.0]+0x190>
+    0.00 :   25476b8:        mov    %rax,%rdi
+    0.00 :   25476bb:        call   b1b7c0 <std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()>
+    0.00 :   25476c0:        mov    %rbx,%rsi
+    0.00 :   25476c3:        mov    %r15,%rdi
+    0.00 :   25476c6:        mov    %r12,0x80(%rsp)
+    0.00 :   25476ce:        movq   $0x0,0x88(%rsp)
+    0.00 :   25476da:        call   253f160 <std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&) [clone .constprop.0] [clone .isra.0]>
+    0.00 :   25476df:        mov    0x88(%rsp),%r12
+    0.05 :   25476e7:        mov    0x80(%rsp),%rax
+    0.00 :   25476ef:        lea    0xd0(%rsp),%rdi
+    0.00 :   25476f7:        movq   $0x0,0xd0(%rsp)
+    0.00 :   2547703:        mov    %r12,%rsi
+    0.00 :   2547706:        mov    %rax,0xc8(%rsp)
+    0.00 :   254770e:        call   253f1b0 <std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&) [clone .isra.0]>
+    0.00 :   2547713:        pxor   %xmm0,%xmm0
+    0.00 :   2547717:        movq   $0x0,0xe8(%rsp)
+    0.00 :   2547723:        movups %xmm0,0xd8(%rsp)
+    0.00 :   254772b:        test   %r12,%r12
+    0.00 :   254772e:        je     2547738 <CompressedRelationReader::getDistinctColIdsAndCounts(unsigned long, CompressedRelationReader::ScanSpecAndBlocks const&, std::shared_ptr<ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0> > const&, LocatedTriplesPerBlock const&, boost::asio::any_io_executor, LimitOffsetClause const&) const::{lambda(IdTable const&)#1}::operator()(IdTable const&) const [clone .isra.0]+0x208>
+    0.00 :   2547730:        mov    %r12,%rdi
+    0.00 :   2547733:        call   b1b7c0 <std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()>
+    0.00 :   2547738:        lea    0x90(%rsp),%r12
+    0.00 :   2547740:        mov    0x8(%rsp),%rdi
+    0.00 :   2547745:        mov    $0x2,%edx
+    0.00 :   254774a:        mov    %r12,%rsi
+    0.00 :   254774d:        call   b5fc30 <void absl::lts_20260107::inlined_vector_internal::Storage<columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, 10ul, std::allocator<columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > > > >::Resize<absl::lts_20260107::inlined_vector_internal::CopyValueAdapter<std::allocator<columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > > > > >(absl::lts_20260107::inlined_vector_internal::CopyValueAdapter<std::allocator<columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > > > >, unsigned long)>
+    0.00 :   2547752:        mov    0xd8(%rsp),%rdi
+    0.00 :   254775a:        test   %rdi,%rdi
+    0.00 :   254775d:        je     2547782 <CompressedRelationReader::getDistinctColIdsAndCounts(unsigned long, CompressedRelationReader::ScanSpecAndBlocks const&, std::shared_ptr<ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0> > const&, LocatedTriplesPerBlock const&, boost::asio::any_io_executor, LimitOffsetClause const&) const::{lambda(IdTable const&)#1}::operator()(IdTable const&) const [clone .isra.0]+0x252>
+    0.00 :   254775f:        mov    0xe8(%rsp),%r12
+    0.00 :   2547767:        sub    %rdi,%r12
+    0.00 :   254776a:        mov    %r12,%rsi
+    0.00 :   254776d:        call   b0d680 <_ZdlPvm$plt>
+    0.00 :   2547772:        mov    0xc8(%rsp),%rdi
+    0.00 :   254777a:        mov    %r12,%rsi
+    0.00 :   254777d:        call   b40c40 <ad_utility::detail::SharedMemoryLimit::release(ad_utility::MemorySize)>
+    0.00 :   2547782:        mov    0xd0(%rsp),%rdi
+    0.00 :   254778a:        test   %rdi,%rdi
+    0.00 :   254778d:        je     2547794 <CompressedRelationReader::getDistinctColIdsAndCounts(unsigned long, CompressedRelationReader::ScanSpecAndBlocks const&, std::shared_ptr<ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0> > const&, LocatedTriplesPerBlock const&, boost::asio::any_io_executor, LimitOffsetClause const&) const::{lambda(IdTable const&)#1}::operator()(IdTable const&) const [clone .isra.0]+0x264>
+    0.00 :   254778f:        call   b1b7c0 <std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()>
+    0.00 :   2547794:        mov    0xb0(%rsp),%rdi
+    0.00 :   254779c:        test   %rdi,%rdi
+    0.00 :   254779f:        je     25477c4 <CompressedRelationReader::getDistinctColIdsAndCounts(unsigned long, CompressedRelationReader::ScanSpecAndBlocks const&, std::shared_ptr<ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0> > const&, LocatedTriplesPerBlock const&, boost::asio::any_io_executor, LimitOffsetClause const&) const::{lambda(IdTable const&)#1}::operator()(IdTable const&) const [clone .isra.0]+0x294>
+    0.00 :   25477a1:        mov    0xc0(%rsp),%r12
+    0.00 :   25477a9:        sub    %rdi,%r12
+    0.00 :   25477ac:        mov    %r12,%rsi
+    0.00 :   25477af:        call   b0d680 <_ZdlPvm$plt>
+    0.00 :   25477b4:        mov    0xa0(%rsp),%rdi
+    0.00 :   25477bc:        mov    %r12,%rsi
+    0.00 :   25477bf:        call   b40c40 <ad_utility::detail::SharedMemoryLimit::release(ad_utility::MemorySize)>
+    0.00 :   25477c4:        mov    0xa8(%rsp),%rdi
+    0.00 :   25477cc:        test   %rdi,%rdi
+    0.00 :   25477cf:        je     25477d6 <CompressedRelationReader::getDistinctColIdsAndCounts(unsigned long, CompressedRelationReader::ScanSpecAndBlocks const&, std::shared_ptr<ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0> > const&, LocatedTriplesPerBlock const&, boost::asio::any_io_executor, LimitOffsetClause const&) const::{lambda(IdTable const&)#1}::operator()(IdTable const&) const [clone .isra.0]+0x2a6>
+    0.00 :   25477d1:        call   b1b7c0 <std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()>
+    0.00 :   25477d6:        mov    0x98(%rsp),%rdi
+    0.00 :   25477de:        test   %rdi,%rdi
+    0.00 :   25477e1:        je     25477e8 <CompressedRelationReader::getDistinctColIdsAndCounts(unsigned long, CompressedRelationReader::ScanSpecAndBlocks const&, std::shared_ptr<ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0> > const&, LocatedTriplesPerBlock const&, boost::asio::any_io_executor, LimitOffsetClause const&) const::{lambda(IdTable const&)#1}::operator()(IdTable const&) const [clone .isra.0]+0x2b8>
+    0.00 :   25477e3:        call   b1b7c0 <std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()>
+    0.00 :   25477e8:        test   %rbx,%rbx
+    0.00 :   25477eb:        je     25477f5 <CompressedRelationReader::getDistinctColIdsAndCounts(unsigned long, CompressedRelationReader::ScanSpecAndBlocks const&, std::shared_ptr<ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0> > const&, LocatedTriplesPerBlock const&, boost::asio::any_io_executor, LimitOffsetClause const&) const::{lambda(IdTable const&)#1}::operator()(IdTable const&) const [clone .isra.0]+0x2c5>
+    0.00 :   25477ed:        mov    %rbx,%rdi
+    0.00 :   25477f0:        call   b1b7c0 <std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()>
+    0.00 :   25477f5:        test   %r14,%r14
+    0.00 :   25477f8:        je     2547802 <CompressedRelationReader::getDistinctColIdsAndCounts(unsigned long, CompressedRelationReader::ScanSpecAndBlocks const&, std::shared_ptr<ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0> > const&, LocatedTriplesPerBlock const&, boost::asio::any_io_executor, LimitOffsetClause const&) const::{lambda(IdTable const&)#1}::operator()(IdTable const&) const [clone .isra.0]+0x2d2>
+    0.00 :   25477fa:        mov    %r14,%rdi
+    0.00 :   25477fd:        call   b1b7c0 <std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()>
+    0.00 :   2547802:        test   %r13,%r13
+    0.00 :   2547805:        je     254780f <CompressedRelationReader::getDistinctColIdsAndCounts(unsigned long, CompressedRelationReader::ScanSpecAndBlocks const&, std::shared_ptr<ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0> > const&, LocatedTriplesPerBlock const&, boost::asio::any_io_executor, LimitOffsetClause const&) const::{lambda(IdTable const&)#1}::operator()(IdTable const&) const [clone .isra.0]+0x2df>
+    0.00 :   2547807:        mov    %r13,%rdi
+    0.00 :   254780a:        call   b1b7c0 <std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()>
+    0.00 :   254780f:        mov    0x0(%rbp),%rdx
+    0.00 :   2547813:        mov    %rdx,%rax
+    0.00 :   2547816:        shr    $1,%rax
+    0.00 :   2547819:        je     2548134 <CompressedRelationReader::getDistinctColIdsAndCounts(unsigned long, CompressedRelationReader::ScanSpecAndBlocks const&, std::shared_ptr<ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0> > const&, LocatedTriplesPerBlock const&, boost::asio::any_io_executor, LimitOffsetClause const&) const::{lambda(IdTable const&)#1}::operator()(IdTable const&) const [clone .isra.0]+0xc04>
+    0.00 :   254781f:        and    $0x1,%edx
+    0.00 :   2547822:        lea    0x8(%rbp),%rax
+    0.00 :   2547826:        jne    25480b8 <CompressedRelationReader::getDistinctColIdsAndCounts(unsigned long, CompressedRelationReader::ScanSpecAndBlocks const&, std::shared_ptr<ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0> > const&, LocatedTriplesPerBlock const&, boost::asio::any_io_executor, LimitOffsetClause const&) const::{lambda(IdTable const&)#1}::operator()(IdTable const&) const [clone .isra.0]+0xb88>
+    0.00 :   254782c:        mov    0x20(%rax),%rbx
+    0.00 :   2547830:        mov    0x48(%rax),%rbp
+    0.00 :   2547834:        mov    0x28(%rax),%rax
+    0.00 :   2547838:        mov    %rax,0x10(%rsp)
+    0.00 :   254783d:        cmp    %rax,%rbx
+    0.00 :   2547840:        je     25480d0 <CompressedRelationReader::getDistinctColIdsAndCounts(unsigned long, CompressedRelationReader::ScanSpecAndBlocks const&, std::shared_ptr<ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0> > const&, LocatedTriplesPerBlock const&, boost::asio::any_io_executor, LimitOffsetClause const&) const::{lambda(IdTable const&)#1}::operator()(IdTable const&) const [clone .isra.0]+0xba0>
+    0.00 :   2547846:        mov    %rbp,0x38(%rsp)
+    0.00 :   254784b:        lea    0x1c0(%rsp),%r12
+    0.00 :   2547853:        mov    %rbx,0x30(%rsp)
+    0.00 :   2547858:        jmp    254796d <CompressedRelationReader::getDistinctColIdsAndCounts(unsigned long, CompressedRelationReader::ScanSpecAndBlocks const&, std::shared_ptr<ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0> > const&, LocatedTriplesPerBlock const&, boost::asio::any_io_executor, LimitOffsetClause const&) const::{lambda(IdTable const&)#1}::operator()(IdTable const&) const [clone .isra.0]+0x43d>
+    0.00 :   254785d:        nopl   (%rax)
+    0.00 :   2547860:        mov    (%rax),%rdx
+    0.00 :   2547863:        mov    %rax,%rsi
+    0.00 :   2547866:        movzbl (%rcx),%eax
+    0.00 :   2547869:        movl   $0x0,0x209(%rsp)
+    0.00 :   2547874:        movl   $0x0,0x20c(%rsp)
+    0.00 :   254787f:        lea    0x1a0(%rsp),%rdi
+    0.00 :   2547887:        mov    %rdx,0x200(%rsp)
+    0.00 :   254788f:        mov    %al,0x208(%rsp)
+    0.00 :   2547896:        movdqa 0x200(%rsp),%xmm5
+    0.00 :   254789f:        movaps %xmm5,0x210(%rsp)
+    0.00 :   25478a7:        mov    %rdx,0x210(%rsp)
+    0.00 :   25478af:        mov    -0x8(%rsi),%rdx
+    0.00 :   25478b3:        mov    %r12,%rsi
+    0.00 :   25478b6:        mov    %al,0x218(%rsp)
+    0.00 :   25478bd:        movzbl -0x1(%rcx),%eax
+    0.00 :   25478c1:        movdqa 0x210(%rsp),%xmm0
+    0.00 :   25478ca:        movl   $0x0,0x219(%rsp)
+    0.00 :   25478d5:        mov    %rdx,0x210(%rsp)
+    0.00 :   25478dd:        movl   $0x0,0x21c(%rsp)
+    0.00 :   25478e8:        mov    %al,0x218(%rsp)
+    0.00 :   25478ef:        movaps %xmm0,0x150(%rsp)
+    0.00 :   25478f7:        movaps %xmm0,0x140(%rsp)
+    0.00 :   25478ff:        movaps %xmm0,0x1c0(%rsp)
+    0.00 :   2547907:        movdqa 0x210(%rsp),%xmm0
+    0.00 :   2547910:        movaps %xmm0,0x200(%rsp)
+    0.00 :   2547918:        movaps %xmm0,0x1f0(%rsp)
+    0.00 :   2547920:        mov    %rdx,0x200(%rsp)
+    0.00 :   2547928:        mov    %al,0x208(%rsp)
+    0.00 :   254792f:        movdqa 0x200(%rsp),%xmm0
+    0.00 :   2547938:        movaps %xmm0,0x170(%rsp)
+    0.00 :   2547940:        movaps %xmm0,0x180(%rsp)
+    0.00 :   2547948:        movaps %xmm0,0x160(%rsp)
+    0.00 :   2547950:        movaps %xmm0,0x210(%rsp)
+    0.00 :   2547958:        movaps %xmm0,0x1a0(%rsp)
+    0.00 :   2547960:        call   e431e0 <qlever::operator==(columnBasedIdTable::splitLayout::SplitLayoutId const&, columnBasedIdTable::splitLayout::SplitLayoutId const&)>
+    0.00 :   2547965:        test   %al,%al
+    0.00 :   2547967:        je     25480fe <CompressedRelationReader::getDistinctColIdsAndCounts(unsigned long, CompressedRelationReader::ScanSpecAndBlocks const&, std::shared_ptr<ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0> > const&, LocatedTriplesPerBlock const&, boost::asio::any_io_executor, LimitOffsetClause const&) const::{lambda(IdTable const&)#1}::operator()(IdTable const&) const [clone .isra.0]+0xbce>
+    0.00 :   254796d:        mov    0x30(%rsp),%rax
+    0.00 :   2547972:        mov    0x38(%rsp),%rcx
+    0.00 :   2547977:        mov    %rax,%r14
+    0.00 :   254797a:        mov    %rcx,%r13
+    0.00 :   254797d:        add    $0x8,%rax
+    0.00 :   2547981:        add    $0x1,%rcx
+    0.00 :   2547985:        mov    %rax,0x30(%rsp)
+    0.00 :   254798a:        mov    %rcx,0x38(%rsp)
+    0.00 :   254798f:        cmp    %rax,0x10(%rsp)
+    0.00 :   2547994:        jne    2547860 <CompressedRelationReader::getDistinctColIdsAndCounts(unsigned long, CompressedRelationReader::ScanSpecAndBlocks const&, std::shared_ptr<ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0> > const&, LocatedTriplesPerBlock const&, boost::asio::any_io_executor, LimitOffsetClause const&) const::{lambda(IdTable const&)#1}::operator()(IdTable const&) const [clone .isra.0]+0x330>
+    0.00 :   254799a:        lea    0x210(%rsp),%rax
+    0.00 :   25479a2:        mov    %rax,0x18(%rsp)
+    0.00 :   25479a7:        lea    0x218(%rsp),%rax
+    0.00 :   25479af:        mov    %rax,0x20(%rsp)
+    0.00 :   25479b4:        mov    0x8(%rsp),%rax
+    0.00 :   25479b9:        add    $0x8,%rax
+    0.00 :   25479bd:        mov    %rax,0x28(%rsp)
+    0.00 :   25479c2:        movzbl 0x0(%rbp),%eax
+    0.00 :   25479c6:        mov    (%rbx),%rdx
+    0.00 :   25479c9:        xor    %ebp,%ebp
+    0.00 :   25479cb:        movl   $0x0,0x1f9(%rsp)
+    0.37 :   25479d6:        movl   $0x0,0x1fc(%rsp)
+    0.00 :   25479e1:        mov    %al,0x1f8(%rsp)
+    0.00 :   25479e8:        mov    %rdx,0x1f0(%rsp)
+    0.00 :   25479f0:        movdqa 0x1f0(%rsp),%xmm4
+    9.95 :   25479f9:        movq   $0x2,0x1f8(%rsp)
+    0.00 :   2547a05:        movaps %xmm4,0x210(%rsp)
+    0.42 :   2547a0d:        mov    %al,0x218(%rsp)
+    0.00 :   2547a14:        mov    0x30(%rsp),%rax
+    0.00 :   2547a19:        mov    %rdx,0x210(%rsp)
+    0.00 :   2547a21:        movdqa 0x210(%rsp),%xmm0
+    9.58 :   2547a2a:        sub    %rbx,%rax
+    0.00 :   2547a2d:        sar    $0x3,%rax
+    0.00 :   2547a31:        movaps %xmm0,0x100(%rsp)
+    0.58 :   2547a39:        mov    %rax,0x1f0(%rsp)
+    0.00 :   2547a41:        movaps %xmm0,0xf0(%rsp)
+    0.63 :   2547a49:        movdqa 0x1f0(%rsp),%xmm0
+    6.91 :   2547a52:        movaps %xmm0,0x1c0(%rsp)
+    0.47 :   2547a5a:        movaps %xmm0,0x1b0(%rsp)
+    0.52 :   2547a62:        mov    %rax,0x1c0(%rsp)
+    0.00 :   2547a6a:        mov    0x8(%rsp),%rax
+    0.00 :   2547a6f:        movb   $0x2,0x1c8(%rsp)
+    0.00 :   2547a77:        movdqa 0x1c0(%rsp),%xmm0
+    9.21 :   2547a80:        addq   $0x1,0x3d0(%rax)
+    0.00 :   2547a88:        movaps %xmm0,0x120(%rsp)
+    0.42 :   2547a90:        movaps %xmm0,0x130(%rsp)
+    0.31 :   2547a98:        movaps %xmm0,0x110(%rsp)
+    0.37 :   2547aa0:        movaps %xmm0,0x1f0(%rsp)
+    0.52 :   2547aa8:        movaps %xmm0,0x220(%rsp)
+    0.79 :   2547ab0:        jmp    2547aed <CompressedRelationReader::getDistinctColIdsAndCounts(unsigned long, CompressedRelationReader::ScanSpecAndBlocks const&, std::shared_ptr<ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0> > const&, LocatedTriplesPerBlock const&, boost::asio::any_io_executor, LimitOffsetClause const&) const::{lambda(IdTable const&)#1}::operator()(IdTable const&) const [clone .isra.0]+0x5bd>
+    0.00 :   2547ab2:        nopw   0x0(%rax,%rax,1)
+    0.05 :   2547ab8:        mov    %r15,(%r12)
+    0.00 :   2547abc:        add    $0x8,%r12
+    0.31 :   2547ac0:        mov    %r12,0x28(%rbx)
+    0.00 :   2547ac4:        mov    0x50(%rbx),%r12
+    0.05 :   2547ac8:        cmp    0x58(%rbx),%r12
+    0.00 :   2547acc:        je     2547c08 <CompressedRelationReader::getDistinctColIdsAndCounts(unsigned long, CompressedRelationReader::ScanSpecAndBlocks const&, std::shared_ptr<ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0> > const&, LocatedTriplesPerBlock const&, boost::asio::any_io_executor, LimitOffsetClause const&) const::{lambda(IdTable const&)#1}::operator()(IdTable const&) const [clone .isra.0]+0x6d8>
+    0.00 :   2547ad2:        movzbl (%rsp),%eax
+    3.56 :   2547ad6:        add    $0x10,%rbp
+    0.00 :   2547ada:        mov    %al,(%r12)
+    0.00 :   2547ade:        addq   $0x1,0x50(%rbx)
+    0.00 :   2547ae3:        cmp    $0x20,%rbp
+    0.52 :   2547ae7:        je     2547d20 <CompressedRelationReader::getDistinctColIdsAndCounts(unsigned long, CompressedRelationReader::ScanSpecAndBlocks const&, std::shared_ptr<ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0> > const&, LocatedTriplesPerBlock const&, boost::asio::any_io_executor, LimitOffsetClause const&) const::{lambda(IdTable const&)#1}::operator()(IdTable const&) const [clone .isra.0]+0x7f0>
+    0.00 :   2547aed:        mov    0x8(%rsp),%rdi
+    0.00 :   2547af2:        mov    0x28(%rsp),%rax
+    0.00 :   2547af7:        testb  $0x1,(%rdi)
+    0.00 :   2547afa:        je     2547b00 <CompressedRelationReader::getDistinctColIdsAndCounts(unsigned long, CompressedRelationReader::ScanSpecAndBlocks const&, std::shared_ptr<ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0> > const&, LocatedTriplesPerBlock const&, boost::asio::any_io_executor, LimitOffsetClause const&) const::{lambda(IdTable const&)#1}::operator()(IdTable const&) const [clone .isra.0]+0x5d0>
+    0.00 :   2547afc:        mov    0x8(%rdi),%rax
+    0.00 :   2547b00:        lea    0x0(%rbp,%rbp,2),%rdx
+    0.00 :   2547b05:        lea    (%rax,%rdx,2),%rbx
+    0.00 :   2547b09:        mov    0x18(%rsp),%rax
+    0.00 :   2547b0e:        mov    0x28(%rbx),%r12
+    0.31 :   2547b12:        mov    0x30(%rbx),%rdx
+    0.63 :   2547b16:        mov    (%rax,%rbp,1),%r15
+    3.40 :   2547b1a:        mov    0x20(%rsp),%rax
+    0.00 :   2547b1f:        movzbl (%rax,%rbp,1),%eax
+    3.14 :   2547b23:        mov    %al,(%rsp)
+    0.00 :   2547b26:        cmp    %rdx,%r12
+    0.00 :   2547b29:        jne    2547ab8 <CompressedRelationReader::getDistinctColIdsAndCounts(unsigned long, CompressedRelationReader::ScanSpecAndBlocks const&, std::shared_ptr<ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0> > const&, LocatedTriplesPerBlock const&, boost::asio::any_io_executor, LimitOffsetClause const&) const::{lambda(IdTable const&)#1}::operator()(IdTable const&) const [clone .isra.0]+0x588>
+    0.00 :   2547b2b:        mov    0x20(%rbx),%r14
+    0.00 :   2547b2f:        mov    %r12,%rax
+    0.00 :   2547b32:        movabs $0xfffffffffffffff,%rcx
+    0.00 :   2547b3c:        sub    %r14,%rax
+    0.00 :   2547b3f:        mov    %rax,0x48(%rsp)
+    0.00 :   2547b44:        sar    $0x3,%rax
+    0.00 :   2547b48:        cmp    %rcx,%rax
+    0.00 :   2547b4b:        je     2548187 <CompressedRelationReader::getDistinctColIdsAndCounts(unsigned long, CompressedRelationReader::ScanSpecAndBlocks const&, std::shared_ptr<ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0> > const&, LocatedTriplesPerBlock const&, boost::asio::any_io_executor, LimitOffsetClause const&) const::{lambda(IdTable const&)#1}::operator()(IdTable const&) const [clone .isra.0]+0xc57>
+    0.00 :   2547b51:        cmp    %r14,%r12
+    0.00 :   2547b54:        je     2548018 <CompressedRelationReader::getDistinctColIdsAndCounts(unsigned long, CompressedRelationReader::ScanSpecAndBlocks const&, std::shared_ptr<ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0> > const&, LocatedTriplesPerBlock const&, boost::asio::any_io_executor, LimitOffsetClause const&) const::{lambda(IdTable const&)#1}::operator()(IdTable const&) const [clone .isra.0]+0xae8>
+    0.00 :   2547b5a:        lea    (%rax,%rax,1),%rsi
+    0.00 :   2547b5e:        mov    %rsi,0x40(%rsp)
+    0.00 :   2547b63:        cmp    %rax,%rsi
+    0.00 :   2547b66:        jb     25480a0 <CompressedRelationReader::getDistinctColIdsAndCounts(unsigned long, CompressedRelationReader::ScanSpecAndBlocks const&, std::shared_ptr<ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0> > const&, LocatedTriplesPerBlock const&, boost::asio::any_io_executor, LimitOffsetClause const&) const::{lambda(IdTable const&)#1}::operator()(IdTable const&) const [clone .isra.0]+0xb70>
+    0.00 :   2547b6c:        test   %rsi,%rsi
+    0.00 :   2547b6f:        jne    2548165 <CompressedRelationReader::getDistinctColIdsAndCounts(unsigned long, CompressedRelationReader::ScanSpecAndBlocks const&, std::shared_ptr<ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0> > const&, LocatedTriplesPerBlock const&, boost::asio::any_io_executor, LimitOffsetClause const&) const::{lambda(IdTable const&)#1}::operator()(IdTable const&) const [clone .isra.0]+0xc35>
+    0.00 :   2547b75:        mov    0x48(%rsp),%rax
+    0.00 :   2547b7a:        xor    %r13d,%r13d
+    0.00 :   2547b7d:        mov    %r15,(%rax)
+    0.00 :   2547b80:        sub    %r14,%r12
+    0.00 :   2547b83:        lea    -0x8(%r12),%rcx
+    0.00 :   2547b88:        cmp    $0x10,%rcx
+    0.00 :   2547b8c:        jbe    2548080 <CompressedRelationReader::getDistinctColIdsAndCounts(unsigned long, CompressedRelationReader::ScanSpecAndBlocks const&, std::shared_ptr<ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0> > const&, LocatedTriplesPerBlock const&, boost::asio::any_io_executor, LimitOffsetClause const&) const::{lambda(IdTable const&)#1}::operator()(IdTable const&) const [clone .isra.0]+0xb50>
+    0.00 :   2547b92:        lea    0x8(%r14),%rsi
+    0.00 :   2547b96:        xor    %eax,%eax
+    0.00 :   2547b98:        cmp    %rsi,%r13
+    0.00 :   2547b9b:        jne    2547ed0 <CompressedRelationReader::getDistinctColIdsAndCounts(unsigned long, CompressedRelationReader::ScanSpecAndBlocks const&, std::shared_ptr<ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0> > const&, LocatedTriplesPerBlock const&, boost::asio::any_io_executor, LimitOffsetClause const&) const::{lambda(IdTable const&)#1}::operator()(IdTable const&) const [clone .isra.0]+0x9a0>
+    0.00 :   2547ba1:        nopl   0x0(%rax)
+    0.00 :   2547ba8:        mov    (%r14,%rax,1),%rcx
+    0.00 :   2547bac:        mov    %rcx,0x0(%r13,%rax,1)
+    0.00 :   2547bb1:        add    $0x8,%rax
+    0.00 :   2547bb5:        cmp    %rax,%r12
+    0.00 :   2547bb8:        jne    2547ba8 <CompressedRelationReader::getDistinctColIdsAndCounts(unsigned long, CompressedRelationReader::ScanSpecAndBlocks const&, std::shared_ptr<ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0> > const&, LocatedTriplesPerBlock const&, boost::asio::any_io_executor, LimitOffsetClause const&) const::{lambda(IdTable const&)#1}::operator()(IdTable const&) const [clone .isra.0]+0x678>
+    0.00 :   2547bba:        nopw   0x0(%rax,%rax,1)
+    0.00 :   2547bc0:        lea    0x8(%r13,%r12,1),%r12
+    0.00 :   2547bc5:        sub    %r14,%rdx
+    0.00 :   2547bc8:        mov    %r14,%rdi
+    0.00 :   2547bcb:        mov    %rdx,%rsi
+    0.00 :   2547bce:        mov    %rdx,%r15
+    0.00 :   2547bd1:        call   b0d680 <_ZdlPvm$plt>
+    0.00 :   2547bd6:        mov    0x10(%rbx),%rdi
+    0.00 :   2547bda:        mov    %r15,%rsi
+    0.00 :   2547bdd:        call   b40c40 <ad_utility::detail::SharedMemoryLimit::release(ad_utility::MemorySize)>
+    0.00 :   2547be2:        mov    0x40(%rsp),%rax
+    0.00 :   2547be7:        mov    %r13,0x20(%rbx)
+    0.00 :   2547beb:        mov    %r12,0x28(%rbx)
+    0.00 :   2547bef:        mov    0x50(%rbx),%r12
+    0.00 :   2547bf3:        add    %rax,%r13
+    0.00 :   2547bf6:        mov    %r13,0x30(%rbx)
+    0.00 :   2547bfa:        cmp    0x58(%rbx),%r12
+    0.00 :   2547bfe:        jne    2547ad2 <CompressedRelationReader::getDistinctColIdsAndCounts(unsigned long, CompressedRelationReader::ScanSpecAndBlocks const&, std::shared_ptr<ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0> > const&, LocatedTriplesPerBlock const&, boost::asio::any_io_executor, LimitOffsetClause const&) const::{lambda(IdTable const&)#1}::operator()(IdTable const&) const [clone .isra.0]+0x5a2>
+    0.00 :   2547c04:        nopl   0x0(%rax)
+    0.00 :   2547c08:        mov    0x48(%rbx),%r14
+    0.00 :   2547c0c:        mov    %r12,%r15
+    0.00 :   2547c0f:        movabs $0x7fffffffffffffff,%rax
+    0.00 :   2547c19:        sub    %r14,%r15
+    0.00 :   2547c1c:        cmp    %rax,%r15
+    0.00 :   2547c1f:        je     25481dc <CompressedRelationReader::getDistinctColIdsAndCounts(unsigned long, CompressedRelationReader::ScanSpecAndBlocks const&, std::shared_ptr<ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0> > const&, LocatedTriplesPerBlock const&, boost::asio::any_io_executor, LimitOffsetClause const&) const::{lambda(IdTable const&)#1}::operator()(IdTable const&) const [clone .isra.0]+0xcac>
+    0.00 :   2547c25:        movq   $0x1,0x40(%rsp)
+    0.00 :   2547c2e:        test   %r15,%r15
+    0.00 :   2547c31:        je     2547c5e <CompressedRelationReader::getDistinctColIdsAndCounts(unsigned long, CompressedRelationReader::ScanSpecAndBlocks const&, std::shared_ptr<ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0> > const&, LocatedTriplesPerBlock const&, boost::asio::any_io_executor, LimitOffsetClause const&) const::{lambda(IdTable const&)#1}::operator()(IdTable const&) const [clone .isra.0]+0x72e>
+    0.00 :   2547c33:        movabs $0x7fffffffffffffff,%rax
+    0.00 :   2547c3d:        lea    (%r15,%r15,1),%rdx
+    0.00 :   2547c41:        cmp    %rax,%rdx
+    0.00 :   2547c44:        cmovbe %rdx,%rax
+    0.00 :   2547c48:        cmp    %r15,%rdx
+    0.00 :   2547c4b:        movabs $0x7fffffffffffffff,%rdx
+    0.00 :   2547c55:        cmovae %rax,%rdx
+    0.00 :   2547c59:        mov    %rdx,0x40(%rsp)
+    0.00 :   2547c5e:        mov    0x40(%rsp),%r13
+    0.00 :   2547c63:        mov    0x38(%rbx),%rdi
+    0.00 :   2547c67:        mov    %r13,%rsi
+    0.00 :   2547c6a:        call   b427d0 <ad_utility::detail::SharedMemoryLimit::reserveOrThrow(ad_utility::MemorySize)>
+    0.00 :   2547c6f:        mov    %r13,%rdi
+    0.00 :   2547c72:        call   b0d640 <_Znwm$plt>
+    0.00 :   2547c77:        mov    %rax,%r13
+    0.00 :   2547c7a:        movzbl (%rsp),%eax
+    0.00 :   2547c7e:        mov    %al,0x0(%r13,%r15,1)
+    0.00 :   2547c83:        cmp    %r14,%r12
+    0.00 :   2547c86:        je     25480c1 <CompressedRelationReader::getDistinctColIdsAndCounts(unsigned long, CompressedRelationReader::ScanSpecAndBlocks const&, std::shared_ptr<ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0> > const&, LocatedTriplesPerBlock const&, boost::asio::any_io_executor, LimitOffsetClause const&) const::{lambda(IdTable const&)#1}::operator()(IdTable const&) const [clone .isra.0]+0xb91>
+    0.00 :   2547c8c:        mov    %r12,%rcx
+    0.00 :   2547c8f:        sub    %r14,%rcx
+    0.00 :   2547c92:        lea    -0x1(%rcx),%rdx
+    0.00 :   2547c96:        cmp    $0x6,%rdx
+    0.00 :   2547c9a:        jbe    2548090 <CompressedRelationReader::getDistinctColIdsAndCounts(unsigned long, CompressedRelationReader::ScanSpecAndBlocks const&, std::shared_ptr<ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0> > const&, LocatedTriplesPerBlock const&, boost::asio::any_io_executor, LimitOffsetClause const&) const::{lambda(IdTable const&)#1}::operator()(IdTable const&) const [clone .isra.0]+0xb60>
+    0.00 :   2547ca0:        lea    0x1(%r14),%rax
+    0.00 :   2547ca4:        mov    %r13,%rsi
+    0.00 :   2547ca7:        sub    %rax,%rsi
+    0.00 :   2547caa:        xor    %eax,%eax
+    0.00 :   2547cac:        cmp    $0xe,%rsi
+    0.00 :   2547cb0:        ja     2547f28 <CompressedRelationReader::getDistinctColIdsAndCounts(unsigned long, CompressedRelationReader::ScanSpecAndBlocks const&, std::shared_ptr<ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0> > const&, LocatedTriplesPerBlock const&, boost::asio::any_io_executor, LimitOffsetClause const&) const::{lambda(IdTable const&)#1}::operator()(IdTable const&) const [clone .isra.0]+0x9f8>
+    0.00 :   2547cb6:        cs nopw 0x0(%rax,%rax,1)
+    0.00 :   2547cc0:        movzbl (%r14,%rax,1),%edx
+    0.00 :   2547cc5:        mov    %dl,0x0(%r13,%rax,1)
+    0.00 :   2547cca:        add    $0x1,%rax
+    0.00 :   2547cce:        cmp    %rcx,%rax
+    0.00 :   2547cd1:        jne    2547cc0 <CompressedRelationReader::getDistinctColIdsAndCounts(unsigned long, CompressedRelationReader::ScanSpecAndBlocks const&, std::shared_ptr<ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0> > const&, LocatedTriplesPerBlock const&, boost::asio::any_io_executor, LimitOffsetClause const&) const::{lambda(IdTable const&)#1}::operator()(IdTable const&) const [clone .isra.0]+0x790>
+    0.00 :   2547cd3:        mov    0x58(%rbx),%r15
+    0.00 :   2547cd7:        lea    0x1(%r13,%rax,1),%r12
+    0.00 :   2547cdc:        sub    %r14,%r15
+    0.00 :   2547cdf:        mov    %r14,%rdi
+    0.00 :   2547ce2:        mov    %r15,%rsi
+    0.00 :   2547ce5:        call   b0d680 <_ZdlPvm$plt>
+    0.00 :   2547cea:        mov    0x38(%rbx),%rdi
+    0.00 :   2547cee:        mov    %r15,%rsi
+    0.00 :   2547cf1:        call   b40c40 <ad_utility::detail::SharedMemoryLimit::release(ad_utility::MemorySize)>
+    0.00 :   2547cf6:        mov    0x40(%rsp),%rax
+    0.00 :   2547cfb:        mov    %r13,0x48(%rbx)
+    0.00 :   2547cff:        add    $0x10,%rbp
+    0.00 :   2547d03:        mov    %r12,0x50(%rbx)
+    0.00 :   2547d07:        add    %rax,%r13
+    0.00 :   2547d0a:        mov    %r13,0x58(%rbx)
+    0.00 :   2547d0e:        cmp    $0x20,%rbp
+    0.00 :   2547d12:        jne    2547aed <CompressedRelationReader::getDistinctColIdsAndCounts(unsigned long, CompressedRelationReader::ScanSpecAndBlocks const&, std::shared_ptr<ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0> > const&, LocatedTriplesPerBlock const&, boost::asio::any_io_executor, LimitOffsetClause const&) const::{lambda(IdTable const&)#1}::operator()(IdTable const&) const [clone .isra.0]+0x5bd>
+    0.00 :   2547d18:        nopl   0x0(%rax,%rax,1)
+    0.00 :   2547d20:        mov    0x30(%rsp),%r13
+    0.00 :   2547d25:        cmp    %r13,0x10(%rsp)
+    0.00 :   2547d2a:        je     25480d0 <CompressedRelationReader::getDistinctColIdsAndCounts(unsigned long, CompressedRelationReader::ScanSpecAndBlocks const&, std::shared_ptr<ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0> > const&, LocatedTriplesPerBlock const&, boost::asio::any_io_executor, LimitOffsetClause const&) const::{lambda(IdTable const&)#1}::operator()(IdTable const&) const [clone .isra.0]+0xba0>
+    0.00 :   2547d30:        mov    0x38(%rsp),%rbp
+
+=== _ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0
+ Percent |	Source code & Disassembly of qlever-server for cpu-clock (947 samples, percent: local period)
+-------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3       Disassembly of section .text:
+         :
+         : 5       000000000134a200 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0>:
+    0.00 :   134a200:        push   %r15
+    0.00 :   134a202:        push   %r14
+    0.00 :   134a204:        push   %r13
+    0.00 :   134a206:        push   %r12
+    0.00 :   134a208:        push   %rbp
+    0.00 :   134a209:        push   %rbx
+    0.00 :   134a20a:        sub    $0x148,%rsp
+    0.00 :   134a211:        mov    %fs:0x28,%rax
+    0.00 :   134a21a:        mov    %rax,0x138(%rsp)
+    0.00 :   134a222:        xor    %eax,%eax
+    0.00 :   134a224:        cmp    $0x1,%rdi
+    0.00 :   134a228:        jbe    134a73c <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0x53c>
+    0.00 :   134a22e:        mov    %rdx,%rbp
+    0.00 :   134a231:        mov    %rdi,%r9
+    0.00 :   134a234:        mov    $0x1,%edx
+    0.00 :   134a239:        nopl   0x0(%rax)
+    0.00 :   134a240:        lea    0x10000(%rdx),%rax
+    0.00 :   134a247:        cmp    %r9,%rax
+    0.00 :   134a24a:        cmova  %r9,%rax
+    0.00 :   134a24e:        mov    %rax,%rdi
+    0.00 :   134a251:        cmp    %rax,%rdx
+    0.00 :   134a254:        jae    134a70d <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0x50d>
+    0.00 :   134a25a:        mov    0x10(%rsi),%rax
+    0.00 :   134a25e:        mov    0x20(%rsi),%rcx
+    0.00 :   134a262:        mov    0x8(%rsi),%r11
+    0.74 :   134a266:        lea    -0x1(%rax,%rdx,1),%r10
+    0.00 :   134a26b:        add    %rdx,%rax
+    0.00 :   134a26e:        mov    %rcx,0x48(%rsp)
+    0.00 :   134a273:        mov    %rax,%r8
+    0.00 :   134a276:        mov    (%rcx),%rax
+    0.00 :   134a279:        mov    0x270(%rax),%r14
+    0.00 :   134a280:        mov    0x278(%rax),%rax
+    0.00 :   134a287:        mov    %rax,0x18(%rsp)
+    1.27 :   134a28c:        cmp    %rax,%r14
+    0.00 :   134a28f:        je     134ad90 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0xb90>
+    0.00 :   134a295:        lea    0x0(,%r8,8),%rcx
+    0.00 :   134a29d:        mov    %rdx,0x20(%rsp)
+    0.00 :   134a2a2:        mov    %r11,%r15
+    0.00 :   134a2a5:        lea    0x0(,%r10,8),%rbx
+    0.00 :   134a2ad:        mov    %rcx,0x8(%rsp)
+    0.00 :   134a2b2:        lea    0x8(%r11),%rcx
+    0.00 :   134a2b6:        mov    %rbx,%r11
+    0.84 :   134a2b9:        mov    %rcx,0x10(%rsp)
+    0.00 :   134a2be:        mov    %rdi,0x28(%rsp)
+    0.00 :   134a2c3:        mov    %r9,0x30(%rsp)
+    0.00 :   134a2c8:        mov    %rsi,0x38(%rsp)
+    0.00 :   134a2cd:        mov    %rbp,0x40(%rsp)
+    0.00 :   134a2d2:        mov    %r10,%rbp
+    0.00 :   134a2d5:        mov    %r8,%r10
+    0.00 :   134a2d8:        nopl   0x0(%rax,%rax,1)
+    0.95 :   134a2e0:        mov    (%r14),%rdx
+    0.00 :   134a2e3:        mov    0x10(%rsp),%rax
+    0.00 :   134a2e8:        testb  $0x1,(%r15)
+    0.00 :   134a2ec:        je     134a2f2 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0xf2>
+    0.00 :   134a2ee:        mov    0x8(%r15),%rax
+    0.00 :   134a2f2:        lea    (%rdx,%rdx,2),%rdx
+    0.00 :   134a2f6:        mov    0x8(%rsp),%rdi
+    0.00 :   134a2fb:        movl   $0x0,0x129(%rsp)
+    0.00 :   134a306:        movl   $0x0,0x12c(%rsp)
+    0.00 :   134a311:        shl    $0x5,%rdx
+    0.74 :   134a315:        add    %rdx,%rax
+    0.00 :   134a318:        mov    0x20(%rax),%rdx
+    0.00 :   134a31c:        mov    0x48(%rax),%rax
+    0.00 :   134a320:        mov    (%rdx,%r11,1),%rcx
+    0.00 :   134a324:        movzbl (%rax,%rbp,1),%r12d
+    0.00 :   134a329:        mov    (%rdx,%rdi,1),%r13
+    0.00 :   134a32d:        movzbl (%rax,%r10,1),%ebx
+    0.00 :   134a332:        mov    %rcx,0x120(%rsp)
+    0.74 :   134a33a:        mov    %r12b,0x128(%rsp)
+    0.00 :   134a342:        cmp    %r13,%rcx
+    0.00 :   134a345:        movdqa 0x120(%rsp),%xmm5
+   30.83 :   134a34e:        movl   $0x0,0x129(%rsp)
+    0.00 :   134a359:        sete   %al
+    0.00 :   134a35c:        cmp    %bl,%r12b
+    0.00 :   134a35f:        movl   $0x0,0x12c(%rsp)
+    0.00 :   134a36a:        sete   %dl
+    0.00 :   134a36d:        mov    %r13,0x120(%rsp)
+    0.00 :   134a375:        and    %edx,%eax
+    0.00 :   134a377:        mov    %bl,0x128(%rsp)
+    0.63 :   134a37e:        movdqa 0x120(%rsp),%xmm1
+   19.75 :   134a387:        movaps %xmm5,0x110(%rsp)
+    0.00 :   134a38f:        movaps %xmm1,0x100(%rsp)
+    0.63 :   134a397:        mov    %rcx,0x110(%rsp)
+    0.00 :   134a39f:        mov    %r12b,0x118(%rsp)
+    0.00 :   134a3a7:        movdqa 0x110(%rsp),%xmm0
+   20.80 :   134a3b0:        movaps %xmm1,0x110(%rsp)
+    0.00 :   134a3b8:        mov    %r13,0x110(%rsp)
+    0.00 :   134a3c0:        mov    %bl,0x118(%rsp)
+    0.00 :   134a3c7:        movdqa 0x110(%rsp),%xmm1
+   18.27 :   134a3d0:        movaps %xmm0,0xb0(%rsp)
+    0.00 :   134a3d8:        movaps %xmm0,0xc0(%rsp)
+    0.00 :   134a3e0:        movaps %xmm0,0x70(%rsp)
+    0.00 :   134a3e5:        movaps %xmm1,0x90(%rsp)
+    0.74 :   134a3ed:        movaps %xmm1,0xa0(%rsp)
+    1.06 :   134a3f5:        movaps %xmm1,0x80(%rsp)
+    0.42 :   134a3fd:        movaps %xmm1,0xd0(%rsp)
+    0.63 :   134a405:        movaps %xmm0,0xe0(%rsp)
+    0.00 :   134a40d:        cmp    $0x5,%bl
+    0.00 :   134a410:        je     134a470 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0x270>
+    0.00 :   134a412:        cmp    $0x5,%r12b
+    0.00 :   134a416:        je     134abe8 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0x9e8>
+    0.00 :   134a41c:        test   %al,%al
+    0.00 :   134a41e:        jne    134a6d8 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0x4d8>
+    0.00 :   134a424:        cmp    $0xd,%bl
+    0.00 :   134a427:        ja     134af48 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0xd48>
+    0.00 :   134a42d:        lea    -0xcc74dc(%rip),%rsi        # 682f58 <typeinfo name for std::_Sp_counted_ptr_inplace<ad_utility::IdTableAndFirstCols<2ul, IdTable>, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>+0x698>
+    0.00 :   134a434:        movzbl %bl,%eax
+    0.00 :   134a437:        movslq (%rsi,%rax,4),%rax
+    0.00 :   134a43b:        add    %rsi,%rax
+    0.00 :   134a43e:        notrack jmp *%rax
+    0.00 :   134a441:        nopl   0x0(%rax)
+    0.00 :   134a448:        cmp    $0xd,%r12b
+    0.00 :   134a44c:        ja     134af48 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0xd48>
+    0.00 :   134a452:        lea    -0xcc74c9(%rip),%rdx        # 682f90 <typeinfo name for std::_Sp_counted_ptr_inplace<ad_utility::IdTableAndFirstCols<2ul, IdTable>, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>+0x6d0>
+    0.00 :   134a459:        movzbl %r12b,%eax
+    0.00 :   134a45d:        movslq (%rdx,%rax,4),%rax
+    0.00 :   134a461:        add    %rdx,%rax
+    0.00 :   134a464:        notrack jmp *%rax
+    0.00 :   134a467:        nopw   0x0(%rax,%rax,1)
+    0.00 :   134a470:        test   %al,%al
+    0.00 :   134a472:        jne    134a6d8 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0x4d8>
+    0.00 :   134a478:        lea    0xe0(%rsp),%rsi
+    0.00 :   134a480:        lea    0xd0(%rsp),%rdi
+    0.00 :   134a488:        mov    %rcx,0x60(%rsp)
+    0.00 :   134a48d:        mov    %r11,0x58(%rsp)
+    0.00 :   134a492:        mov    %r10,0x50(%rsp)
+    0.00 :   134a497:        call   b90e70 <qlever::IdBase<columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutIdBitRepresentation, unsigned long, unsigned char>::compareThreeWayWithLocalVocab(columnBasedIdTable::splitLayout::SplitLayoutId const&) const>
+    0.00 :   134a49c:        mov    0x50(%rsp),%r10
+    0.00 :   134a4a1:        mov    0x58(%rsp),%r11
+    0.00 :   134a4a6:        test   %al,%al
+    0.00 :   134a4a8:        mov    0x60(%rsp),%rcx
+    0.00 :   134a4ad:        je     134a6d8 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0x4d8>
+    0.00 :   134a4b3:        mov    %r13,%rdi
+    0.00 :   134a4b6:        mov    %rcx,0x60(%rsp)
+    0.00 :   134a4bb:        mov    %r11,0x58(%rsp)
+    0.00 :   134a4c0:        mov    %r10,0x50(%rsp)
+    0.00 :   134a4c5:        call   2aaa670 <ad_utility::triple_component::BasicLiteralOrIri<false>::isLiteral() const>
+    0.00 :   134a4ca:        mov    0x50(%rsp),%r10
+    0.00 :   134a4cf:        mov    0x58(%rsp),%r11
+    0.00 :   134a4d4:        test   %al,%al
+    0.00 :   134a4d6:        mov    0x60(%rsp),%rcx
+    0.00 :   134a4db:        jne    134ad10 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0xb10>
+    0.00 :   134a4e1:        mov    0x0(%r13),%rax
+    0.00 :   134a4e5:        mov    0x8(%r13),%rdi
+    0.00 :   134a4e9:        cmp    $0x3e,%rax
+    0.00 :   134a4ed:        jbe    134a530 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0x330>
+    0.00 :   134a4ef:        mov    $0x3f,%edx
+    0.00 :   134a4f4:        lea    -0xce74db(%rip),%rsi        # 663020 <ad_utility::detail::constexpr_str_cat_impl::constexprStrCatBufferVar<string_constants::detail::openAngle, QLEVER_INTERNAL_PREFIX_URL, string_constants::detail::blank_node_prefix>>
+    0.00 :   134a4fb:        mov    %rcx,0x60(%rsp)
+    0.00 :   134a500:        mov    %r11,0x58(%rsp)
+    0.00 :   134a505:        mov    %r10,0x50(%rsp)
+    0.00 :   134a50a:        call   b0fba0 <memcmp$plt>
+    0.00 :   134a50f:        mov    0x50(%rsp),%r10
+    0.00 :   134a514:        mov    0x58(%rsp),%r11
+    0.00 :   134a519:        test   %eax,%eax
+    0.00 :   134a51b:        mov    0x60(%rsp),%rcx
+    0.00 :   134a520:        je     134a8a8 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0x6a8>
+    0.00 :   134a526:        cs nopw 0x0(%rax,%rax,1)
+    0.00 :   134a530:        mov    $0x2,%r9d
+    0.00 :   134a536:        cmp    $0xd,%r12b
+    0.00 :   134a53a:        ja     134af48 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0xd48>
+    0.00 :   134a540:        lea    -0xcc757f(%rip),%rsi        # 682fc8 <typeinfo name for std::_Sp_counted_ptr_inplace<ad_utility::IdTableAndFirstCols<2ul, IdTable>, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>+0x708>
+    0.00 :   134a547:        movzbl %r12b,%eax
+    0.00 :   134a54b:        movslq (%rsi,%rax,4),%rax
+    0.00 :   134a54f:        add    %rsi,%rax
+    0.00 :   134a552:        notrack jmp *%rax
+    0.00 :   134a555:        mov    0x48(%rsp),%rdi
+    0.00 :   134a55a:        mov    0x10(%rdi),%rax
+    0.00 :   134a55e:        cmp    0x8(%rdi),%rcx
+    0.00 :   134a562:        jb     134a56d <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0x36d>
+    0.00 :   134a564:        cmp    %rax,%rcx
+    0.00 :   134a567:        jb     134a8b8 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0x6b8>
+    0.00 :   134a56d:        cmp    $0x3,%r9b
+    0.00 :   134a571:        jne    134a888 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0x688>
+    0.00 :   134a577:        nopw   0x0(%rax,%rax,1)
+    0.00 :   134a580:        movdqa 0xd0(%rsp),%xmm6
+    0.00 :   134a589:        movzbl %bl,%r8d
+    0.00 :   134a58d:        movzbl %r12b,%r9d
+    0.00 :   134a591:        movdqa 0xe0(%rsp),%xmm7
+    0.00 :   134a59a:        lea    -0x2(%r8),%eax
+    0.00 :   134a59e:        movaps %xmm6,0xf0(%rsp)
+    0.00 :   134a5a6:        movaps %xmm7,0x100(%rsp)
+    0.00 :   134a5ae:        cmp    $0x1,%eax
+    0.00 :   134a5b1:        ja     134a7e0 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0x5e0>
+    0.00 :   134a5b7:        lea    -0x2(%r9),%eax
+    0.00 :   134a5bb:        cmp    $0x1,%eax
+    0.00 :   134a5be:        jbe    134ac30 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0xa30>
+    0.00 :   134a5c4:        mov    %r13,0xf0(%rsp)
+    0.00 :   134a5cc:        mov    0xf0(%rsp),%rdi
+    0.00 :   134a5d4:        mov    %bl,0xf8(%rsp)
+    0.00 :   134a5db:        movdqa 0xf0(%rsp),%xmm4
+    0.00 :   134a5e4:        mov    %rcx,0x100(%rsp)
+    0.00 :   134a5ec:        mov    0x100(%rsp),%rax
+    0.00 :   134a5f4:        mov    %r12b,0x108(%rsp)
+    0.00 :   134a5fc:        mov    0x108(%rsp),%rdx
+    0.00 :   134a604:        movaps %xmm4,0x120(%rsp)
+    0.00 :   134a60c:        mov    0x128(%rsp),%rsi
+    0.00 :   134a614:        mov    %rdx,0x118(%rsp)
+    0.00 :   134a61c:        mov    %rdx,%rcx
+    0.00 :   134a61f:        mov    %rax,%rdx
+    0.00 :   134a622:        mov    %r11,0x68(%rsp)
+    0.00 :   134a627:        mov    %r10,0x60(%rsp)
+    0.00 :   134a62c:        mov    %r9d,0x58(%rsp)
+    0.00 :   134a631:        mov    %r8d,0x50(%rsp)
+    0.00 :   134a636:        mov    %rax,0x110(%rsp)
+    0.00 :   134a63e:        call   1344260 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::less<void> >(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId, std::less<void>) [clone .isra.0]>
+    0.00 :   134a643:        mov    0x50(%rsp),%r8d
+    0.00 :   134a648:        mov    0x58(%rsp),%r9d
+    0.00 :   134a64d:        cmp    $0x2,%eax
+    0.00 :   134a650:        mov    0x60(%rsp),%r10
+    0.00 :   134a655:        mov    0x68(%rsp),%r11
+    0.00 :   134a65a:        je     134acd0 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0xad0>
+    0.00 :   134a660:        mov    %r11,0x58(%rsp)
+    0.00 :   134a665:        mov    %r10,0x50(%rsp)
+    0.00 :   134a66a:        cmp    $0x1,%eax
+    0.00 :   134a66d:        je     134a888 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0x688>
+    0.00 :   134a673:        mov    0xf8(%rsp),%rdx
+    0.00 :   134a67b:        mov    0xf0(%rsp),%rax
+    0.00 :   134a683:        movdqa 0x100(%rsp),%xmm2
+    0.00 :   134a68c:        mov    0x100(%rsp),%rdi
+    0.00 :   134a694:        mov    %rdx,0x118(%rsp)
+    0.00 :   134a69c:        mov    %rdx,%rcx
+    0.00 :   134a69f:        mov    %rax,%rdx
+    0.00 :   134a6a2:        movaps %xmm2,0x120(%rsp)
+    0.00 :   134a6aa:        mov    0x128(%rsp),%rsi
+    0.00 :   134a6b2:        mov    %rax,0x110(%rsp)
+    0.00 :   134a6ba:        call   1344260 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::less<void> >(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId, std::less<void>) [clone .isra.0]>
+    0.00 :   134a6bf:        mov    0x50(%rsp),%r10
+    0.00 :   134a6c4:        mov    0x58(%rsp),%r11
+    0.00 :   134a6c9:        cmp    $0x1,%eax
+    0.00 :   134a6cc:        je     134a980 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0x780>
+    0.00 :   134a6d2:        nopw   0x0(%rax,%rax,1)
+    0.00 :   134a6d8:        add    $0x10,%r14
+    0.00 :   134a6dc:        cmp    %r14,0x18(%rsp)
+    0.00 :   134a6e1:        jne    134a2e0 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0xe0>
+    0.00 :   134a6e7:        mov    0x20(%rsp),%rdx
+    0.00 :   134a6ec:        mov    0x28(%rsp),%rdi
+    0.95 :   134a6f1:        mov    0x30(%rsp),%r9
+    0.00 :   134a6f6:        mov    0x38(%rsp),%rsi
+    0.00 :   134a6fb:        mov    0x40(%rsp),%rbp
+    0.00 :   134a700:        add    $0x1,%rdx
+    0.00 :   134a704:        cmp    %rdi,%rdx
+    0.00 :   134a707:        jb     134a25a <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0x5a>
+    0.00 :   134a70d:        mov    %rbp,%rdi
+    0.00 :   134a710:        mov    %rsi,0x18(%rsp)
+    0.00 :   134a715:        mov    %r9,0x10(%rsp)
+    0.00 :   134a71a:        mov    %rdx,0x8(%rsp)
+    0.00 :   134a71f:        call   b8c410 <ad_utility::blockSort::detail::ThrowIfCancelled::operator()() const>
+    0.00 :   134a724:        mov    0x8(%rsp),%rdx
+    0.00 :   134a729:        mov    0x10(%rsp),%r9
+    0.00 :   134a72e:        mov    0x18(%rsp),%rsi
+    0.00 :   134a733:        cmp    %r9,%rdx
+    0.00 :   134a736:        jb     134a240 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0x40>
+    0.00 :   134a73c:        mov    0x138(%rsp),%rax
+    0.00 :   134a744:        sub    %fs:0x28,%rax
+    0.00 :   134a74d:        jne    134af3b <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0xd3b>
+    0.00 :   134a753:        add    $0x148,%rsp
+    0.00 :   134a75a:        pop    %rbx
+    0.00 :   134a75b:        pop    %rbp
+    0.00 :   134a75c:        pop    %r12
+    0.00 :   134a75e:        pop    %r13
+    0.00 :   134a760:        pop    %r14
+    0.00 :   134a762:        pop    %r15
+    0.00 :   134a764:        ret
+    0.00 :   134a765:        nopl   (%rax)
+    0.00 :   134a768:        mov    0x48(%rsp),%rdi
+    0.00 :   134a76d:        mov    $0x3,%r9d
+    0.00 :   134a773:        cmp    0x8(%rdi),%r13
+    0.00 :   134a777:        setae  %al
+    0.00 :   134a77a:        cmp    0x10(%rdi),%r13
+    0.00 :   134a77e:        setb   %dl
+    0.00 :   134a781:        and    %edx,%eax
+    0.00 :   134a783:        sub    %eax,%r9d
+    0.00 :   134a786:        cmp    $0xd,%r12b
+    0.00 :   134a78a:        ja     134af48 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0xd48>
+    0.00 :   134a790:        lea    -0xcc7797(%rip),%rdi        # 683000 <typeinfo name for std::_Sp_counted_ptr_inplace<ad_utility::IdTableAndFirstCols<2ul, IdTable>, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>+0x740>
+    0.00 :   134a797:        movzbl %r12b,%eax
+    0.00 :   134a79b:        movslq (%rdi,%rax,4),%rax
+    0.00 :   134a79f:        add    %rdi,%rax
+    0.00 :   134a7a2:        notrack jmp *%rax
+    0.00 :   134a7a5:        nopl   (%rax)
+    0.00 :   134a7a8:        cmp    $0x3,%r9b
+    0.00 :   134a7ac:        jne    134a888 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0x688>
+    0.00 :   134a7b2:        movdqa 0xd0(%rsp),%xmm3
+    0.00 :   134a7bb:        movzbl %r12b,%r9d
+    0.00 :   134a7bf:        mov    $0x4,%r8d
+    0.00 :   134a7c5:        movaps %xmm3,0xf0(%rsp)
+    0.00 :   134a7cd:        movdqa 0xe0(%rsp),%xmm3
+    0.00 :   134a7d6:        movaps %xmm3,0x100(%rsp)
+    0.00 :   134a7de:        xchg   %ax,%ax
+    0.00 :   134a7e0:        mov    %ebx,%eax
+    0.00 :   134a7e2:        and    $0xfffffffb,%eax
+    0.00 :   134a7e5:        cmp    $0x1,%al
+    0.00 :   134a7e7:        je     134a5c4 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0x3c4>
+    0.00 :   134a7ed:        cmp    %r8d,%r9d
+    0.00 :   134a7f0:        jne    134a5c4 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0x3c4>
+    0.00 :   134a7f6:        cmp    %bl,%r12b
+    0.00 :   134a7f9:        je     134acd8 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0xad8>
+    0.00 :   134a7ff:        mov    0x20(%rsp),%rdx
+    0.00 :   134a804:        mov    0x28(%rsp),%rdi
+    0.00 :   134a809:        mov    0x30(%rsp),%r9
+    0.00 :   134a80e:        mov    0x38(%rsp),%rsi
+    0.00 :   134a813:        mov    0x40(%rsp),%rbp
+    0.00 :   134a818:        cmp    %r12b,%bl
+    0.00 :   134a81b:        jae    134a8f1 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0x6f1>
+    0.00 :   134a821:        nopl   0x0(%rax)
+    0.00 :   134a828:        cmpb   $0x0,0x8(%r14)
+    0.00 :   134a82d:        jne    134a700 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0x500>
+    0.00 :   134a833:        mov    (%rsi),%rax
+    0.00 :   134a836:        mov    %r9,%rdx
+    0.00 :   134a839:        movb   $0x0,(%rax)
+    0.00 :   134a83c:        jmp    134a700 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0x500>
+    0.00 :   134a841:        nopl   0x0(%rax)
+    0.00 :   134a848:        cmp    $0xd,%r12b
+    0.00 :   134a84c:        ja     134af48 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0xd48>
+    0.00 :   134a852:        lea    -0xcc7821(%rip),%rdx        # 683038 <typeinfo name for std::_Sp_counted_ptr_inplace<ad_utility::IdTableAndFirstCols<2ul, IdTable>, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>+0x778>
+    0.00 :   134a859:        movzbl %r12b,%eax
+    0.00 :   134a85d:        movslq (%rdx,%rax,4),%rax
+    0.00 :   134a861:        add    %rdx,%rax
+    0.00 :   134a864:        notrack jmp *%rax
+    0.00 :   134a867:        nopw   0x0(%rax,%rax,1)
+    0.00 :   134a870:        mov    0x48(%rsp),%rdi
+    0.00 :   134a875:        mov    0x10(%rdi),%rax
+    0.00 :   134a879:        cmp    0x8(%rdi),%rcx
+    0.00 :   134a87d:        jb     134a888 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0x688>
+    0.00 :   134a87f:        cmp    %rax,%rcx
+    0.00 :   134a882:        jb     134a8b8 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0x6b8>
+    0.00 :   134a884:        nopl   0x0(%rax)
+    0.00 :   134a888:        mov    0x20(%rsp),%rdx
+    0.00 :   134a88d:        mov    0x28(%rsp),%rdi
+    0.00 :   134a892:        mov    0x30(%rsp),%r9
+    0.00 :   134a897:        mov    0x38(%rsp),%rsi
+    0.00 :   134a89c:        mov    0x40(%rsp),%rbp
+    0.00 :   134a8a1:        jmp    134a828 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0x628>
+    0.00 :   134a8a3:        nopl   0x0(%rax,%rax,1)
+    0.00 :   134a8a8:        mov    $0x1,%r9d
+    0.00 :   134a8ae:        jmp    134a536 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0x336>
+    0.00 :   134a8b3:        nopl   0x0(%rax,%rax,1)
+    0.00 :   134a8b8:        mov    $0x2,%r8d
+    0.00 :   134a8be:        cmp    %r9b,%r8b
+    0.00 :   134a8c1:        je     134a580 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0x380>
+    0.00 :   134a8c7:        mov    %r9d,%ecx
+    0.00 :   134a8ca:        mov    0x20(%rsp),%rdx
+    0.00 :   134a8cf:        mov    0x28(%rsp),%rdi
+    0.00 :   134a8d4:        mov    0x30(%rsp),%r9
+    0.00 :   134a8d9:        mov    0x38(%rsp),%rsi
+    0.00 :   134a8de:        mov    0x40(%rsp),%rbp
+    0.00 :   134a8e3:        movzbl 0x8(%r14),%eax
+    0.00 :   134a8e8:        cmp    %r8b,%cl
+    0.00 :   134a8eb:        jb     134a9be <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0x7be>
+    0.00 :   134a8f1:        cmpb   $0x0,0x8(%r14)
+    0.00 :   134a8f6:        jne    134a833 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0x633>
+    0.00 :   134a8fc:        jmp    134a700 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0x500>
+    0.00 :   134a901:        comisd -0x842441(%rip),%xmm1        # b084c8 <.LC10>
+    0.00 :   134a909:        jae    134a980 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0x780>
+    0.00 :   134a90b:        movsd  -0x842763(%rip),%xmm0        # b081b0 <.LC130>
+    0.00 :   134a913:        comisd %xmm1,%xmm0
+    0.00 :   134a917:        ja     134ae73 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0xc73>
+    0.00 :   134a91d:        movsd  -0x83f815(%rip),%xmm0        # b0b110 <.LC0>
+    0.00 :   134a925:        movsd  -0x8424a5(%rip),%xmm4        # b08488 <.LC1>
+    0.00 :   134a92d:        movapd %xmm1,%xmm3
+    0.00 :   134a931:        movapd %xmm1,%xmm2
+    0.00 :   134a935:        andpd  %xmm0,%xmm3
+    0.00 :   134a939:        ucomisd %xmm3,%xmm4
+    0.00 :   134a93d:        jbe    134a959 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0x759>
+    0.00 :   134a93f:        cvttsd2si %xmm1,%rax
+    0.00 :   134a944:        pxor   %xmm3,%xmm3
+    0.00 :   134a948:        andnpd %xmm1,%xmm0
+    0.00 :   134a94c:        cvtsi2sd %rax,%xmm3
+    0.00 :   134a951:        orpd   %xmm0,%xmm3
+    0.00 :   134a955:        movapd %xmm3,%xmm2
+    0.00 :   134a959:        cvttsd2si %xmm2,%rax
+    0.00 :   134a95e:        cmp    %rax,%rcx
+    0.00 :   134a961:        jne    134aec5 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0xcc5>
+    0.00 :   134a967:        subsd  %xmm2,%xmm1
+    0.00 :   134a96b:        pxor   %xmm0,%xmm0
+    0.00 :   134a96f:        comisd %xmm0,%xmm1
+    0.00 :   134a973:        jbe    134aee9 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0xce9>
+    0.00 :   134a979:        nopl   0x0(%rax)
+    0.00 :   134a980:        mov    0x20(%rsp),%rdx
+    0.00 :   134a985:        mov    0x28(%rsp),%rdi
+    0.00 :   134a98a:        mov    0x30(%rsp),%r9
+    0.00 :   134a98f:        mov    0x38(%rsp),%rsi
+    0.00 :   134a994:        mov    0x40(%rsp),%rbp
+    0.00 :   134a999:        jmp    134a8f1 <_ZN10ad_utility14chunkedForLoopILm65536EZNS_9blockSort6detail8isSortedINS_25IteratorForAccessOperatorIN18columnBasedIdTable7IdTableINS5_11splitLayout13SplitLayoutIdELi2ENS7_14IdColumnVectorINS_22default_init_allocatorIS8_NS_13allocatorImpl21withoutLifetimeChecks18AllocatorWithLimitIS8_EEEEEELNS5_6IsViewE1EEENSI_14IteratorHelperINS5_16RowReferenceImpl32RowReferenceWithRestrictedAccessISI_LNS_7IsConstE1EEEEELSM_1ENS5_3RowIS8_Li2EEENS5_12RowReferenceISI_LSM_1EEEEEZN7OrderBy13computeResultEbEUlRKT_RKT0_E_NS2_16ThrowIfCancelledEEEbSV_SV_S10_RKT1_EUlmSX_E_S12_EEvmmS10_S15_.constprop.0+0x6f1>
+    0.00 :   134a99e:        xchg   %ax,%ax
+    0.00 :   134a9a0:        mov    0x20(%rsp),%rdx
+    0.00 :   134a9a5:        mov    0x28(%rsp),%rdi
+    0.00 :   134a9aa:        mov    0x30(%rsp),%r9
+    0.00 :   134a9af:        mov    0x38(%rsp),%rsi
+    0.00 :   134a9b4:        mov    0x40(%rsp),%rbp
+    0.00 :   134a9b9:        movzbl 0x8(%r14),%eax
+
+=== 0x00000000000778ed
+
