@@ -18,6 +18,8 @@ Start with `ABSTRACT.md`. It explains why we want the split `Id`, where its cost
 
 The numbers come from the project, from [EVALUATION_split_layout.md](https://github.com/pas-kes/bachelor-project/blob/main/archive/evaluation-2026-11/EVALUATION_split_layout.md) and its [protocols](https://github.com/pas-kes/bachelor-project/tree/main/protocols/). They are an upper bound: some of these places influence each other (for example OPT_02 and OPT_03 both change the sort), so I measure again after every step.
 
+The comparison of the elements of split columns (P0, #4142) is done. How it went, with the side quests #4065, #4141 and #4198 and the measurements before and after, is in `CHANGE_P0_idref_comparisons.md`.
+
 ## Not covered by its own document yet
 
 - `Distinct` (1.57), `TransitivePath` (1.58) and `Minus` (1.50) against legacy. They compare and copy rows (`Distinct::matchesRow`, the clone in `Minus`), so OPT_01 to OPT_04 probably cover most of it. I have to profile them again after these steps.
@@ -43,4 +45,4 @@ Memory of the server on DBLP: today 1.34. OPT_01 removes about 0.5 GB of tempora
 
 Index build of the DBLP part: today 1.20 in time and 1.25 in peak memory (on the full DBLP 1.18 and 1.05, see OPT_05). Column-wise parser batches and a smaller `IdMapEntry` (OPT_05, options 1 and 2) remove the 1.4 GB of the parser phase. The peak would then be in the conversion phase, as in legacy, at roughly 1.05 to 1.10. The time would go to about 1.17 as long as the permutations are still sorted as rows of 16-byte `Id`s, and to about 1.09 if that sort also gets cheaper (OPT_05, option 4). On Wikidata the permutations dominate the build, so there option 4 matters more.
 
-Open points that are not about performance (the index format, E1 to E3) are in the project, in [PLAN_split_layout_id.md](https://github.com/pas-kes/bachelor-project/blob/main/plan/PLAN_split_layout_id.md) and [TODO_id_refactor_performance.md](https://github.com/pas-kes/bachelor-project/blob/main/plan/TODO_id_refactor_performance.md).
+Open points that are not about performance (the index format, E1 to E3) are in [PLAN_split_layout_id.md](https://github.com/pas-kes/bachelor-project/blob/main/plan/PLAN_split_layout_id.md) of the project and in sections 2 and 3 of [TODO_id_refactor_performance.md](../plan/TODO_id_refactor_performance.md).

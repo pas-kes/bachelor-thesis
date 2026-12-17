@@ -77,7 +77,7 @@ The tables of section 3 and 4 are generated from `history.csv` by `../scripts/sp
 
 ## 4. Representative queries
 
-The overall ratio hides which cause a fix touched. So I follow one query per cause group from the profiles of 2026-12-04 (`../../baseline/PROFILES_ratio_gt2_2026-12-04.md`, point 1.10 of the [TODO list of the project](https://github.com/pas-kes/bachelor-project/blob/main/plan/TODO_id_refactor_performance.md)). The table shows the ratio new/old of these queries per run.
+The overall ratio hides which cause a fix touched. So I follow one query per cause group from the profiles of 2026-12-04 (`../../baseline/PROFILES_ratio_gt2_2026-12-04.md`, point 1.10 of the [TODO list of the project](../../plan/TODO_id_refactor_performance.md)). The table shows the ratio new/old of these queries per run.
 
 | Group | Cause | Query |
 |---|---|---|

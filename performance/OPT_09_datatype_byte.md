@@ -16,7 +16,7 @@ A split column stores all datatypes of a column in an array of their own, 1 byte
 
 ## 3. Why it is slow today
 
-`isUndefined()` is `id == makeUndefined()`, which goes through the full `compareThreeWay` ([TODO_id_refactor_performance.md](https://github.com/pas-kes/bachelor-project/blob/main/plan/TODO_id_refactor_performance.md) 1.2). On a split column the `IdRef` first builds an `Id` from payload and datatype and then calls the function of the `Id` (`IdRef.h:36`, TODO 1.7). So a scan for `UNDEF` reads 9 bytes per entry and does a comparison of two fields, where 1 byte and a comparison with a constant would be enough. The same for the binary search of a datatype range: every probe loads a whole `Id`, although only its datatype decides.
+`isUndefined()` is `id == makeUndefined()`, which goes through the full `compareThreeWay` ([TODO_id_refactor_performance.md](../plan/TODO_id_refactor_performance.md) 1.2). On a split column the `IdRef` first builds an `Id` from payload and datatype and then calls the function of the `Id` (`IdRef.h:36`, TODO 1.7). So a scan for `UNDEF` reads 9 bytes per entry and does a comparison of two fields, where 1 byte and a comparison with a constant would be enough. The same for the binary search of a datatype range: every probe loads a whole `Id`, although only its datatype decides.
 
 For the local vocabulary, `mergeTriples` checks for every row whether it may compare bitwise. About half of the comparison time goes into this check ([PROTOCOL_tie_vs_array_2026-10-08.md](https://github.com/pas-kes/bachelor-project/blob/main/benchmarks/micro/PROTOCOL_tie_vs_array_2026-10-08.md)). The datatypes of a whole block could answer it once per block.
 

@@ -80,3 +80,7 @@ Step P0 compares the datatype byte and the payload of the proxies directly, alwa
 P0 is now PR #4142 on master `a1c08a60`. Besides the comparisons it checks `isUndefined` on the bits only, because the full `operator==` with its `LocalVocabIndex` path made GCC keep the `Id` on the stack there too. Measured in `IdRefCompareBenchmark` with GCC 13 against master: element against element 0.04 (`==`) to 0.17 (`<=>`), `isUndefined` 0.02, `equal_range` 0.37 and 0.57, `zipperJoinWithUndef` 0.11, `IdTableUtils::sort` 0.28. With Apple Clang 0.70 to 1.00 for single comparisons, 0.41 for `isUndefined` and 0.83 to 0.88 for search, join and sort. Sparqloscope on dblp-medium: 2.88 to 1.48. Raw data in `../benchmarks/micro/runs/idref_compare_2026-12-09/`.
 
 A first version had `AD_ALWAYS_INLINE` on `IdRef::operator Id()` and `toId()` as well. It did not help the comparisons, but made COUNT DISTINCT 2 times slower, so it is removed again ([protocol](../protocols/PROTOCOL_count_distinct_inline_2026-12-09.md)). Underneath there is a problem of the split `Id` itself: GCC builds it on the stack from 5 small stores because of `padding_` (`../plan/TODO_thesis.md`, section 1a).
+
+## Status (2026-12-17)
+
+#4141 and #4198 are merged, #4142 is open. The whole course of P0 with all measurements is in [CHANGE_P0_idref_comparisons.md](CHANGE_P0_idref_comparisons.md).

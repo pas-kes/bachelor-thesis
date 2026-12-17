@@ -34,7 +34,7 @@ The filter has a third problem that is not specific to the layout: it first coll
 | `Filter` on a sorted column | 0.67 (faster) |
 | classification of expressions (reads only the datatype array) | 0.33 to 0.46 (faster) |
 
-The last two rows show the other side: what reads a whole column or only the datatypes gets faster with split columns. Source: [EVALUATION_split_layout.md](https://github.com/pas-kes/bachelor-project/blob/main/archive/evaluation-2026-11/EVALUATION_split_layout.md) section 4.4 and [TODO_id_refactor_performance.md](https://github.com/pas-kes/bachelor-project/blob/main/plan/TODO_id_refactor_performance.md) section 1.4.
+The last two rows show the other side: what reads a whole column or only the datatypes gets faster with split columns. Source: [EVALUATION_split_layout.md](https://github.com/pas-kes/bachelor-project/blob/main/archive/evaluation-2026-11/EVALUATION_split_layout.md) section 4.4 and [TODO_id_refactor_performance.md](../plan/TODO_id_refactor_performance.md) section 1.4.
 
 ## 5. How others solve it
 
