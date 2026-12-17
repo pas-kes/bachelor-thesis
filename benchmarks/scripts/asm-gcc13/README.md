@@ -22,10 +22,12 @@ Compare the results with `asmcmp.py`:
 ```bash
 ./asmcmp.py diff old-legacy-X.s new-legacy-X.s ad_benchmark      # functions whose code differs
 ./asmcmp.py table ThreeWayNeighbours old-legacy-X.s new-legacy-X.s # one row per function, "=" if the same
-./asmcmp.py show countLessInThreeWayNeighbours old-legacy-X.s new-legacy-X.s  # code side by side
+./asmcmp.py show --loop countLessInThreeWayNeighbours old-legacy-X.s new-legacy-X.s  # differing lines of the innermost loops
 ```
 
-A cell like `68/8c` means 68 instructions, 8 conditional jumps, and at least one `adc`, `sbb` or `cmov`. Labels and call targets are ignored, so `=` means the same code.
+I first check with `table` or `diff` whether a function differs at all, and only then look at it with `show`, usually with `--loop`. `show` prints only the differing lines with three lines of context, and lines that differ only in the registers count as the same (`--regs` to count them, `--full` for the whole code side by side). All commands print at most 20 rows (`--all` for all) and collapse template arguments to `<...>` (`--wide` for the full names).
+
+A cell like `68/8c` means 68 instructions, 8 conditional jumps, and at least one `adc`, `sbb` or `cmov`. Labels are numbered per function and call targets are ignored, so `=` means the same code.
 
 ## What to watch out for
 
