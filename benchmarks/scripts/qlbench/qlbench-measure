@@ -7,9 +7,9 @@
 
 For every round and build (the order is rotated in every round): empty the
 page cache, start the server of the build on its index (CPUs 6, 8 and 10, 3
-threads, memory limit), run `qlever benchmark-queries` on CPUs 0, 2 and 4,
-which clears the cache of the server before every query, read the peak
-memory of the server (VmHWM) and stop it.
+threads, memory limit), run `qlever benchmark-queries` (results as TSV) on
+CPUs 0, 2 and 4, which clears the cache of the server before every query,
+read the peak memory of the server (VmHWM) and stop it.
 
 With `@<index key>` a build runs on the index of another commit in the same
 layout (the server refuses an index of another format).
@@ -38,6 +38,10 @@ from datetime import datetime, timedelta
 import qlbench_common as c
 
 MAX_REUSE_DAYS = 14
+# With JSON the client parses every result with jq to count its rows, which
+# takes 3.5 minutes per round for the 10 million rows of result-size-xlarge.
+# For TSV it counts the lines.
+ACCEPT = "text/tab-separated-values"
 
 # The result file of `qlever benchmark-queries` is YAML. PyYAML is not in the
 # standard library, but the Python of the `qlever` tool has it.
@@ -92,9 +96,9 @@ def fingerprint(dataset, key, layout, index_key, tsv, result):
             "image": build["image"],
             "server_built": build["targets"]["qlever-server"]["date"],
             "index": [index["key"], index["date"]],
-            **{k: result[k] for k in ("timeout", "server_args", "cpus",
-                                      "client_cpus", "memory", "cpu_state",
-                                      "environment")}}
+            **{k: result[k] for k in ("timeout", "accept", "server_args",
+                                      "cpus", "client_cpus", "memory",
+                                      "cpu_state", "environment")}}
 
 
 def stored(dataset, key, layout, suffix=""):
@@ -154,6 +158,7 @@ def one_round(dataset, key, layout, rnd, data, args, out, log, index_key):
                "--queries-tsv", args.tsv,
                "--clear-cache", "yes", "--host-name", "localhost",
                "--port", str(c.PORT), "--timeout", args.timeout,
+               "--accept", ACCEPT,
                "--results-dir", out / "raw", "--result-file", stem],
               log, cwd=data)
         running = c.output(["docker", "inspect", "-f", "{{.State.Running}}",
@@ -210,7 +215,8 @@ def main():
     args.server = c.server_args(data, args.dataset, args.timeout)
 
     result = {"dataset": args.dataset, "rounds": args.rounds,
-              "timeout": args.timeout, "server_args": args.server,
+              "timeout": args.timeout, "accept": ACCEPT,
+              "server_args": args.server,
               "cpus": c.MEASURE_CPUS, "client_cpus": c.CLIENT_CPUS,
               "memory": c.MEMORY, "cpu_state": state, "quiet": c.is_quiet(state),
               "environment": c.environment(), "entries": {}}
