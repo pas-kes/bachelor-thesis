@@ -1,0 +1,70 @@
+=== sparqlExpression::detail::NumericValueGetter::operator()(foldedValueId::ValueId, sparqlExpression::EvaluationContext const*) const
+ Percent |	Source code & Disassembly of qlever-server for cpu-clock (802 samples, percent: local period)
+-------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3       Disassembly of section .text:
+         :
+         : 5       000000000188cf10 <sparqlExpression::detail::NumericValueGetter::operator()(foldedValueId::ValueId, sparqlExpression::EvaluationContext const*) const>:
+    0.37 :   188cf10:        endbr64
+    4.61 :   188cf14:        mov    %rsi,%rax
+    0.00 :   188cf17:        sub    $0x28,%rsp
+    0.00 :   188cf1b:        shr    $0x3c,%rax
+    0.00 :   188cf1f:        cmp    $0xd,%eax
+    0.00 :   188cf22:        ja     188cf88 <sparqlExpression::detail::NumericValueGetter::operator()(foldedValueId::ValueId, sparqlExpression::EvaluationContext const*) const+0x78>
+    0.00 :   188cf24:        lea    -0x11e5c93(%rip),%rdx        # 6a7298 <typeinfo name for parsedQuery::RowNumberQuery+0x58>
+    1.12 :   188cf2b:        movslq (%rdx,%rax,4),%rax
+    0.00 :   188cf2f:        add    %rdx,%rax
+    4.11 :   188cf32:        notrack jmp *%rax
+    0.00 :   188cf35:        nopl   (%rax)
+    0.00 :   188cf38:        xor    %eax,%eax
+    1.50 :   188cf3a:        mov    %al,0x18(%rsp)
+    0.00 :   188cf3e:        mov    0x10(%rsp),%rax
+    3.49 :   188cf43:        mov    0x18(%rsp),%rdx
+   84.79 :   188cf48:        add    $0x28,%rsp
+    0.00 :   188cf4c:        ret
+    0.00 :   188cf4d:        nopl   (%rax)
+    0.00 :   188cf50:        shl    $0x4,%rsi
+    0.00 :   188cf54:        sar    $0x4,%rsi
+    0.00 :   188cf58:        mov    %rsi,0x10(%rsp)
+    0.00 :   188cf5d:        mov    $0x2,%eax
+    0.00 :   188cf62:        jmp    188cf3a <sparqlExpression::detail::NumericValueGetter::operator()(foldedValueId::ValueId, sparqlExpression::EvaluationContext const*) const+0x2a>
+    0.00 :   188cf64:        nopl   0x0(%rax)
+    0.00 :   188cf68:        and    $0x1,%esi
+    0.00 :   188cf6b:        mov    %rsi,0x10(%rsp)
+    0.00 :   188cf70:        jmp    188cf5d <sparqlExpression::detail::NumericValueGetter::operator()(foldedValueId::ValueId, sparqlExpression::EvaluationContext const*) const+0x4d>
+    0.00 :   188cf72:        nopw   0x0(%rax,%rax,1)
+    0.00 :   188cf78:        shl    $0x4,%rsi
+    0.00 :   188cf7c:        mov    $0x1,%eax
+    0.00 :   188cf81:        mov    %rsi,0x10(%rsp)
+    0.00 :   188cf86:        jmp    188cf3a <sparqlExpression::detail::NumericValueGetter::operator()(foldedValueId::ValueId, sparqlExpression::EvaluationContext const*) const+0x2a>
+    0.00 :   188cf88:        call   1891738 <sparqlExpression::detail::NumericValueGetter::operator()(foldedValueId::ValueId, sparqlExpression::EvaluationContext const*) const [clone .part.0]>
+
+=== 0x00000000000778ed
+
+
+=== DateYearOrDuration::getYear() const
+ Percent |	Source code & Disassembly of qlever-server for cpu-clock (349 samples, percent: local period)
+-------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3       Disassembly of section .text:
+         :
+         : 5       0000000002870dd0 <DateYearOrDuration::getYear() const>:
+    5.73 :   2870dd0:        endbr64
+    3.72 :   2870dd4:        mov    (%rdi),%rdx
+   50.14 :   2870dd7:        mov    %rdx,%rcx
+    0.00 :   2870dda:        mov    %rdx,%rax
+    0.00 :   2870ddd:        shl    $0x7,%rax
+    0.00 :   2870de1:        shr    $0x39,%rcx
+    0.86 :   2870de5:        sar    $0x9,%rax
+    3.44 :   2870de9:        cmp    $0x1,%rcx
+   11.46 :   2870ded:        je     2870df0 <DateYearOrDuration::getYear() const+0x20>
+    0.00 :   2870def:        ret
+    0.29 :   2870df0:        shr    $0x2a,%rdx
+    2.58 :   2870df4:        and    $0x7fff,%edx
+    1.15 :   2870dfa:        sub    $0x270f,%edx
+    6.02 :   2870e00:        movslq %edx,%rax
+   14.61 :   2870e03:        ret

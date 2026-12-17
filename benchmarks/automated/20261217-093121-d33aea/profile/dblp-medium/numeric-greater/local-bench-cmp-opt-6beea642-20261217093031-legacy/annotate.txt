@@ -1,0 +1,517 @@
+=== sparqlExpression::detail::NumericValueGetter::operator()(foldedValueId::ValueId, sparqlExpression::EvaluationContext const*) const
+ Percent |	Source code & Disassembly of qlever-server for cpu-clock (580 samples, percent: local period)
+-------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3       Disassembly of section .text:
+         :
+         : 5       0000000001878de0 <sparqlExpression::detail::NumericValueGetter::operator()(foldedValueId::ValueId, sparqlExpression::EvaluationContext const*) const>:
+    5.00 :   1878de0:        endbr64
+    0.00 :   1878de4:        mov    %rsi,%rax
+    0.00 :   1878de7:        sub    $0x28,%rsp
+    0.00 :   1878deb:        shr    $0x3c,%rax
+    0.00 :   1878def:        cmp    $0xd,%eax
+    0.00 :   1878df2:        ja     1878e58 <sparqlExpression::detail::NumericValueGetter::operator()(foldedValueId::ValueId, sparqlExpression::EvaluationContext const*) const+0x78>
+    0.00 :   1878df4:        lea    -0x11d4123(%rip),%rdx        # 6a4cd8 <typeinfo name for parsedQuery::RowNumberQuery+0x58>
+    3.45 :   1878dfb:        movslq (%rdx,%rax,4),%rax
+    0.00 :   1878dff:        add    %rdx,%rax
+    0.00 :   1878e02:        notrack jmp *%rax
+    0.00 :   1878e05:        nopl   (%rax)
+    0.00 :   1878e08:        xor    %eax,%eax
+    6.55 :   1878e0a:        mov    %al,0x18(%rsp)
+    0.00 :   1878e0e:        mov    0x10(%rsp),%rax
+    0.00 :   1878e13:        mov    0x18(%rsp),%rdx
+   85.00 :   1878e18:        add    $0x28,%rsp
+    0.00 :   1878e1c:        ret
+    0.00 :   1878e1d:        nopl   (%rax)
+    0.00 :   1878e20:        shl    $0x4,%rsi
+    0.00 :   1878e24:        sar    $0x4,%rsi
+    0.00 :   1878e28:        mov    %rsi,0x10(%rsp)
+    0.00 :   1878e2d:        mov    $0x2,%eax
+    0.00 :   1878e32:        jmp    1878e0a <sparqlExpression::detail::NumericValueGetter::operator()(foldedValueId::ValueId, sparqlExpression::EvaluationContext const*) const+0x2a>
+    0.00 :   1878e34:        nopl   0x0(%rax)
+    0.00 :   1878e38:        and    $0x1,%esi
+    0.00 :   1878e3b:        mov    %rsi,0x10(%rsp)
+    0.00 :   1878e40:        jmp    1878e2d <sparqlExpression::detail::NumericValueGetter::operator()(foldedValueId::ValueId, sparqlExpression::EvaluationContext const*) const+0x4d>
+    0.00 :   1878e42:        nopw   0x0(%rax,%rax,1)
+    0.00 :   1878e48:        shl    $0x4,%rsi
+    0.00 :   1878e4c:        mov    $0x1,%eax
+    0.00 :   1878e51:        mov    %rsi,0x10(%rsp)
+    0.00 :   1878e56:        jmp    1878e0a <sparqlExpression::detail::NumericValueGetter::operator()(foldedValueId::ValueId, sparqlExpression::EvaluationContext const*) const+0x2a>
+    0.00 :   1878e58:        call   187d9a0 <sparqlExpression::detail::NumericValueGetter::operator()(foldedValueId::ValueId, sparqlExpression::EvaluationContext const*) const [clone .part.0]>
+
+=== valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]
+ Percent |	Source code & Disassembly of qlever-server for cpu-clock (266 samples, percent: local period)
+-------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3       Disassembly of section .text:
+         :
+         : 5       00000000019364e0 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]>:
+    0.00 :   19364e0:        push   %rbx
+   12.41 :   19364e1:        sub    $0x70,%rsp
+    0.00 :   19364e5:        mov    %rdi,0x18(%rsp)
+    0.00 :   19364ea:        mov    %rsi,0x10(%rsp)
+    2.26 :   19364ef:        mov    %fs:0x28,%rcx
+    0.00 :   19364f8:        mov    %rcx,0x68(%rsp)
+    0.00 :   19364fd:        mov    %rdi,%rcx
+    0.00 :   1936500:        shr    $0x3c,%rcx
+   11.28 :   1936504:        je     1936580 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0xa0>
+    1.13 :   1936506:        mov    %rsi,%rax
+    0.00 :   1936509:        lea    0x18(%rsp),%rsi
+    0.38 :   193650e:        lea    0x10(%rsp),%rbx
+    0.75 :   1936513:        mov    %rdi,%rdx
+    0.00 :   1936516:        movq   %rsi,%xmm0
+    0.00 :   193651b:        mov    %rax,%rsi
+    0.00 :   193651e:        movq   %rbx,%xmm2
+    7.52 :   1936523:        shr    $0x3c,%rsi
+    3.76 :   1936527:        punpcklqdq %xmm2,%xmm0
+    0.00 :   193652b:        cmp    %esi,%ecx
+    0.00 :   193652d:        je     19365a0 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0xc0>
+    0.00 :   193652f:        lea    -0x2(%rcx),%edi
+    0.00 :   1936532:        cmp    $0x1,%edi
+    0.00 :   1936535:        jbe    1936620 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0x140>
+    0.00 :   193653b:        cmp    $0x4,%rcx
+    0.00 :   193653f:        je     19367de <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0x2fe>
+    0.00 :   1936545:        mov    $0x2,%eax
+    0.00 :   193654a:        cmp    $0x5,%rcx
+    0.00 :   193654e:        jne    1936585 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0xa5>
+    0.00 :   1936550:        cmp    $0x4,%rsi
+    0.00 :   1936554:        je     1936568 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0x88>
+    0.00 :   1936556:        mov    $0x2,%eax
+    0.00 :   193655b:        cmp    $0x5,%rsi
+    0.00 :   193655f:        jne    1936585 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0xa5>
+    0.00 :   1936561:        nopl   0x0(%rax)
+    0.00 :   1936568:        mov    %rdx,%rsi
+    0.00 :   193656b:        mov    %rbx,%rdi
+    0.00 :   193656e:        call   190bcd0 <qlever::IdBase<foldedValueId::ValueId, unsigned long, unsigned long, unsigned char>::compareThreeWayWithLocalVocab(foldedValueId::ValueId const&) const [clone .isra.0]>
+    0.00 :   1936573:        shr    $0x7,%al
+    0.00 :   1936576:        jmp    1936672 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0x192>
+    0.00 :   193657b:        nopl   0x0(%rax,%rax,1)
+    0.00 :   1936580:        mov    $0x2,%eax
+    5.26 :   1936585:        mov    0x68(%rsp),%rdx
+    0.00 :   193658a:        sub    %fs:0x28,%rdx
+    0.38 :   1936593:        jne    1936b0e <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0x62e>
+    1.50 :   1936599:        add    $0x70,%rsp
+    2.63 :   193659d:        pop    %rbx
+    1.50 :   193659e:        ret
+    0.00 :   193659f:        nop
+    0.00 :   19365a0:        cmp    $0x5,%rcx
+    0.00 :   19365a4:        je     1936658 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0x178>
+    0.00 :   19365aa:        cmp    $0x5,%rsi
+    0.00 :   19365ae:        je     1936568 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0x88>
+    0.00 :   19365b0:        cmp    $0x9,%rcx
+    3.01 :   19365b4:        jne    193662c <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0x14c>
+    0.00 :   19365b6:        cmp    $0x9,%rsi
+    0.00 :   19365ba:        je     1936af0 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0x610>
+    0.00 :   19365c0:        movq   $0x0,0x30(%rsp)
+    0.00 :   19365c9:        movups %xmm0,0x38(%rsp)
+    0.00 :   19365ce:        movabs $0xfffffffffffffff,%rdi
+    0.00 :   19365d8:        and    %rdx,%rdi
+    0.00 :   19365db:        call   289b370 <GeoPoint::fromBitRepresentation(unsigned long)>
+    0.00 :   19365e0:        lea    0x30(%rsp),%rax
+    0.00 :   19365e5:        movsd  %xmm0,(%rsp)
+    0.00 :   19365ea:        movsd  %xmm1,0x8(%rsp)
+    0.00 :   19365f0:        movapd (%rsp),%xmm4
+    0.00 :   19365f5:        mov    %rax,0x50(%rsp)
+    0.00 :   19365fa:        movups %xmm4,0x58(%rsp)
+    0.00 :   19365ff:        mov    0x68(%rsp),%rax
+    0.00 :   1936604:        sub    %fs:0x28,%rax
+    0.00 :   193660d:        jne    1936b0e <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0x62e>
+    0.00 :   1936613:        lea    0x50(%rsp),%rsi
+    0.00 :   1936618:        mov    %rbx,%rdi
+    0.00 :   193661b:        call   19a71f0 <decltype(auto) qlever::IdReadMixin<foldedValueId::ValueId, foldedValueId::ValueId, unsigned long>::visit<valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>)::{lambda(auto:1 const&)#2}::operator()<GeoPoint>(GeoPoint const&) const::{lambda(auto:1 const&)#1}>(valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>)::{lambda(auto:1 const&)#2}::operator()<GeoPoint>(GeoPoint const&) const::{lambda(auto:1 const&)#1}&&) const>
+    0.00 :   1936620:        lea    -0x2(%rsi),%edi
+    0.00 :   1936623:        cmp    $0x1,%edi
+    0.00 :   1936626:        ja     1936580 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0xa0>
+    0.00 :   193662c:        movq   $0x0,0x30(%rsp)
+    0.00 :   1936635:        movups %xmm0,0x38(%rsp)
+    8.27 :   193663a:        cmp    $0xd,%ecx
+    3.01 :   193663d:        ja     1936afe <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0x61e>
+    0.00 :   1936643:        lea    -0x1282ac2(%rip),%rdi        # 6b3b88 <typeinfo name for sparqlExpression::SampleExpression+0x288>
+    0.00 :   193664a:        movslq (%rdi,%rcx,4),%rcx
+    9.02 :   193664e:        add    %rdi,%rcx
+    0.38 :   1936651:        notrack jmp *%rcx
+    0.00 :   1936654:        nopl   0x0(%rax)
+    0.00 :   1936658:        cmp    $0x5,%rsi
+    0.00 :   193665c:        je     1936568 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0x88>
+    0.00 :   1936662:        cmp    $0x5,%rcx
+    0.00 :   1936666:        je     1936568 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0x88>
+    0.00 :   193666c:        cmp    %rdi,%rax
+    0.00 :   193666f:        setb   %al
+    0.00 :   1936672:        movzbl %al,%eax
+    0.00 :   1936675:        jmp    1936585 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0xa5>
+    0.00 :   193667a:        lea    0x30(%rsp),%rax
+    0.00 :   193667f:        lea    0x50(%rsp),%rsi
+    0.00 :   1936684:        mov    %rbx,%rdi
+    0.00 :   1936687:        mov    %rax,0x50(%rsp)
+    0.00 :   193668c:        movabs $0xfffffffffffffff,%rax
+    0.00 :   1936696:        and    %rdx,%rax
+    0.00 :   1936699:        mov    %rax,0x58(%rsp)
+    0.00 :   193669e:        call   19a9cb0 <decltype(auto) qlever::IdReadMixin<foldedValueId::ValueId, foldedValueId::ValueId, unsigned long>::visit<valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>)::{lambda(auto:1 const&)#2}::operator()<ad_utility::TypedIndex<unsigned long, tripleTermIndexTag> >(ad_utility::TypedIndex<unsigned long, tripleTermIndexTag> const&) const::{lambda(auto:1 const&)#1}>(valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>)::{lambda(auto:1 const&)#2}::operator()<ad_utility::TypedIndex<unsigned long, tripleTermIndexTag> >(ad_utility::TypedIndex<unsigned long, tripleTermIndexTag> const&) const::{lambda(auto:1 const&)#1}&&) const>
+    0.00 :   19366a3:        jmp    1936585 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0xa5>
+    0.00 :   19366a8:        lea    0x30(%rsp),%rax
+    0.00 :   19366ad:        lea    0x50(%rsp),%rsi
+    0.00 :   19366b2:        mov    %rbx,%rdi
+    0.00 :   19366b5:        mov    %rax,0x50(%rsp)
+    0.00 :   19366ba:        movabs $0xfffffffffffffff,%rax
+    0.00 :   19366c4:        and    %rdx,%rax
+    0.00 :   19366c7:        mov    %rax,0x58(%rsp)
+    0.00 :   19366cc:        call   19a1b90 <decltype(auto) qlever::IdReadMixin<foldedValueId::ValueId, foldedValueId::ValueId, unsigned long>::visit<valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>)::{lambda(auto:1 const&)#2}::operator()<unsigned long>(unsigned long const&) const::{lambda(auto:1 const&)#1}>(valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>)::{lambda(auto:1 const&)#2}::operator()<unsigned long>(unsigned long const&) const::{lambda(auto:1 const&)#1}&&) const>
+    0.00 :   19366d1:        jmp    1936585 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0xa5>
+   23.31 :   19366d6:        shl    $0x4,%rdx
+    0.00 :   19366da:        lea    0x30(%rsp),%rax
+    0.00 :   19366df:        lea    0x50(%rsp),%rsi
+    1.13 :   19366e4:        mov    %rbx,%rdi
+    0.00 :   19366e7:        sar    $0x4,%rdx
+    0.00 :   19366eb:        mov    %rax,0x50(%rsp)
+    0.00 :   19366f0:        mov    %rdx,0x58(%rsp)
+    0.00 :   19366f5:        call   19a1010 <decltype(auto) qlever::IdReadMixin<foldedValueId::ValueId, foldedValueId::ValueId, unsigned long>::visit<valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>)::{lambda(auto:1 const&)#2}::operator()<long>(long const&) const::{lambda(auto:1 const&)#1}>(valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>)::{lambda(auto:1 const&)#2}::operator()<long>(long const&) const::{lambda(auto:1 const&)#1}&&) const>
+    1.13 :   19366fa:        jmp    1936585 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0xa5>
+    0.00 :   19366ff:        mov    %edx,%r8d
+    0.00 :   1936702:        lea    0x30(%rsp),%rcx
+    0.00 :   1936707:        and    $0x1,%r8d
+    0.00 :   193670b:        mov    %rcx,0x20(%rsp)
+    0.00 :   1936710:        mov    %r8b,0x28(%rsp)
+    0.00 :   1936715:        cmp    $0xd,%esi
+    0.00 :   1936718:        ja     1936b13 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0x633>
+    0.00 :   193671e:        lea    -0x1282b65(%rip),%rdi        # 6b3bc0 <typeinfo name for sparqlExpression::SampleExpression+0x2c0>
+    0.00 :   1936725:        movslq (%rdi,%rsi,4),%rcx
+    0.00 :   1936729:        add    %rdi,%rcx
+    0.00 :   193672c:        notrack jmp *%rcx
+    0.00 :   193672f:        lea    0x30(%rsp),%rax
+    0.00 :   1936734:        lea    0x50(%rsp),%rsi
+    0.00 :   1936739:        mov    %rbx,%rdi
+    0.00 :   193673c:        mov    %rax,0x50(%rsp)
+    0.00 :   1936741:        movabs $0xfffffffffffffff,%rax
+    0.00 :   193674b:        and    %rdx,%rax
+    0.00 :   193674e:        mov    %rax,0x58(%rsp)
+    0.00 :   1936753:        call   19a8030 <decltype(auto) qlever::IdReadMixin<foldedValueId::ValueId, foldedValueId::ValueId, unsigned long>::visit<valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>)::{lambda(auto:1 const&)#2}::operator()<ad_utility::TypedIndex<unsigned long, blankNodeIndexTag> >(ad_utility::TypedIndex<unsigned long, blankNodeIndexTag> const&) const::{lambda(auto:1 const&)#1}>(valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>)::{lambda(auto:1 const&)#2}::operator()<ad_utility::TypedIndex<unsigned long, blankNodeIndexTag> >(ad_utility::TypedIndex<unsigned long, blankNodeIndexTag> const&) const::{lambda(auto:1 const&)#1}&&) const>
+    0.00 :   1936758:        jmp    1936585 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0xa5>
+    0.00 :   193675d:        lea    0x30(%rsp),%rax
+    0.00 :   1936762:        lea    0x50(%rsp),%rsi
+    0.00 :   1936767:        mov    %rbx,%rdi
+    0.00 :   193676a:        mov    %rax,0x50(%rsp)
+    0.00 :   193676f:        movabs $0xfffffffffffffff,%rax
+    0.00 :   1936779:        and    %rdx,%rax
+    0.00 :   193677c:        mov    %rax,0x58(%rsp)
+    0.00 :   1936781:        call   19a5490 <decltype(auto) qlever::IdReadMixin<foldedValueId::ValueId, foldedValueId::ValueId, unsigned long>::visit<valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>)::{lambda(auto:1 const&)#2}::operator()<ad_utility::TypedIndex<unsigned long, wordVocabIndexTag> >(ad_utility::TypedIndex<unsigned long, wordVocabIndexTag> const&) const::{lambda(auto:1 const&)#1}>(valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>)::{lambda(auto:1 const&)#2}::operator()<ad_utility::TypedIndex<unsigned long, wordVocabIndexTag> >(ad_utility::TypedIndex<unsigned long, wordVocabIndexTag> const&) const::{lambda(auto:1 const&)#1}&&) const>
+    0.00 :   1936786:        jmp    1936585 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0xa5>
+    0.00 :   193678b:        lea    0x30(%rsp),%rax
+    0.00 :   1936790:        lea    0x50(%rsp),%rsi
+    0.00 :   1936795:        mov    %rbx,%rdi
+    0.00 :   1936798:        mov    %rax,0x50(%rsp)
+    0.00 :   193679d:        movabs $0xfffffffffffffff,%rax
+    0.00 :   19367a7:        and    %rdx,%rax
+    0.00 :   19367aa:        mov    %rax,0x58(%rsp)
+    0.00 :   19367af:        call   19a8e70 <decltype(auto) qlever::IdReadMixin<foldedValueId::ValueId, foldedValueId::ValueId, unsigned long>::visit<valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>)::{lambda(auto:1 const&)#2}::operator()<ad_utility::TypedIndex<unsigned long, secondaryVocabIndexTag> >(ad_utility::TypedIndex<unsigned long, secondaryVocabIndexTag> const&) const::{lambda(auto:1 const&)#1}>(valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>)::{lambda(auto:1 const&)#2}::operator()<ad_utility::TypedIndex<unsigned long, secondaryVocabIndexTag> >(ad_utility::TypedIndex<unsigned long, secondaryVocabIndexTag> const&) const::{lambda(auto:1 const&)#1}&&) const>
+    0.00 :   19367b4:        jmp    1936585 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0xa5>
+    0.00 :   19367b9:        lea    0x30(%rsp),%rax
+    0.00 :   19367be:        shl    $0x4,%rdx
+    0.00 :   19367c2:        lea    0x50(%rsp),%rsi
+    0.00 :   19367c7:        mov    %rbx,%rdi
+    0.00 :   19367ca:        mov    %rax,0x50(%rsp)
+    0.00 :   19367cf:        mov    %rdx,0x58(%rsp)
+    0.00 :   19367d4:        call   19a3810 <decltype(auto) qlever::IdReadMixin<foldedValueId::ValueId, foldedValueId::ValueId, unsigned long>::visit<valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>)::{lambda(auto:1 const&)#2}::operator()<LocalVocabEntryView const*>(LocalVocabEntryView const* const&) const::{lambda(auto:1 const&)#1}>(valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>)::{lambda(auto:1 const&)#2}::operator()<LocalVocabEntryView const*>(LocalVocabEntryView const* const&) const::{lambda(auto:1 const&)#1}&&) const>
+    0.00 :   19367d9:        jmp    1936585 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0xa5>
+    0.00 :   19367de:        cmp    $0x4,%rsi
+    0.00 :   19367e2:        jne    1936556 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0x76>
+    0.00 :   19367e8:        movq   $0x0,0x30(%rsp)
+    0.00 :   19367f1:        movups %xmm0,0x38(%rsp)
+    0.00 :   19367f6:        lea    0x30(%rsp),%rax
+    0.00 :   19367fb:        lea    0x50(%rsp),%rsi
+    0.00 :   1936800:        mov    %rbx,%rdi
+    0.00 :   1936803:        mov    %rax,0x50(%rsp)
+    0.00 :   1936808:        movabs $0xfffffffffffffff,%rax
+    0.00 :   1936812:        and    %rdx,%rax
+    0.00 :   1936815:        mov    %rax,0x58(%rsp)
+    0.00 :   193681a:        call   19a29d0 <decltype(auto) qlever::IdReadMixin<foldedValueId::ValueId, foldedValueId::ValueId, unsigned long>::visit<valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>)::{lambda(auto:1 const&)#2}::operator()<ad_utility::TypedIndex<unsigned long, vocabIndexTag> >(ad_utility::TypedIndex<unsigned long, vocabIndexTag> const&) const::{lambda(auto:1 const&)#1}>(valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>)::{lambda(auto:1 const&)#2}::operator()<ad_utility::TypedIndex<unsigned long, vocabIndexTag> >(ad_utility::TypedIndex<unsigned long, vocabIndexTag> const&) const::{lambda(auto:1 const&)#1}&&) const>
+    0.00 :   193681f:        jmp    1936585 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0xa5>
+    0.00 :   1936824:        lea    0x30(%rsp),%rax
+    0.00 :   1936829:        shl    $0x4,%rdx
+    0.00 :   193682d:        lea    0x50(%rsp),%rsi
+    0.00 :   1936832:        mov    %rbx,%rdi
+    0.00 :   1936835:        mov    %rax,0x50(%rsp)
+    0.00 :   193683a:        mov    %rdx,0x58(%rsp)
+    0.00 :   193683f:        call   19a0480 <decltype(auto) qlever::IdReadMixin<foldedValueId::ValueId, foldedValueId::ValueId, unsigned long>::visit<valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>)::{lambda(auto:1 const&)#2}::operator()<double>(double const&) const::{lambda(auto:1 const&)#1}>(valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>)::{lambda(auto:1 const&)#2}::operator()<double>(double const&) const::{lambda(auto:1 const&)#1}&&) const>
+    0.00 :   1936844:        jmp    1936585 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0xa5>
+    0.00 :   1936849:        lea    0x30(%rsp),%rax
+    0.00 :   193684e:        lea    0x50(%rsp),%rsi
+    0.00 :   1936853:        mov    %rbx,%rdi
+    0.00 :   1936856:        mov    %rax,0x50(%rsp)
+    0.00 :   193685b:        movabs $0xfffffffffffffff,%rax
+    0.00 :   1936865:        and    %rdx,%rax
+    0.00 :   1936868:        mov    %rax,0x58(%rsp)
+    0.00 :   193686d:        call   19a62d0 <decltype(auto) qlever::IdReadMixin<foldedValueId::ValueId, foldedValueId::ValueId, unsigned long>::visit<valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>)::{lambda(auto:1 const&)#2}::operator()<DateYearOrDuration>(DateYearOrDuration const&) const::{lambda(auto:1 const&)#1}>(valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>)::{lambda(auto:1 const&)#2}::operator()<DateYearOrDuration>(DateYearOrDuration const&) const::{lambda(auto:1 const&)#1}&&) const>
+    0.00 :   1936872:        jmp    1936585 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0xa5>
+    0.00 :   1936877:        lea    0x30(%rsp),%rax
+    0.00 :   193687c:        lea    0x50(%rsp),%rsi
+    0.00 :   1936881:        mov    %rbx,%rdi
+    0.00 :   1936884:        mov    %rax,0x50(%rsp)
+    0.00 :   1936889:        movabs $0xfffffffffffffff,%rax
+    0.00 :   1936893:        and    %rdx,%rax
+    0.00 :   1936896:        mov    %rax,0x58(%rsp)
+    0.00 :   193689b:        call   19a4650 <decltype(auto) qlever::IdReadMixin<foldedValueId::ValueId, foldedValueId::ValueId, unsigned long>::visit<valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>)::{lambda(auto:1 const&)#2}::operator()<ad_utility::TypedIndex<unsigned long, textRecordIndexTag> >(ad_utility::TypedIndex<unsigned long, textRecordIndexTag> const&) const::{lambda(auto:1 const&)#1}>(valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>)::{lambda(auto:1 const&)#2}::operator()<ad_utility::TypedIndex<unsigned long, textRecordIndexTag> >(ad_utility::TypedIndex<unsigned long, textRecordIndexTag> const&) const::{lambda(auto:1 const&)#1}&&) const>
+    0.00 :   19368a0:        jmp    1936585 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0xa5>
+    0.00 :   19368a5:        movabs $0xfffffffffffffff,%rcx
+    0.00 :   19368af:        and    $0x1,%edx
+    0.00 :   19368b2:        and    %rcx,%rax
+    0.00 :   19368b5:        cmp    %rdx,%rax
+    0.00 :   19368b8:        setb   %al
+    0.00 :   19368bb:        movzbl %al,%eax
+    0.00 :   19368be:        jmp    1936585 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0xa5>
+    0.00 :   19368c3:        movzbl %r8b,%r8d
+    0.00 :   19368c7:        pxor   %xmm0,%xmm0
+    0.00 :   19368cb:        shl    $0x4,%rax
+    0.00 :   19368cf:        cvtsi2sd %r8d,%xmm0
+    0.00 :   19368d4:        movq   %rax,%xmm3
+    0.00 :   19368d9:        xor    %eax,%eax
+    0.00 :   19368db:        comisd %xmm3,%xmm0
+    0.00 :   19368df:        seta   %al
+    0.00 :   19368e2:        jmp    1936585 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0xa5>
+    0.00 :   19368e7:        shl    $0x4,%rax
+    0.00 :   19368eb:        and    $0x1,%edx
+    0.00 :   19368ee:        sar    $0x4,%rax
+    0.00 :   19368f2:        cmp    %rdx,%rax
+    0.00 :   19368f5:        setl   %al
+    0.00 :   19368f8:        movzbl %al,%eax
+    0.00 :   19368fb:        jmp    1936585 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0xa5>
+    0.00 :   1936900:        and    $0x1,%eax
+    0.00 :   1936903:        cmp    %r8b,%al
+    0.00 :   1936906:        setb   %al
+    0.00 :   1936909:        jmp    1936672 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0x192>
+    0.00 :   193690e:        movabs $0xfffffffffffffff,%rdx
+    0.00 :   1936918:        and    %rdx,%rax
+    0.00 :   193691b:        mov    %rax,0x50(%rsp)
+    0.00 :   1936920:        mov    0x68(%rsp),%rax
+    0.00 :   1936925:        sub    %fs:0x28,%rax
+    0.00 :   193692e:        jne    1936b0e <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0x62e>
+    0.00 :   1936934:        lea    0x50(%rsp),%rsi
+    0.00 :   1936939:        lea    0x20(%rsp),%rdi
+    0.00 :   193693e:        call   199f3e0 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>)::{lambda(auto:1 const&)#2}::operator()<bool>(bool const&) const::{lambda(auto:1 const&)#1}::operator()<ad_utility::TypedIndex<unsigned long, vocabIndexTag> >(ad_utility::TypedIndex<unsigned long, vocabIndexTag> const&) const>
+    0.00 :   1936943:        movabs $0xfffffffffffffff,%rdx
+    0.00 :   193694d:        and    %rdx,%rax
+    0.00 :   1936950:        mov    %rax,0x50(%rsp)
+    0.00 :   1936955:        mov    0x68(%rsp),%rax
+    0.00 :   193695a:        sub    %fs:0x28,%rax
+    0.00 :   1936963:        jne    1936b0e <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0x62e>
+    0.00 :   1936969:        lea    0x50(%rsp),%rsi
+    0.00 :   193696e:        lea    0x20(%rsp),%rdi
+    0.00 :   1936973:        call   199fae0 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>)::{lambda(auto:1 const&)#2}::operator()<bool>(bool const&) const::{lambda(auto:1 const&)#1}::operator()<ad_utility::TypedIndex<unsigned long, tripleTermIndexTag> >(ad_utility::TypedIndex<unsigned long, tripleTermIndexTag> const&) const>
+    0.00 :   1936978:        movabs $0xfffffffffffffff,%rdx
+    0.00 :   1936982:        and    %rdx,%rax
+    0.00 :   1936985:        mov    %rax,0x50(%rsp)
+    0.00 :   193698a:        mov    0x68(%rsp),%rax
+    0.00 :   193698f:        sub    %fs:0x28,%rax
+    0.00 :   1936998:        jne    1936b0e <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0x62e>
+    0.00 :   193699e:        lea    0x50(%rsp),%rsi
+    0.00 :   19369a3:        lea    0x20(%rsp),%rdi
+    0.00 :   19369a8:        call   199f920 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>)::{lambda(auto:1 const&)#2}::operator()<bool>(bool const&) const::{lambda(auto:1 const&)#1}::operator()<ad_utility::TypedIndex<unsigned long, blankNodeIndexTag> >(ad_utility::TypedIndex<unsigned long, blankNodeIndexTag> const&) const>
+    0.00 :   19369ad:        movabs $0xfffffffffffffff,%rdx
+    0.00 :   19369b7:        and    %rdx,%rax
+    0.00 :   19369ba:        mov    %rax,0x50(%rsp)
+    0.00 :   19369bf:        mov    0x68(%rsp),%rax
+    0.00 :   19369c4:        sub    %fs:0x28,%rax
+    0.00 :   19369cd:        jne    1936b0e <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0x62e>
+    0.00 :   19369d3:        lea    0x50(%rsp),%rsi
+    0.00 :   19369d8:        lea    0x20(%rsp),%rdi
+    0.00 :   19369dd:        call   199fa00 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>)::{lambda(auto:1 const&)#2}::operator()<bool>(bool const&) const::{lambda(auto:1 const&)#1}::operator()<ad_utility::TypedIndex<unsigned long, secondaryVocabIndexTag> >(ad_utility::TypedIndex<unsigned long, secondaryVocabIndexTag> const&) const>
+    0.00 :   19369e2:        shl    $0x4,%rax
+    0.00 :   19369e6:        mov    %rax,0x50(%rsp)
+    0.00 :   19369eb:        mov    0x68(%rsp),%rax
+    0.00 :   19369f0:        sub    %fs:0x28,%rax
+    0.00 :   19369f9:        jne    1936b0e <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0x62e>
+    0.00 :   19369ff:        lea    0x50(%rsp),%rsi
+    0.00 :   1936a04:        lea    0x20(%rsp),%rdi
+    0.00 :   1936a09:        call   199f4c0 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>)::{lambda(auto:1 const&)#2}::operator()<bool>(bool const&) const::{lambda(auto:1 const&)#1}::operator()<LocalVocabEntryView const*>(LocalVocabEntryView const* const&) const>
+    0.00 :   1936a0e:        movabs $0xfffffffffffffff,%rdx
+    0.00 :   1936a18:        and    %rdx,%rax
+    0.00 :   1936a1b:        mov    %rax,0x50(%rsp)
+    0.00 :   1936a20:        mov    0x68(%rsp),%rax
+    0.00 :   1936a25:        sub    %fs:0x28,%rax
+    0.00 :   1936a2e:        jne    1936b0e <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0x62e>
+    0.00 :   1936a34:        lea    0x50(%rsp),%rsi
+    0.00 :   1936a39:        lea    0x20(%rsp),%rdi
+    0.00 :   1936a3e:        call   199f680 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>)::{lambda(auto:1 const&)#2}::operator()<bool>(bool const&) const::{lambda(auto:1 const&)#1}::operator()<ad_utility::TypedIndex<unsigned long, wordVocabIndexTag> >(ad_utility::TypedIndex<unsigned long, wordVocabIndexTag> const&) const>
+    0.00 :   1936a43:        movabs $0xfffffffffffffff,%rdi
+    0.00 :   1936a4d:        and    %rax,%rdi
+    0.00 :   1936a50:        call   289b370 <GeoPoint::fromBitRepresentation(unsigned long)>
+    0.00 :   1936a55:        movq   %xmm0,0x50(%rsp)
+    0.00 :   1936a5b:        movq   %xmm1,0x58(%rsp)
+    0.00 :   1936a61:        mov    0x68(%rsp),%rax
+    0.00 :   1936a66:        sub    %fs:0x28,%rax
+    0.00 :   1936a6f:        jne    1936b0e <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0x62e>
+    0.00 :   1936a75:        lea    0x50(%rsp),%rsi
+    0.00 :   1936a7a:        lea    0x20(%rsp),%rdi
+    0.00 :   1936a7f:        call   199f840 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>)::{lambda(auto:1 const&)#2}::operator()<bool>(bool const&) const::{lambda(auto:1 const&)#1}::operator()<GeoPoint>(GeoPoint const&) const>
+    0.00 :   1936a84:        movabs $0xfffffffffffffff,%rdx
+    0.00 :   1936a8e:        and    %rdx,%rax
+    0.00 :   1936a91:        mov    %rax,0x50(%rsp)
+    0.00 :   1936a96:        mov    0x68(%rsp),%rax
+    0.00 :   1936a9b:        sub    %fs:0x28,%rax
+    0.00 :   1936aa4:        jne    1936b0e <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0x62e>
+    0.00 :   1936aa6:        lea    0x50(%rsp),%rsi
+    0.00 :   1936aab:        lea    0x20(%rsp),%rdi
+    0.00 :   1936ab0:        call   199f760 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>)::{lambda(auto:1 const&)#2}::operator()<bool>(bool const&) const::{lambda(auto:1 const&)#1}::operator()<DateYearOrDuration>(DateYearOrDuration const&) const>
+    0.00 :   1936ab5:        movabs $0xfffffffffffffff,%rdx
+    0.00 :   1936abf:        and    %rdx,%rax
+    0.00 :   1936ac2:        mov    %rax,0x50(%rsp)
+    0.00 :   1936ac7:        mov    0x68(%rsp),%rax
+    0.00 :   1936acc:        sub    %fs:0x28,%rax
+    0.00 :   1936ad5:        jne    1936b0e <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0x62e>
+    0.00 :   1936ad7:        lea    0x50(%rsp),%rsi
+    0.00 :   1936adc:        lea    0x20(%rsp),%rdi
+    0.00 :   1936ae1:        call   199f5a0 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>)::{lambda(auto:1 const&)#2}::operator()<bool>(bool const&) const::{lambda(auto:1 const&)#1}::operator()<ad_utility::TypedIndex<unsigned long, textRecordIndexTag> >(ad_utility::TypedIndex<unsigned long, textRecordIndexTag> const&) const>
+    0.00 :   1936ae6:        cs nopw 0x0(%rax,%rax,1)
+    0.00 :   1936af0:        cmp    %rdi,%rax
+    0.00 :   1936af3:        setb   %al
+    0.00 :   1936af6:        movzbl %al,%eax
+    0.00 :   1936af9:        jmp    1936585 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0xa5>
+    0.00 :   1936afe:        mov    0x68(%rsp),%rax
+    0.00 :   1936b03:        sub    %fs:0x28,%rax
+    0.00 :   1936b0c:        je     1936b3b <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0x65b>
+    0.00 :   1936b0e:        call   aa6f00 <__stack_chk_fail$plt>
+    0.00 :   1936b13:        mov    0x68(%rsp),%rax
+    0.00 :   1936b18:        sub    %fs:0x28,%rax
+    0.00 :   1936b21:        jne    1936b0e <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::greater<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::greater<void>) [clone .isra.0]+0x62e>
+    0.00 :   1936b23:        lea    0x1476436(%rip),%rdx        # 2dacf60 <DW.ref._ZTISt12out_of_range+0xaee8>
+    0.00 :   1936b2a:        mov    $0x1f,%edi
+    0.00 :   1936b2f:        lea    -0x11d711e(%rip),%rsi        # 75fa18 <.LC103>
+    0.00 :   1936b36:        call   ab4310 <AD_THROW(std::basic_string_view<char, std::char_traits<char> >, std::source_location)>
+    0.00 :   1936b3b:        lea    0x147627e(%rip),%rdx        # 2dacdc0 <DW.ref._ZTISt12out_of_range+0xad48>
+    0.00 :   1936b42:        mov    $0x1f,%edi
+    0.00 :   1936b47:        lea    -0x11d7136(%rip),%rsi        # 75fa18 <.LC103>
+    0.00 :   1936b4e:        call   ab4310 <AD_THROW(std::basic_string_view<char, std::char_traits<char> >, std::source_location)>
+
+=== foldedValueId::ValueId& std::vector<foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> >::emplace_back<foldedValueId::ValueId>(foldedValueId::ValueId&&) [clone .isra.0]
+ Percent |	Source code & Disassembly of qlever-server for cpu-clock (241 samples, percent: local period)
+-------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3       Disassembly of section .text:
+         :
+         : 5       000000000190f640 <foldedValueId::ValueId& std::vector<foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> >::emplace_back<foldedValueId::ValueId>(foldedValueId::ValueId&&) [clone .isra.0]>:
+    2.49 :   190f640:        push   %r15
+    6.22 :   190f642:        push   %r14
+    0.00 :   190f644:        push   %r13
+    0.41 :   190f646:        push   %r12
+    2.07 :   190f648:        mov    %rsi,%r12
+    3.32 :   190f64b:        push   %rbp
+    0.00 :   190f64c:        mov    %rdi,%rbp
+    2.49 :   190f64f:        push   %rbx
+    0.41 :   190f650:        sub    $0x18,%rsp
+    5.39 :   190f654:        mov    0x18(%rdi),%rbx
+    0.41 :   190f658:        mov    0x20(%rdi),%rsi
+    2.07 :   190f65c:        cmp    %rsi,%rbx
+    2.49 :   190f65f:        je     190f680 <foldedValueId::ValueId& std::vector<foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> >::emplace_back<foldedValueId::ValueId>(foldedValueId::ValueId&&) [clone .isra.0]+0x40>
+    0.00 :   190f661:        mov    (%r12),%rax
+   10.79 :   190f665:        add    $0x8,%rbx
+    0.83 :   190f669:        mov    %rax,-0x8(%rbx)
+   10.79 :   190f66d:        mov    %rbx,0x18(%rdi)
+    2.90 :   190f671:        add    $0x18,%rsp
+    0.00 :   190f675:        pop    %rbx
+   26.97 :   190f676:        pop    %rbp
+    8.71 :   190f677:        pop    %r12
+    6.64 :   190f679:        pop    %r13
+    1.66 :   190f67b:        pop    %r14
+    2.07 :   190f67d:        pop    %r15
+    0.83 :   190f67f:        ret
+    0.00 :   190f680:        mov    0x10(%rdi),%r13
+    0.00 :   190f684:        mov    %rbx,%r15
+    0.00 :   190f687:        movabs $0xfffffffffffffff,%rax
+    0.00 :   190f691:        sub    %r13,%r15
+    0.00 :   190f694:        mov    %r15,%r14
+    0.00 :   190f697:        sar    $0x3,%r14
+    0.00 :   190f69b:        cmp    %rax,%r14
+    0.00 :   190f69e:        je     190f7bf <foldedValueId::ValueId& std::vector<foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> >::emplace_back<foldedValueId::ValueId>(foldedValueId::ValueId&&) [clone .isra.0]+0x17f>
+    0.00 :   190f6a4:        cmp    %r13,%rbx
+    0.00 :   190f6a7:        je     190f740 <foldedValueId::ValueId& std::vector<foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> >::emplace_back<foldedValueId::ValueId>(foldedValueId::ValueId&&) [clone .isra.0]+0x100>
+    0.00 :   190f6ad:        lea    (%r14,%r14,1),%rax
+    0.00 :   190f6b1:        cmp    %r14,%rax
+    0.00 :   190f6b4:        jb     190f798 <foldedValueId::ValueId& std::vector<foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> >::emplace_back<foldedValueId::ValueId>(foldedValueId::ValueId&&) [clone .isra.0]+0x158>
+    0.00 :   190f6ba:        test   %rax,%rax
+    0.00 :   190f6bd:        jne    190f7a4 <foldedValueId::ValueId& std::vector<foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> >::emplace_back<foldedValueId::ValueId>(foldedValueId::ValueId&&) [clone .isra.0]+0x164>
+    0.00 :   190f6c3:        mov    (%r12),%rax
+    0.00 :   190f6c7:        xor    %r14d,%r14d
+    0.00 :   190f6ca:        xor    %r8d,%r8d
+    0.00 :   190f6cd:        mov    %rax,(%r15)
+    0.00 :   190f6d0:        sub    %r13,%rbx
+    0.00 :   190f6d3:        mov    %r8,%rax
+    0.00 :   190f6d6:        mov    %r13,%rdx
+    0.00 :   190f6d9:        add    %r8,%rbx
+    0.00 :   190f6dc:        nopl   0x0(%rax)
+    0.00 :   190f6e0:        mov    (%rdx),%rcx
+    0.00 :   190f6e3:        add    $0x8,%rax
+    0.00 :   190f6e7:        add    $0x8,%rdx
+    0.00 :   190f6eb:        mov    %rcx,-0x8(%rax)
+    0.00 :   190f6ef:        cmp    %rax,%rbx
+    0.00 :   190f6f2:        jne    190f6e0 <foldedValueId::ValueId& std::vector<foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> >::emplace_back<foldedValueId::ValueId>(foldedValueId::ValueId&&) [clone .isra.0]+0xa0>
+    0.00 :   190f6f4:        add    $0x8,%rbx
+    0.00 :   190f6f8:        test   %r13,%r13
+    0.00 :   190f6fb:        je     190f721 <foldedValueId::ValueId& std::vector<foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> >::emplace_back<foldedValueId::ValueId>(foldedValueId::ValueId&&) [clone .isra.0]+0xe1>
+    0.00 :   190f6fd:        sub    %r13,%rsi
+    0.00 :   190f700:        mov    %r13,%rdi
+    0.00 :   190f703:        mov    %r8,0x8(%rsp)
+    0.00 :   190f708:        mov    %rsi,%r12
+    0.00 :   190f70b:        call   aa5170 <_ZdlPvm$plt>
+    0.00 :   190f710:        mov    0x0(%rbp),%rdi
+    0.00 :   190f714:        mov    %r12,%rsi
+    0.00 :   190f717:        call   ad8950 <ad_utility::detail::SharedMemoryLimit::release(ad_utility::MemorySize)>
+    0.00 :   190f71c:        mov    0x8(%rsp),%r8
+    0.00 :   190f721:        mov    %r8,0x10(%rbp)
+    0.00 :   190f725:        mov    %rbx,0x18(%rbp)
+    0.00 :   190f729:        mov    %r14,0x20(%rbp)
+    0.00 :   190f72d:        add    $0x18,%rsp
+    0.00 :   190f731:        pop    %rbx
+    0.00 :   190f732:        pop    %rbp
+    0.00 :   190f733:        pop    %r12
+    0.00 :   190f735:        pop    %r13
+    0.00 :   190f737:        pop    %r14
+    0.00 :   190f739:        pop    %r15
+    0.00 :   190f73b:        ret
+    0.00 :   190f73c:        nopl   0x0(%rax)
+    0.00 :   190f740:        add    $0x1,%r14
+    0.00 :   190f744:        jb     190f798 <foldedValueId::ValueId& std::vector<foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> >::emplace_back<foldedValueId::ValueId>(foldedValueId::ValueId&&) [clone .isra.0]+0x158>
+    0.00 :   190f746:        movabs $0xfffffffffffffff,%rax
+    0.00 :   190f750:        cmp    %rax,%r14
+    0.00 :   190f753:        cmova  %rax,%r14
+    0.00 :   190f757:        shl    $0x3,%r14
+    0.00 :   190f75b:        mov    0x0(%rbp),%rdi
+    0.00 :   190f75f:        mov    %r14,%rsi
+    0.00 :   190f762:        call   ada540 <ad_utility::detail::SharedMemoryLimit::reserveOrThrow(ad_utility::MemorySize)>
+    0.00 :   190f767:        mov    %r14,%rdi
+    0.00 :   190f76a:        call   aa5130 <_Znwm$plt>
+    0.00 :   190f76f:        mov    %rax,%r8
+    0.00 :   190f772:        add    %rax,%r14
+    0.00 :   190f775:        mov    (%r12),%rax
+    0.00 :   190f779:        mov    0x20(%rbp),%rsi
+    0.00 :   190f77d:        mov    %rax,(%r8,%r15,1)
+    0.00 :   190f781:        cmp    %r13,%rbx
+    0.00 :   190f784:        jne    190f6d0 <foldedValueId::ValueId& std::vector<foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> >::emplace_back<foldedValueId::ValueId>(foldedValueId::ValueId&&) [clone .isra.0]+0x90>
+    0.00 :   190f78a:        lea    0x8(%r8),%rbx
+    0.00 :   190f78e:        jmp    190f6f8 <foldedValueId::ValueId& std::vector<foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> >::emplace_back<foldedValueId::ValueId>(foldedValueId::ValueId&&) [clone .isra.0]+0xb8>
+    0.00 :   190f793:        nopl   0x0(%rax,%rax,1)
+    0.00 :   190f798:        movabs $0x7ffffffffffffff8,%r14
+    0.00 :   190f7a2:        jmp    190f75b <foldedValueId::ValueId& std::vector<foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> >::emplace_back<foldedValueId::ValueId>(foldedValueId::ValueId&&) [clone .isra.0]+0x11b>
+    0.00 :   190f7a4:        movabs $0xfffffffffffffff,%rdx
+    0.00 :   190f7ae:        cmp    %rdx,%rax
+    0.00 :   190f7b1:        cmova  %rdx,%rax
+    0.00 :   190f7b5:        lea    0x0(,%rax,8),%r14
+    0.00 :   190f7bd:        jmp    190f75b <foldedValueId::ValueId& std::vector<foldedValueId::ValueId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<foldedValueId::ValueId> >::emplace_back<foldedValueId::ValueId>(foldedValueId::ValueId&&) [clone .isra.0]+0x11b>
+    0.00 :   190f7bf:        lea    -0x11f2dc5(%rip),%rdi        # 71ca01 <.LC0>
+    0.00 :   190f7c6:        call   aa5dc0 <_ZSt20__throw_length_errorPKc$plt>
+    0.00 :   190f7cb:        endbr64
+    0.00 :   190f7cf:        mov    %rax,%rdi
+    0.00 :   190f7d2:        call   aa6420 <__cxa_begin_catch$plt>
+    0.00 :   190f7d7:        mov    0x0(%rbp),%rdi
+    0.00 :   190f7db:        mov    %r14,%rsi
+    0.00 :   190f7de:        call   ad8950 <ad_utility::detail::SharedMemoryLimit::release(ad_utility::MemorySize)>
+    0.00 :   190f7e3:        call   aa6910 <__cxa_rethrow$plt>
+    0.00 :   190f7e8:        endbr64
+    0.00 :   190f7ec:        mov    %rax,%rbx
+    0.00 :   190f7ef:        call   aa6b00 <__cxa_end_catch$plt>
+    0.00 :   190f7f4:        mov    %rbx,%rdi
+    0.00 :   190f7f7:        call   aa6db0 <_Unwind_Resume$plt>
