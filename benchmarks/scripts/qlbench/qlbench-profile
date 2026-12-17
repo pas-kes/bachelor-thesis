@@ -201,7 +201,7 @@ def resolve_addresses(addresses, dso_report, image, binaries, work):
     nearest symbol and the instructions around it."""
     rows = []
     for line in dso_report.splitlines():
-        m = re.match(r"\s*([\d.]+)%\s+(\S+)\s+\[.\]\s+(0x[0-9a-f]+)\s*$",
+        m = re.match(r"\s*([\d.]+)%\s+(\S+)\s+\[.\]\s+(0x[0-9a-f]+)(?:\s|$)",
                      line)
         if m:
             rows.append((m.group(1), m.group(2), int(m.group(3), 16)))
