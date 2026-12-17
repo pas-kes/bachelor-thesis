@@ -5,7 +5,11 @@
 
 Runs as the systemd user service qlbench-worker. The next job is the one
 with the smallest file name in ~/qlbench/queue/ (priority 1 first, then the
-oldest). A running job is never interrupted. Per job:
+oldest). A running job only stops when `qlbench-enqueue cancel <job id>`
+creates ~/qlbench/cancel/<job id>: the worker checks for it every 5 s, sends
+SIGTERM to the process group of the running step (SIGKILL after 60 s),
+removes the qlbench-* containers, sets `bench-cpu normal`, removes the lock
+file and moves the job to cancelled/, without publishing it. Per job:
 
 1. qlbench-source for the base and every target.
 2. qlbench-build for every build (normal CPUs, all threads). The builds are
@@ -30,6 +34,7 @@ tmux runs and ~/qlbench/no-poweroff does not exist, it runs `sudo poweroff`.
 import argparse
 import os
 import shutil
+import signal
 import subprocess
 import sys
 import threading
@@ -50,17 +55,74 @@ class JobFailed(Exception):
     pass
 
 
+class JobCancelled(Exception):
+    pass
+
+
+# The cancel file of the running job, see qlbench_common.cancel_file.
+cancel_marker = None
+
+
+def check_cancelled():
+    if cancel_marker and cancel_marker.exists():
+        raise JobCancelled(cancel_marker.read_text().strip())
+
+
+def stop(process, log):
+    """Stop `process` and every process it started (its own session)."""
+    for sig, wait in ((signal.SIGTERM, 60), (signal.SIGKILL, 10)):
+        c.say(f"sending {sig.name} to the process group {process.pid}", log)
+        try:
+            os.killpg(process.pid, sig)
+        except ProcessLookupError:
+            return
+        try:
+            process.wait(wait)
+            return
+        except subprocess.TimeoutExpired:
+            pass
+
+
+def remove_containers(log):
+    """`docker run -d` containers outlive the script that started them."""
+    names = c.output(["docker", "ps", "-aq", "--filter", "name=^qlbench-"],
+                     check=False).split()
+    if names:
+        c.run(["docker", "rm", "-f", *names], log, check=False)
+
+
 def script(name, *args, log, capture=False):
     """Run one of the qlbench scripts. Its output goes to the log of the job."""
     cmd = [sys.executable, str(c.SCRIPTS / name), *map(str, args)]
+    check_cancelled()
     c.say("$ " + " ".join(cmd[1:]), log)
-    with open(log, "a") as f:
-        result = subprocess.run(cmd, stdout=subprocess.PIPE if capture else f,
-                                stderr=f, text=True)
-    if result.returncode != 0:
+    # In its own session, so that a cancel can stop it with all its children.
+    with open(log, "a") as f, subprocess.Popen(
+            cmd, stdout=subprocess.PIPE if capture else f, stderr=f,
+            text=True, start_new_session=True) as process:
+        reader = None
+        if capture:
+            # The output must be read while waiting, else a full pipe blocks.
+            out = []
+            reader = threading.Thread(
+                target=lambda: out.append(process.stdout.read()), daemon=True)
+            reader.start()
+        while True:
+            try:
+                process.wait(5)
+                break
+            except subprocess.TimeoutExpired:
+                try:
+                    check_cancelled()
+                except JobCancelled:
+                    stop(process, log)
+                    raise
+        if reader:
+            reader.join()
+    if process.returncode != 0:
         raise JobFailed(f"{name} {' '.join(map(str, args))} failed "
-                        f"(exit code {result.returncode})")
-    return result.stdout.strip() if capture else None
+                        f"(exit code {process.returncode})")
+    return out[0].strip() if capture else None
 
 
 def touch(path):
@@ -96,6 +158,7 @@ def clean_up(log):
 def wait_for_uploads(log):
     """`qlbench-upload` marks a running upload with a file in incoming/."""
     while list((c.ROOT / "incoming").glob(".uploading-*")):
+        check_cancelled()
         c.say("waiting for an upload to finish", log)
         time.sleep(10)
 
@@ -297,12 +360,12 @@ def publish(job, run, log, failed):
         c.say("push failed, the commit goes out with the next job", log)
 
 
-def failure_report(job, run, error):
+def failure_report(job, run, error, word="failed"):
     log = run / "worker.log"
     tail = log.read_text().splitlines()[-40:] if log.exists() else []
     (run / "report.md").write_text(
-        f"# Automated benchmark {job['id']} (failed)\n\n"
-        f"Submitted {job['submitted']}, failed {datetime.now():%Y-%m-%d %H:%M}"
+        f"# Automated benchmark {job['id']} ({word})\n\n"
+        f"Submitted {job['submitted']}, {word} {datetime.now():%Y-%m-%d %H:%M}"
         f".\n\n{error}\n\nEnd of the log:\n\n```\n" + "\n".join(tail)
         + "\n```\n")
 
@@ -338,11 +401,25 @@ def main():
                         help="run the jobs in the queue, then stop")
     parser.add_argument("--no-poweroff", action="store_true")
     args = parser.parse_args()
-    for folder in ("queue", "running", "done", "failed", "runs", "incoming"):
+    global cancel_marker
+    for folder in ("queue", "running", "done", "failed", "cancelled", "runs",
+                   "incoming", "cancel"):
         (c.ROOT / folder).mkdir(parents=True, exist_ok=True)
-    # A job that was running when the machine went down starts again.
+    # A job that was running when the machine went down starts again, unless
+    # it was cancelled.
     for path in (c.ROOT / "running").glob("*.json"):
-        path.rename(c.ROOT / "queue" / path.name)
+        job = c.read_json(path)
+        marker = c.cancel_file(job["id"])
+        if marker.exists():
+            now = datetime.now().astimezone().isoformat(timespec="seconds")
+            job.update(finished=now, cancelled=now, cancelled_while="running",
+                       cancel_reason=marker.read_text().strip())
+            c.write_json(path, job)
+            path.rename(c.ROOT / "cancelled" / path.name)
+        else:
+            path.rename(c.ROOT / "queue" / path.name)
+    for marker in (c.ROOT / "cancel").iterdir():
+        marker.unlink()
     LOCK.unlink(missing_ok=True)
     c.report_status()
 
@@ -373,10 +450,19 @@ def main():
         c.report_status("sources")
         stop = threading.Event()
         threading.Thread(target=heartbeat, args=(stop,), daemon=True).start()
-        failed = False
+        failed = cancelled = False
+        cancel_marker = c.cancel_file(job["id"])
         try:
             clean_up(log)
             run_job(job, run, log)
+        except JobCancelled as reason:
+            cancelled = True
+            c.say(f"job {job['id']} cancelled: {reason}", log)
+            remove_containers(log)
+            failure_report(job, run, f"Cancelled: {reason}", "cancelled")
+            job.update(cancelled=datetime.now().astimezone().isoformat(
+                timespec="seconds"), cancel_reason=str(reason),
+                cancelled_while="running")
         # SystemExit too: the helpers of qlbench_common exit on a failed
         # command, and a failed job must not stop the queue.
         except (Exception, SystemExit) as error:
@@ -386,14 +472,18 @@ def main():
                 traceback.print_exc(file=f)
             failure_report(job, run, error)
         try:
-            publish(job, run, log, failed)
+            if not cancelled:
+                publish(job, run, log, failed)
         except (Exception, SystemExit) as error:
             c.say(f"publishing failed: {error}", log)
         stop.set()
         job["finished"] = datetime.now().astimezone().isoformat(timespec="seconds")
         c.write_json(running, job)
-        running.rename(c.ROOT / ("failed" if failed else "done") / path.name)
-        c.say(f"job {job['id']} {'failed' if failed else 'done'}", log)
+        result = "cancelled" if cancelled else "failed" if failed else "done"
+        running.rename(c.ROOT / result / path.name)
+        cancel_marker.unlink(missing_ok=True)
+        cancel_marker = None
+        c.say(f"job {job['id']} {result}", log)
         c.report_status()
         idle_since = time.time()
 

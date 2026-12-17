@@ -22,4 +22,5 @@ Pitfalls:
 - The report matches measurements by name. A measurement that only one side has gets no ratio, the report lists it under its table and warns at the top of the micro section. For a new benchmark the base needs it too (old code plus the new benchmark file).
 - Fewer than 9 repetitions are too noisy for differences of 10 to 20 %.
 - Never build, measure or profile on the PC over ssh by hand, only through the queue.
+- To cancel a queued or running job: `ssh qlbench ~/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-enqueue cancel <job-id> [reason]`. It is not published, Home Assistant shows it as cancelled.
 - For the assembler of the PC (GCC 13, x86_64) on the Mac see `../asm-gcc13/README.md`.

@@ -55,15 +55,16 @@ cards:
       {%- endfor %}
       {%- for j in a.recent or [] %}
       <tr>
-      <td width="32"><font color="{{ green if j.ok else red }}"><ha-icon icon="{{ 'mdi:check-circle' if j.ok else 'mdi:close-circle' }}"></ha-icon></font></td>
+      <td width="32"><font color="{{ green if j.ok else grey if j.get('cancelled') else red }}"><ha-icon icon="{{ 'mdi:check-circle' if j.ok else 'mdi:cancel' if j.get('cancelled') else 'mdi:close-circle' }}"></ha-icon></font></td>
       <td><b>{{ j.targets }}</b> <font color="{{ grey }}">vs {{ j.base }}</font><br>
       <sub>
-      {%- if not j.ok %}<font color="{{ red }}">failed</font>
+      {%- if j.get('cancelled') %}<font color="{{ grey }}">cancelled</font>
+      {%- elif not j.ok %}<font color="{{ red }}">failed</font>
       {%- elif j.get('result') is iterable and j.result is not string and j.result %}
       {%- for r in j.result %}{{ ' · ' if not loop.first }}{{ r.label }} <b><font color="{{ red if r.ratio | float(1) > 1.05 else green if r.ratio | float(1) < 0.95 else grey }}">{{ r.ratio }}</font></b>{% endfor %}
       {%- else %}<font color="{{ grey }}">{{ j.layouts }} · {{ j.datasets }} {{ j.micro }}</font>
       {%- endif %}</sub></td>
-      <td align="right"><sub><a href="{{ j.report }}">report</a><br><font color="{{ grey }}">{{ j.get('finished', '') }}{{ ' · took ' ~ j.duration if j.get('duration') }}</font></sub></td>
+      <td align="right"><sub>{% if j.report %}<a href="{{ j.report }}">report</a>{% endif %}<br><font color="{{ grey }}">{{ j.get('finished', '') }}{{ ' · took ' ~ j.duration if j.get('duration') }}</font></sub></td>
       </tr>
       {%- endfor %}
       </table>

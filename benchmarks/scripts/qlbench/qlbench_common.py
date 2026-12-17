@@ -10,7 +10,8 @@ Everything lives below ~/qlbench on the benchmark PC:
     bin/<key>-<layout>/   binaries and build-info.json
     index/<dataset>-<key>-<layout>/   index and index-info.json
     data/<dataset>/  Qleverfile, input file and <dataset>.benchmark.tsv
-    queue/ running/ done/ failed/   jobs as JSON files
+    queue/ running/ done/ failed/ cancelled/   jobs as JSON files
+    cancel/<job>     asks the worker to stop the running job <job>
     runs/<job>/      logs, raw results and report.md of one job
 """
 import csv
@@ -27,7 +28,8 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 
-ROOT = Path.home() / "qlbench"
+# QLBENCH_ROOT only for tests on another machine.
+ROOT = Path(os.environ.get("QLBENCH_ROOT") or Path.home() / "qlbench")
 SCRIPTS = Path(__file__).resolve().parent
 # URL of the webhook of Home Assistant (one line, only on the PC). Without the
 # file no status is sent.
@@ -385,6 +387,12 @@ def parse_measure_entry(text):
     return key, layout, index_key or key
 
 
+def cancel_file(job_id):
+    """The file that asks the worker to stop the running job `job_id`. It
+    holds the reason."""
+    return ROOT / "cancel" / job_id
+
+
 def job_summary(job):
     """The fields of a job that the table in Home Assistant shows."""
     return {"id": job["id"], "priority": job["priority"],
@@ -497,18 +505,23 @@ def report_status(step=None, state=None, **progress):
 
     finished = sorted(((end_time(p, j), p, j) for p in
                        [*(ROOT / "done").glob("*.json"),
-                        *(ROOT / "failed").glob("*.json")]
+                        *(ROOT / "failed").glob("*.json"),
+                        *(ROOT / "cancelled").glob("*.json")]
                        for j in [read_json(p)]),
                       key=lambda e: e[0], reverse=True)[:5]
     recent = []
     for end, path, job in finished:
         took = (duration_text((end - datetime.fromisoformat(job["started"]))
                               .total_seconds()) if job.get("started") else "")
+        cancelled = path.parent.name == "cancelled"
         recent.append({**job_summary(job), "ok": path.parent.name == "done",
+                       "cancelled": cancelled,
                        "finished": end.strftime("%m-%d %H:%M"),
                        "duration": took,
                        "result": job_result(job["id"]),
-                       "report": REPORT_URL.format(job["id"])})
+                       # A cancelled job is not published.
+                       "report": "" if cancelled
+                       else REPORT_URL.format(job["id"])})
     status = {
         "state": state or ("running" if running else "idle"),
         "step": current.get("text", "") if running else "",

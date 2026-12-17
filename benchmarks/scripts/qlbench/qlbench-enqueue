@@ -3,9 +3,12 @@
 
     qlbench-enqueue <job as JSON or base64 of JSON>
     qlbench-enqueue status
+    qlbench-enqueue cancel <job id> [reason]
 
 `status` lists the queue and sends it to Home Assistant (refresh button of
-the dashboard card).
+the dashboard card). `cancel` moves a queued job to ~/qlbench/cancelled/. For
+the running job it creates ~/qlbench/cancel/<job id>, the worker then stops
+the job within a minute and moves it to cancelled/ (see qlbench-worker).
 
 Home Assistant calls this over SSH with a key that may only run this script
 (`command="..."` in authorized_keys), the job then comes in
@@ -207,11 +210,49 @@ def status():
                   f"{' '.join(t['branch'] for t in job['targets'])}")
 
 
+def cancel(job_id, reason):
+    if not re.fullmatch(r"\d{8}-\d{6}-[0-9a-f]{6}", job_id):
+        reject(f"not a job id: {job_id}")
+    reason = reason.strip()[:200] or "cancelled by hand"
+    now = datetime.now().astimezone().isoformat(timespec="seconds")
+    (c.ROOT / "cancelled").mkdir(parents=True, exist_ok=True)
+    # The worker may take the job just now, then it is in running/.
+    for _ in range(3):
+        for path in (c.ROOT / "queue").glob(f"*-{job_id}.json"):
+            target = c.ROOT / "cancelled" / path.name
+            try:
+                path.rename(target)
+            except FileNotFoundError:
+                continue
+            job = c.read_json(target)
+            job.update(finished=now, cancelled=now, cancel_reason=reason,
+                       cancelled_while="queued")
+            c.write_json(target, job)
+            print(f"cancelled {job_id}")
+            return
+        if list((c.ROOT / "running").glob(f"*-{job_id}.json")):
+            marker = c.cancel_file(job_id)
+            marker.parent.mkdir(parents=True, exist_ok=True)
+            marker.write_text(reason + "\n")
+            print(f"cancelling {job_id}, the worker stops it within a minute")
+            return
+    for folder in ("done", "failed", "cancelled"):
+        if list((c.ROOT / folder).glob(f"*-{job_id}.json")):
+            reject(f"{job_id} is already in {folder}/")
+    reject(f"no job {job_id}")
+
+
 def main():
     text = os.environ.get("SSH_ORIGINAL_COMMAND") or " ".join(sys.argv[1:]) \
         or sys.stdin.read()
     if text.strip() == "status":
         status()
+        c.report_status()
+        return
+    if text.split(maxsplit=1)[:1] == ["cancel"]:
+        words = text.split(maxsplit=2)
+        cancel(words[1] if len(words) > 1 else "",
+               words[2] if len(words) > 2 else "")
         c.report_status()
         return
     job = check(parse(text))

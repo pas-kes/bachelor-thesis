@@ -74,3 +74,5 @@ benchmarks/scripts/qlbench/qlbench-submit --micro IdCompareThreeWayBenchmark ~/d
 ```
 
 `ssh qlbench` and then `~/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-enqueue status` shows the queue, `journalctl --user -u qlbench-worker -f` the worker, `~/qlbench/runs/<job>/worker.log` everything of one job. `touch ~/qlbench/no-poweroff` keeps the PC on.
+
+`qlbench-enqueue cancel <job-id> [reason]` cancels a job. A queued job goes straight to `~/qlbench/cancelled/`. For the running job the worker stops the current step with all its processes and containers within a minute, sets `bench-cpu normal` and removes the lock file. A cancelled job is not published and does not start again after a reboot, its log stays in `~/qlbench/runs/<job-id>/`.
