@@ -5,11 +5,11 @@ Submitted 2026-12-16T16:38:33, finished 2026-12-17 00:01, priority 5. Base `mast
 | Build | Commit |
 |---|---|
 | master | `ad780bf3ebaa` |
-| local-bench-mixin-b1501784-20261216120216 | `b15017844a24 (local)` |
+| create_64bit_id_idReadMixin + actual_master | `b15017844a24 (local)` |
 | optional_join_add_optional_rows | `18d8b66f7304` |
 | create_64bit_id_improve_id_ref_comparators | `36030d304880` |
-| local-bench-mixin-opt-c2d2c3d4-20261216120301 | `c2d2c3d43374 (local)` |
-| local-bench-cmp-opt-6beea642-20261216120344 | `6beea642c3be (local)` |
+| create_64bit_id_idReadMixin + actual_master + optional_join_add_optional_rows | `c2d2c3d43374 (local)` |
+| create_64bit_id_improve_id_ref_comparators + optional_join_add_optional_rows | `6beea642c3be (local)` |
 
 Machine: AMD Ryzen 5 2600 Six-Core Processor, kernel 6.12.121+deb13-amd64, Docker 26.1.5+dfsg1. Measured on CPUs 6,8,10 with 3 server threads and a memory limit of 13g, boost 0, SMT off, governor performance. Scripts at `c80accfa07cd`.
 
@@ -21,37 +21,37 @@ Machine: AMD Ryzen 5 2600 Six-Core Processor, kernel 6.12.121+deb13-amd64, Docke
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | master | split | `ad780bf3ebaa` | 0 | 1.043 | 1.000 | 2.918 | 1.000 | 1.00 / 1.00 | 0 | 0 | base | base | 5738 | 1.31 to 2.56 |
 | master | legacy | `ad780bf3ebaa` | 0 | 0.358 | 1.000 | 1.000 | 1.000 | 1.00 / 1.00 | 0 | 0 | base | base | 4453 | 1.08 to 1.31 |
-| local-bench-mixin-b1501784-20261216120216 | split | `b15017844a24 (local)` | 0 | 1.039 | 0.996 | 2.906 | 1.000 | 0.81 / 1.37 | 0 | 0 | base | base | 6086 | 1.25 to 1.51 |
+| create_64bit_id_idReadMixin + actual_master | split | `b15017844a24 (local)` | 0 | 1.039 | 0.996 | 2.906 | 1.000 | 0.81 / 1.37 | 0 | 0 | base | base | 6086 | 1.25 to 1.51 |
 | optional_join_add_optional_rows | split | `18d8b66f7304` | 0 | 1.039 | 0.996 | 2.905 | 1.000 | 0.69 / 1.13 | 0 | 0 | base | base | 6298 | 1.25 to 1.43 |
 | create_64bit_id_improve_id_ref_comparators | split | `36030d304880` | 0 | 0.505 | 0.484 | 1.414 | 0.889 | 0.05 / 1.13 | 0 | 0 | base | base | 5882 | 1.15 to 1.58 |
-| local-bench-mixin-opt-c2d2c3d4-20261216120301 | split | `c2d2c3d43374 (local)` | 0 | 1.032 | 0.989 | 2.886 | 1.000 | 0.68 / 1.37 | 0 | 0 | base | base | 5876 | 1.11 to 1.53 |
-| local-bench-cmp-opt-6beea642-20261216120344 | split | `6beea642c3be (local)` | 0 | 0.499 | 0.478 | 1.396 | 0.871 | 0.05 / 1.04 | 0 | 0 | base | base | 6160 | 1.26 to 1.43 |
+| create_64bit_id_idReadMixin + actual_master + optional_join_add_optional_rows | split | `c2d2c3d43374 (local)` | 0 | 1.032 | 0.989 | 2.886 | 1.000 | 0.68 / 1.37 | 0 | 0 | base | base | 5876 | 1.11 to 1.53 |
+| create_64bit_id_improve_id_ref_comparators + optional_join_add_optional_rows | split | `6beea642c3be (local)` | 0 | 0.499 | 0.478 | 1.396 | 0.871 | 0.05 / 1.04 | 0 | 0 | base | base | 6160 | 1.26 to 1.43 |
 
-Without an own index (same IndexFormatVersion.h, and the job did not ask for a fresh index): master split on the index of 0e53c022fc1f, master legacy on the index of 0e53c022fc1f, local-bench-mixin-b1501784-20261216120216 split on the index of 0e53c022fc1f, optional_join_add_optional_rows split on the index of 0e53c022fc1f, create_64bit_id_improve_id_ref_comparators split on the index of 0e53c022fc1f, local-bench-mixin-opt-c2d2c3d4-20261216120301 split on the index of 0e53c022fc1f, local-bench-cmp-opt-6beea642-20261216120344 split on the index of 0e53c022fc1f.
+Without an own index (same IndexFormatVersion.h, and the job did not ask for a fresh index): master split on the index of 0e53c022fc1f, master legacy on the index of 0e53c022fc1f, create_64bit_id_idReadMixin + actual_master split on the index of 0e53c022fc1f, optional_join_add_optional_rows split on the index of 0e53c022fc1f, create_64bit_id_improve_id_ref_comparators split on the index of 0e53c022fc1f, create_64bit_id_idReadMixin + actual_master + optional_join_add_optional_rows split on the index of 0e53c022fc1f, create_64bit_id_improve_id_ref_comparators + optional_join_add_optional_rows split on the index of 0e53c022fc1f.
 
 Representative queries, ratio against the base in the same layout:
 
 | Build | Layout | A | B | C | D | E | F | G |
 |---|---|---|---|---|---|---|---|---|
-| local-bench-mixin-b1501784-20261216120216 | split | 1.00 | 1.00 | 0.99 | 1.00 | 1.00 | 1.00 | 0.89 |
+| create_64bit_id_idReadMixin + actual_master | split | 1.00 | 1.00 | 0.99 | 1.00 | 1.00 | 1.00 | 0.89 |
 | optional_join_add_optional_rows | split | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
 | create_64bit_id_improve_id_ref_comparators | split | 0.06 | 0.06 | 0.17 | 1.00 | 0.98 | 0.53 | 0.11 |
-| local-bench-mixin-opt-c2d2c3d4-20261216120301 | split | 1.00 | 1.00 | 1.00 | 1.00 | 1.01 | 1.01 | 0.89 |
-| local-bench-cmp-opt-6beea642-20261216120344 | split | 0.06 | 0.06 | 0.15 | 1.00 | 0.98 | 0.53 | 0.11 |
+| create_64bit_id_idReadMixin + actual_master + optional_join_add_optional_rows | split | 1.00 | 1.00 | 1.00 | 1.00 | 1.01 | 1.01 | 0.89 |
+| create_64bit_id_improve_id_ref_comparators + optional_join_add_optional_rows | split | 0.06 | 0.06 | 0.15 | 1.00 | 0.98 | 0.53 | 0.11 |
 
-Slowest queries of local-bench-mixin-b1501784-20261216120216 (split): `exists-join-small-large` 1.37, `exists-join-2-large-large-with-small-join-result-1` 1.13, `exists-join-2-large-large-with-large-result` 1.10, `exists-join-2-large-large-with-small-join-result-2` 1.10, `exists-join-large-large` 1.06
+Slowest queries of create_64bit_id_idReadMixin + actual_master (split): `exists-join-small-large` 1.37, `exists-join-2-large-large-with-small-join-result-1` 1.13, `exists-join-2-large-large-with-large-result` 1.10, `exists-join-2-large-large-with-small-join-result-2` 1.10, `exists-join-large-large` 1.06
 
 Slowest queries of optional_join_add_optional_rows (split): `result-size-small` 1.13, `join-2-small-large` 1.03, `transitive-path-large-join-and-plus` 1.03, `transitive-path-plus-fixed-subject` 1.02, `regex-prefix-2` 1.02
 
 Slowest queries of create_64bit_id_improve_id_ref_comparators (split): `result-size-small` 1.13, `number-of-triples` 1.02, `result-size-large` 1.01, `result-size-xlarge` 1.01, `strends` 1.01
 
-Slowest queries of local-bench-mixin-opt-c2d2c3d4-20261216120301 (split): `exists-join-small-large` 1.37, `exists-join-2-large-large-with-small-join-result-1` 1.12, `exists-join-2-large-large-with-large-result` 1.10, `exists-join-2-large-large-with-small-join-result-2` 1.10, `exists-join-large-large` 1.06
+Slowest queries of create_64bit_id_idReadMixin + actual_master + optional_join_add_optional_rows (split): `exists-join-small-large` 1.37, `exists-join-2-large-large-with-small-join-result-1` 1.12, `exists-join-2-large-large-with-large-result` 1.10, `exists-join-2-large-large-with-small-join-result-2` 1.10, `exists-join-large-large` 1.06
 
-Slowest queries of local-bench-cmp-opt-6beea642-20261216120344 (split): `group-by-implicit-numeric-baseline` 1.04, `number-of-objects` 1.04, `filter-language-en` 1.03, `regex-prefix-1` 1.02, `result-size-large` 1.01
+Slowest queries of create_64bit_id_improve_id_ref_comparators + optional_join_add_optional_rows (split): `group-by-implicit-numeric-baseline` 1.04, `number-of-objects` 1.04, `filter-language-en` 1.03, `regex-prefix-1` 1.02, `result-size-large` 1.01
 
 <details><summary>All queries (median time in s, ratio against the base in the same layout)</summary>
 
-| Query | Result size | master split | master legacy | local-bench-mixin-b1501784-20261216120216 split | optional_join_add_optional_rows split | create_64bit_id_improve_id_ref_comparators split | local-bench-mixin-opt-c2d2c3d4-20261216120301 split | local-bench-cmp-opt-6beea642-20261216120344 split |
+| Query | Result size | master split | master legacy | create_64bit_id_idReadMixin + actual_master split | optional_join_add_optional_rows split | create_64bit_id_improve_id_ref_comparators split | create_64bit_id_idReadMixin + actual_master + optional_join_add_optional_rows split | local-bench-cmp-opt-6beea642-20261216120344 split |
 |---|---|---|---|---|---|---|---|---|
 | `join-2-small-large` | 1 | 0.026 | 0.023 | 0.026 (1.00) | 0.026 (1.03) | 0.024 (0.95) | 0.026 (1.02) | 0.025 (0.97) |
 | `join-2-large-small` | 1 | 0.014 | 0.012 | 0.014 (1.00) | 0.014 (1.00) | 0.013 (0.92) | 0.014 (1.00) | 0.013 (0.92) |
