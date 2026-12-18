@@ -1,0 +1,315 @@
+=== OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const
+ Percent |	Source code & Disassembly of qlever-server for cpu-clock (772 samples, percent: local period)
+-------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3      Disassembly of section .text:
+         :
+         : 5      0000000000bec7b0 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const>:
+    0.13 :   bec7b0: endbr64
+    0.13 :   bec7b4: push   %r14
+    3.24 :   bec7b6: push   %r13
+    0.00 :   bec7b8: mov    %rsi,%r13
+    4.15 :   bec7bb: push   %r12
+    0.00 :   bec7bd: mov    %rsi,%r12
+    0.26 :   bec7c0: push   %rbp
+    0.00 :   bec7c1: shr    $0x3c,%r12
+    0.00 :   bec7c5: mov    %rdi,%rbp
+    0.00 :   bec7c8: push   %rbx
+    1.81 :   bec7c9: mov    %rdx,%rbx
+    0.00 :   bec7cc: sub    $0x10,%rsp
+    3.11 :   bec7d0: mov    %rsi,0x8(%rsp)
+    0.52 :   bec7d5: cmp    $0x5,%r12
+    0.00 :   bec7d9: je     bec800 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x50>
+    0.00 :   bec7db: mov    %rdx,%rax
+    0.00 :   bec7de: shr    $0x3c,%rax
+    0.00 :   bec7e2: cmp    $0x5,%rax
+    2.46 :   bec7e6: je     bec800 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x50>
+    0.00 :   bec7e8: cmp    %rsi,%rdx
+    0.00 :   bec7eb: jne    bec811 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x61>
+    0.00 :   bec7ed: xor    %eax,%eax
+    0.26 :   bec7ef: add    $0x10,%rsp
+    0.13 :   bec7f3: pop    %rbx
+    0.00 :   bec7f4: pop    %rbp
+    0.00 :   bec7f5: pop    %r12
+    2.59 :   bec7f7: pop    %r13
+    0.26 :   bec7f9: pop    %r14
+    1.55 :   bec7fb: ret
+    0.00 :   bec7fc: nopl   0x0(%rax)
+    0.00 :   bec800: lea    0x8(%rsp),%rdi
+    0.00 :   bec805: mov    %rbx,%rsi
+    0.00 :   bec808: call   be0a70 <qlever::IdBase<foldedValueId::ValueId, unsigned long, unsigned long, unsigned char>::compareThreeWayWithLocalVocab(foldedValueId::ValueId const&) const [clone .isra.0]>
+    0.00 :   bec80d: test   %al,%al
+    0.00 :   bec80f: je     bec7ed <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x3d>
+    0.00 :   bec811: mov    0x8(%rsp),%rsi
+   14.51 :   bec816: mov    %rbp,%rdi
+    0.00 :   bec819: call   bebd10 <OrderByComparator::getTermKind(foldedValueId::ValueId) const>
+    0.26 :   bec81e: mov    %rbx,%rsi
+    0.00 :   bec821: mov    %rbp,%rdi
+    5.31 :   bec824: mov    %eax,%r14d
+    0.13 :   bec827: call   bebd10 <OrderByComparator::getTermKind(foldedValueId::ValueId) const>
+    0.91 :   bec82c: cmp    %al,%r14b
+    0.00 :   bec82f: je     bec850 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0xa0>
+    0.00 :   bec831: mov    $0x1,%eax
+    0.00 :   bec836: jae    bec7ef <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x3f>
+    0.00 :   bec838: add    $0x10,%rsp
+    0.00 :   bec83c: mov    $0xffffffff,%eax
+    0.00 :   bec841: pop    %rbx
+    0.00 :   bec842: pop    %rbp
+    0.00 :   bec843: pop    %r12
+    0.00 :   bec845: pop    %r13
+    0.00 :   bec847: pop    %r14
+    0.00 :   bec849: ret
+    0.00 :   bec84a: nopw   0x0(%rax,%rax,1)
+    0.00 :   bec850: mov    %rbx,%rbp
+    0.78 :   bec853: lea    -0x2(%r12),%eax
+    1.04 :   bec858: shr    $0x3c,%rbp
+    0.00 :   bec85c: cmp    $0x1,%eax
+    0.00 :   bec85f: jbe    bec8c8 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x118>
+    0.00 :   bec861: cmp    %ebp,%r12d
+    0.00 :   bec864: sete   %dl
+    0.00 :   bec867: cmp    $0x5,%r12d
+    0.00 :   bec86b: setne  %al
+    0.00 :   bec86e: test   %al,%dl
+    0.00 :   bec870: je     bec878 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0xc8>
+    0.00 :   bec872: cmp    $0x1,%r12
+    0.00 :   bec876: jne    bec8b0 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x100>
+    0.00 :   bec878: mov    %rbx,%rsi
+    0.00 :   bec87b: mov    %r13,%rdi
+    0.00 :   bec87e: call   be1a80 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::less<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::less<void>) [clone .isra.0]>
+    0.00 :   bec883: cmp    $0x2,%eax
+    0.00 :   bec886: je     bec940 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x190>
+    0.00 :   bec88c: cmp    $0x1,%eax
+    0.00 :   bec88f: je     bec838 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x88>
+    0.00 :   bec891: mov    %r13,%rsi
+    0.00 :   bec894: mov    %rbx,%rdi
+    0.00 :   bec897: call   be1a80 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::less<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::less<void>) [clone .isra.0]>
+    0.00 :   bec89c: cmp    $0x1,%eax
+    0.00 :   bec89f: sete   %al
+    0.00 :   bec8a2: movzbl %al,%eax
+    0.00 :   bec8a5: jmp    bec7ef <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x3f>
+    0.00 :   bec8aa: nopw   0x0(%rax,%rax,1)
+    0.00 :   bec8b0: xor    %eax,%eax
+    0.00 :   bec8b2: cmp    %r13,%rbx
+    0.00 :   bec8b5: setb   %al
+    0.00 :   bec8b8: cmp    %rbx,%r13
+    0.00 :   bec8bb: sbb    $0x0,%eax
+    0.00 :   bec8be: jmp    bec7ef <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x3f>
+    0.00 :   bec8c3: nopl   0x0(%rax,%rax,1)
+    0.00 :   bec8c8: lea    -0x2(%rbp),%eax
+    0.39 :   bec8cb: cmp    $0x1,%eax
+    2.98 :   bec8ce: ja     bec878 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0xc8>
+    0.00 :   bec8d0: mov    %r13,%rsi
+    0.13 :   bec8d3: mov    %rbx,%rdi
+    0.00 :   bec8d6: shl    $0x4,%rsi
+    0.78 :   bec8da: cmp    $0x3,%r12d
+    1.17 :   bec8de: movq   %rsi,%xmm1
+    0.00 :   bec8e3: sete   %al
+    0.39 :   bec8e6: ucomisd %xmm1,%xmm1
+    3.50 :   bec8ea: setp   %cl
+    0.13 :   bec8ed: shl    $0x4,%rdi
+    0.00 :   bec8f1: cmp    $0x3,%ebp
+    1.04 :   bec8f4: movq   %rdi,%xmm0
+    0.91 :   bec8f9: sete   %dl
+    0.13 :   bec8fc: ucomisd %xmm0,%xmm0
+    8.81 :   bec900: setp   %r8b
+   12.18 :   bec904: and    %r8d,%edx
+    7.64 :   bec907: and    %cl,%al
+    0.00 :   bec909: jne    bec955 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x1a5>
+    0.00 :   bec90b: test   %dl,%dl
+    9.07 :   bec90d: jne    bec955 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x1a5>
+    0.00 :   bec90f: cmp    $0x2,%r12
+    0.00 :   bec913: jne    bec962 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x1b2>
+    0.00 :   bec915: cmp    $0x2,%rbp
+    0.00 :   bec919: jne    bec985 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x1d5>
+    0.00 :   bec91b: sar    $0x4,%rdi
+    0.00 :   bec91f: sar    $0x4,%rsi
+    0.00 :   bec923: xor    %eax,%eax
+    0.00 :   bec925: cmp    %rsi,%rdi
+    0.00 :   bec928: setg   %dl
+    0.78 :   bec92b: setl   %al
+    3.24 :   bec92e: movzbl %dl,%edx
+    0.78 :   bec931: sub    %edx,%eax
+    2.46 :   bec933: jmp    bec7ef <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x3f>
+    0.00 :   bec938: nopl   0x0(%rax,%rax,1)
+    0.00 :   bec940: xor    %eax,%eax
+    0.00 :   bec942: cmp    %ebp,%r12d
+    0.00 :   bec945: setl   %dl
+    0.00 :   bec948: setg   %al
+    0.00 :   bec94b: movzbl %dl,%edx
+    0.00 :   bec94e: sub    %edx,%eax
+    0.00 :   bec950: jmp    bec7ef <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x3f>
+    0.00 :   bec955: movzbl %al,%eax
+    0.00 :   bec958: movzbl %dl,%edx
+    0.00 :   bec95b: sub    %edx,%eax
+    0.00 :   bec95d: jmp    bec7ef <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x3f>
+    0.00 :   bec962: cmp    $0x2,%rbp
+    0.00 :   bec966: je     beca11 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x261>
+    0.00 :   bec96c: xor    %eax,%eax
+    0.00 :   bec96e: comisd %xmm0,%xmm1
+    0.00 :   bec972: seta   %al
+    0.00 :   bec975: xor    %edx,%edx
+    0.00 :   bec977: comisd %xmm1,%xmm0
+    0.00 :   bec97b: seta   %dl
+    0.00 :   bec97e: sub    %edx,%eax
+    0.00 :   bec980: jmp    bec7ef <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x3f>
+    0.00 :   bec985: cmp    $0x2,%r12
+    0.00 :   bec989: jne    bec962 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x1b2>
+    0.00 :   bec98b: comisd -0x1cafd3(%rip),%xmm0        # a219c0 <.LC10>
+    0.00 :   bec993: jae    bec838 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x88>
+    0.00 :   bec999: movsd  -0x1cb301(%rip),%xmm1        # a216a0 <.LC103>
+    0.00 :   bec9a1: mov    $0x1,%eax
+    0.00 :   bec9a6: comisd %xmm0,%xmm1
+    0.00 :   bec9aa: ja     bec7ef <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x3f>
+    0.00 :   bec9b0: movsd  -0x1ca6d8(%rip),%xmm1        # a222e0 <.LC102>
+    0.00 :   bec9b8: mov    %r13,%rax
+    0.00 :   bec9bb: movapd %xmm0,%xmm3
+    0.00 :   bec9bf: movapd %xmm0,%xmm2
+    0.00 :   bec9c3: movsd  -0x1cb04b(%rip),%xmm4        # a21980 <.LC1>
+    0.00 :   bec9cb: shl    $0x4,%rax
+    0.00 :   bec9cf: andpd  %xmm1,%xmm3
+    0.00 :   bec9d3: sar    $0x4,%rax
+    0.00 :   bec9d7: ucomisd %xmm3,%xmm4
+    0.00 :   bec9db: jbe    bec9f7 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x247>
+    0.00 :   bec9dd: cvttsd2si %xmm0,%rdx
+    0.00 :   bec9e2: pxor   %xmm3,%xmm3
+    0.00 :   bec9e6: andnpd %xmm0,%xmm1
+    0.00 :   bec9ea: cvtsi2sd %rdx,%xmm3
+    0.00 :   bec9ef: movapd %xmm3,%xmm2
+    0.00 :   bec9f3: orpd   %xmm1,%xmm2
+    0.00 :   bec9f7: cvttsd2si %xmm2,%rdx
+    0.00 :   bec9fc: cmp    %rdx,%rax
+    0.00 :   bec9ff: je     beca69 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x2b9>
+    0.00 :   beca01: mov    $0x1,%eax
+    0.00 :   beca06: jge    bec7ef <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x3f>
+    0.00 :   beca0c: jmp    bec838 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x88>
+    0.00 :   beca11: comisd -0x1cb059(%rip),%xmm1        # a219c0 <.LC10>
+    0.00 :   beca19: mov    $0xffffffff,%eax
+    0.00 :   beca1e: jae    beca62 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x2b2>
+    0.00 :   beca20: movsd  -0x1cb388(%rip),%xmm0        # a216a0 <.LC103>
+    0.00 :   beca28: mov    $0x1,%eax
+    0.00 :   beca2d: comisd %xmm1,%xmm0
+    0.00 :   beca31: ja     beca62 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x2b2>
+    0.00 :   beca33: movapd %xmm1,%xmm0
+    0.00 :   beca37: movsd  %xmm1,(%rsp)
+    0.00 :   beca3c: shl    $0x4,%rbx
+    0.00 :   beca40: call   a287f0 <trunc$plt>
+    0.00 :   beca45: sar    $0x4,%rbx
+    0.00 :   beca49: movsd  (%rsp),%xmm1
+    0.00 :   beca4e: cvttsd2si %xmm0,%rax
+    0.00 :   beca53: cmp    %rax,%rbx
+    0.00 :   beca56: je     beca89 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x2d9>
+    0.00 :   beca58: setge  %al
+    0.00 :   beca5b: movzbl %al,%eax
+    0.00 :   beca5e: lea    -0x1(%rax,%rax,1),%eax
+    0.00 :   beca62: neg    %eax
+    0.00 :   beca64: jmp    bec7ef <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x3f>
+    0.00 :   beca69: subsd  %xmm2,%xmm0
+    0.00 :   beca6d: pxor   %xmm1,%xmm1
+    0.00 :   beca71: comisd %xmm1,%xmm0
+    0.00 :   beca75: ja     bec838 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x88>
+    0.00 :   beca7b: xor    %eax,%eax
+    0.00 :   beca7d: comisd %xmm0,%xmm1
+    0.00 :   beca81: seta   %al
+    0.00 :   beca84: jmp    bec7ef <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x3f>
+    0.00 :   beca89: subsd  %xmm0,%xmm1
+    0.00 :   beca8d: pxor   %xmm0,%xmm0
+    0.00 :   beca91: or     $0xffffffff,%eax
+    0.00 :   beca94: comisd %xmm0,%xmm1
+    0.00 :   beca98: ja     beca62 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x2b2>
+    0.00 :   beca9a: xor    %eax,%eax
+    0.00 :   beca9c: comisd %xmm1,%xmm0
+    0.00 :   becaa0: seta   %al
+    0.00 :   becaa3: neg    %eax
+    0.00 :   becaa5: jmp    bec7ef <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x3f>
+
+=== OrderByComparator::getTermKind(foldedValueId::ValueId) const
+ Percent |	Source code & Disassembly of qlever-server for cpu-clock (549 samples, percent: local period)
+-------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3      Disassembly of section .text:
+         :
+         : 5      0000000000bebd10 <OrderByComparator::getTermKind(foldedValueId::ValueId) const>:
+    0.00 :   bebd10: endbr64
+    0.36 :   bebd14: push   %rbp
+    0.18 :   bebd15: mov    %rsi,%rax
+    1.09 :   bebd18: push   %rbx
+    0.00 :   bebd19: shr    $0x3c,%rax
+   14.57 :   bebd1d: sub    $0x8,%rsp
+    0.00 :   bebd21: cmp    $0xd,%eax
+    0.18 :   bebd24: ja     bebe09 <OrderByComparator::getTermKind(foldedValueId::ValueId) const+0xf9>
+    0.00 :   bebd2a: lea    -0x5c4d75(%rip),%rdx        # 626fbc <std::nullopt+0x73>
+    0.55 :   bebd31: movslq (%rdx,%rax,4),%rax
+   45.54 :   bebd35: add    %rdx,%rax
+    1.09 :   bebd38: notrack jmp *%rax
+    0.00 :   bebd3b: nopl   0x0(%rax,%rax,1)
+    0.00 :   bebd40: mov    %rsi,%rbx
+    0.00 :   bebd43: shl    $0x4,%rbx
+    0.00 :   bebd47: mov    %rbx,%rdi
+    0.00 :   bebd4a: call   27bf4c0 <ad_utility::triple_component::BasicLiteralOrIri<false>::isLiteral() const>
+    0.00 :   bebd4f: test   %al,%al
+    0.00 :   bebd51: jne    bebdc0 <OrderByComparator::getTermKind(foldedValueId::ValueId) const+0xb0>
+    0.00 :   bebd53: mov    (%rbx),%rax
+    0.00 :   bebd56: mov    0x8(%rbx),%rdi
+    0.00 :   bebd5a: cmp    $0x3e,%rax
+    0.00 :   bebd5e: jbe    bebd78 <OrderByComparator::getTermKind(foldedValueId::ValueId) const+0x68>
+    0.00 :   bebd60: mov    $0x3f,%edx
+    0.00 :   bebd65: lea    -0x5c47ec(%rip),%rsi        # 627580 <ad_utility::detail::constexpr_str_cat_impl::constexprStrCatBufferVar<string_constants::detail::openAngle, QLEVER_INTERNAL_PREFIX_URL, string_constants::detail::blank_node_prefix>>
+    0.00 :   bebd6c: call   a291b0 <memcmp$plt>
+    0.00 :   bebd71: test   %eax,%eax
+    0.00 :   bebd73: je     bebdd0 <OrderByComparator::getTermKind(foldedValueId::ValueId) const+0xc0>
+    0.00 :   bebd75: nopl   (%rax)
+    0.00 :   bebd78: mov    $0x2,%eax
+    0.00 :   bebd7d: add    $0x8,%rsp
+    0.00 :   bebd81: pop    %rbx
+    7.65 :   bebd82: pop    %rbp
+    4.37 :   bebd83: ret
+    0.00 :   bebd84: nopl   0x0(%rax)
+    0.00 :   bebd88: movabs $0xfffffffffffffff,%rax
+    0.00 :   bebd92: and    %rax,%rsi
+    0.00 :   bebd95: cmp    0x8(%rdi),%rsi
+    0.00 :   bebd99: setb   %dl
+    0.00 :   bebd9c: cmp    (%rdi),%rsi
+    0.00 :   bebd9f: setae  %al
+    0.00 :   bebda2: add    $0x8,%rsp
+    0.00 :   bebda6: and    %eax,%edx
+    0.00 :   bebda8: mov    $0x3,%eax
+    0.00 :   bebdad: pop    %rbx
+    0.00 :   bebdae: pop    %rbp
+    0.00 :   bebdaf: sub    %edx,%eax
+    0.00 :   bebdb1: ret
+    0.00 :   bebdb2: nopw   0x0(%rax,%rax,1)
+    0.00 :   bebdb8: xor    %eax,%eax
+    0.00 :   bebdba: jmp    bebd7d <OrderByComparator::getTermKind(foldedValueId::ValueId) const+0x6d>
+    0.00 :   bebdbc: nopl   0x0(%rax)
+   21.86 :   bebdc0: mov    $0x3,%eax
+    2.55 :   bebdc5: jmp    bebd7d <OrderByComparator::getTermKind(foldedValueId::ValueId) const+0x6d>
+    0.00 :   bebdc7: nopw   0x0(%rax,%rax,1)
+    0.00 :   bebdd0: mov    $0x1,%eax
+    0.00 :   bebdd5: jmp    bebd7d <OrderByComparator::getTermKind(foldedValueId::ValueId) const+0x6d>
+    0.00 :   bebdd7: mov    $0x10,%edi
+    0.00 :   bebddc: call   a28100 <__cxa_allocate_exception$plt>
+    0.00 :   bebde1: lea    -0x2f00d0(%rip),%rsi        # 8fbd18 <.LC109>
+    0.00 :   bebde8: mov    %rax,%rdi
+    0.00 :   bebdeb: mov    %rax,%rbx
+    0.00 :   bebdee: call   a27dc0 <_ZNSt13runtime_errorC1EPKc$plt>
+    0.00 :   bebdf3: mov    0x20b7ac6(%rip),%rdx        # 2ca38c0 <std::runtime_error::~runtime_error()@GLIBCXX_3.4>
+    0.00 :   bebdfa: lea    0x20b831f(%rip),%rsi        # 2ca4120 <typeinfo for std::runtime_error@GLIBCXX_3.4>
+    0.00 :   bebe01: mov    %rbx,%rdi
+    0.00 :   bebe04: call   a27ee0 <__cxa_throw$plt>
+    0.00 :   bebe09: lea    0x20bdbb0(%rip),%rdx        # 2ca99c0 <boost::system::detail::system_cat_holder<void>::instance+0x20a0>
+    0.00 :   bebe10: mov    $0x1f,%edi
+    0.00 :   bebe15: lea    -0x4bb0b4(%rip),%rsi        # 730d68 <.LC100>
+    0.00 :   bebe1c: call   a35e50 <AD_THROW(std::basic_string_view<char, std::char_traits<char> >, std::source_location)>
+    0.00 :   bebe21: endbr64
+    0.00 :   bebe25: mov    %rax,%rbp
+    0.00 :   bebe28: mov    %rbx,%rdi
+    0.00 :   bebe2b: call   a286b0 <__cxa_free_exception$plt>
+    0.00 :   bebe30: mov    %rbp,%rdi
+    0.00 :   bebe33: call   a288f0 <_Unwind_Resume$plt>
+
+=== 0x00000000000778ed
+
