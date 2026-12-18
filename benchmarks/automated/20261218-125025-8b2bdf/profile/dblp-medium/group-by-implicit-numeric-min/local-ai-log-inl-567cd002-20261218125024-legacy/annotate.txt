@@ -1,0 +1,491 @@
+=== OrderByComparator::compareWithinKind(foldedValueId::ValueId, foldedValueId::ValueId)
+ Percent |	Source code & Disassembly of qlever-server for cpu-clock (586 samples, percent: local period)
+-------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3      Disassembly of section .text:
+         :
+         : 5      0000000000bea530 <OrderByComparator::compareWithinKind(foldedValueId::ValueId, foldedValueId::ValueId)>:
+    0.00 :   bea530: endbr64
+    0.00 :   bea534: push   %r13
+    0.00 :   bea536: mov    %rsi,%r13
+    0.00 :   bea539: push   %r12
+    3.75 :   bea53b: mov    %rdi,%r12
+    4.95 :   bea53e: shr    $0x3c,%r13
+    0.17 :   bea542: push   %rbp
+    0.00 :   bea543: shr    $0x3c,%r12
+    0.00 :   bea547: mov    %rsi,%rbp
+    0.00 :   bea54a: push   %rbx
+    0.00 :   bea54b: lea    -0x2(%r12),%eax
+    0.00 :   bea550: mov    %rdi,%rbx
+    2.90 :   bea553: sub    $0x8,%rsp
+    4.27 :   bea557: cmp    $0x1,%eax
+    1.37 :   bea55a: jbe    bea5b8 <OrderByComparator::compareWithinKind(foldedValueId::ValueId, foldedValueId::ValueId)+0x88>
+    0.00 :   bea55c: cmp    %r13d,%r12d
+    0.00 :   bea55f: sete   %dl
+    0.00 :   bea562: cmp    $0x5,%r12d
+    0.00 :   bea566: setne  %al
+    0.00 :   bea569: test   %al,%dl
+    0.00 :   bea56b: je     bea577 <OrderByComparator::compareWithinKind(foldedValueId::ValueId, foldedValueId::ValueId)+0x47>
+    0.00 :   bea56d: cmp    $0x1,%r12
+    0.00 :   bea571: jne    bea630 <OrderByComparator::compareWithinKind(foldedValueId::ValueId, foldedValueId::ValueId)+0x100>
+    0.00 :   bea577: mov    %rbp,%rsi
+    0.00 :   bea57a: mov    %rbx,%rdi
+    0.00 :   bea57d: call   bea1b0 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::less<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::less<void>) [clone .isra.0]>
+    0.00 :   bea582: cmp    $0x2,%eax
+    0.00 :   bea585: je     bea650 <OrderByComparator::compareWithinKind(foldedValueId::ValueId, foldedValueId::ValueId)+0x120>
+    0.00 :   bea58b: cmp    $0x1,%eax
+    0.00 :   bea58e: je     bea730 <OrderByComparator::compareWithinKind(foldedValueId::ValueId, foldedValueId::ValueId)+0x200>
+    0.00 :   bea594: mov    %rbx,%rsi
+    0.00 :   bea597: mov    %rbp,%rdi
+    0.00 :   bea59a: call   bea1b0 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::less<void> >(foldedValueId::ValueId, foldedValueId::ValueId, std::less<void>) [clone .isra.0]>
+    0.00 :   bea59f: cmp    $0x1,%eax
+    0.00 :   bea5a2: sete   %al
+    0.00 :   bea5a5: movzbl %al,%eax
+    0.00 :   bea5a8: add    $0x8,%rsp
+    0.00 :   bea5ac: pop    %rbx
+    0.00 :   bea5ad: pop    %rbp
+    0.00 :   bea5ae: pop    %r12
+    5.12 :   bea5b0: pop    %r13
+    0.17 :   bea5b2: ret
+    0.00 :   bea5b3: nopl   0x0(%rax,%rax,1)
+    0.00 :   bea5b8: lea    -0x2(%r13),%eax
+    0.00 :   bea5bc: cmp    $0x1,%eax
+    0.00 :   bea5bf: ja     bea577 <OrderByComparator::compareWithinKind(foldedValueId::ValueId, foldedValueId::ValueId)+0x47>
+    0.00 :   bea5c1: mov    %rdi,%rsi
+    0.00 :   bea5c4: mov    %rbp,%rdi
+    0.00 :   bea5c7: shl    $0x4,%rsi
+    2.56 :   bea5cb: cmp    $0x3,%r12d
+    3.58 :   bea5cf: movq   %rsi,%xmm1
+    0.00 :   bea5d4: sete   %al
+    0.85 :   bea5d7: ucomisd %xmm1,%xmm1
+   18.09 :   bea5db: setp   %cl
+   27.30 :   bea5de: shl    $0x4,%rdi
+    0.00 :   bea5e2: cmp    $0x3,%r13d
+    0.00 :   bea5e6: movq   %rdi,%xmm0
+    0.00 :   bea5eb: sete   %dl
+    0.00 :   bea5ee: ucomisd %xmm0,%xmm0
+    0.00 :   bea5f2: setp   %r8b
+    0.51 :   bea5f6: and    %r8d,%edx
+    6.48 :   bea5f9: and    %cl,%al
+    1.37 :   bea5fb: jne    bea670 <OrderByComparator::compareWithinKind(foldedValueId::ValueId, foldedValueId::ValueId)+0x140>
+    6.83 :   bea5fd: test   %dl,%dl
+    0.17 :   bea5ff: jne    bea670 <OrderByComparator::compareWithinKind(foldedValueId::ValueId, foldedValueId::ValueId)+0x140>
+    0.00 :   bea601: cmp    $0x2,%r12
+    0.00 :   bea605: jne    bea680 <OrderByComparator::compareWithinKind(foldedValueId::ValueId, foldedValueId::ValueId)+0x150>
+    0.00 :   bea607: cmp    $0x2,%r13
+    0.00 :   bea60b: jne    bea6a8 <OrderByComparator::compareWithinKind(foldedValueId::ValueId, foldedValueId::ValueId)+0x178>
+    0.00 :   bea611: sar    $0x4,%rdi
+    0.00 :   bea615: sar    $0x4,%rsi
+    0.00 :   bea619: xor    %eax,%eax
+    0.00 :   bea61b: cmp    %rsi,%rdi
+    0.00 :   bea61e: setg   %dl
+    8.02 :   bea621: setl   %al
+    0.51 :   bea624: movzbl %dl,%edx
+    0.00 :   bea627: sub    %edx,%eax
+    1.02 :   bea629: jmp    bea5a8 <OrderByComparator::compareWithinKind(foldedValueId::ValueId, foldedValueId::ValueId)+0x78>
+    0.00 :   bea62e: xchg   %ax,%ax
+    0.00 :   bea630: xor    %eax,%eax
+    0.00 :   bea632: cmp    %rdi,%rsi
+    0.00 :   bea635: setb   %al
+    0.00 :   bea638: cmp    %rsi,%rdi
+    0.00 :   bea63b: sbb    $0x0,%eax
+    0.00 :   bea63e: add    $0x8,%rsp
+    0.00 :   bea642: pop    %rbx
+    0.00 :   bea643: pop    %rbp
+    0.00 :   bea644: pop    %r12
+    0.00 :   bea646: pop    %r13
+    0.00 :   bea648: ret
+    0.00 :   bea649: nopl   0x0(%rax)
+    0.00 :   bea650: xor    %eax,%eax
+    0.00 :   bea652: cmp    %r13d,%r12d
+    0.00 :   bea655: setl   %dl
+    0.00 :   bea658: setg   %al
+    0.00 :   bea65b: add    $0x8,%rsp
+    0.00 :   bea65f: movzbl %dl,%edx
+    0.00 :   bea662: pop    %rbx
+    0.00 :   bea663: pop    %rbp
+    0.00 :   bea664: sub    %edx,%eax
+    0.00 :   bea666: pop    %r12
+    0.00 :   bea668: pop    %r13
+    0.00 :   bea66a: ret
+    0.00 :   bea66b: nopl   0x0(%rax,%rax,1)
+    0.00 :   bea670: movzbl %al,%eax
+    0.00 :   bea673: movzbl %dl,%edx
+    0.00 :   bea676: sub    %edx,%eax
+    0.00 :   bea678: jmp    bea5a8 <OrderByComparator::compareWithinKind(foldedValueId::ValueId, foldedValueId::ValueId)+0x78>
+    0.00 :   bea67d: nopl   (%rax)
+    0.00 :   bea680: cmp    $0x2,%r13
+    0.00 :   bea684: je     bea740 <OrderByComparator::compareWithinKind(foldedValueId::ValueId, foldedValueId::ValueId)+0x210>
+    0.00 :   bea68a: xor    %eax,%eax
+    0.00 :   bea68c: comisd %xmm0,%xmm1
+    0.00 :   bea690: seta   %al
+    0.00 :   bea693: xor    %edx,%edx
+    0.00 :   bea695: comisd %xmm1,%xmm0
+    0.00 :   bea699: seta   %dl
+    0.00 :   bea69c: sub    %edx,%eax
+    0.00 :   bea69e: jmp    bea5a8 <OrderByComparator::compareWithinKind(foldedValueId::ValueId, foldedValueId::ValueId)+0x78>
+    0.00 :   bea6a3: nopl   0x0(%rax,%rax,1)
+    0.00 :   bea6a8: cmp    $0x2,%r12
+    0.00 :   bea6ac: jne    bea680 <OrderByComparator::compareWithinKind(foldedValueId::ValueId, foldedValueId::ValueId)+0x150>
+    0.00 :   bea6ae: comisd -0x1cb8b6(%rip),%xmm0        # a1ee00 <.LC10>
+    0.00 :   bea6b6: jae    bea730 <OrderByComparator::compareWithinKind(foldedValueId::ValueId, foldedValueId::ValueId)+0x200>
+    0.00 :   bea6b8: movsd  -0x1cbbe0(%rip),%xmm1        # a1eae0 <.LC102>
+    0.00 :   bea6c0: mov    $0x1,%eax
+    0.00 :   bea6c5: comisd %xmm0,%xmm1
+    0.00 :   bea6c9: ja     bea5a8 <OrderByComparator::compareWithinKind(foldedValueId::ValueId, foldedValueId::ValueId)+0x78>
+    0.00 :   bea6cf: movsd  -0x1cafb7(%rip),%xmm1        # a1f720 <.LC105>
+    0.00 :   bea6d7: movapd %xmm0,%xmm3
+    0.00 :   bea6db: shl    $0x4,%rbx
+    0.00 :   bea6df: movapd %xmm0,%xmm2
+    0.00 :   bea6e3: movsd  -0x1cb92b(%rip),%xmm4        # a1edc0 <.LC1>
+    0.00 :   bea6eb: sar    $0x4,%rbx
+    0.00 :   bea6ef: andpd  %xmm1,%xmm3
+    0.00 :   bea6f3: ucomisd %xmm3,%xmm4
+    0.00 :   bea6f7: jbe    bea713 <OrderByComparator::compareWithinKind(foldedValueId::ValueId, foldedValueId::ValueId)+0x1e3>
+    0.00 :   bea6f9: cvttsd2si %xmm0,%rax
+    0.00 :   bea6fe: pxor   %xmm3,%xmm3
+    0.00 :   bea702: andnpd %xmm0,%xmm1
+    0.00 :   bea706: cvtsi2sd %rax,%xmm3
+    0.00 :   bea70b: movapd %xmm3,%xmm2
+    0.00 :   bea70f: orpd   %xmm1,%xmm2
+    0.00 :   bea713: cvttsd2si %xmm2,%rax
+    0.00 :   bea718: cmp    %rax,%rbx
+    0.00 :   bea71b: je     bea7c7 <OrderByComparator::compareWithinKind(foldedValueId::ValueId, foldedValueId::ValueId)+0x297>
+    0.00 :   bea721: mov    $0x1,%eax
+    0.00 :   bea726: jge    bea5a8 <OrderByComparator::compareWithinKind(foldedValueId::ValueId, foldedValueId::ValueId)+0x78>
+    0.00 :   bea72c: nopl   0x0(%rax)
+    0.00 :   bea730: mov    $0xffffffff,%eax
+    0.00 :   bea735: jmp    bea5a8 <OrderByComparator::compareWithinKind(foldedValueId::ValueId, foldedValueId::ValueId)+0x78>
+    0.00 :   bea73a: nopw   0x0(%rax,%rax,1)
+    0.00 :   bea740: comisd -0x1cb948(%rip),%xmm1        # a1ee00 <.LC10>
+    0.00 :   bea748: mov    $0x1,%eax
+    0.00 :   bea74d: jae    bea5a8 <OrderByComparator::compareWithinKind(foldedValueId::ValueId, foldedValueId::ValueId)+0x78>
+    0.00 :   bea753: movsd  -0x1cbc7b(%rip),%xmm0        # a1eae0 <.LC102>
+    0.00 :   bea75b: mov    $0xffffffff,%eax
+    0.00 :   bea760: comisd %xmm1,%xmm0
+    0.00 :   bea764: ja     bea5a8 <OrderByComparator::compareWithinKind(foldedValueId::ValueId, foldedValueId::ValueId)+0x78>
+    0.00 :   bea76a: movsd  -0x1cb052(%rip),%xmm0        # a1f720 <.LC105>
+    0.00 :   bea772: movapd %xmm1,%xmm3
+    0.00 :   bea776: shl    $0x4,%rbp
+    0.00 :   bea77a: movapd %xmm1,%xmm2
+    0.00 :   bea77e: movsd  -0x1cb9c6(%rip),%xmm4        # a1edc0 <.LC1>
+    0.00 :   bea786: sar    $0x4,%rbp
+    0.00 :   bea78a: andpd  %xmm0,%xmm3
+    0.00 :   bea78e: ucomisd %xmm3,%xmm4
+    0.00 :   bea792: jbe    bea7ae <OrderByComparator::compareWithinKind(foldedValueId::ValueId, foldedValueId::ValueId)+0x27e>
+    0.00 :   bea794: cvttsd2si %xmm1,%rax
+    0.00 :   bea799: pxor   %xmm3,%xmm3
+    0.00 :   bea79d: andnpd %xmm1,%xmm0
+    0.00 :   bea7a1: cvtsi2sd %rax,%xmm3
+    0.00 :   bea7a6: movapd %xmm3,%xmm2
+    0.00 :   bea7aa: orpd   %xmm0,%xmm2
+    0.00 :   bea7ae: cvttsd2si %xmm2,%rax
+    0.00 :   bea7b3: cmp    %rax,%rbp
+    0.00 :   bea7b6: je     bea7e7 <OrderByComparator::compareWithinKind(foldedValueId::ValueId, foldedValueId::ValueId)+0x2b7>
+    0.00 :   bea7b8: setl   %al
+    0.00 :   bea7bb: movzbl %al,%eax
+    0.00 :   bea7be: lea    -0x1(%rax,%rax,1),%eax
+    0.00 :   bea7c2: jmp    bea5a8 <OrderByComparator::compareWithinKind(foldedValueId::ValueId, foldedValueId::ValueId)+0x78>
+    0.00 :   bea7c7: subsd  %xmm2,%xmm0
+    0.00 :   bea7cb: pxor   %xmm1,%xmm1
+    0.00 :   bea7cf: comisd %xmm1,%xmm0
+    0.00 :   bea7d3: ja     bea730 <OrderByComparator::compareWithinKind(foldedValueId::ValueId, foldedValueId::ValueId)+0x200>
+    0.00 :   bea7d9: xor    %eax,%eax
+    0.00 :   bea7db: comisd %xmm0,%xmm1
+    0.00 :   bea7df: seta   %al
+    0.00 :   bea7e2: jmp    bea5a8 <OrderByComparator::compareWithinKind(foldedValueId::ValueId, foldedValueId::ValueId)+0x78>
+    0.00 :   bea7e7: subsd  %xmm2,%xmm1
+    0.00 :   bea7eb: pxor   %xmm0,%xmm0
+    0.00 :   bea7ef: mov    $0x1,%eax
+    0.00 :   bea7f4: comisd %xmm0,%xmm1
+    0.00 :   bea7f8: ja     bea5a8 <OrderByComparator::compareWithinKind(foldedValueId::ValueId, foldedValueId::ValueId)+0x78>
+    0.00 :   bea7fe: xor    %eax,%eax
+    0.00 :   bea800: comisd %xmm1,%xmm0
+    0.00 :   bea804: seta   %al
+    0.00 :   bea807: neg    %eax
+    0.00 :   bea809: jmp    bea5a8 <OrderByComparator::compareWithinKind(foldedValueId::ValueId, foldedValueId::ValueId)+0x78>
+
+=== sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]
+ Percent |	Source code & Disassembly of qlever-server for cpu-clock (514 samples, percent: local period)
+-------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3      Disassembly of section .text:
+         :
+         : 5      0000000000bdf7a0 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]>:
+    0.00 :   bdf7a0: push   %r13
+    1.17 :   bdf7a2: mov    %rdi,%r13
+    1.75 :   bdf7a5: push   %r12
+    3.11 :   bdf7a7: mov    %rdx,%r12
+    1.75 :   bdf7aa: push   %rbp
+    0.00 :   bdf7ab: mov    %rsi,%rbp
+    0.00 :   bdf7ae: push   %rbx
+    0.19 :   bdf7af: shr    $0x3c,%rbp
+    0.00 :   bdf7b3: mov    %rsi,%rbx
+    0.78 :   bdf7b6: sub    $0x18,%rsp
+    9.73 :   bdf7ba: mov    %fs:0x28,%rax
+    1.75 :   bdf7c3: mov    %rax,0x8(%rsp)
+    1.56 :   bdf7c8: xor    %eax,%eax
+    0.00 :   bdf7ca: mov    %rsi,(%rsp)
+    0.39 :   bdf7ce: cmp    $0x5,%rbp
+    0.00 :   bdf7d2: je     bdf830 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x90>
+    0.00 :   bdf7d4: mov    %rdx,%rax
+    0.39 :   bdf7d7: shr    $0x3c,%rax
+    0.58 :   bdf7db: cmp    $0x5,%rax
+    3.70 :   bdf7df: je     bdf830 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x90>
+    0.00 :   bdf7e1: cmp    %rsi,%rdx
+    1.95 :   bdf7e4: sete   %al
+    0.58 :   bdf7e7: test   %al,%al
+    0.19 :   bdf7e9: jne    bdf805 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x65>
+    0.00 :   bdf7eb: cmp    $0xd,%ebp
+    1.36 :   bdf7ee: ja     bdfbd4 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x434>
+    0.00 :   bdf7f4: lea    -0x5b8943(%rip),%rdx        # 626eb8 <std::nullopt+0x1ef>
+    0.00 :   bdf7fb: movslq (%rdx,%rbp,4),%rax
+    2.33 :   bdf7ff: add    %rdx,%rax
+    0.78 :   bdf802: notrack jmp *%rax
+    0.00 :   bdf805: xor    %eax,%eax
+    0.58 :   bdf807: mov    0x8(%rsp),%rdx
+    0.39 :   bdf80c: sub    %fs:0x28,%rdx
+    0.39 :   bdf815: jne    bdfbb1 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x411>
+    0.19 :   bdf81b: add    $0x18,%rsp
+    8.37 :   bdf81f: pop    %rbx
+    0.58 :   bdf820: pop    %rbp
+    0.00 :   bdf821: pop    %r12
+    1.36 :   bdf823: pop    %r13
+    0.00 :   bdf825: ret
+    0.00 :   bdf826: cs nopw 0x0(%rax,%rax,1)
+    0.00 :   bdf830: mov    %rsp,%rdi
+    0.00 :   bdf833: mov    %r12,%rsi
+    0.00 :   bdf836: call   bddd80 <qlever::IdBase<foldedValueId::ValueId, unsigned long, unsigned long, unsigned char>::compareThreeWayWithLocalVocab(foldedValueId::ValueId const&) const [clone .isra.0]>
+    0.00 :   bdf83b: test   %al,%al
+    0.00 :   bdf83d: sete   %al
+    0.00 :   bdf840: jmp    bdf7e7 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x47>
+    0.00 :   bdf842: nopw   0x0(%rax,%rax,1)
+    8.75 :   bdf848: mov    %r12,%rax
+    0.97 :   bdf84b: shr    $0x3c,%rax
+    0.39 :   bdf84f: cmp    $0xd,%eax
+    0.00 :   bdf852: ja     bdfbd4 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x434>
+    0.00 :   bdf858: lea    -0x5b896f(%rip),%rdx        # 626ef0 <std::nullopt+0x227>
+    0.19 :   bdf85f: movslq (%rdx,%rax,4),%rax
+   12.45 :   bdf863: add    %rdx,%rax
+    0.19 :   bdf866: notrack jmp *%rax
+    0.00 :   bdf869: nopl   0x0(%rax)
+    0.00 :   bdf870: mov    $0x2,%ebx
+    0.00 :   bdf875: mov    %r12,%rax
+    0.00 :   bdf878: shr    $0x3c,%rax
+    0.00 :   bdf87c: cmp    $0xd,%eax
+    0.00 :   bdf87f: ja     bdfbd4 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x434>
+    0.00 :   bdf885: lea    -0x5b8964(%rip),%rdx        # 626f28 <std::nullopt+0x25f>
+    0.00 :   bdf88c: movslq (%rdx,%rax,4),%rax
+    0.00 :   bdf890: add    %rdx,%rax
+    0.00 :   bdf893: notrack jmp *%rax
+    0.00 :   bdf896: movabs $0xfffffffffffffff,%rax
+    0.00 :   bdf8a0: mov    0x1d0(%r13),%rdx
+    0.00 :   bdf8a7: and    %r12,%rax
+    0.00 :   bdf8aa: cmp    0x1c8(%r13),%rax
+    0.00 :   bdf8b1: jae    bdf9d8 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x238>
+    0.00 :   bdf8b7: cmp    $0x3,%bl
+    0.00 :   bdf8ba: jne    bdf908 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x168>
+    0.00 :   bdf8bc: nopl   0x0(%rax)
+   14.59 :   bdf8c0: mov    (%rsp),%rdi
+   16.54 :   bdf8c4: mov    %r12,%rsi
+    0.00 :   bdf8c7: call   bea530 <OrderByComparator::compareWithinKind(foldedValueId::ValueId, foldedValueId::ValueId)>
+    0.00 :   bdf8cc: jmp    bdf807 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x67>
+    0.00 :   bdf8d1: nopl   0x0(%rax)
+    0.00 :   bdf8d8: mov    %r12,%rax
+    0.00 :   bdf8db: shr    $0x3c,%rax
+    0.00 :   bdf8df: cmp    $0xd,%eax
+    0.00 :   bdf8e2: ja     bdfbd4 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x434>
+    0.00 :   bdf8e8: lea    -0x5b898f(%rip),%rdx        # 626f60 <std::nullopt+0x297>
+    0.00 :   bdf8ef: movslq (%rdx,%rax,4),%rax
+    0.00 :   bdf8f3: add    %rdx,%rax
+    0.00 :   bdf8f6: notrack jmp *%rax
+    0.00 :   bdf8f9: nopl   0x0(%rax)
+    0.00 :   bdf900: cmp    $0x2,%bl
+    0.00 :   bdf903: je     bdf8c0 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x120>
+    0.00 :   bdf905: nopl   (%rax)
+    0.00 :   bdf908: mov    $0xffffffff,%eax
+    0.00 :   bdf90d: jmp    bdf807 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x67>
+    0.00 :   bdf912: nopw   0x0(%rax,%rax,1)
+    0.00 :   bdf918: movabs $0xfffffffffffffff,%rax
+    0.00 :   bdf922: and    %rbx,%rax
+    0.00 :   bdf925: cmp    0x1d0(%r13),%rax
+    0.00 :   bdf92c: mov    $0x3,%ebx
+    0.00 :   bdf931: setb   %dl
+    0.00 :   bdf934: cmp    0x1c8(%r13),%rax
+    0.00 :   bdf93b: setae  %al
+    0.00 :   bdf93e: and    %edx,%eax
+    0.00 :   bdf940: sub    %eax,%ebx
+    0.00 :   bdf942: mov    %r12,%rax
+    0.00 :   bdf945: shr    $0x3c,%rax
+    0.00 :   bdf949: cmp    $0xd,%eax
+    0.00 :   bdf94c: ja     bdfbd4 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x434>
+    0.00 :   bdf952: lea    -0x5b89c1(%rip),%rdx        # 626f98 <std::nullopt+0x2cf>
+    0.00 :   bdf959: movslq (%rdx,%rax,4),%rax
+    0.00 :   bdf95d: add    %rdx,%rax
+    0.00 :   bdf960: notrack jmp *%rax
+    0.00 :   bdf963: nopl   0x0(%rax,%rax,1)
+    0.00 :   bdf968: shl    $0x4,%rbx
+    0.00 :   bdf96c: mov    %rbx,%rdi
+    0.00 :   bdf96f: call   27bc010 <ad_utility::triple_component::BasicLiteralOrIri<false>::isLiteral() const>
+    0.00 :   bdf974: test   %al,%al
+    0.00 :   bdf976: jne    bdf848 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0xa8>
+    0.00 :   bdf97c: mov    (%rbx),%rax
+    0.00 :   bdf97f: mov    0x8(%rbx),%rdi
+    0.00 :   bdf983: cmp    $0x3e,%rax
+    0.00 :   bdf987: jbe    bdfa00 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x260>
+    0.00 :   bdf989: mov    $0x3f,%edx
+    0.00 :   bdf98e: lea    -0x5b8435(%rip),%rsi        # 627560 <ad_utility::detail::constexpr_str_cat_impl::constexprStrCatBufferVar<string_constants::detail::openAngle, QLEVER_INTERNAL_PREFIX_URL, string_constants::detail::blank_node_prefix>>
+    0.00 :   bdf995: call   a265e0 <memcmp$plt>
+    0.00 :   bdf99a: test   %eax,%eax
+    0.00 :   bdf99c: jne    bdfa00 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x260>
+    0.00 :   bdf99e: mov    $0x1,%ebx
+    0.00 :   bdf9a3: jmp    bdf875 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0xd5>
+    0.00 :   bdf9a8: nopl   0x0(%rax,%rax,1)
+    0.00 :   bdf9b0: movabs $0xfffffffffffffff,%rax
+    0.00 :   bdf9ba: mov    0x1d0(%r13),%rdx
+    0.00 :   bdf9c1: and    %r12,%rax
+    0.00 :   bdf9c4: cmp    0x1c8(%r13),%rax
+    0.00 :   bdf9cb: jb     bdf908 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x168>
+    0.00 :   bdf9d1: nopl   0x0(%rax)
+    0.00 :   bdf9d8: cmp    %rdx,%rax
+    0.00 :   bdf9db: jae    bdf8b7 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x117>
+    0.00 :   bdf9e1: mov    $0x2,%eax
+    0.00 :   bdf9e6: cmp    %bl,%al
+    0.00 :   bdf9e8: je     bdf8c0 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x120>
+    0.00 :   bdf9ee: cmp    %al,%bl
+    0.00 :   bdf9f0: jb     bdf908 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x168>
+    0.00 :   bdf9f6: mov    $0x1,%eax
+    0.00 :   bdf9fb: jmp    bdf807 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x67>
+    0.00 :   bdfa00: mov    %r12,%rax
+    0.00 :   bdfa03: shr    $0x3c,%rax
+    0.00 :   bdfa07: cmp    $0xd,%eax
+    0.00 :   bdfa0a: ja     bdfbd4 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x434>
+    0.00 :   bdfa10: lea    -0x5b8a47(%rip),%rdx        # 626fd0 <std::nullopt+0x307>
+    0.00 :   bdfa17: movslq (%rdx,%rax,4),%rax
+    0.00 :   bdfa1b: add    %rdx,%rax
+    0.00 :   bdfa1e: notrack jmp *%rax
+    0.00 :   bdfa21: mov    %r12,%rbp
+    0.00 :   bdfa24: shl    $0x4,%rbp
+    0.00 :   bdfa28: mov    %rbp,%rdi
+    0.00 :   bdfa2b: call   27bc010 <ad_utility::triple_component::BasicLiteralOrIri<false>::isLiteral() const>
+    0.00 :   bdfa30: test   %al,%al
+    0.00 :   bdfa32: jne    bdf8b7 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x117>
+    0.00 :   bdfa38: mov    0x0(%rbp),%rdx
+    0.00 :   bdfa3c: mov    0x8(%rbp),%rdi
+    0.00 :   bdfa40: mov    $0x2,%eax
+    0.00 :   bdfa45: cmp    $0x3e,%rdx
+    0.00 :   bdfa49: jbe    bdf9e6 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x246>
+    0.00 :   bdfa4b: mov    $0x3f,%edx
+    0.00 :   bdfa50: lea    -0x5b84f7(%rip),%rsi        # 627560 <ad_utility::detail::constexpr_str_cat_impl::constexprStrCatBufferVar<string_constants::detail::openAngle, QLEVER_INTERNAL_PREFIX_URL, string_constants::detail::blank_node_prefix>>
+    0.00 :   bdfa57: call   a265e0 <memcmp$plt>
+    0.00 :   bdfa5c: cmp    $0x1,%eax
+    0.00 :   bdfa5f: mov    $0x1,%eax
+    0.00 :   bdfa64: sbb    $0xff,%al
+    0.00 :   bdfa66: jmp    bdf9e6 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x246>
+    0.00 :   bdfa6b: nopl   0x0(%rax,%rax,1)
+    0.00 :   bdfa70: cmp    $0x3,%bl
+    0.00 :   bdfa73: je     bdf8c0 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x120>
+    0.00 :   bdfa79: jmp    bdf908 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x168>
+    0.00 :   bdfa7e: xchg   %ax,%ax
+    0.00 :   bdfa80: mov    $0x1,%ebx
+    0.00 :   bdfa85: jmp    bdf942 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x1a2>
+    0.00 :   bdfa8a: nopw   0x0(%rax,%rax,1)
+    0.00 :   bdfa90: cmp    $0x1,%bl
+    0.00 :   bdfa93: jne    bdf9f6 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x256>
+    0.00 :   bdfa99: jmp    bdf8c0 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x120>
+    0.00 :   bdfa9e: xchg   %ax,%ax
+    0.00 :   bdfaa0: mov    %r12,%rbp
+    0.00 :   bdfaa3: shl    $0x4,%rbp
+    0.00 :   bdfaa7: mov    %rbp,%rdi
+    0.00 :   bdfaaa: call   27bc010 <ad_utility::triple_component::BasicLiteralOrIri<false>::isLiteral() const>
+    0.00 :   bdfaaf: test   %al,%al
+    0.00 :   bdfab1: je     bdfa38 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x298>
+    0.00 :   bdfab3: jmp    bdf908 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x168>
+    0.00 :   bdfab8: nopl   0x0(%rax,%rax,1)
+    0.00 :   bdfac0: mov    %r12,%rbp
+    0.00 :   bdfac3: mov    $0x3,%ebx
+    0.00 :   bdfac8: shl    $0x4,%rbp
+    0.00 :   bdfacc: mov    %rbp,%rdi
+    0.00 :   bdfacf: call   27bc010 <ad_utility::triple_component::BasicLiteralOrIri<false>::isLiteral() const>
+    0.00 :   bdfad4: test   %al,%al
+    0.00 :   bdfad6: je     bdfa38 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x298>
+    0.00 :   bdfadc: jmp    bdf8c0 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x120>
+    0.00 :   bdfae1: nopl   0x0(%rax)
+    0.00 :   bdfae8: movabs $0xfffffffffffffff,%rax
+    0.00 :   bdfaf2: mov    0x1d0(%r13),%rdx
+    0.00 :   bdfaf9: and    %r12,%rax
+    0.00 :   bdfafc: cmp    0x1c8(%r13),%rax
+    0.00 :   bdfb03: jb     bdf8c0 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x120>
+    0.00 :   bdfb09: cmp    %rdx,%rax
+    0.00 :   bdfb0c: jb     bdf9f6 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x256>
+    0.00 :   bdfb12: jmp    bdf8c0 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x120>
+    0.00 :   bdfb17: mov    %r12,%rbp
+    0.00 :   bdfb1a: xor    %ebx,%ebx
+    0.00 :   bdfb1c: shl    $0x4,%rbp
+    0.00 :   bdfb20: mov    %rbp,%rdi
+    0.00 :   bdfb23: call   27bc010 <ad_utility::triple_component::BasicLiteralOrIri<false>::isLiteral() const>
+    0.00 :   bdfb28: test   %al,%al
+    0.00 :   bdfb2a: je     bdfa38 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x298>
+    0.00 :   bdfb30: jmp    bdf908 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x168>
+    0.00 :   bdfb35: mov    %r12,%rbp
+    0.00 :   bdfb38: mov    $0x2,%ebx
+    0.00 :   bdfb3d: shl    $0x4,%rbp
+    0.00 :   bdfb41: mov    %rbp,%rdi
+    0.00 :   bdfb44: call   27bc010 <ad_utility::triple_component::BasicLiteralOrIri<false>::isLiteral() const>
+    0.00 :   bdfb49: test   %al,%al
+    0.00 :   bdfb4b: je     bdfa38 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x298>
+    0.00 :   bdfb51: jmp    bdf908 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x168>
+    0.00 :   bdfb56: movabs $0xfffffffffffffff,%rax
+    0.00 :   bdfb60: mov    0x1d0(%r13),%rdx
+    0.00 :   bdfb67: and    %r12,%rax
+    0.00 :   bdfb6a: cmp    0x1c8(%r13),%rax
+    0.00 :   bdfb71: jb     bdf908 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x168>
+    0.00 :   bdfb77: cmp    %rdx,%rax
+    0.00 :   bdfb7a: jb     bdf8c0 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x120>
+    0.00 :   bdfb80: jmp    bdf908 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x168>
+    0.00 :   bdfb85: mov    $0x10,%edi
+    0.00 :   bdfb8a: call   a25540 <__cxa_allocate_exception$plt>
+    0.00 :   bdfb8f: lea    -0x2e6a3e(%rip),%rsi        # 8f9158 <.LC106>
+    0.00 :   bdfb96: mov    %rax,%rdi
+    0.00 :   bdfb99: mov    %rax,%rbx
+    0.00 :   bdfb9c: call   a25200 <_ZNSt13runtime_errorC1EPKc$plt>
+    0.00 :   bdfba1: mov    0x8(%rsp),%rax
+    0.00 :   bdfba6: sub    %fs:0x28,%rax
+    0.00 :   bdfbaf: je     bdfc23 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x483>
+    0.00 :   bdfbb1: call   a25e70 <__stack_chk_fail$plt>
+    0.00 :   bdfbb6: mov    $0x10,%edi
+    0.00 :   bdfbbb: call   a25540 <__cxa_allocate_exception$plt>
+    0.00 :   bdfbc0: lea    -0x2e6a6f(%rip),%rsi        # 8f9158 <.LC106>
+    0.00 :   bdfbc7: mov    %rax,%rdi
+    0.00 :   bdfbca: mov    %rax,%rbx
+    0.00 :   bdfbcd: call   a25200 <_ZNSt13runtime_errorC1EPKc$plt>
+    0.00 :   bdfbd2: jmp    bdfba1 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x401>
+    0.00 :   bdfbd4: mov    0x8(%rsp),%rax
+    0.00 :   bdfbd9: sub    %fs:0x28,%rax
+    0.00 :   bdfbe2: jne    bdfbb1 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x411>
+    0.00 :   bdfbe4: lea    0x20c6935(%rip),%rdx        # 2ca6520 <boost::system::detail::system_cat_holder<void>::instance+0x20a0>
+    0.00 :   bdfbeb: mov    $0x1f,%edi
+    0.00 :   bdfbf0: lea    -0x4b1a4f(%rip),%rsi        # 72e1a8 <.LC100>
+    0.00 :   bdfbf7: call   a33280 <AD_THROW(std::basic_string_view<char, std::char_traits<char> >, std::source_location)>
+    0.00 :   bdfbfc: endbr64
+    0.00 :   bdfc00: mov    %rbx,%rdi
+    0.00 :   bdfc03: mov    %rax,%rbp
+    0.00 :   bdfc06: call   a25af0 <__cxa_free_exception$plt>
+    0.00 :   bdfc0b: mov    0x8(%rsp),%rax
+    0.00 :   bdfc10: sub    %fs:0x28,%rax
+    0.00 :   bdfc19: jne    bdfbb1 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x411>
+    0.00 :   bdfc1b: mov    %rbp,%rdi
+    0.00 :   bdfc1e: call   a25d20 <_Unwind_Resume$plt>
+    0.00 :   bdfc23: mov    0x20c07ee(%rip),%rdx        # 2ca0418 <std::runtime_error::~runtime_error()@GLIBCXX_3.4>
+    0.00 :   bdfc2a: lea    0x20c104f(%rip),%rsi        # 2ca0c80 <typeinfo for std::runtime_error@GLIBCXX_3.4>
+    0.00 :   bdfc31: mov    %rbx,%rdi
+    0.00 :   bdfc34: call   a25320 <__cxa_throw$plt>
+    0.00 :   bdfc39: endbr64
+    0.00 :   bdfc3d: jmp    bdfc00 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)0>::comesFirst<std::variant<foldedValueId::ValueId, LocalVocabEntry> >(std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(foldedValueId::ValueId, foldedValueId::ValueId)#1}::operator()(foldedValueId::ValueId, foldedValueId::ValueId) const [clone .isra.0]+0x460>
+
+=== 0x00000000000778ed
+

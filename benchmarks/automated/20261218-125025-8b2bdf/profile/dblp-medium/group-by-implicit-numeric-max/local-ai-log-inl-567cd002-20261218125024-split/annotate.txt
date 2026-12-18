@@ -1,0 +1,796 @@
+=== OrderByComparator::compareWithinKind(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)
+ Percent |	Source code & Disassembly of qlever-server for cpu-clock (1337 samples, percent: local period)
+--------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3      Disassembly of section .text:
+         :
+         : 5      0000000000c5e7b0 <OrderByComparator::compareWithinKind(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)>:
+    0.00 :   c5e7b0: endbr64
+    0.00 :   c5e7b4: push   %rbp
+    0.00 :   c5e7b5: push   %rbx
+    0.00 :   c5e7b6: sub    $0x38,%rsp
+    1.87 :   c5e7ba: mov    %rsi,0x8(%rsp)
+    0.00 :   c5e7bf: movzbl 0x8(%rsp),%ebx
+    0.07 :   c5e7c4: mov    %rdi,(%rsp)
+    0.00 :   c5e7c8: movdqa (%rsp),%xmm5
+   79.66 :   c5e7cd: mov    %rcx,0x18(%rsp)
+    0.00 :   c5e7d2: lea    -0x2(%rbx),%ecx
+    0.00 :   c5e7d5: mov    (%rsp),%rsi
+    0.00 :   c5e7d9: mov    %rdx,0x10(%rsp)
+    0.00 :   c5e7de: movzbl 0x18(%rsp),%ebp
+    0.00 :   c5e7e3: movq   %xmm5,%rdi
+    3.14 :   c5e7e8: mov    0x10(%rsp),%r8
+    0.00 :   c5e7ed: movaps %xmm5,0x20(%rsp)
+    2.69 :   c5e7f2: cmp    $0x1,%ecx
+    0.00 :   c5e7f5: jbe    c5e860 <OrderByComparator::compareWithinKind(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)+0xb0>
+    0.00 :   c5e7f7: mov    %ebx,%ecx
+    0.00 :   c5e7f9: and    $0xfffffffb,%ecx
+    0.00 :   c5e7fc: cmp    $0x1,%cl
+    0.00 :   c5e7ff: je     c5e809 <OrderByComparator::compareWithinKind(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)+0x59>
+    0.00 :   c5e801: cmp    %ebx,%ebp
+    0.00 :   c5e803: je     c5e8c0 <OrderByComparator::compareWithinKind(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)+0x110>
+    0.00 :   c5e809: mov    0x20(%rsp),%rdi
+    0.00 :   c5e80e: mov    0x10(%rsp),%rdx
+    0.00 :   c5e813: mov    0x18(%rsp),%rcx
+    0.00 :   c5e818: mov    0x28(%rsp),%rsi
+    0.00 :   c5e81d: call   c5e490 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::less<void> >(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId, std::less<void>) [clone .isra.0]>
+    0.00 :   c5e822: cmp    $0x2,%eax
+    0.00 :   c5e825: je     c5e8d8 <OrderByComparator::compareWithinKind(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)+0x128>
+    0.00 :   c5e82b: cmp    $0x1,%eax
+    0.00 :   c5e82e: je     c5ea54 <OrderByComparator::compareWithinKind(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)+0x2a4>
+    0.00 :   c5e834: mov    0x10(%rsp),%rdi
+    0.00 :   c5e839: mov    0x18(%rsp),%rsi
+    0.00 :   c5e83e: mov    0x20(%rsp),%rdx
+    0.00 :   c5e843: mov    0x28(%rsp),%rcx
+    0.00 :   c5e848: call   c5e490 <valueIdComparators::ComparisonResult valueIdComparators::detail::compareIdsImpl<std::less<void> >(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId, std::less<void>) [clone .isra.0]>
+    0.00 :   c5e84d: cmp    $0x1,%eax
+    0.00 :   c5e850: sete   %al
+    0.00 :   c5e853: movzbl %al,%eax
+    0.00 :   c5e856: add    $0x38,%rsp
+    0.00 :   c5e85a: pop    %rbx
+    0.00 :   c5e85b: pop    %rbp
+    0.00 :   c5e85c: ret
+    0.00 :   c5e85d: nopl   (%rax)
+    0.00 :   c5e860: lea    -0x2(%rbp),%ecx
+    0.00 :   c5e863: cmp    $0x1,%ecx
+    0.00 :   c5e866: ja     c5e809 <OrderByComparator::compareWithinKind(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)+0x59>
+    0.00 :   c5e868: movq   %rsi,%xmm0
+    0.00 :   c5e86d: cmp    $0x3,%bl
+    0.00 :   c5e870: movsd  0x10(%rsp),%xmm1
+    0.00 :   c5e876: sete   %al
+    0.00 :   c5e879: ucomisd %xmm0,%xmm0
+    2.62 :   c5e87d: setp   %cl
+    0.00 :   c5e880: cmp    $0x3,%bpl
+    0.00 :   c5e884: sete   %dl
+    0.00 :   c5e887: ucomisd %xmm1,%xmm1
+    0.00 :   c5e88b: setp   %sil
+    0.00 :   c5e88f: and    %esi,%edx
+    3.07 :   c5e891: and    %cl,%al
+    0.00 :   c5e893: jne    c5e8f0 <OrderByComparator::compareWithinKind(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)+0x140>
+    0.00 :   c5e895: test   %dl,%dl
+    0.00 :   c5e897: jne    c5e8f0 <OrderByComparator::compareWithinKind(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)+0x140>
+    0.00 :   c5e899: cmp    $0x2,%ebx
+    0.00 :   c5e89c: jne    c5e900 <OrderByComparator::compareWithinKind(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)+0x150>
+    0.00 :   c5e89e: cmp    $0x2,%ebp
+    0.00 :   c5e8a1: jne    c5e928 <OrderByComparator::compareWithinKind(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)+0x178>
+    0.00 :   c5e8a7: cmp    %rdi,%r8
+    0.00 :   c5e8aa: setl   %al
+    2.39 :   c5e8ad: setg   %dl
+    2.09 :   c5e8b0: add    $0x38,%rsp
+    0.00 :   c5e8b4: movzbl %al,%eax
+    0.00 :   c5e8b7: movzbl %dl,%edx
+    2.39 :   c5e8ba: pop    %rbx
+    0.00 :   c5e8bb: pop    %rbp
+    0.00 :   c5e8bc: sub    %edx,%eax
+    0.00 :   c5e8be: ret
+    0.00 :   c5e8bf: nop
+    0.00 :   c5e8c0: cmp    %bpl,%bl
+    0.00 :   c5e8c3: je     c5e8e0 <OrderByComparator::compareWithinKind(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)+0x130>
+    0.00 :   c5e8c5: sbb    %eax,%eax
+    0.00 :   c5e8c7: add    $0x38,%rsp
+    0.00 :   c5e8cb: or     $0x1,%eax
+    0.00 :   c5e8ce: pop    %rbx
+    0.00 :   c5e8cf: pop    %rbp
+    0.00 :   c5e8d0: ret
+    0.00 :   c5e8d1: nopl   0x0(%rax)
+    0.00 :   c5e8d8: cmp    %ebx,%ebp
+    0.00 :   c5e8da: jmp    c5e8aa <OrderByComparator::compareWithinKind(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)+0xfa>
+    0.00 :   c5e8dc: nopl   0x0(%rax)
+    0.00 :   c5e8e0: xor    %eax,%eax
+    0.00 :   c5e8e2: cmp    %rdi,%r8
+    0.00 :   c5e8e5: je     c5e856 <OrderByComparator::compareWithinKind(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)+0xa6>
+    0.00 :   c5e8eb: cmp    %r8,%rdi
+    0.00 :   c5e8ee: jmp    c5e8c5 <OrderByComparator::compareWithinKind(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)+0x115>
+    0.00 :   c5e8f0: movzbl %al,%eax
+    0.00 :   c5e8f3: movzbl %dl,%edx
+    0.00 :   c5e8f6: sub    %edx,%eax
+    0.00 :   c5e8f8: jmp    c5e856 <OrderByComparator::compareWithinKind(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)+0xa6>
+    0.00 :   c5e8fd: nopl   (%rax)
+    0.00 :   c5e900: cmp    $0x2,%ebp
+    0.00 :   c5e903: je     c5e9b0 <OrderByComparator::compareWithinKind(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)+0x200>
+    0.00 :   c5e909: xor    %eax,%eax
+    0.00 :   c5e90b: comisd %xmm1,%xmm0
+    0.00 :   c5e90f: seta   %al
+    0.00 :   c5e912: xor    %edx,%edx
+    0.00 :   c5e914: comisd %xmm0,%xmm1
+    0.00 :   c5e918: seta   %dl
+    0.00 :   c5e91b: sub    %edx,%eax
+    0.00 :   c5e91d: jmp    c5e856 <OrderByComparator::compareWithinKind(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)+0xa6>
+    0.00 :   c5e922: nopw   0x0(%rax,%rax,1)
+    0.00 :   c5e928: cmp    $0x2,%ebx
+    0.00 :   c5e92b: jne    c5e900 <OrderByComparator::compareWithinKind(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)+0x150>
+    0.00 :   c5e92d: comisd -0x1d9a8d(%rip),%xmm1        # a84ea8 <.LC10>
+    0.00 :   c5e935: mov    $0xffffffff,%eax
+    0.00 :   c5e93a: jae    c5e856 <OrderByComparator::compareWithinKind(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)+0xa6>
+    0.00 :   c5e940: movsd  -0x1d9db8(%rip),%xmm0        # a84b90 <.LC109>
+    0.00 :   c5e948: mov    $0x1,%eax
+    0.00 :   c5e94d: comisd %xmm1,%xmm0
+    0.00 :   c5e951: ja     c5e856 <OrderByComparator::compareWithinKind(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)+0xa6>
+    0.00 :   c5e957: movsd  -0x1d9177(%rip),%xmm0        # a857e8 <.LC112>
+    0.00 :   c5e95f: movsd  -0x1d9aff(%rip),%xmm4        # a84e68 <.LC1>
+    0.00 :   c5e967: movapd %xmm1,%xmm3
+    0.00 :   c5e96b: movapd %xmm1,%xmm2
+    0.00 :   c5e96f: andpd  %xmm0,%xmm3
+    0.00 :   c5e973: ucomisd %xmm3,%xmm4
+    0.00 :   c5e977: jbe    c5e993 <OrderByComparator::compareWithinKind(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)+0x1e3>
+    0.00 :   c5e979: cvttsd2si %xmm1,%rax
+    0.00 :   c5e97e: pxor   %xmm3,%xmm3
+    0.00 :   c5e982: andnpd %xmm1,%xmm0
+    0.00 :   c5e986: cvtsi2sd %rax,%xmm3
+    0.00 :   c5e98b: movapd %xmm3,%xmm2
+    0.00 :   c5e98f: orpd   %xmm0,%xmm2
+    0.00 :   c5e993: cvttsd2si %xmm2,%rax
+    0.00 :   c5e998: cmp    %rax,%rdi
+    0.00 :   c5e99b: je     c5ea2f <OrderByComparator::compareWithinKind(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)+0x27f>
+    0.00 :   c5e9a1: setge  %al
+    0.00 :   c5e9a4: movzbl %al,%eax
+    0.00 :   c5e9a7: lea    -0x1(%rax,%rax,1),%eax
+    0.00 :   c5e9ab: jmp    c5e856 <OrderByComparator::compareWithinKind(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)+0xa6>
+    0.00 :   c5e9b0: comisd -0x1d9b10(%rip),%xmm0        # a84ea8 <.LC10>
+    0.00 :   c5e9b8: mov    $0x1,%eax
+    0.00 :   c5e9bd: jae    c5e856 <OrderByComparator::compareWithinKind(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)+0xa6>
+    0.00 :   c5e9c3: movsd  -0x1d9e3b(%rip),%xmm1        # a84b90 <.LC109>
+    0.00 :   c5e9cb: mov    $0xffffffff,%eax
+    0.00 :   c5e9d0: comisd %xmm0,%xmm1
+    0.00 :   c5e9d4: ja     c5e856 <OrderByComparator::compareWithinKind(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)+0xa6>
+    0.00 :   c5e9da: movsd  -0x1d91fa(%rip),%xmm1        # a857e8 <.LC112>
+    0.00 :   c5e9e2: movsd  -0x1d9b82(%rip),%xmm4        # a84e68 <.LC1>
+    0.00 :   c5e9ea: movapd %xmm0,%xmm3
+    0.00 :   c5e9ee: movapd %xmm0,%xmm2
+    0.00 :   c5e9f2: andpd  %xmm1,%xmm3
+    0.00 :   c5e9f6: ucomisd %xmm3,%xmm4
+    0.00 :   c5e9fa: jbe    c5ea16 <OrderByComparator::compareWithinKind(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)+0x266>
+    0.00 :   c5e9fc: cvttsd2si %xmm0,%rax
+    0.00 :   c5ea01: pxor   %xmm3,%xmm3
+    0.00 :   c5ea05: andnpd %xmm0,%xmm1
+    0.00 :   c5ea09: cvtsi2sd %rax,%xmm3
+    0.00 :   c5ea0e: movapd %xmm3,%xmm2
+    0.00 :   c5ea12: orpd   %xmm1,%xmm2
+    0.00 :   c5ea16: cvttsd2si %xmm2,%rax
+    0.00 :   c5ea1b: cmp    %rax,%r8
+    0.00 :   c5ea1e: je     c5ea5e <OrderByComparator::compareWithinKind(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)+0x2ae>
+    0.00 :   c5ea20: setl   %al
+    0.00 :   c5ea23: movzbl %al,%eax
+    0.00 :   c5ea26: lea    -0x1(%rax,%rax,1),%eax
+    0.00 :   c5ea2a: jmp    c5e856 <OrderByComparator::compareWithinKind(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)+0xa6>
+    0.00 :   c5ea2f: subsd  %xmm2,%xmm1
+    0.00 :   c5ea33: pxor   %xmm0,%xmm0
+    0.00 :   c5ea37: mov    $0xffffffff,%eax
+    0.00 :   c5ea3c: comisd %xmm0,%xmm1
+    0.00 :   c5ea40: ja     c5e856 <OrderByComparator::compareWithinKind(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)+0xa6>
+    0.00 :   c5ea46: xor    %eax,%eax
+    0.00 :   c5ea48: comisd %xmm1,%xmm0
+    0.00 :   c5ea4c: seta   %al
+    0.00 :   c5ea4f: jmp    c5e856 <OrderByComparator::compareWithinKind(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)+0xa6>
+    0.00 :   c5ea54: mov    $0xffffffff,%eax
+    0.00 :   c5ea59: jmp    c5e856 <OrderByComparator::compareWithinKind(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)+0xa6>
+    0.00 :   c5ea5e: subsd  %xmm2,%xmm0
+    0.00 :   c5ea62: pxor   %xmm1,%xmm1
+    0.00 :   c5ea66: mov    $0x1,%eax
+    0.00 :   c5ea6b: comisd %xmm1,%xmm0
+    0.00 :   c5ea6f: ja     c5e856 <OrderByComparator::compareWithinKind(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)+0xa6>
+    0.00 :   c5ea75: xor    %eax,%eax
+    0.00 :   c5ea77: comisd %xmm0,%xmm1
+    0.00 :   c5ea7b: seta   %al
+    0.00 :   c5ea7e: neg    %eax
+    0.00 :   c5ea80: jmp    c5e856 <OrderByComparator::compareWithinKind(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)+0xa6>
+
+=== unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const
+ Percent |	Source code & Disassembly of qlever-server for cpu-clock (251 samples, percent: local period)
+-------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3      Disassembly of section .text:
+         :
+         : 5      0000000000f86ab0 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const>:
+    0.00 :   f86ab0: endbr64
+    0.00 :   f86ab4: push   %r15
+    0.00 :   f86ab6: push   %r14
+    0.00 :   f86ab8: push   %r13
+    0.00 :   f86aba: push   %r12
+    0.00 :   f86abc: push   %rbp
+    0.00 :   f86abd: push   %rbx
+    0.00 :   f86abe: sub    $0x48,%rsp
+    0.00 :   f86ac2: mov    %rdi,0x18(%rsp)
+    0.00 :   f86ac7: mov    %rsi,0x28(%rsp)
+    0.00 :   f86acc: mov    %rcx,0x10(%rsp)
+    0.00 :   f86ad1: mov    %fs:0x28,%rax
+    0.00 :   f86ada: mov    %rax,0x38(%rsp)
+    0.00 :   f86adf: xor    %eax,%eax
+    0.00 :   f86ae1: mov    0x100(%rdx),%rax
+    0.00 :   f86ae8: movq   $0x0,0x30(%rsp)
+    0.00 :   f86af1: mov    %rax,0x20(%rsp)
+    0.00 :   f86af6: test   %rax,%rax
+    0.00 :   f86af9: je     f86d93 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x2e3>
+    0.00 :   f86aff: movq   $0x0,0x20(%rsp)
+    0.00 :   f86b08: mov    %rdx,%r15
+    0.00 :   f86b0b: lea    0x8(%rdx),%r14
+    0.00 :   f86b0f: nop
+    0.00 :   f86b10: mov    0x18(%rsp),%rax
+    0.00 :   f86b15: mov    0x18(%rax),%rax
+    0.00 :   f86b19: mov    0x170(%rax),%rdi
+    1.59 :   f86b20: mov    (%rdi),%esi
+    4.78 :   f86b22: test   %esi,%esi
+    0.00 :   f86b24: jne    f86f10 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x460>
+    0.00 :   f86b2a: mov    0x10(%rsp),%rax
+   10.76 :   f86b2f: mov    0x30(%rsp),%rbp
+   58.17 :   f86b34: movabs $0xaaaaaaaaaaaaaaab,%rdi
+    0.00 :   f86b3e: mov    0x8(%rax),%rcx
+    0.00 :   f86b42: mov    (%rax),%rbx
+    0.00 :   f86b45: mov    %rcx,%rax
+    0.00 :   f86b48: sub    %rbx,%rax
+    0.00 :   f86b4b: sar    $0x3,%rax
+    0.00 :   f86b4f: imul   %rdi,%rax
+    0.00 :   f86b53: mov    %rax,%rdx
+    9.56 :   f86b56: sar    $0x2,%rdx
+    0.00 :   f86b5a: test   %rdx,%rdx
+    0.00 :   f86b5d: jle    f86e66 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x3b6>
+    0.00 :   f86b63: lea    (%rdx,%rdx,2),%r12
+    0.00 :   f86b67: mov    %r14,%rax
+    0.00 :   f86b6a: mov    %rcx,0x8(%rsp)
+    0.00 :   f86b6f: mov    %r15,%r14
+    0.00 :   f86b72: shl    $0x5,%r12
+    0.00 :   f86b76: lea    0x0(,%rbp,8),%r13
+    0.00 :   f86b7e: mov    %rax,%r15
+    0.00 :   f86b81: add    %rbx,%r12
+    0.00 :   f86b84: jmp    f86cb1 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x201>
+    0.00 :   f86b89: nopl   0x0(%rax)
+    0.00 :   f86b90: cmp    $0x5,%dl
+    0.00 :   f86b93: je     f86ced <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x23d>
+    0.00 :   f86b99: cmp    %dl,%dil
+    0.00 :   f86b9c: jne    f86eb8 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x408>
+    0.00 :   f86ba2: cmp    %rsi,%r9
+    0.00 :   f86ba5: jne    f86eb8 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x408>
+    0.00 :   f86bab: mov    0x18(%rbx),%rdx
+    0.00 :   f86baf: mov    %r15,%rcx
+    0.00 :   f86bb2: test   %al,%al
+    0.00 :   f86bb4: je     f86bba <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x10a>
+    0.00 :   f86bb6: mov    0x8(%r14),%rcx
+    0.00 :   f86bba: lea    (%rdx,%rdx,2),%rdx
+    0.00 :   f86bbe: mov    0x20(%rbx),%r9
+    0.00 :   f86bc2: lea    (%rcx,%rdx,8),%rsi
+    0.00 :   f86bc6: mov    0x8(%rsi),%rdx
+    0.00 :   f86bca: mov    (%rsi),%rsi
+    0.00 :   f86bcd: movzbl (%rdx,%rbp,1),%edi
+    0.00 :   f86bd1: mov    (%rsi,%r13,1),%rsi
+    0.00 :   f86bd5: mov    0x28(%rbx),%rdx
+    0.00 :   f86bd9: cmp    $0x5,%dil
+    0.00 :   f86bdd: je     f86d10 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x260>
+    0.00 :   f86be3: cmp    $0x5,%dl
+    0.00 :   f86be6: je     f86d10 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x260>
+    0.00 :   f86bec: cmp    %dl,%dil
+    0.00 :   f86bef: jne    f86ed0 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x420>
+    0.00 :   f86bf5: cmp    %rsi,%r9
+    0.00 :   f86bf8: jne    f86ed0 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x420>
+    0.00 :   f86bfe: mov    0x30(%rbx),%rdx
+    0.00 :   f86c02: mov    %r15,%rcx
+    0.00 :   f86c05: test   %al,%al
+    0.00 :   f86c07: je     f86c0d <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x15d>
+    0.00 :   f86c09: mov    0x8(%r14),%rcx
+    0.00 :   f86c0d: lea    (%rdx,%rdx,2),%rdx
+    0.00 :   f86c11: mov    0x38(%rbx),%r9
+    0.00 :   f86c15: lea    (%rcx,%rdx,8),%rsi
+    0.00 :   f86c19: mov    0x8(%rsi),%rdx
+    0.00 :   f86c1d: mov    (%rsi),%rsi
+    0.00 :   f86c20: movzbl (%rdx,%rbp,1),%edi
+    0.00 :   f86c24: mov    (%rsi,%r13,1),%rsi
+    0.00 :   f86c28: mov    0x40(%rbx),%rdx
+    0.00 :   f86c2c: cmp    $0x5,%dil
+    0.00 :   f86c30: je     f86d30 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x280>
+    0.00 :   f86c36: cmp    $0x5,%dl
+    0.00 :   f86c39: je     f86d30 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x280>
+    0.00 :   f86c3f: cmp    %dl,%dil
+    0.00 :   f86c42: jne    f86ef0 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x440>
+    0.00 :   f86c48: cmp    %rsi,%r9
+    0.00 :   f86c4b: jne    f86ef0 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x440>
+    0.00 :   f86c51: mov    0x48(%rbx),%rdx
+    0.00 :   f86c55: mov    %r15,%rcx
+    0.00 :   f86c58: test   %al,%al
+    0.00 :   f86c5a: je     f86c60 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x1b0>
+    0.00 :   f86c5c: mov    0x8(%r14),%rcx
+    0.00 :   f86c60: lea    (%rdx,%rdx,2),%rax
+    0.00 :   f86c64: mov    0x50(%rbx),%rsi
+    0.00 :   f86c68: mov    0x58(%rbx),%rdx
+    0.00 :   f86c6c: lea    (%rcx,%rax,8),%rcx
+    0.00 :   f86c70: mov    0x8(%rcx),%rax
+    0.00 :   f86c74: mov    (%rcx),%rcx
+    0.00 :   f86c77: movzbl (%rax,%rbp,1),%edi
+    0.00 :   f86c7b: mov    (%rcx,%r13,1),%r9
+    0.00 :   f86c7f: cmp    $0x5,%dil
+    0.00 :   f86c83: je     f86d50 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x2a0>
+    0.00 :   f86c89: cmp    $0x5,%dl
+    0.00 :   f86c8c: je     f86d50 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x2a0>
+    0.00 :   f86c92: cmp    %dl,%dil
+    0.00 :   f86c95: jne    f86d66 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x2b6>
+    0.00 :   f86c9b: cmp    %r9,%rsi
+    0.00 :   f86c9e: jne    f86d66 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x2b6>
+    0.00 :   f86ca4: add    $0x60,%rbx
+    0.00 :   f86ca8: cmp    %rbx,%r12
+    0.00 :   f86cab: je     f86e40 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x390>
+    0.00 :   f86cb1: movzbl (%r14),%eax
+    0.00 :   f86cb5: mov    (%rbx),%rdx
+    0.00 :   f86cb8: mov    %r15,%rcx
+    0.00 :   f86cbb: and    $0x1,%eax
+    0.00 :   f86cbe: je     f86cc4 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x214>
+    0.00 :   f86cc0: mov    0x8(%r14),%rcx
+    0.00 :   f86cc4: lea    (%rdx,%rdx,2),%rdx
+    0.00 :   f86cc8: mov    0x8(%rbx),%r9
+    0.00 :   f86ccc: lea    (%rcx,%rdx,8),%rsi
+    0.00 :   f86cd0: mov    0x8(%rsi),%rdx
+    0.00 :   f86cd4: mov    (%rsi),%rsi
+    0.00 :   f86cd7: movzbl (%rdx,%rbp,1),%edi
+    0.00 :   f86cdb: mov    (%rsi,%r13,1),%rsi
+    0.00 :   f86cdf: mov    0x10(%rbx),%rdx
+    0.00 :   f86ce3: cmp    $0x5,%dil
+    0.00 :   f86ce7: jne    f86b90 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0xe0>
+    0.00 :   f86ced: movzbl %dl,%edx
+    0.00 :   f86cf0: mov    %r9,%rcx
+    0.00 :   f86cf3: call   b39110 <std::strong_ordering qlever::IdReadMixin<columnBasedIdTable::splitLayout::BasicIdRefImpl::BasicIdRefWithRestrictedAccess<true>, columnBasedIdTable::splitLayout::SplitLayoutId, unsigned long>::compareBitsWithLocalVocab<unsigned char>(unsigned char, unsigned long, unsigned char, unsigned long)>
+    0.00 :   f86cf8: test   %al,%al
+    0.00 :   f86cfa: jne    f86eb8 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x408>
+    0.00 :   f86d00: movzbl (%r14),%eax
+    0.00 :   f86d04: and    $0x1,%eax
+    0.00 :   f86d07: jmp    f86bab <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0xfb>
+    0.00 :   f86d0c: nopl   0x0(%rax)
+    0.00 :   f86d10: movzbl %dl,%edx
+    0.00 :   f86d13: mov    %r9,%rcx
+    0.00 :   f86d16: call   b39110 <std::strong_ordering qlever::IdReadMixin<columnBasedIdTable::splitLayout::BasicIdRefImpl::BasicIdRefWithRestrictedAccess<true>, columnBasedIdTable::splitLayout::SplitLayoutId, unsigned long>::compareBitsWithLocalVocab<unsigned char>(unsigned char, unsigned long, unsigned char, unsigned long)>
+    0.00 :   f86d1b: test   %al,%al
+    0.00 :   f86d1d: jne    f86ed0 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x420>
+    0.00 :   f86d23: movzbl (%r14),%eax
+    0.00 :   f86d27: and    $0x1,%eax
+    0.00 :   f86d2a: jmp    f86bfe <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x14e>
+    0.00 :   f86d2f: nop
+    0.00 :   f86d30: movzbl %dl,%edx
+    0.00 :   f86d33: mov    %r9,%rcx
+    0.00 :   f86d36: call   b39110 <std::strong_ordering qlever::IdReadMixin<columnBasedIdTable::splitLayout::BasicIdRefImpl::BasicIdRefWithRestrictedAccess<true>, columnBasedIdTable::splitLayout::SplitLayoutId, unsigned long>::compareBitsWithLocalVocab<unsigned char>(unsigned char, unsigned long, unsigned char, unsigned long)>
+    0.00 :   f86d3b: test   %al,%al
+    0.00 :   f86d3d: jne    f86ef0 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x440>
+    0.00 :   f86d43: movzbl (%r14),%eax
+    0.00 :   f86d47: and    $0x1,%eax
+    0.00 :   f86d4a: jmp    f86c51 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x1a1>
+    0.00 :   f86d4f: nop
+    0.00 :   f86d50: mov    %rsi,%rcx
+    0.00 :   f86d53: movzbl %dl,%edx
+    0.00 :   f86d56: mov    %r9,%rsi
+    0.00 :   f86d59: call   b39110 <std::strong_ordering qlever::IdReadMixin<columnBasedIdTable::splitLayout::BasicIdRefImpl::BasicIdRefWithRestrictedAccess<true>, columnBasedIdTable::splitLayout::SplitLayoutId, unsigned long>::compareBitsWithLocalVocab<unsigned char>(unsigned char, unsigned long, unsigned char, unsigned long)>
+    0.00 :   f86d5e: test   %al,%al
+    0.00 :   f86d60: je     f86ca4 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x1f4>
+    0.00 :   f86d66: mov    %r15,%rax
+    0.00 :   f86d69: mov    0x8(%rsp),%rcx
+    0.00 :   f86d6e: mov    %r14,%r15
+    0.00 :   f86d71: add    $0x48,%rbx
+    0.00 :   f86d75: mov    %rax,%r14
+    0.00 :   f86d78: cmp    %rcx,%rbx
+    0.00 :   f86d7b: jne    f86dc0 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x310>
+    0.00 :   f86d7d: add    $0x1,%rbp
+   13.94 :   f86d81: mov    %rbp,0x30(%rsp)
+    0.00 :   f86d86: cmp    0x100(%r15),%rbp
+    0.00 :   f86d8d: jb     f86b10 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x60>
+    0.00 :   f86d93: mov    0x38(%rsp),%rax
+    0.00 :   f86d98: sub    %fs:0x28,%rax
+    0.00 :   f86da1: jne    f86f9e <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x4ee>
+    0.00 :   f86da7: mov    0x20(%rsp),%rax
+    0.00 :   f86dac: add    $0x48,%rsp
+    0.00 :   f86db0: pop    %rbx
+    0.00 :   f86db1: pop    %rbp
+    0.00 :   f86db2: pop    %r12
+    0.00 :   f86db4: pop    %r13
+    0.00 :   f86db6: pop    %r14
+    0.00 :   f86db8: pop    %r15
+    0.00 :   f86dba: ret
+    0.00 :   f86dbb: nopl   0x0(%rax,%rax,1)
+    0.00 :   f86dc0: mov    0x28(%rsp),%rax
+    0.00 :   f86dc5: mov    0x20(%rsp),%rsi
+    0.00 :   f86dca: mov    %rbp,%rdx
+    0.00 :   f86dcd: mov    (%rax),%rdi
+    0.00 :   f86dd0: mov    0x8(%rax),%rcx
+    0.00 :   f86dd4: call   f867e0 <groupBy::detail::LazyGroupByRange<1ul, 1ul>::onBlockChange(unsigned long, unsigned long, sparqlExpression::EvaluationContext&)>
+    0.00 :   f86dd9: mov    0x10(%rsp),%rdi
+    0.00 :   f86dde: mov    (%rdi),%rax
+    0.00 :   f86de1: mov    0x8(%rdi),%rsi
+    0.00 :   f86de5: cmp    %rax,%rsi
+    0.00 :   f86de8: je     f86e36 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x386>
+    0.00 :   f86dea: lea    0x0(,%rbp,8),%rdi
+    0.00 :   f86df2: nopw   0x0(%rax,%rax,1)
+    0.00 :   f86df8: mov    (%rax),%rdx
+    0.00 :   f86dfb: mov    %r14,%rcx
+    0.00 :   f86dfe: testb  $0x1,(%r15)
+    0.00 :   f86e02: je     f86e08 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x358>
+    0.00 :   f86e04: mov    0x8(%r15),%rcx
+    0.00 :   f86e08: lea    (%rdx,%rdx,2),%rdx
+    0.00 :   f86e0c: add    $0x18,%rax
+    0.00 :   f86e10: lea    (%rcx,%rdx,8),%rdx
+    0.00 :   f86e14: mov    (%rdx),%rcx
+    0.00 :   f86e17: mov    0x8(%rdx),%rdx
+    0.00 :   f86e1b: movzbl (%rdx,%rbp,1),%edx
+    0.00 :   f86e1f: movq   (%rcx,%rdi,1),%xmm0
+    0.00 :   f86e24: movq   %rdx,%xmm1
+    0.00 :   f86e29: punpcklqdq %xmm1,%xmm0
+    0.00 :   f86e2d: movups %xmm0,-0x10(%rax)
+    0.00 :   f86e31: cmp    %rax,%rsi
+    0.00 :   f86e34: jne    f86df8 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x348>
+    0.00 :   f86e36: mov    %rbp,0x20(%rsp)
+    0.00 :   f86e3b: jmp    f86d7d <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x2cd>
+    0.00 :   f86e40: mov    0x8(%rsp),%rcx
+    0.00 :   f86e45: mov    %r15,%rax
+    0.00 :   f86e48: mov    %r14,%r15
+    0.00 :   f86e4b: movabs $0xaaaaaaaaaaaaaaab,%rdi
+    0.00 :   f86e55: mov    %rax,%r14
+    0.00 :   f86e58: mov    %rcx,%rax
+    0.00 :   f86e5b: sub    %rbx,%rax
+    0.00 :   f86e5e: sar    $0x3,%rax
+    0.00 :   f86e62: imul   %rdi,%rax
+    0.00 :   f86e66: lea    0x30(%rsp),%r12
+    0.00 :   f86e6b: cmp    $0x2,%rax
+    0.00 :   f86e6f: je     f86f48 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x498>
+    0.00 :   f86e75: cmp    $0x3,%rax
+    1.20 :   f86e79: je     f86f1f <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x46f>
+    0.00 :   f86e7f: lea    0x30(%rsp),%r12
+    0.00 :   f86e84: cmp    $0x1,%rax
+    0.00 :   f86e88: jne    f86d7d <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x2cd>
+    0.00 :   f86e8e: mov    %rbx,%rdx
+    0.00 :   f86e91: mov    %r12,%rsi
+    0.00 :   f86e94: mov    %r15,%rdi
+    0.00 :   f86e97: mov    %rcx,0x8(%rsp)
+    0.00 :   f86e9c: call   ee4f00 <auto GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const::{lambda(auto:1 const&)#1}::operator()<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> >(std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> const&) const [clone .isra.0]>
+    0.00 :   f86ea1: test   %al,%al
+    0.00 :   f86ea3: jne    f86d7d <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x2cd>
+    0.00 :   f86ea9: mov    0x8(%rsp),%rcx
+    0.00 :   f86eae: jmp    f86d78 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x2c8>
+    0.00 :   f86eb3: nopl   0x0(%rax,%rax,1)
+    0.00 :   f86eb8: mov    %r15,%rax
+    0.00 :   f86ebb: mov    0x8(%rsp),%rcx
+    0.00 :   f86ec0: mov    %r14,%r15
+    0.00 :   f86ec3: mov    %rax,%r14
+    0.00 :   f86ec6: jmp    f86d78 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x2c8>
+    0.00 :   f86ecb: nopl   0x0(%rax,%rax,1)
+    0.00 :   f86ed0: mov    %r15,%rax
+    0.00 :   f86ed3: mov    0x8(%rsp),%rcx
+    0.00 :   f86ed8: mov    %r14,%r15
+    0.00 :   f86edb: add    $0x18,%rbx
+    0.00 :   f86edf: mov    %rax,%r14
+    0.00 :   f86ee2: jmp    f86d78 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x2c8>
+    0.00 :   f86ee7: nopw   0x0(%rax,%rax,1)
+    0.00 :   f86ef0: mov    %r15,%rax
+    0.00 :   f86ef3: mov    0x8(%rsp),%rcx
+    0.00 :   f86ef8: mov    %r14,%r15
+    0.00 :   f86efb: add    $0x30,%rbx
+    0.00 :   f86eff: mov    %rax,%r14
+    0.00 :   f86f02: jmp    f86d78 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x2c8>
+    0.00 :   f86f07: nopw   0x0(%rax,%rax,1)
+    0.00 :   f86f10: cmp    $0x2,%esi
+    0.00 :   f86f13: jg     f86f71 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x4c1>
+    0.00 :   f86f15: call   e83290 <void ad_utility::CancellationHandle<(ad_utility::detail::CancellationMode)0>::pleaseWatchDog<Operation::checkCancellation(std::source_location) const::{lambda()#1}>(ad_utility::CancellationState, std::source_location, Operation::checkCancellation(std::source_location) const::{lambda()#1} const&) [clone .isra.0]>
+    0.00 :   f86f1a: jmp    f86b2a <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x7a>
+    0.00 :   f86f1f: lea    0x30(%rsp),%r12
+    0.00 :   f86f24: mov    %rbx,%rdx
+    0.00 :   f86f27: mov    %r15,%rdi
+    0.00 :   f86f2a: mov    %rcx,0x8(%rsp)
+    0.00 :   f86f2f: mov    %r12,%rsi
+    0.00 :   f86f32: call   ee4f00 <auto GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const::{lambda(auto:1 const&)#1}::operator()<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> >(std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> const&) const [clone .isra.0]>
+    0.00 :   f86f37: mov    0x8(%rsp),%rcx
+    0.00 :   f86f3c: test   %al,%al
+    0.00 :   f86f3e: je     f86d78 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x2c8>
+    0.00 :   f86f44: add    $0x18,%rbx
+    0.00 :   f86f48: mov    %rbx,%rdx
+    0.00 :   f86f4b: mov    %r12,%rsi
+    0.00 :   f86f4e: mov    %r15,%rdi
+    0.00 :   f86f51: mov    %rcx,0x8(%rsp)
+    0.00 :   f86f56: call   ee4f00 <auto GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const::{lambda(auto:1 const&)#1}::operator()<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> >(std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> const&) const [clone .isra.0]>
+    0.00 :   f86f5b: mov    0x8(%rsp),%rcx
+    0.00 :   f86f60: test   %al,%al
+    0.00 :   f86f62: je     f86d78 <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x2c8>
+    0.00 :   f86f68: add    $0x18,%rbx
+    0.00 :   f86f6c: jmp    f86e8e <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x3de>
+    0.00 :   f86f71: mov    $0x30,%edi
+    0.00 :   f86f76: mov    %esi,0x8(%rsp)
+    0.00 :   f86f7a: call   a8b690 <__cxa_allocate_exception$plt>
+    0.00 :   f86f7f: mov    0x8(%rsp),%esi
+    0.00 :   f86f83: mov    %rax,%rdi
+    0.00 :   f86f86: mov    %rax,%rbx
+    0.00 :   f86f89: call   b08e20 <ad_utility::CancellationException::CancellationException(ad_utility::CancellationState)>
+    0.00 :   f86f8e: mov    0x38(%rsp),%rax
+    0.00 :   f86f93: sub    %fs:0x28,%rax
+    0.00 :   f86f9c: je     f86fca <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x51a>
+    0.00 :   f86f9e: call   a8bfc0 <__stack_chk_fail$plt>
+    0.00 :   f86fa3: endbr64
+    0.00 :   f86fa7: mov    %rbx,%rdi
+    0.00 :   f86faa: mov    %rax,%rbp
+    0.00 :   f86fad: call   a8bc40 <__cxa_free_exception$plt>
+    0.00 :   f86fb2: mov    0x38(%rsp),%rax
+    0.00 :   f86fb7: sub    %fs:0x28,%rax
+    0.00 :   f86fc0: jne    f86f9e <unsigned long GroupByImpl::searchBlockBoundaries<1, groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1}>(groupBy::detail::LazyGroupByRange<1ul, 1ul>::process(Result::IdTableVocabPair&)::{lambda(unsigned long, unsigned long)#1} const&, columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 1, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)0> const&, std::vector<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<std::pair<unsigned long, columnBasedIdTable::splitLayout::SplitLayoutId> > >&) const+0x4ee>
+    0.00 :   f86fc2: mov    %rbp,%rdi
+    0.00 :   f86fc5: call   a8be70 <_Unwind_Resume$plt>
+    0.00 :   f86fca: lea    -0x4894b1(%rip),%rdx        # afdb20 <ad_utility::CancellationException::~CancellationException()>
+    0.00 :   f86fd1: lea    0x1e39610(%rip),%rsi        # 2dc05e8 <vtable for __cxxabiv1::__si_class_type_info@CXXABI_1.3>
+    0.00 :   f86fd8: mov    %rbx,%rdi
+    0.00 :   f86fdb: call   a8b470 <__cxa_throw$plt>
+
+=== sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]
+ Percent |	Source code & Disassembly of qlever-server for cpu-clock (227 samples, percent: local period)
+-------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3      Disassembly of section .text:
+         :
+         : 5      0000000000c53240 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]>:
+    0.00 :   c53240: push   %r12
+    0.00 :   c53242: mov    %edx,%r12d
+    0.00 :   c53245: push   %rbp
+   20.26 :   c53246: mov    %rdi,%rbp
+    0.00 :   c53249: push   %rbx
+    0.00 :   c5324a: mov    %rdx,%rbx
+    0.00 :   c5324d: sub    $0x40,%rsp
+    0.00 :   c53251: mov    %fs:0x28,%rax
+    0.00 :   c5325a: mov    %rax,0x38(%rsp)
+    0.00 :   c5325f: xor    %eax,%eax
+   16.30 :   c53261: mov    %rsi,0x20(%rsp)
+    0.00 :   c53266: mov    %rdx,0x28(%rsp)
+    0.00 :   c5326b: mov    %rcx,0x10(%rsp)
+    0.00 :   c53270: mov    %r8,0x18(%rsp)
+    0.00 :   c53275: cmp    $0x5,%dl
+    0.00 :   c53278: je     c532b0 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x70>
+    0.00 :   c5327a: cmp    $0x5,%r8b
+    0.00 :   c5327e: je     c532b0 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x70>
+    0.00 :   c53280: cmp    %rsi,%rcx
+    0.00 :   c53283: jne    c532c8 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x88>
+    0.00 :   c53285: cmp    %r8b,%dl
+    0.00 :   c53288: jne    c532c8 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x88>
+    0.00 :   c5328a: xor    %eax,%eax
+    0.00 :   c5328c: mov    0x38(%rsp),%rdx
+    0.00 :   c53291: sub    %fs:0x28,%rdx
+    0.00 :   c5329a: jne    c53623 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x3e3>
+   11.45 :   c532a0: add    $0x40,%rsp
+    0.00 :   c532a4: pop    %rbx
+    0.00 :   c532a5: pop    %rbp
+    0.00 :   c532a6: pop    %r12
+    0.00 :   c532a8: ret
+    0.00 :   c532a9: nopl   0x0(%rax)
+    0.00 :   c532b0: lea    0x10(%rsp),%rsi
+    0.00 :   c532b5: lea    0x20(%rsp),%rdi
+    0.00 :   c532ba: call   b0db30 <qlever::IdBase<columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutIdBitRepresentation, unsigned long, unsigned char>::compareThreeWayWithLocalVocab(columnBasedIdTable::splitLayout::SplitLayoutId const&) const>
+    0.00 :   c532bf: test   %al,%al
+    0.00 :   c532c1: je     c5328a <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x4a>
+    0.00 :   c532c3: mov    0x20(%rsp),%rsi
+    0.00 :   c532c8: cmp    $0xd,%bl
+   18.06 :   c532cb: ja     c53646 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x406>
+    0.00 :   c532d1: lea    -0x61bb50(%rip),%rdx        # 637788 <std::nullopt+0x9f>
+    0.00 :   c532d8: movzbl %bl,%ebx
+    0.00 :   c532db: movslq (%rdx,%rbx,4),%rax
+    0.00 :   c532df: add    %rdx,%rax
+    0.00 :   c532e2: notrack jmp *%rax
+    0.00 :   c532e5: nopl   (%rax)
+    0.00 :   c532e8: mov    0x18(%rsp),%rdx
+    0.00 :   c532ed: mov    0x10(%rsp),%rax
+    0.00 :   c532f2: cmp    $0xd,%dl
+   15.86 :   c532f5: ja     c53646 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x406>
+    0.00 :   c532fb: lea    -0x61bb42(%rip),%rcx        # 6377c0 <std::nullopt+0xd7>
+    0.00 :   c53302: movzbl %dl,%edx
+    0.00 :   c53305: movslq (%rcx,%rdx,4),%rdx
+    0.00 :   c53309: add    %rcx,%rdx
+    0.00 :   c5330c: notrack jmp *%rdx
+    0.00 :   c5330f: nop
+    0.00 :   c53310: mov    0x10(%rsp),%rbx
+    0.00 :   c53315: mov    $0x2,%r12d
+    0.00 :   c5331b: mov    0x18(%rsp),%rdx
+    0.00 :   c53320: mov    %rbx,%rax
+    0.00 :   c53323: cmp    $0xd,%dl
+    0.00 :   c53326: ja     c53646 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x406>
+    0.00 :   c5332c: lea    -0x61bb3b(%rip),%rcx        # 6377f8 <std::nullopt+0x10f>
+    0.00 :   c53333: movzbl %dl,%edx
+    0.00 :   c53336: movslq (%rcx,%rdx,4),%rdx
+    0.00 :   c5333a: add    %rcx,%rdx
+    0.00 :   c5333d: notrack jmp *%rdx
+    0.00 :   c53340: mov    0x220(%rbp),%rdx
+    0.00 :   c53347: cmp    0x218(%rbp),%rax
+    0.00 :   c5334e: jae    c53480 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x240>
+    0.00 :   c53354: cmp    $0x3,%r12b
+    0.00 :   c53358: jne    c53460 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x220>
+    0.00 :   c5335e: xchg   %ax,%ax
+    0.00 :   c53360: mov    0x10(%rsp),%rdx
+    0.00 :   c53365: mov    0x18(%rsp),%rcx
+    0.00 :   c5336a: mov    0x20(%rsp),%rdi
+   18.06 :   c5336f: mov    0x28(%rsp),%rsi
+    0.00 :   c53374: call   c5e7b0 <OrderByComparator::compareWithinKind(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)>
+    0.00 :   c53379: jmp    c5328c <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x4c>
+    0.00 :   c5337e: xchg   %ax,%ax
+    0.00 :   c53380: cmp    0x220(%rbp),%rsi
+    0.00 :   c53387: mov    $0x3,%r12d
+    0.00 :   c5338d: setb   %al
+    0.00 :   c53390: cmp    0x218(%rbp),%rsi
+    0.00 :   c53397: setae  %dl
+    0.00 :   c5339a: and    %edx,%eax
+    0.00 :   c5339c: sub    %eax,%r12d
+    0.00 :   c5339f: mov    0x18(%rsp),%rdx
+    0.00 :   c533a4: mov    0x10(%rsp),%rax
+    0.00 :   c533a9: cmp    $0xd,%dl
+    0.00 :   c533ac: ja     c53646 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x406>
+    0.00 :   c533b2: lea    -0x61bb89(%rip),%rcx        # 637830 <std::nullopt+0x147>
+    0.00 :   c533b9: movzbl %dl,%edx
+    0.00 :   c533bc: movslq (%rcx,%rdx,4),%rdx
+    0.00 :   c533c0: add    %rcx,%rdx
+    0.00 :   c533c3: notrack jmp *%rdx
+    0.00 :   c533c6: cs nopw 0x0(%rax,%rax,1)
+    0.00 :   c533d0: mov    %rsi,%rdi
+    0.00 :   c533d3: mov    %rsi,0x8(%rsp)
+    0.00 :   c533d8: call   29377e0 <ad_utility::triple_component::BasicLiteralOrIri<false>::isLiteral() const>
+    0.00 :   c533dd: test   %al,%al
+    0.00 :   c533df: jne    c532e8 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0xa8>
+    0.00 :   c533e5: mov    0x8(%rsp),%rsi
+    0.00 :   c533ea: mov    0x10(%rsp),%rbx
+    0.00 :   c533ef: mov    (%rsi),%rax
+    0.00 :   c533f2: mov    0x8(%rsi),%rdi
+    0.00 :   c533f6: cmp    $0x3e,%rax
+    0.00 :   c533fa: ja     c53520 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x2e0>
+    0.00 :   c53400: mov    0x18(%rsp),%rax
+    0.00 :   c53405: cmp    $0xd,%al
+    0.00 :   c53407: ja     c53646 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x406>
+    0.00 :   c5340d: lea    -0x61bbac(%rip),%rdx        # 637868 <std::nullopt+0x17f>
+    0.00 :   c53414: movzbl %al,%eax
+    0.00 :   c53417: movslq (%rdx,%rax,4),%rax
+    0.00 :   c5341b: add    %rdx,%rax
+    0.00 :   c5341e: notrack jmp *%rax
+    0.00 :   c53421: nopl   0x0(%rax)
+    0.00 :   c53428: mov    0x18(%rsp),%rdx
+    0.00 :   c5342d: mov    0x10(%rsp),%rax
+    0.00 :   c53432: cmp    $0xd,%dl
+    0.00 :   c53435: ja     c53646 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x406>
+    0.00 :   c5343b: lea    -0x61bba2(%rip),%rcx        # 6378a0 <std::nullopt+0x1b7>
+    0.00 :   c53442: movzbl %dl,%edx
+    0.00 :   c53445: movslq (%rcx,%rdx,4),%rdx
+    0.00 :   c53449: add    %rcx,%rdx
+    0.00 :   c5344c: notrack jmp *%rdx
+    0.00 :   c5344f: nop
+    0.00 :   c53450: cmp    $0x2,%r12b
+    0.00 :   c53454: je     c53360 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x120>
+    0.00 :   c5345a: nopw   0x0(%rax,%rax,1)
+    0.00 :   c53460: mov    $0xffffffff,%eax
+    0.00 :   c53465: jmp    c5328c <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x4c>
+    0.00 :   c5346a: nopw   0x0(%rax,%rax,1)
+    0.00 :   c53470: mov    0x220(%rbp),%rdx
+    0.00 :   c53477: cmp    0x218(%rbp),%rbx
+    0.00 :   c5347e: jb     c53460 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x220>
+    0.00 :   c53480: cmp    %rdx,%rax
+    0.00 :   c53483: jae    c53354 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x114>
+    0.00 :   c53489: mov    $0x2,%eax
+    0.00 :   c5348e: cmp    %r12b,%al
+    0.00 :   c53491: je     c53360 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x120>
+    0.00 :   c53497: cmp    %al,%r12b
+    0.00 :   c5349a: jb     c53460 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x220>
+    0.00 :   c5349c: mov    $0x1,%eax
+    0.00 :   c534a1: jmp    c5328c <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x4c>
+    0.00 :   c534a6: cs nopw 0x0(%rax,%rax,1)
+    0.00 :   c534b0: mov    %rax,%rdi
+    0.00 :   c534b3: mov    %rax,%rbx
+    0.00 :   c534b6: call   29377e0 <ad_utility::triple_component::BasicLiteralOrIri<false>::isLiteral() const>
+    0.00 :   c534bb: test   %al,%al
+    0.00 :   c534bd: jne    c53354 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x114>
+    0.00 :   c534c3: mov    (%rbx),%rdx
+    0.00 :   c534c6: mov    0x8(%rbx),%rdi
+    0.00 :   c534ca: mov    $0x2,%eax
+    0.00 :   c534cf: cmp    $0x3e,%rdx
+    0.00 :   c534d3: jbe    c5348e <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x24e>
+    0.00 :   c534d5: mov    $0x3f,%edx
+    0.00 :   c534da: lea    -0x61b561(%rip),%rsi        # 637f80 <ad_utility::detail::constexpr_str_cat_impl::constexprStrCatBufferVar<string_constants::detail::openAngle, QLEVER_INTERNAL_PREFIX_URL, string_constants::detail::blank_node_prefix>>
+    0.00 :   c534e1: call   a8c730 <memcmp$plt>
+    0.00 :   c534e6: cmp    $0x1,%eax
+    0.00 :   c534e9: mov    $0x1,%eax
+    0.00 :   c534ee: sbb    $0xff,%al
+    0.00 :   c534f0: jmp    c5348e <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x24e>
+    0.00 :   c534f2: nopw   0x0(%rax,%rax,1)
+    0.00 :   c534f8: cmp    $0x3,%r12b
+    0.00 :   c534fc: je     c53360 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x120>
+    0.00 :   c53502: jmp    c53460 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x220>
+    0.00 :   c53507: nopw   0x0(%rax,%rax,1)
+    0.00 :   c53510: mov    $0x1,%r12d
+    0.00 :   c53516: jmp    c5339f <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x15f>
+    0.00 :   c5351b: nopl   0x0(%rax,%rax,1)
+    0.00 :   c53520: mov    $0x3f,%edx
+    0.00 :   c53525: lea    -0x61b5ac(%rip),%rsi        # 637f80 <ad_utility::detail::constexpr_str_cat_impl::constexprStrCatBufferVar<string_constants::detail::openAngle, QLEVER_INTERNAL_PREFIX_URL, string_constants::detail::blank_node_prefix>>
+    0.00 :   c5352c: mov    $0x1,%r12d
+    0.00 :   c53532: call   a8c730 <memcmp$plt>
+    0.00 :   c53537: test   %eax,%eax
+    0.00 :   c53539: je     c5331b <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0xdb>
+    0.00 :   c5353f: jmp    c53315 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0xd5>
+    0.00 :   c53544: nopl   0x0(%rax)
+    0.00 :   c53548: cmp    $0x1,%r12b
+    0.00 :   c5354c: jne    c5349c <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x25c>
+    0.00 :   c53552: jmp    c53360 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x120>
+    0.00 :   c53557: nopw   0x0(%rax,%rax,1)
+    0.00 :   c53560: mov    %rax,%rdi
+    0.00 :   c53563: mov    %rax,%rbx
+    0.00 :   c53566: mov    $0x3,%r12d
+    0.00 :   c5356c: call   29377e0 <ad_utility::triple_component::BasicLiteralOrIri<false>::isLiteral() const>
+    0.00 :   c53571: test   %al,%al
+    0.00 :   c53573: je     c534c3 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x283>
+    0.00 :   c53579: jmp    c53360 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x120>
+    0.00 :   c5357e: xchg   %ax,%ax
+    0.00 :   c53580: mov    0x220(%rbp),%rdx
+    0.00 :   c53587: cmp    0x218(%rbp),%rax
+    0.00 :   c5358e: jb     c53360 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x120>
+    0.00 :   c53594: cmp    %rdx,%rax
+    0.00 :   c53597: jb     c5349c <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x25c>
+    0.00 :   c5359d: jmp    c53360 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x120>
+    0.00 :   c535a2: mov    %rax,%rdi
+    0.00 :   c535a5: mov    %rax,%rbx
+    0.00 :   c535a8: call   29377e0 <ad_utility::triple_component::BasicLiteralOrIri<false>::isLiteral() const>
+    0.00 :   c535ad: test   %al,%al
+    0.00 :   c535af: je     c534c3 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x283>
+    0.00 :   c535b5: jmp    c53460 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x220>
+    0.00 :   c535ba: mov    %rbx,%rdi
+    0.00 :   c535bd: mov    $0x2,%r12d
+    0.00 :   c535c3: call   29377e0 <ad_utility::triple_component::BasicLiteralOrIri<false>::isLiteral() const>
+    0.00 :   c535c8: test   %al,%al
+    0.00 :   c535ca: je     c534c3 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x283>
+    0.00 :   c535d0: jmp    c53460 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x220>
+    0.00 :   c535d5: mov    0x220(%rbp),%rax
+    0.00 :   c535dc: cmp    0x218(%rbp),%rbx
+    0.00 :   c535e3: jb     c53460 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x220>
+    0.00 :   c535e9: cmp    %rax,%rbx
+    0.00 :   c535ec: jb     c53360 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x120>
+    0.00 :   c535f2: jmp    c53460 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x220>
+    0.00 :   c535f7: mov    $0x10,%edi
+    0.00 :   c535fc: call   a8b690 <__cxa_allocate_exception$plt>
+    0.00 :   c53601: lea    -0x3094b8(%rip),%rsi        # 94a150 <.LC113>
+    0.00 :   c53608: mov    %rax,%rdi
+    0.00 :   c5360b: mov    %rax,%rbx
+    0.00 :   c5360e: call   a8b350 <_ZNSt13runtime_errorC1EPKc$plt>
+    0.00 :   c53613: mov    0x38(%rsp),%rax
+    0.00 :   c53618: sub    %fs:0x28,%rax
+    0.00 :   c53621: je     c53695 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x455>
+    0.00 :   c53623: call   a8bfc0 <__stack_chk_fail$plt>
+    0.00 :   c53628: mov    $0x10,%edi
+    0.00 :   c5362d: call   a8b690 <__cxa_allocate_exception$plt>
+    0.00 :   c53632: lea    -0x3094e9(%rip),%rsi        # 94a150 <.LC113>
+    0.00 :   c53639: mov    %rax,%rdi
+    0.00 :   c5363c: mov    %rax,%rbx
+    0.00 :   c5363f: call   a8b350 <_ZNSt13runtime_errorC1EPKc$plt>
+    0.00 :   c53644: jmp    c53613 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x3d3>
+    0.00 :   c53646: mov    0x38(%rsp),%rax
+    0.00 :   c5364b: sub    %fs:0x28,%rax
+    0.00 :   c53654: jne    c53623 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x3e3>
+    0.00 :   c53656: lea    0x21ce423(%rip),%rdx        # 2e21a80 <boost::system::detail::system_cat_holder<void>::instance+0x2160>
+    0.00 :   c5365d: mov    $0x1f,%edi
+    0.00 :   c53662: lea    -0x50fd19(%rip),%rsi        # 743950 <.LC100>
+    0.00 :   c53669: call   a993d0 <AD_THROW(std::basic_string_view<char, std::char_traits<char> >, std::source_location)>
+    0.00 :   c5366e: endbr64
+    0.00 :   c53672: mov    %rbx,%rdi
+    0.00 :   c53675: mov    %rax,%rbp
+    0.00 :   c53678: call   a8bc40 <__cxa_free_exception$plt>
+    0.00 :   c5367d: mov    0x38(%rsp),%rax
+    0.00 :   c53682: sub    %fs:0x28,%rax
+    0.00 :   c5368b: jne    c53623 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x3e3>
+    0.00 :   c5368d: mov    %rbp,%rdi
+    0.00 :   c53690: call   a8be70 <_Unwind_Resume$plt>
+    0.00 :   c53695: mov    0x21c80fc(%rip),%rdx        # 2e1b798 <std::runtime_error::~runtime_error()@GLIBCXX_3.4>
+    0.00 :   c5369c: lea    0x21c895d(%rip),%rsi        # 2e1c000 <typeinfo for std::runtime_error@GLIBCXX_3.4>
+    0.00 :   c536a3: mov    %rbx,%rdi
+    0.00 :   c536a6: call   a8b470 <__cxa_throw$plt>
+    0.00 :   c536ab: endbr64
+    0.00 :   c536af: jmp    c53672 <sparqlExpression::detail::MinMaxForAllTypes<(valueIdComparators::Comparison)5>::comesFirst<std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> >(std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, std::variant<columnBasedIdTable::splitLayout::SplitLayoutId, LocalVocabEntry> const&, sparqlExpression::EvaluationContext const*)::{lambda(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId)#1}::operator()(columnBasedIdTable::splitLayout::SplitLayoutId, columnBasedIdTable::splitLayout::SplitLayoutId) const [clone .isra.0]+0x432>
