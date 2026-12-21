@@ -29,6 +29,9 @@ job only profiles and measures no Sparqloscope rounds. `"profile_event":
 runs each query exactly N times, `"profile_addresses": ["0x778ed"]` resolves
 these unresolved addresses to library, symbol and instructions.
 
+`"micro_stat": true` also runs every micro benchmark once per build under
+`perf stat` (qlbench-micro --stat).
+
 `"update_rounds": N` runs qlbench-update after the other measurements: a
 stream of SPARQL updates on the index of every dblp dataset of the job, with
 queries in between and an index rebuild at the end, N rounds per build. With
@@ -61,7 +64,8 @@ DEFAULTS = {"priority": 5, "base": "master", "layouts": ["legacy"],
             "needs_fresh_index": False, "needs_fresh_base": False,
             "cpp": [20], "profile": [], "queries": [], "skip_queries": [],
             "profile_event": "cpu-clock", "profile_reps": 0,
-            "profile_addresses": [], "update_rounds": 0}
+            "profile_addresses": [], "update_rounds": 0,
+            "micro_stat": False}
 ALLOWED = set(DEFAULTS) | {"targets"}
 
 
@@ -105,6 +109,8 @@ def check(job):
             job[field] = int(job[field])
         except (TypeError, ValueError):
             reject(f"{field} must be a number")
+    if not isinstance(job["micro_stat"], bool):
+        reject("micro_stat must be true or false")
     if not 1 <= job["priority"] <= 9:
         reject("priority must be between 1 (highest) and 9")
     job["targets"] = as_list(job.get("targets", []), "targets")

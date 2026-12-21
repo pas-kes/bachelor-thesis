@@ -24,6 +24,7 @@
 #   --rounds N             Sparqloscope rounds, 0 only with --profile or
 #                          --update-rounds [3]
 #   --reps N               repetitions of a micro benchmark [5]
+#   --micro-stat           also run every micro benchmark once under perf stat
 #   --profile a,b          perf profiles of these Sparqloscope queries
 #   --profile-event E      cpu-clock or instructions [cpu-clock]
 #   --profile-reps N       run each profiled query exactly N times
@@ -34,8 +35,8 @@
 #   --update-rounds N      rounds of qlbench-update (SPARQL updates on the
 #                          dblp datasets, then queries and a rebuild) [0]
 #
-# The job form of Home Assistant has no field for profiles, query filters and
-# update rounds.
+# The job form of Home Assistant has no field for profiles, query filters,
+# update rounds, and --micro-stat.
 # With one of them, HA only wakes the PC and the job goes directly over ssh to
 # qlbench-enqueue.
 #
@@ -58,7 +59,7 @@ HA_WAIT="${QLBENCH_HA_WAIT:-90}"
 ENQUEUE='~/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-enqueue'
 base=master layouts=legacy cpp=20 datasets="" micro="" priority=5 rounds=3 reps=5
 profile="" queries="" skip_queries="" profile_event="" profile_reps="" profile_addresses=""
-update_rounds=""
+update_rounds="" micro_stat=""
 targets=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -70,6 +71,7 @@ while [[ $# -gt 0 ]]; do
     --priority) priority="$2"; shift 2 ;;
     --rounds) rounds="$2"; shift 2 ;;
     --reps) reps="$2"; shift 2 ;;
+    --micro-stat) micro_stat=1; shift ;;
     --profile) profile="$2"; shift 2 ;;
     --profile-event) profile_event="$2"; shift 2 ;;
     --profile-reps) profile_reps="$2"; shift 2 ;;
@@ -77,7 +79,7 @@ while [[ $# -gt 0 ]]; do
     --queries) queries="$2"; shift 2 ;;
     --skip-queries) skip_queries="$2"; shift 2 ;;
     --update-rounds) update_rounds="$2"; shift 2 ;;
-    -h|--help) sed -n '2,44p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,45p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     -*) echo "unknown option $1" >&2; exit 2 ;;
     *) targets+=("$1"); shift ;;
   esac
@@ -137,7 +139,7 @@ calls="$(python3 -c '
 import json, sys
 (base, targets, layouts, cpp, datasets, micro, priority, rounds, reps, profile,
  queries, skip_queries, profile_event, profile_reps,
- profile_addresses, update_rounds) = sys.argv[1:]
+ profile_addresses, update_rounds, micro_stat) = sys.argv[1:]
 split = lambda s: [x for x in s.replace(",", " ").split() if x]
 job = {"base": base, "targets": split(targets), "layouts": split(layouts),
        "cpp": split(cpp), "datasets": split(datasets), "micro": split(micro),
@@ -156,8 +158,10 @@ if split(profile_addresses):
     job["profile_addresses"] = split(profile_addresses)
 if update_rounds:
     job["update_rounds"] = int(update_rounds)
+if micro_stat:
+    job["micro_stat"] = True
 print(json.dumps(job))' \
-  "$base" "${job_targets[*]}" "$layouts" "$cpp" "$datasets" "$micro" "$priority" "$rounds" "$reps" "$profile" "$queries" "$skip_queries" "$profile_event" "$profile_reps" "$profile_addresses" "$update_rounds")"
+  "$base" "${job_targets[*]}" "$layouts" "$cpp" "$datasets" "$micro" "$priority" "$rounds" "$reps" "$profile" "$queries" "$skip_queries" "$profile_event" "$profile_reps" "$profile_addresses" "$update_rounds" "$micro_stat")"
 variables="$(sed -n 1p <<< "$calls")"
 job="$(sed -n 2p <<< "$calls")"
 
@@ -166,7 +170,7 @@ want="${base/#local:/local-}"
 for t in "${job_targets[@]}"; do want+=" ${t/#local:/local-}"; done
 since=$(( $(date +%s) - 120 ))  # the clocks of Mac and PC may differ a bit
 
-if [[ -n "$profile$queries$skip_queries$update_rounds" ]]; then
+if [[ -n "$profile$queries$skip_queries$update_rounds$micro_stat" ]]; then
   # HA would queue the job without these fields, so HA only wakes the PC.
   [[ "$woken" == yes ]] || ha button/press "{\"entity_id\": \"$WOL_BUTTON\"}"
   echo "job with fields HA does not know, enqueuing it over ssh when the PC answers ..."

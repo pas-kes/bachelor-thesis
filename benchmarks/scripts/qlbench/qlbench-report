@@ -289,6 +289,42 @@ def unmatched(entries, b, builds):
     return lines
 
 
+# The counters of `qlbench-micro --stat` in the report, in this order.
+MICRO_STAT = [("stat", "instructions"), ("stat", "cycles"),
+              ("stat", "branch-misses"), ("stat", "L1-dcache-load-misses"),
+              ("stat", "stalled-cycles-backend"), ("stat_ls", "loads"),
+              ("stat_ls", "stores"), ("stat_ls", "stlf"), ("stat_ls", "stli"),
+              ("stat_ls", "misaligned")]
+
+
+def stat_table(entries, b, labels, builds):
+    """The table of the counters of one run of benchmark `b` per build under
+    `perf stat`, in millions, with IPC. Empty without counters."""
+    stats = {l: entries[l].get("stat", {}).get(b) for l in labels}
+    labels = [l for l in labels
+              if stats[l] and (stats[l].get("stat") or stats[l].get("stat_ls"))]
+    if not labels:
+        return ["", "No counters, `perf stat` found none on this CPU."] \
+            if any(stats.values()) else []
+    lines = ["", "Counters of one more run under `perf stat`, the whole run "
+             "of the benchmark, in millions:", "",
+             "| Counter | " + " | ".join(
+                 f"{builds.branch(entries[l]['key'])} {entries[l]['layout']}"
+                 for l in labels) + " |", "|" + "---|" * (len(labels) + 1)]
+    for kind, name in MICRO_STAT:
+        values = [stats[l].get(kind, {}).get(name) for l in labels]
+        if any(v is not None for v in values):
+            lines.append(f"| {name} | " + " | ".join(
+                "" if v is None else f"{v / 1e6:.1f}" for v in values) + " |")
+    ipc = []
+    for l in labels:
+        s = stats[l].get("stat", {})
+        ipc.append(f"{s['instructions'] / s['cycles']:.2f}"
+                   if s.get("cycles") and "instructions" in s else "")
+    lines.append("| IPC | " + " | ".join(ipc) + " |")
+    return lines
+
+
 def micro_section(data, builds, quiet):
     lines, rows = ["## Micro benchmarks", "",
                    f"Median of {data['reps']} repetitions in seconds, ratio "
@@ -334,6 +370,7 @@ def micro_section(data, builds, quiet):
                     "note": "" if is_base or ratio else
                     "no measurement of this name in the base"})
             lines.append(f"| {m} | " + " | ".join(cells) + " |")
+        lines += stat_table(entries, b, labels, builds)
         notes = unmatched(entries, b, builds)
         if notes:
             missing.append(b)

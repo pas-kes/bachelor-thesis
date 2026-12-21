@@ -18,7 +18,7 @@ Every script can also be run by hand, `--help` shows how.
 | `qlbench-build` | binaries of one commit and layout, `-j` 10, 8, 6 if the kernel kills a compiler |
 | `qlbench-index` | index of a dataset with one build, if it does not exist |
 | `qlbench-measure` | Sparqloscope rounds of a dataset over several builds |
-| `qlbench-micro` | micro benchmarks of several builds, 5 repetitions |
+| `qlbench-micro` | micro benchmarks of several builds, 5 repetitions, with `--stat` once more under `perf stat` |
 | `qlbench-profile` | perf profiles of single Sparqloscope queries, per build |
 | `qlbench-update` | a stream of SPARQL updates on a dblp index, with queries in between and a rebuild, per build |
 | `qlbench-report` | report.md, history rows and query rows of a run |

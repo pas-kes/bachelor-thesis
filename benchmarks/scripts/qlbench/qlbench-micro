@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
 """Run micro benchmarks (QLever's `benchmark/`) of several builds.
 
-    qlbench-micro <key>:<layout>... --benchmarks <name>... --out <dir> [--reps 5] [--force]
+    qlbench-micro <key>:<layout>... --benchmarks <name>... --out <dir> [--reps 5] [--stat] [--force]
 
 Every benchmark runs --reps times per build, on CPUs 6, 8 and 10, in an
 order that is rotated in every repetition. A build that has no binary of a
 benchmark (its commit does not define it) is skipped for that benchmark.
 The benchmark writes its JSON (`-w`), the median over the repetitions of
 every measurement goes to <dir>/micro.json, the raw files to <dir>/raw/.
+With --stat, every benchmark of every build then runs once more under
+`perf stat` (the counters of qlbench-profile, in two runs), which go to
+<dir>/stat/ and per build and benchmark into micro.json. The counters are
+for the whole run of the benchmark, so a benchmark with only the
+measurement of interest gives the clearest numbers.
 Without quiet CPUs the script stops, unless --force is given.
 """
 import argparse
@@ -49,6 +54,32 @@ def table(prefix, t):
     return values
 
 
+def perf_stat(key, layout, benchmark, out, log):
+    """The counters of one run of `benchmark` of a build under `perf stat`:
+    {"stat": {counter: value}, "stat_ls": {loads, stores, stlf, ...}}."""
+    label = c.entry_label(key, layout)
+    image = c.perf_image(c.build_info(key, layout)["image"], log)
+    stat = out / "stat"
+    stat.mkdir(parents=True, exist_ok=True)
+    result = {}
+    for kind, events in (("stat", c.STAT_EVENTS),
+                         ("stat_ls", ",".join(c.LS_EVENTS))):
+        name = f"{benchmark}.{label}.{kind}"
+        c.docker_rm("qlbench-micro")
+        c.run(["docker", "run", "--rm", "--name", "qlbench-micro",
+               "--privileged", "--cpuset-cpus", c.MEASURE_CPUS,
+               "--memory", c.MEMORY, "--memory-swap", c.MEMORY,
+               "-v", f"{c.bin_dir(key, layout)}:/qlever/bin:ro",
+               "-v", f"{stat.resolve()}:/out",
+               "--entrypoint", "/usr/local/bin/perf", image,
+               "stat", "-e", events, "-x", ",", "-o", f"/out/{name}.csv",
+               f"/qlever/bin/{benchmark}", "-w", f"/out/{name}.json"], log)
+        counters = c.read_stat(stat / f"{name}.csv", 1)
+        result[kind] = counters if kind == "stat" else {
+            c.LS_EVENTS[k]: v for k, v in counters.items() if k in c.LS_EVENTS}
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -58,6 +89,8 @@ def main():
     parser.add_argument("--reps", type=int, default=5)
     parser.add_argument("--force", action="store_true",
                         help="measure even if the CPU is not quiet")
+    parser.add_argument("--stat", action="store_true",
+                        help="also run every benchmark once under perf stat")
     parser.add_argument("--log", help="append the output to this file")
     args = parser.parse_args()
 
@@ -106,6 +139,11 @@ def main():
             "key": key, "layout": layout,
             "benchmarks": {b: {m: c.median(v) for m, v in ms.items()}
                            for b, ms in raw.get(label, {}).items()}}
+        if args.stat:
+            result["entries"][label]["stat"] = {
+                b: perf_stat(key, layout, b, out, log)
+                for b in args.benchmarks
+                if (c.bin_dir(key, layout) / b).exists()}
     c.write_json(out / "micro.json", result)
     c.say(f"results in {out / 'micro.json'}", log)
 

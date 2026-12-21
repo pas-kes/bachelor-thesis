@@ -15,6 +15,7 @@ Everything lives below ~/qlbench on the benchmark PC:
     runs/<job>/      logs, raw results and report.md of one job
 """
 import csv
+import hashlib
 import json
 import os
 import re
@@ -537,3 +538,61 @@ def report_status(step=None, state=None, **progress):
         urllib.request.urlopen(request, timeout=5).close()
     except OSError as error:
         say(f"status to Home Assistant failed: {error}")
+
+
+# Hardware counters of `perf stat`. Equal instructions with more cycles point
+# at the CPU (alignment, branch prediction, caches) instead of more work. A
+# Zen+ core has 6 counters, perf multiplexes the rest and scales the values.
+STAT_EVENTS = ",".join([
+    "cycles", "instructions", "branches", "branch-misses",
+    "stalled-cycles-frontend", "stalled-cycles-backend",
+    "L1-icache-load-misses", "L1-dcache-load-misses", "iTLB-load-misses",
+    "cache-misses"])
+# Raw counters of the load/store unit of Zen (family 17h, PPR): PMCx029 loads
+# and stores dispatched, PMCx035 store to load forwarding (STLF), PMCx024
+# umask 2 store to load interlock (STLI, a load that waits because an older
+# store to a possibly equal address cannot forward), PMCx047 misaligned
+# accesses. Five counters, so perf does not multiplex them. A real dependency
+# through memory shows as STLF, a slow one as STLI.
+LS_EVENTS = {"r0129": "loads", "r0229": "stores", "r35": "stlf",
+             "r0224": "stli", "r47": "misaligned"}
+# The image of the build has the same libraries at the same paths as the
+# server, so perf resolves every symbol of its stacks.
+PERF_DOCKERFILE = """FROM {image}
+RUN apt-get update -qq \\
+ && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \\
+    --no-install-recommends linux-tools-generic binutils >/dev/null \\
+ && ln -s "$(ls /usr/lib/linux-tools/*/perf | head -1)" /usr/local/bin/perf \\
+ && rm -rf /var/lib/apt/lists/*
+"""
+
+
+def perf_image(image, log):
+    """The image of the build plus perf, built once."""
+    dockerfile = PERF_DOCKERFILE.format(image=image)
+    tag = "qlbench-perf:" + hashlib.sha256(dockerfile.encode()).hexdigest()[:12]
+    if subprocess.run(["docker", "image", "inspect", tag],
+                      capture_output=True).returncode == 0:
+        return tag
+    say(f"building the image {tag}", log)
+    with open(log, "a") as f:
+        if subprocess.run(["docker", "build", "-t", tag, "-"],
+                          input=dockerfile.encode(), stdout=f,
+                          stderr=subprocess.STDOUT).returncode != 0:
+            sys.exit(f"building {tag} failed, see {log}")
+    return tag
+
+
+def read_stat(path, reps):
+    """The counters of `perf stat -x,` per query run. A counter that the CPU
+    does not have is missing."""
+    counters = {}
+    for line in path.read_text().splitlines() if path.exists() else []:
+        fields = line.split(",")
+        if len(fields) < 3 or line.startswith("#"):
+            continue
+        try:
+            counters[fields[2]] = float(fields[0]) / reps
+        except ValueError:  # <not supported> or <not counted>
+            pass
+    return counters

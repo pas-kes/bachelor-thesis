@@ -270,7 +270,9 @@ def run_job(job, run, log):
             # Micro benchmarks use no index, so only `<key>:<layout>`.
             script("qlbench-micro", *(f"{k}:{l}" for k, l in entries),
                    "--benchmarks", *wanted,
-                   "--out", run, "--reps", job["reps"], "--log", log, log=log)
+                   "--out", run, "--reps", job["reps"],
+                   *(["--stat"] if job.get("micro_stat") else []),
+                   "--log", log, log=log)
             progress["done"] += units
         for dataset in job["datasets"] if profile else []:
             units = step(f"profiles {dataset}, {len(profile)} queries",
