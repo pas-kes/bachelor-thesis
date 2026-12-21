@@ -19,7 +19,8 @@ file and moves the job to cancelled/, without publishing it. Per job:
 3. Lock file, wait for running uploads, `sudo bench-cpu quiet`.
 4. qlbench-index for every dataset and build, qlbench-measure per dataset
    (not with `"rounds": 0`), qlbench-micro, qlbench-profile per dataset for
-   the queries of `"profile"`.
+   the queries of `"profile"`, qlbench-update per dataset with
+   `"update_rounds"`.
 5. `sudo bench-cpu normal`, lock file away.
 6. qlbench-report, then the run directory (report, every query of every
    round, raw output, logs, build and index info) to
@@ -195,8 +196,10 @@ def run_job(job, run, log):
     micro_units = job["reps"] * sum(len(micro[k]) for k, _ in entries)
     profile = job.get("profile", [])
     profile_units = len(entries) if profile else 0
+    update_units = job.get("update_rounds", 0) * len(entries)
     progress = {"done": 0, "total": len(builds) + len(job["datasets"])
-                * (len(entries) * (1 + job["rounds"]) + profile_units)
+                * (len(entries) * (1 + job["rounds"]) + profile_units
+                   + update_units)
                 + micro_units + 1}
 
     def step(text, kind, units, dataset=""):
@@ -279,6 +282,12 @@ def run_job(job, run, log):
                 options += ["--addresses", *job["profile_addresses"]]
             script("qlbench-profile", dataset, *labels(dataset), "--queries",
                    *profile, *options, "--out", run, "--log", log, log=log)
+            progress["done"] += units
+        for dataset in job["datasets"] if update_units else []:
+            units = step(f"updates {dataset}, {job['update_rounds']} rounds",
+                         "update", update_units, dataset)
+            script("qlbench-update", dataset, *labels(dataset), "--out", run,
+                   "--rounds", job["update_rounds"], "--log", log, log=log)
             progress["done"] += units
     finally:
         c.run(["sudo", "/usr/local/sbin/bench-cpu", "normal"], log, check=False)

@@ -29,6 +29,11 @@ job only profiles and measures no Sparqloscope rounds. `"profile_event":
 runs each query exactly N times, `"profile_addresses": ["0x778ed"]` resolves
 these unresolved addresses to library, symbol and instructions.
 
+`"update_rounds": N` runs qlbench-update after the other measurements: a
+stream of SPARQL updates on the index of every dblp dataset of the job, with
+queries in between and an index rebuild at the end, N rounds per build. With
+`"rounds": 0` the job only measures updates.
+
 `"queries": ["join-*", ...]` measures only the Sparqloscope queries whose
 names match one of these patterns (`fnmatch`), `"skip_queries"` leaves out
 the matching ones. Both apply to all builds of the job.
@@ -56,7 +61,7 @@ DEFAULTS = {"priority": 5, "base": "master", "layouts": ["legacy"],
             "needs_fresh_index": False, "needs_fresh_base": False,
             "cpp": [20], "profile": [], "queries": [], "skip_queries": [],
             "profile_event": "cpu-clock", "profile_reps": 0,
-            "profile_addresses": []}
+            "profile_addresses": [], "update_rounds": 0}
 ALLOWED = set(DEFAULTS) | {"targets"}
 
 
@@ -95,7 +100,7 @@ def check(job):
     if unknown:
         reject(f"unknown fields {sorted(unknown)}")
     job = {**DEFAULTS, **job}
-    for field in ("priority", "rounds", "reps"):
+    for field in ("priority", "rounds", "reps", "update_rounds"):
         try:
             job[field] = int(job[field])
         except (TypeError, ValueError):
@@ -109,8 +114,8 @@ def check(job):
     for pattern in job["queries"] + job["skip_queries"]:
         if not re.fullmatch(r"[A-Za-z0-9_*?-]{1,100}", pattern):
             reject(f"invalid query pattern {pattern!r}")
-    # Without Sparqloscope rounds only a profile job makes sense.
-    min_rounds = 0 if job["profile"] else 1
+    # Without Sparqloscope rounds only a profile or update job makes sense.
+    min_rounds = 0 if job["profile"] or job["update_rounds"] else 1
     if not min_rounds <= job["rounds"] <= 10 or not 1 <= job["reps"] <= 20:
         reject(f"rounds must be {min_rounds} to 10, reps 1 to 20")
     if not job["targets"]:
@@ -145,6 +150,11 @@ def check(job):
     for address in job["profile_addresses"]:
         if not re.fullmatch(r"0x[0-9a-fA-F]{1,16}", address):
             reject(f"invalid address {address!r}")
+    if not 0 <= job["update_rounds"] <= 5:
+        reject("update_rounds must be 0 to 5")
+    if job["update_rounds"] and (not job["datasets"] or any(
+            not d.startswith("dblp-") for d in job["datasets"])):
+        reject("update rounds only work on the dblp datasets")
     if job["profile"] and not job["datasets"]:
         reject("profiles need a dataset")
     for name in job["profile"]:

@@ -10,8 +10,8 @@ and against the base in the legacy layout. A query that failed counts with
 twice the timeout (like in sparqloscope_ab.py). A run is valid if the CPUs
 were quiet, the page cache was emptied before every round and no server died.
 The load average is only recorded, it does not make a run invalid. The
-summaries of qlbench-profile (profile-<dataset>.md) go into the report as they
-are.
+summaries of qlbench-profile (profile-<dataset>.md) and qlbench-update
+(update-<dataset>.md) go into the report as they are.
 """
 import argparse
 import csv
@@ -363,8 +363,10 @@ def main():
     results = sorted(run.glob("sparqloscope-*.json"))
     micro = run / "micro.json"
     profiles = sorted(run.glob("profile-*.json"))
+    updates = sorted(run.glob("update-*.json"))
     # Machine and CPU state come from whatever the job measured first.
-    measured = [*results, *([micro] if micro.exists() else []), *profiles]
+    measured = [*results, *([micro] if micro.exists() else []), *profiles,
+                *updates]
     first = c.read_json(measured[0])
     quiet = first["quiet"]
     env = first["environment"]
@@ -397,7 +399,8 @@ def main():
         section, r = micro_section(c.read_json(micro), builds, quiet)
         lines += section
         rows += r
-    for path in sorted(run.glob("profile-*.md")):
+    for path in [*sorted(run.glob("profile-*.md")),
+                 *sorted(run.glob("update-*.md"))]:
         lines += ["", path.read_text().rstrip(), ""]
 
     (run / "report.md").write_text("\n".join(lines).rstrip() + "\n")
