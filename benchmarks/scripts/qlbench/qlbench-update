@@ -1,0 +1,794 @@
+#!/usr/bin/env python3
+"""Apply a stream of SPARQL updates to a DBLP index and measure the updates
+and the queries in between, for several builds.
+
+    qlbench-update <dataset> <key>:<layout>[@<index key>]... --out <dir>
+                   [--rounds 3] [--checkpoints 0,0.5,1,2,5]
+                   [--queries <patterns>] [--force] [--local]
+
+The updates are synthetic and come from the index itself, so the index of
+the dataset is reused. A fixed random sample (seed SEED) of the publications
+is split in two: copies of the first part under new IRIs (`<iri>-qlbench`,
+with fresh blank nodes for the signatures and identifiers) are inserted with
+INSERT DATA, the second part is deleted with DELETE WHERE, together with its
+blank nodes. The stream and its update files are written once per dataset to
+~/qlbench/data/<dataset>/updates/ (by the server of the first build) and
+reused as long as manifest.json has the same parameters.
+
+The stream, with N the number of triples of the index and the delta the sum
+of all inserted and deleted triples so far:
+  for every checkpoint p (in percent of N): batches of GROW_SIZE triples,
+  alternating insert and delete, until the delta reaches p % of N, then the
+  queries (see below), then PROBE_REPS insert and delete batches of every
+  size in PROBE_SIZES;
+  at the end `cmd=rebuild-index` and the queries once more.
+The queries are `qlever benchmark-queries` with the Sparqloscope queries that
+match --queries (default DEFAULT_QUERIES), with an empty cache before every
+query, plus one COUNT of all triples that is compared with the expected
+number.
+
+Every round and build starts from the unchanged index: the server runs in a
+directory of the run with hard links to the index files (the rebuild writes
+there, it only renames and deletes the old files), and the script checks that
+the files of the index are unchanged afterwards. For every update the client
+time, the `time` of the server (planning, evaluateWhere, deleteTriples,
+insertTriples, ...), the delta-triples counts and the located triples per
+permutation are stored. The resource-usage log of the server gives the peak
+memory, also during the rebuild.
+
+Everything goes to <dir>/update-<dataset>.json, logs and raw results to
+<dir>/raw/. Without quiet CPUs the script stops, unless --force is given.
+--local runs the binaries natively on this machine (for tests on the Mac,
+with QLBENCH_ROOT), without Docker, CPU pinning, and empty page cache.
+"""
+import argparse
+import csv
+import gzip
+import importlib.machinery
+import importlib.util
+import json
+import os
+import random
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime
+
+import qlbench_common as c
+
+# Parameters of the stream. A change makes the next run generate it again.
+GENERATOR_VERSION = 1
+SEED = 1
+GROW_SIZE = 100_000
+PROBE_SIZES = [1_000, 10_000]
+PROBE_REPS = 3
+CHECKPOINTS = "0,0.5,1,2,5"
+# Publications per query when the generator reads them.
+FETCH_CHUNK = 2_000
+DEFAULT_QUERIES = ",".join([
+    "join-2-*", "join-3-*", "optional-join-large-large",
+    "minus-join-large-large", "exists-join-large-large",
+    "group-by-count-object-high-multiplicity",
+    "distinct-count-object-high-multiplicity",
+    "transitive-path-plus-fixed-subject", "regex-prefix-1",
+    "filter-many-results", "result-size-large", "number-of-triples"])
+TOKEN = "qlbench-update"
+SERVER = "qlbench-update-server"
+PUBLICATION = "https://dblp.org/rdf/schema#Publication"
+COPY_SUFFIX = "-qlbench"
+XSD_STRING = "http://www.w3.org/2001/XMLSchema#string"
+# A rebuild of dblp-medium takes long, the client waits for its answer.
+HTTP_TIMEOUT_S = 4 * 3600
+
+loader = importlib.machinery.SourceFileLoader(
+    "qlbench_measure", str(c.SCRIPTS / "qlbench-measure"))
+spec = importlib.util.spec_from_loader(loader.name, loader)
+measure = importlib.util.module_from_spec(spec)
+loader.exec_module(measure)
+
+
+def url():
+    return f"http://localhost:{c.PORT}"
+
+
+def post(data, content_type, accept="application/json", token=True):
+    """POST `data` to the server. Returns the client time and the parsed JSON
+    answer, or the error text instead of the answer."""
+    headers = {"Content-Type": content_type, "Accept": accept}
+    if token:
+        headers["Authorization"] = f"Bearer {TOKEN}"
+    request = urllib.request.Request(url(), data=data.encode(),
+                                     headers=headers, method="POST")
+    start = time.perf_counter()
+    try:
+        with urllib.request.urlopen(request, timeout=HTTP_TIMEOUT_S) as r:
+            body = r.read()
+        seconds = time.perf_counter() - start
+        return seconds, json.loads(body), None
+    except urllib.error.HTTPError as e:
+        return time.perf_counter() - start, None, \
+            f"HTTP {e.code}: {e.read().decode(errors='replace')[:2000]}"
+
+
+def select(query):
+    """The bindings of a SELECT query (SPARQL JSON)."""
+    _, answer, error = post(urllib.parse.urlencode({"query": query}),
+                            "application/x-www-form-urlencoded",
+                            accept="application/sparql-results+json",
+                            token=False)
+    if error:
+        sys.exit(f"query failed: {error}\n{query[:500]}")
+    return answer["results"]["bindings"]
+
+
+def count_triples():
+    rows = select("SELECT (COUNT(*) AS ?n) WHERE { ?s ?p ?o }")
+    return int(rows[0]["n"]["value"])
+
+
+# The generator
+
+def escape(text):
+    return (text.replace("\\", "\\\\").replace('"', '\\"')
+            .replace("\n", "\\n").replace("\r", "\\r").replace("\t", "\\t"))
+
+
+def term(binding):
+    """A binding of SPARQL JSON as an N-Triples term (not for blank nodes)."""
+    value = binding["value"]
+    if binding["type"] == "uri":
+        return f"<{value}>"
+    literal = f'"{escape(value)}"'
+    if "xml:lang" in binding:
+        return f"{literal}@{binding['xml:lang']}"
+    if binding.get("datatype", XSD_STRING) != XSD_STRING:
+        return f"{literal}^^<{binding['datatype']}>"
+    return literal
+
+
+def triples_pattern(values):
+    """The triples of the publications in `values` and of their blank nodes.
+    VALUES is in both branches, so that no branch scans all triples."""
+    return ("{ { VALUES ?s { " + values + " } ?s ?p ?o } UNION "
+            "{ VALUES ?s { " + values + " } ?s ?p ?o . "
+            "FILTER(isBlank(?o)) ?o ?q ?x } }")
+
+
+def fetch(iris):
+    """For every publication its triples and the triples of its blank nodes,
+    as {iri: (direct, children)} with the bindings of SPARQL JSON."""
+    values = " ".join(f"<{i}>" for i in iris)
+    result = {i: ([], []) for i in iris}
+    for row in select("SELECT ?s ?p ?o ?q ?x WHERE "
+                      + triples_pattern(values)):
+        direct, children = result[row["s"]["value"]]
+        if "q" in row:
+            children.append((row["o"], row["q"], row["x"]))
+        else:
+            direct.append((row["p"], row["o"]))
+    return result
+
+
+def copy_text(iri, direct, children, blank):
+    """The triples of a copy of the publication `iri` under a new IRI. The
+    blank nodes get labels that are new in the request (`blank` counts)."""
+    new = f"<{iri}{COPY_SUFFIX}>"
+    labels = {}
+
+    def label(binding):
+        if binding["value"] not in labels:
+            labels[binding["value"]] = f"_:b{blank[0]}"
+            blank[0] += 1
+        return labels[binding["value"]]
+
+    def obj(binding):
+        if binding["type"] == "bnode":
+            return label(binding)
+        return new if binding["value"] == iri else term(binding)
+
+    lines = [f"{new} {term(p)} {obj(o)} ." for p, o in direct]
+    lines += [f"{label(b)} {term(q)} {obj(x)} ." for b, q, x in children
+              if x["type"] != "bnode"]
+    return lines
+
+
+class Pool:
+    """The sampled publications, read from the server in chunks."""
+
+    def __init__(self, iris):
+        self.iris, self.next, self.ready = iris, 0, []
+
+    def take(self):
+        if not self.ready:
+            if self.next >= len(self.iris):
+                sys.exit("the sample of publications is used up")
+            chunk = self.iris[self.next:self.next + FETCH_CHUNK]
+            self.next += len(chunk)
+            fetched = fetch(chunk)
+            self.ready = [(i, *fetched[i]) for i in chunk if fetched[i][0]]
+            self.ready.reverse()
+        return self.ready.pop()
+
+
+def make_batch(kind, size, pool, path):
+    """Write one update of at least `size` triples to `path`. Returns the
+    number of triples and publications."""
+    triples, iris, lines, blank = 0, [], [], [0]
+    while triples < size:
+        iri, direct, children = pool.take()
+        iris.append(iri)
+        triples += len(direct) + len({(b["value"], q["value"], x["value"])
+                                      for b, q, x in children})
+        if kind == "insert":
+            lines += copy_text(iri, direct, children, blank)
+    if kind == "insert":
+        text = "INSERT DATA {\n" + "\n".join(lines) + "\n}\n"
+    else:
+        values = " ".join(f"<{i}>" for i in iris)
+        text = ("DELETE { ?s ?p ?o . ?o ?q ?x } WHERE "
+                + triples_pattern(values) + "\n")
+    with gzip.open(path, "wt") as f:
+        f.write(text)
+    return triples, len(iris)
+
+
+def sample_publications(n_needed, log):
+    """A fixed random sample of the publications (the result is sorted by the
+    index, so it is the same for every build of the same data)."""
+    rows = select(f"SELECT ?s WHERE {{ ?s a <{PUBLICATION}> }}")
+    iris = [r["s"]["value"] for r in rows]
+    c.say(f"{len(iris):,} publications, sampling {min(n_needed, len(iris)):,}",
+          log)
+    return random.Random(SEED).sample(iris, min(n_needed, len(iris)))
+
+
+def stream_params(dataset, checkpoints):
+    data = c.ROOT / "data" / dataset
+    inputs = sorted((f.name, f.stat().st_size) for f in data.iterdir()
+                    if f.suffix in (".ttl", ".nt", ".gz", ".bz2"))
+    return {"version": GENERATOR_VERSION, "seed": SEED, "grow": GROW_SIZE,
+            "probe_sizes": PROBE_SIZES, "probe_reps": PROBE_REPS,
+            "checkpoints": checkpoints, "inputs": inputs}
+
+
+def generate(dataset, checkpoints, log):
+    """Write the update files and manifest.json of the stream. The server of
+    the dataset must be running."""
+    folder = c.ROOT / "data" / dataset / "updates"
+    folder.mkdir(exist_ok=True)
+    for f in folder.glob("*.ru.gz"):
+        f.unlink()
+    n = count_triples()
+    probes = len(checkpoints) * 2 * PROBE_REPS * sum(PROBE_SIZES)
+    total = max(checkpoints) / 100 * n + GROW_SIZE + probes
+    # About 40 triples per publication, half of the delta needs no sample
+    # (copies and deletions take from the same pool), so this is generous.
+    pool = Pool(sample_publications(int(total / 15) + 1000, log))
+    steps, delta, kinds = [], 0, ["insert", "delete"]
+
+    def batch(kind, size, phase):
+        nonlocal delta
+        name = f"{len(steps):04d}-{kind}-{size}.ru.gz"
+        triples, pubs = make_batch(kind, size, pool, folder / name)
+        delta += triples
+        steps.append({"phase": phase, "kind": kind, "size": size,
+                      "file": name, "triples": triples,
+                      "publications": pubs, "delta_after": delta})
+
+    for i, percent in enumerate(checkpoints):
+        while delta < percent / 100 * n:
+            batch(kinds[len(steps) % 2], GROW_SIZE, "grow")
+        steps.append({"phase": "queries", "checkpoint": i,
+                      "percent": percent, "delta": delta})
+        c.say(f"checkpoint {percent} %: delta {delta:,} triples", log)
+        for size in PROBE_SIZES:
+            for _ in range(PROBE_REPS):
+                for kind in kinds:
+                    batch(kind, size, "probe")
+    steps.append({"phase": "rebuild"})
+    steps.append({"phase": "queries", "checkpoint": len(checkpoints),
+                  "percent": "rebuilt", "delta": 0})
+    manifest = {"params": stream_params(dataset, checkpoints),
+                "index_triples": n,
+                "date": datetime.now().isoformat(timespec="seconds"),
+                "steps": steps}
+    c.write_json(folder / "manifest.json", manifest)
+    return manifest
+
+
+def stream(dataset, checkpoints):
+    """The manifest of the stored stream, if it has the current parameters."""
+    path = c.ROOT / "data" / dataset / "updates" / "manifest.json"
+    if path.exists():
+        manifest = c.read_json(path)
+        if manifest["params"] == stream_params(dataset, checkpoints):
+            return manifest
+    return None
+
+
+# The server
+
+def index_files(dataset, index_key, layout):
+    return [f for f in c.index_dir(dataset, index_key, layout).iterdir()
+            if f.name.startswith(dataset + ".") and f.is_file()]
+
+
+def file_state(files):
+    return {f.name: (f.stat().st_size, f.stat().st_mtime_ns) for f in files}
+
+
+def link_index(dataset, index_key, layout, work):
+    """Hard links to the index files in `work` (a copy on another file
+    system)."""
+    work.mkdir(parents=True, exist_ok=True)
+    for f in index_files(dataset, index_key, layout):
+        target = work / f.name
+        if target.exists():
+            target.unlink()
+        try:
+            os.link(f, target)
+        except OSError:
+            subprocess.run(["cp", f, target], check=True)
+
+
+def update_args(server):
+    """The server arguments with the access token, a manual rebuild that keeps
+    no old index, and without an access token of the Qleverfile."""
+    args, skip = [], False
+    for word in server:
+        if skip:
+            skip = False
+            continue
+        if word in ("-a", "--access-token"):
+            skip = True
+            continue
+        if word.startswith("--access-token="):
+            continue
+        args.append(word)
+    return args + ["--access-token", TOKEN,
+                   "--rebuild-index-strategy", "manual",
+                   "--rebuild-keep-previous-index-dirs", "none"]
+
+
+class Server:
+    """qlever-server of one build in `work`, in Docker or (with --local) as a
+    process of this machine. With `index`, that directory is mounted
+    read-only under /index (for the links of the generator)."""
+
+    def __init__(self, key, layout, work, args, log_path, local, log,
+                 index=None):
+        self.local, self.log_path, self.process = local, log_path, None
+        binary = c.bin_dir(key, layout) / "qlever-server"
+        if local:
+            self.process = subprocess.Popen(
+                [binary, *args], cwd=work, stdout=open(log_path, "w"),
+                stderr=subprocess.STDOUT)
+            return
+        info = c.build_info(key, layout)
+        mounts = ["-v", f"{index}:/index:ro"] if index else []
+        c.docker_rm(SERVER)
+        c.run(["docker", "run", "-d", "--name", SERVER,
+               "--cpuset-cpus", c.MEASURE_CPUS, "--memory", c.MEMORY,
+               "--memory-swap", c.MEMORY, *c.WITH_IO_URING,
+               "-p", f"127.0.0.1:{c.PORT}:{c.PORT}",
+               "-v", f"{c.bin_dir(key, layout)}:/qlever/bin:ro", *mounts,
+               "-v", f"{work.resolve()}:/work", "-w", "/work",
+               "--entrypoint", "/qlever/bin/qlever-server",
+               info["image"], *args], log)
+
+    def running(self):
+        if self.local:
+            return self.process.poll() is None
+        return c.output(["docker", "inspect", "-f", "{{.State.Running}}",
+                         SERVER], check=False) == "true"
+
+    def wait(self):
+        for _ in range(900):
+            try:
+                urllib.request.urlopen(url(), timeout=1)
+                return True
+            except urllib.error.HTTPError:
+                return True
+            except OSError:
+                pass
+            if not self.running():
+                return False
+            time.sleep(1)
+        return False
+
+    def peak_rss_mb(self):
+        if self.local or not self.running():
+            return None
+        pid = c.output(["docker", "inspect", "-f", "{{.State.Pid}}", SERVER])
+        return c.peak_rss_mb(pid)
+
+    def stop(self):
+        if self.local:
+            self.process.terminate()
+            self.process.wait()
+            return {"oom": False}
+        result = {"oom": c.container_oom(SERVER)}
+        subprocess.run(["docker", "logs", SERVER],
+                       stdout=open(self.log_path, "w"),
+                       stderr=subprocess.STDOUT)
+        c.docker_rm(SERVER)
+        return result
+
+
+def resource_usage(work, name):
+    """The rows of a resource-usage log of the server: `server` for the whole
+    run, `index` for the rebuild."""
+    path = work / f"{name}.resource-usage-log.tsv"
+    if not path.exists():
+        return []
+    with open(path) as f:
+        return list(csv.DictReader(f, delimiter="\t"))
+
+
+def peak_mb(rows, start=None, end=None):
+    """The highest RSS (column `rss`, in bytes) in the rows, only between the
+    Unix times `start` and `end` if given, in MB."""
+    values = [int(r["rss"]) for r in rows if r.get("rss")
+              and (start is None
+                   or start <= int(r["timestamp_ms"]) / 1000 <= end)]
+    return round(max(values) / 2**20) if values else None
+
+
+# One round
+
+def apply_update(path):
+    with gzip.open(path, "rt") as f:
+        text = f.read()
+    seconds, answer, error = post(text, "application/sparql-update")
+    result = {"client_s": round(seconds, 4)}
+    if error:
+        result["error"] = error
+        return result
+    # The request has one operation, its answer holds the counts and the
+    # phases of the update (evaluateWhere, deleteTriples, insertTriples).
+    result["request_time"] = answer.get("time")
+    operation = (answer.get("operations") or [{}])[0]
+    for key in ("time", "delta-triples", "located-triples"):
+        if key in operation:
+            result[key] = operation[key]
+    return result
+
+
+def run_queries(dataset, label, rnd, step, data, args, out, log):
+    """The COUNT of all triples and the Sparqloscope queries."""
+    start = time.perf_counter()
+    count = count_triples()
+    result = {"count": count, "count_s": round(time.perf_counter() - start, 4)}
+    stem = f"{dataset}.{label}-r{rnd}-c{step['checkpoint']}"
+    client = [] if args.local else ["taskset", "-c", c.CLIENT_CPUS]
+    c.run([*client, c.QLEVER, "benchmark-queries",
+           "--queries-tsv", args.tsv, "--clear-cache", "yes",
+           "--host-name", "localhost", "--port", str(c.PORT),
+           "--timeout", args.timeout, "--accept", measure.ACCEPT,
+           "--results-dir", out / "raw", "--result-file", stem], log, cwd=data)
+    result["queries"] = measure.read_results(out / "raw" /
+                                             f"{stem}.results.yaml")
+    return result
+
+
+def one_round(dataset, key, layout, index_key, rnd, manifest, data, args,
+              out, log):
+    label = c.entry_label(key, layout)
+    updates = data / "updates"
+    work = out / "raw" / f"{dataset}.{label}-r{rnd}.update"
+    before = file_state(index_files(dataset, index_key, layout))
+    link_index(dataset, index_key, layout, work)
+    dropped = False if args.local else c.drop_caches(log)
+    load = os.getloadavg()[0] if args.local else c.load_average()
+    result = {"round": rnd, "load_before": load,
+              "dropped_caches": dropped, "updates": [], "checkpoints": []}
+    server = Server(key, layout, work, args.server,
+                    out / "raw" / f"{dataset}.{label}-r{rnd}.server-log.txt",
+                    args.local, log)
+    expected = manifest["index_triples"]
+    try:
+        if not server.wait():
+            sys.exit(f"server {label} did not start, see {server.log_path}")
+        for i, step in enumerate(manifest["steps"]):
+            if step["phase"] in ("grow", "probe"):
+                r = apply_update(updates / step["file"])
+                r.update(step=i, phase=step["phase"], kind=step["kind"],
+                         size=step["size"])
+                result["updates"].append(r)
+                if "error" in r:
+                    sys.exit(f"update {step['file']} failed: {r['error']}")
+                after = r.get("delta-triples", {}).get("after", {})
+                expected = (manifest["index_triples"]
+                            + after.get("inserted", 0) - after.get("deleted", 0))
+            elif step["phase"] == "rebuild":
+                c.say(f"{label} round {rnd}: rebuild", log)
+                start = time.time()
+                seconds, answer, error = post(
+                    urllib.parse.urlencode({"cmd": "rebuild-index"}),
+                    "application/x-www-form-urlencoded")
+                result["rebuild"] = {"s": round(seconds, 3), "start": start,
+                                     "end": time.time(), "answer": answer,
+                                     "error": error}
+                if error:
+                    sys.exit(f"rebuild failed: {error}")
+            else:
+                c.say(f"{label} round {rnd}: queries at {step['percent']} %",
+                      log)
+                r = run_queries(dataset, label, rnd, step, data, args, out,
+                                log)
+                r.update(step=i, percent=step["percent"], delta=step["delta"],
+                         expected_count=expected)
+                result["checkpoints"].append(r)
+        result["peak_rss_mb"] = server.peak_rss_mb()
+        result["server_died"] = not server.running()
+    finally:
+        result.update(server.stop())
+        rows = resource_usage(work, f"{dataset}.server")
+        result["resource_peak_mb"] = peak_mb(rows)
+        if "rebuild" in result:
+            rebuild = result["rebuild"]
+            peaks = [p for p in (peak_mb(rows, rebuild["start"], rebuild["end"]),
+                                 peak_mb(resource_usage(work, f"{dataset}.index")))
+                     if p is not None]
+            rebuild["peak_rss_mb"] = max(peaks) if peaks else None
+        # The logs stay, the index files (several GB) go.
+        for f in work.iterdir():
+            if f.is_file() and not f.name.endswith((".tsv", ".jsonl", ".txt",
+                                                    ".log")):
+                f.unlink()
+            elif f.is_dir():
+                subprocess.run(["rm", "-rf", f])
+    if file_state(index_files(dataset, index_key, layout)) != before:
+        sys.exit(f"the index of {label} changed during the round")
+    return result
+
+
+# The summary
+
+def phase_ms(time_json, name):
+    """The time of the trace `name` (in ms) anywhere in the `time` of an
+    update answer, or None."""
+    if not isinstance(time_json, dict):
+        return None
+    for key, value in time_json.items():
+        if key == name:
+            return value["total"] if isinstance(value, dict) else value
+        found = phase_ms(value, name)
+        if found is not None:
+            return found
+    return None
+
+
+def fmt(value, digits=3):
+    return "-" if value is None else f"{value:.{digits}g}"
+
+
+def summarize(result):
+    """The Markdown summary of update-<dataset>.json: update times at every
+    checkpoint, query times relative to the start, and the rebuild."""
+    dataset, entries = result["dataset"], result["entries"]
+    stream_ = result["stream"]
+    lines = [f"## Updates {dataset}", "",
+             f"{stream_['index_triples']:,} index triples, stream of "
+             f"{stream_['date']} (seed {stream_['params']['seed']}), "
+             f"{result['rounds']} rounds. Update times are the client time "
+             "per 1000 triples (median over rounds and batches), the delta "
+             "is in percent of the index triples."]
+    sizes = stream_["params"]["probe_sizes"] + [stream_["params"]["grow"]]
+    for label, entry in entries.items():
+        rounds = entry["rounds"]
+        if not rounds:
+            continue
+        lines += ["", f"### {label}", "",
+                  "| Delta % | " + " | ".join(
+                      f"{k} {s:,}" for s in sizes for k in ("ins", "del"))
+                  + " | Queries geomean s | vs 0 % | COUNT ok |",
+                  "|---" * (2 * len(sizes) + 4) + "|"]
+        checkpoints = [cp["percent"] for cp in rounds[0]["checkpoints"]]
+        base_geo = None
+        for i, percent in enumerate(checkpoints):
+            cells = []
+            for size in sizes:
+                for kind in ("insert", "delete"):
+                    values = []
+                    for r in rounds:
+                        for u in r["updates"]:
+                            if u["kind"] != kind or u["size"] != size:
+                                continue
+                            # Probes belong to the checkpoint before them,
+                            # growing batches to the one after them.
+                            at = sum(1 for cp in r["checkpoints"]
+                                     if cp["step"] < u["step"]) - 1
+                            if u["phase"] == "grow":
+                                at += 1
+                            if at != i:
+                                continue
+                            n = u.get("delta-triples", {}).get(
+                                "operation", {}).get("total") or size
+                            values.append(1000 * u["client_s"] / n)
+                    cells.append(fmt(c.median(values) * 1000)
+                                 + " ms" if values else "-")
+            medians = []
+            names = [q["name"] for q in rounds[0]["checkpoints"][i]["queries"]]
+            for name in names:
+                times = [q["client_s"] for r in rounds
+                         for q in r["checkpoints"][i]["queries"]
+                         if q["name"] == name and q["client_s"] is not None
+                         and not q["error"]]
+                if times:
+                    medians.append(c.median(times))
+            geo = c.geomean(medians) if medians else None
+            if i == 0:
+                base_geo = geo
+            ok = all(r["checkpoints"][i]["count"]
+                     == r["checkpoints"][i]["expected_count"] for r in rounds)
+            lines.append(f"| {percent} | " + " | ".join(cells)
+                         + f" | {fmt(geo)} | "
+                         + f"{fmt(geo / base_geo if geo and base_geo else None)}"
+                         + f" | {'yes' if ok else 'NO'} |")
+        # Where the server spends the time of the growing batches.
+        for kind in ("insert", "delete"):
+            grow = [u for r in rounds for u in r["updates"]
+                    if u["phase"] == "grow" and u["kind"] == kind]
+            parts = []
+            for name in ("evaluateWhere", "vocabLookup", f"{kind}Triples",
+                         "consolidateSortedDeltaTriples"):
+                values = [v for v in (phase_ms(u.get("time"), name)
+                                      for u in grow) if v is not None]
+                if values:
+                    parts.append(f"{name} {fmt(c.median(values))}")
+            if parts:
+                lines += ["", f"Server time of the {kind} batches of "
+                          f"{sizes[-1]:,} triples (median ms): "
+                          + ", ".join(parts) + "."]
+        rebuilds = [r["rebuild"] for r in rounds if "rebuild" in r]
+        if rebuilds:
+            peaks = [b["peak_rss_mb"] for b in rebuilds if b["peak_rss_mb"]]
+            lines += ["", f"Rebuild: median {fmt(c.median([b['s'] for b in rebuilds]))} s"
+                      + (f", peak RSS {max(peaks):,} MB" if peaks else "")
+                      + f". Peak RSS of the server: "
+                      + ", ".join(str(r.get("resource_peak_mb")) for r in rounds)
+                      + " MB per round."]
+    # Split against legacy of the same commit, per checkpoint.
+    pairs = [(label, entry) for label, entry in entries.items()
+             if not c.is_split(entry["layout"])]
+    for label, legacy in pairs:
+        for other_label, other in entries.items():
+            if other["key"] != legacy["key"] or other is legacy:
+                continue
+            lines += ["", f"{other_label} / {label}: "
+                      + ", ".join(ratio_at(legacy, other, i)
+                                  for i in range(len(
+                                      legacy["rounds"][0]["checkpoints"])))
+                      + " (geomean of the query ratios per checkpoint)."]
+    return lines
+
+
+def ratio_at(a, b, i):
+    def medians(entry):
+        out = {}
+        for r in entry["rounds"]:
+            for q in r["checkpoints"][i]["queries"]:
+                if q["client_s"] is not None and not q["error"]:
+                    out.setdefault(q["name"], []).append(q["client_s"])
+        return {k: c.median(v) for k, v in out.items()}
+    ma, mb = medians(a), medians(b)
+    ratios = [mb[k] / ma[k] for k in ma if k in mb and ma[k] > 0]
+    percent = a["rounds"][0]["checkpoints"][i]["percent"]
+    return f"{percent} %: {fmt(c.geomean(ratios)) if ratios else '-'}"
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("dataset", choices=c.DATASETS)
+    parser.add_argument("entries", nargs="+", metavar="key:layout[@key]")
+    parser.add_argument("--out", required=True)
+    parser.add_argument("--rounds", type=int, default=3)
+    parser.add_argument("--checkpoints", default=CHECKPOINTS,
+                        help="delta in percent of the index triples at which "
+                        f"the queries run (default {CHECKPOINTS})")
+    parser.add_argument("--queries", metavar="PATTERNS",
+                        default=DEFAULT_QUERIES,
+                        help="the Sparqloscope queries at every checkpoint, "
+                        "comma-separated fnmatch patterns")
+    parser.add_argument("--skip-queries", metavar="PATTERNS")
+    parser.add_argument("--force", action="store_true",
+                        help="measure even if the CPU is not quiet")
+    parser.add_argument("--local", action="store_true",
+                        help="run the binaries natively, without Docker")
+    parser.add_argument("--log", help="append the output to this file")
+    parser.add_argument("--summary", action="store_true",
+                        help="only write update-<dataset>.md from the "
+                        "update-<dataset>.json in --out")
+    args = parser.parse_args()
+    if args.summary:
+        path = c.Path(args.out) / f"update-{args.dataset}.json"
+        path.with_suffix(".md").write_text(
+            "\n".join(summarize(c.read_json(path))) + "\n")
+        return
+
+    entries = [c.parse_measure_entry(e) for e in args.entries]
+    checkpoints = sorted({float(p) for p in args.checkpoints.split(",")})
+    out = c.Path(args.out)
+    (out / "raw").mkdir(parents=True, exist_ok=True)
+    log = args.log or out / "update.log"
+    if not args.local:
+        os.sched_setaffinity(0, {int(x) for x in c.CLIENT_CPUS.split(",")})
+    state = None if args.local else c.require_quiet(args.force)
+    data = c.ROOT / "data" / args.dataset
+    for key, layout, index_key in entries:
+        if not (c.index_dir(args.dataset, index_key, layout)
+                / "index-info.json").exists():
+            sys.exit(f"no index of {key}:{layout}, run qlbench-index first")
+        if not (c.bin_dir(key, layout) / "qlever-server").exists():
+            sys.exit(f"no qlever-server for {key}:{layout}, run qlbench-build")
+    args.tsv = measure.query_file(args.dataset, data, out, args)
+    args.timeout = c.qleverfile_timeout(data)
+    args.server = update_args(c.server_args(data, args.dataset, args.timeout))
+    if args.local:
+        args.server = [w.replace("/qlever/bin/", "") for w in args.server]
+
+    manifest = stream(args.dataset, checkpoints)
+    if manifest is None:
+        key, layout, index_key = entries[0]
+        c.say(f"generating the update stream of {args.dataset} with "
+              f"{key}:{layout}", log)
+        work = out / "raw" / f"{args.dataset}.generate"
+        work.mkdir(parents=True, exist_ok=True)
+        index = c.index_dir(args.dataset, index_key, layout)
+        for f in index_files(args.dataset, index_key, layout):
+            if not (work / f.name).is_symlink():
+                (work / f.name).symlink_to(f if args.local
+                                           else f"/index/{f.name}")
+        server = Server(key, layout, work, args.server,
+                        out / "raw" / f"{args.dataset}.generate.log",
+                        args.local, log, index=None if args.local else index)
+        try:
+            if not server.wait():
+                sys.exit("the server for the generator did not start")
+            start = time.perf_counter()
+            manifest = generate(args.dataset, checkpoints, log)
+            c.say(f"generated {len(manifest['steps'])} steps in "
+                  f"{time.perf_counter() - start:.0f} s", log)
+        finally:
+            server.stop()
+
+    result = {"dataset": args.dataset, "rounds": args.rounds,
+              "timeout": args.timeout, "server_args": args.server,
+              "queries_tsv": args.tsv.name, "local": args.local,
+              "cpus": c.MEASURE_CPUS, "client_cpus": c.CLIENT_CPUS,
+              "memory": c.MEMORY, "cpu_state": state,
+              "quiet": None if args.local else c.is_quiet(state),
+              "stream": {k: manifest[k] for k in ("params", "index_triples",
+                                                  "date")},
+              "entries": {}}
+    if not args.local:
+        result["environment"] = c.environment()
+    for key, layout, index_key in entries:
+        result["entries"][c.entry_label(key, layout)] = {
+            "key": key, "layout": layout, "index_key": index_key,
+            "index": c.read_json(c.index_dir(args.dataset, index_key, layout)
+                                 / "index-info.json"),
+            "rounds": []}
+    path = out / f"update-{args.dataset}.json"
+    for rnd in range(1, args.rounds + 1):
+        shift = (rnd - 1) % len(entries)
+        for key, layout, index_key in entries[shift:] + entries[:shift]:
+            c.say(f"{args.dataset} update round {rnd}/{args.rounds}: "
+                  f"{key}:{layout}", log)
+            r = one_round(args.dataset, key, layout, index_key, rnd, manifest,
+                          data, args, out, log)
+            result["entries"][c.entry_label(key, layout)]["rounds"].append(r)
+            # Saved after every round, a crash later keeps what is done.
+            c.write_json(path, result)
+    path.with_suffix(".md").write_text("\n".join(summarize(result)) + "\n")
+    c.say(f"results in {path}", log)
+
+
+if __name__ == "__main__":
+    main()
