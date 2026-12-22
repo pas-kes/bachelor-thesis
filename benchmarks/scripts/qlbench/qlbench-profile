@@ -31,8 +31,13 @@ symbols that perf cannot resolve). The summary goes
 to <dir>/profile-<dataset>.md, which qlbench-report puts into the report, the
 times to <dir>/profile-<dataset>.json. The perf data itself is deleted after
 the reports. Without quiet CPUs the script stops, unless --force is given.
+
+On the dblp datasets the query `delete-where` is the WHERE clause of the first
+delete of 100k triples of the update stream (qlbench-update), as a SELECT
+query. The stream must exist, and the index has no delta triples here.
 """
 import argparse
+import gzip
 import json
 import math
 import re
@@ -104,11 +109,12 @@ def http(params=None, data=None, timeout=900):
         return r.read()
 
 
-def run_query(sparql):
-    """Client time and answer of the query, on an empty cache."""
+def run_query(params):
+    """Client time and answer of the query, on an empty cache. `params` are the
+    fields of the POST request (`query`, `send`)."""
     http({"cmd": "clear-cache"})
     start = time.perf_counter()
-    body = http(data=urllib.parse.urlencode({"query": sparql}).encode())
+    body = http(data=urllib.parse.urlencode(params).encode())
     return time.perf_counter() - start, json.loads(body)
 
 
@@ -419,6 +425,17 @@ def summary(dataset, result, out):
     (out / f"profile-{dataset}.md").write_text("\n".join(lines))
 
 
+def delete_where(data):
+    """The query `delete-where` (see above), None without an update stream."""
+    files = sorted((data / "updates").glob("*-delete-100000.ru.gz"))
+    if not files:
+        return None
+    with gzip.open(files[0], "rt") as f:
+        where = f.read().partition(" WHERE ")[2]
+    # Only the first row is exported, the update exports nothing either.
+    return {"query": f"SELECT ?s ?p ?o ?q ?x WHERE {where}", "send": 1}
+
+
 def main():
     parser = argparse.ArgumentParser(
         description=__doc__,
@@ -456,10 +473,13 @@ def main():
     sparql = {}
     for line in (data / f"{args.dataset}.benchmark.tsv").read_text().splitlines():
         name, _, query = line.partition("\t")
-        sparql[name.split(" [")[0].strip()] = query
+        sparql[name.split(" [")[0].strip()] = {"query": query}
+    if where := delete_where(data):
+        sparql["delete-where"] = where
     for query in args.queries:
         if not c.NAME_RE.match(query) or query not in sparql:
-            sys.exit(f"no query {query} in {args.dataset}.benchmark.tsv")
+            sys.exit(f"no query {query} in {args.dataset}.benchmark.tsv"
+                     " (delete-where needs the stream of qlbench-update)")
     for key, layout, index_key in entries:
         if not (c.index_dir(args.dataset, index_key, layout)
                 / "index-info.json").exists():
