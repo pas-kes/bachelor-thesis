@@ -1,0 +1,160 @@
+{
+  "dataset": "dblp-part",
+  "queries": [
+    "delete-where",
+    "filter-many-results"
+  ],
+  "seconds": 10.0,
+  "sample_hz": 199,
+  "event": "cpu-clock",
+  "instruction_period": 1000000,
+  "reps": 0,
+  "addresses": [],
+  "server_args": [
+    "-i",
+    "dblp-part",
+    "-j",
+    "3",
+    "-p",
+    "7099",
+    "-m",
+    "11G",
+    "-c",
+    "1G",
+    "-e",
+    "1G",
+    "-k",
+    "200",
+    "-s",
+    "180s",
+    "--index-description",
+    "part of DBLP (116 M triples): first 100 million lines of dblp.ttl.gz, a hard link to ../dblp/dblp-100M.ttl"
+  ],
+  "cpus": "6,8,10",
+  "perf_cpus": "0,2,4",
+  "memory": "13g",
+  "cpu_state": {
+    "boost": "0",
+    "smt": "off",
+    "governor": "performance"
+  },
+  "quiet": true,
+  "environment": {
+    "kernel": "6.12.121+deb13-amd64",
+    "qlever_cli": "qlever 0.7.0",
+    "docker": "26.1.5+dfsg1",
+    "cpu": "AMD Ryzen 5 2600 Six-Core Processor"
+  },
+  "builds": {
+    "fa1f3f84864d-legacy": {
+      "key": "fa1f3f84864d",
+      "layout": "legacy",
+      "index_key": "fa1f3f84864d",
+      "queries": {
+        "delete-where": {
+          "min_s": 1.0061707469976682,
+          "reps": 8,
+          "warm_s": 1.3110824110008252,
+          "stat": {
+            "cycles": 9947271274.125,
+            "instructions": 25304879878.25,
+            "branches": 3565525609.25,
+            "branch-misses": 84011709.375,
+            "stalled-cycles-frontend": 312059151.375,
+            "stalled-cycles-backend": 4398892330.0,
+            "L1-icache-load-misses": 9902986.125,
+            "L1-dcache-load-misses": 181551823.5,
+            "iTLB-load-misses": 42956.0,
+            "cache-misses": 26586671.125
+          },
+          "stat_ls": {
+            "loads": 7877128642.625,
+            "stores": 4064921596.0,
+            "stlf": 1876884627.0,
+            "stli": 113174697.0,
+            "misaligned": 336261110.5
+          }
+        },
+        "filter-many-results": {
+          "min_s": 0.22894622400053777,
+          "reps": 41,
+          "warm_s": 0.24404627599869855,
+          "stat": {
+            "cycles": 1850749665.2682927,
+            "instructions": 5720186641.926829,
+            "branches": 1039114030.0243902,
+            "branch-misses": 6053040.463414635,
+            "stalled-cycles-frontend": 16188354.829268293,
+            "stalled-cycles-backend": 834180607.8780488,
+            "L1-icache-load-misses": 1650953.8292682928,
+            "L1-dcache-load-misses": 26539987.43902439,
+            "iTLB-load-misses": 12407.439024390244,
+            "cache-misses": 4810157.975609756
+          },
+          "stat_ls": {
+            "loads": 1704644214.804878,
+            "stores": 741935592.0487804,
+            "stlf": 649860857.4878049,
+            "stli": 46246954.26829268,
+            "misaligned": 39631950.219512194
+          }
+        }
+      }
+    },
+    "fa1f3f84864d-split": {
+      "key": "fa1f3f84864d",
+      "layout": "split",
+      "index_key": "fa1f3f84864d",
+      "queries": {
+        "delete-where": {
+          "min_s": 1.2098056220020226,
+          "reps": 7,
+          "warm_s": 1.578914239002188,
+          "stat": {
+            "cycles": 12115076402.571428,
+            "instructions": 31126425440.857143,
+            "branches": 4431034710.571428,
+            "branch-misses": 94671412.85714285,
+            "stalled-cycles-frontend": 183196128.57142857,
+            "stalled-cycles-backend": 5954180399.428572,
+            "L1-icache-load-misses": 14130593.0,
+            "L1-dcache-load-misses": 333004240.28571427,
+            "iTLB-load-misses": 53435.857142857145,
+            "cache-misses": 39554276.571428575
+          },
+          "stat_ls": {
+            "loads": 9923460311.0,
+            "stores": 5236332966.428572,
+            "stlf": 2343415450.857143,
+            "stli": 133637367.85714285,
+            "misaligned": 368137742.4285714
+          }
+        },
+        "filter-many-results": {
+          "min_s": 1.7178226449977956,
+          "reps": 6,
+          "warm_s": 1.7199886529997457,
+          "stat": {
+            "cycles": 7675890160.5,
+            "instructions": 8644870135.833334,
+            "branches": 1126780939.6666667,
+            "branch-misses": 7296853.5,
+            "stalled-cycles-frontend": 22240768.333333332,
+            "stalled-cycles-backend": 6327368647.333333,
+            "L1-icache-load-misses": 3140020.5,
+            "L1-dcache-load-misses": 36300621.166666664,
+            "iTLB-load-misses": 96797.5,
+            "cache-misses": 10065011.166666666
+          },
+          "stat_ls": {
+            "loads": 2404769799.5,
+            "stores": 2622274978.3333335,
+            "stlf": 915339010.3333334,
+            "stli": 790452343.3333334,
+            "misaligned": 42434750.166666664
+          }
+        }
+      }
+    }
+  }
+}
