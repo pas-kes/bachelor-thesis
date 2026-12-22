@@ -47,7 +47,7 @@ from pathlib import Path
 import qlbench_common as c
 
 IDLE_SECONDS = 600
-MIN_FREE_GB = 60
+MIN_FREE_GB = 40
 GZIP_ABOVE = 256 * 1024
 LOCK = c.ROOT / "measuring.lock"
 
@@ -137,19 +137,37 @@ def free_gb():
 
 
 def clean_up(log):
-    """Delete the least recently used indexes, binaries and sources until
-    MIN_FREE_GB are free. What a job in the queue needs stays."""
+    """Delete the least recently used uploads, sources, binaries, and
+    indexes until MIN_FREE_GB are free, the indexes last. What a job in the
+    queue or the running job needs stays, and so does the newest index of
+    every dataset and layout with its sources, so that the next base can run
+    on it (`c.reusable_index` reads the IndexFormatVersion.h of its sources).
+    Uploads younger than an hour stay too, because their job may not be in
+    the queue yet."""
     if free_gb() >= MIN_FREE_GB:
         return
-    needed = set()
-    for path in list((c.ROOT / "queue").glob("*.json")):
+    keep = set()
+    for path in [*(c.ROOT / "queue").glob("*.json"),
+                 *(c.ROOT / "running").glob("*.json")]:
         job = c.read_json(path)
-        needed |= {s["key"] for s in [job["base"], *job["targets"]]}
-    candidates = [p for folder in ("index", "bin", "src")
-                  for p in (c.ROOT / folder).glob("*") if p.is_dir()]
+        keep |= {s["key"] for s in [job["base"], *job["targets"]]}
+    newest = {}
+    for info in (c.ROOT / "index").glob("*/index-info.json"):
+        i = c.read_json(info)
+        newest[(i["dataset"], i["layout"])] = max(
+            newest.get((i["dataset"], i["layout"]), ("", "")),
+            (i.get("date", ""), i["key"]))
+    keep |= {key for _, key in newest.values()}
+    candidates = [p for folder in ("index", "bin", "src", "incoming")
+                  for p in (c.ROOT / folder).glob("*")
+                  if p.is_dir() and not p.name.startswith(".")]
     candidates = [p for p in candidates
-                  if not any(key in p.name for key in needed)]
-    for path in sorted(candidates, key=lambda p: p.stat().st_mtime):
+                  if not any(key in p.name or p == c.source_dir(key)
+                             for key in keep)
+                  and not (p.parent.name == "incoming"
+                           and time.time() - p.stat().st_mtime < 3600)]
+    for path in sorted(candidates, key=lambda p: (p.parent.name == "index",
+                                                  p.stat().st_mtime)):
         if free_gb() >= MIN_FREE_GB:
             break
         c.say(f"clean-up: deleting {path}", log)
