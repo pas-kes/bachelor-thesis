@@ -1,0 +1,533 @@
+=== OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const
+ Percent |	Source code & Disassembly of qlever-server for cpu-clock (1080 samples, percent: local period)
+--------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3      Disassembly of section .text:
+         :
+         : 5      0000000000b8a8c0 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const>:
+    0.37 :   b8a8c0: endbr64
+    0.19 :   b8a8c4: push   %r15
+    0.19 :   b8a8c6: push   %r14
+    0.74 :   b8a8c8: mov    %rdi,%r14
+    0.00 :   b8a8cb: push   %r13
+    0.19 :   b8a8cd: push   %r12
+    4.07 :   b8a8cf: mov    %rsi,%r12
+    0.19 :   b8a8d2: push   %rbp
+    0.00 :   b8a8d3: mov    %rsi,%rbp
+    0.09 :   b8a8d6: push   %rbx
+    0.37 :   b8a8d7: shr    $0x3c,%rbp
+    1.20 :   b8a8db: mov    %rdx,%rbx
+    0.00 :   b8a8de: sub    $0x18,%rsp
+    3.52 :   b8a8e2: mov    %rsi,0x8(%rsp)
+    3.24 :   b8a8e7: cmp    $0x5,%rbp
+    0.00 :   b8a8eb: je     b8a968 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0xa8>
+    0.00 :   b8a8ed: mov    %rdx,%rax
+    0.37 :   b8a8f0: shr    $0x3c,%rax
+    0.09 :   b8a8f4: cmp    $0x5,%rax
+    0.19 :   b8a8f8: je     b8a968 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0xa8>
+    0.00 :   b8a8fa: cmp    %rsi,%rdx
+    0.00 :   b8a8fd: sete   %dl
+    0.00 :   b8a900: xor    %eax,%eax
+    3.70 :   b8a902: test   %dl,%dl
+    1.30 :   b8a904: jne    b8a956 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x96>
+    0.00 :   b8a906: mov    0x8(%rsp),%rsi
+   19.91 :   b8a90b: cmp    $0xc,%ebp
+    0.09 :   b8a90e: ja     b8aac8 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x208>
+    0.00 :   b8a914: lea    -0x59e02f(%rip),%rdx        # 5ec8ec <std::nullopt+0x383>
+    0.00 :   b8a91b: movslq (%rdx,%rbp,4),%rax
+    0.37 :   b8a91f: add    %rdx,%rax
+    0.00 :   b8a922: notrack jmp *%rax
+    0.00 :   b8a925: nopl   (%rax)
+    0.00 :   b8a928: cmp    $0x1,%r15b
+    0.00 :   b8a92c: jne    b8ab3b <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x27b>
+    0.00 :   b8a932: mov    %rsi,%rdi
+    0.00 :   b8a935: cmp    $0x5,%ebp
+    0.00 :   b8a938: setne  %cl
+    0.00 :   b8a93b: cmp    $0x1,%rbp
+    0.00 :   b8a93f: setne  %al
+    0.00 :   b8a942: test   %al,%cl
+    0.00 :   b8a944: je     b8a94e <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x8e>
+    0.00 :   b8a946: cmp    %ebp,%edx
+    0.00 :   b8a948: je     b8ab60 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x2a0>
+    0.00 :   b8a94e: mov    %rbx,%rsi
+    0.00 :   b8a951: call   b8a850 <OrderByComparator::compareWithCompareIds(foldedValueId::ValueId, foldedValueId::ValueId)>
+    0.00 :   b8a956: add    $0x18,%rsp
+    0.00 :   b8a95a: pop    %rbx
+    0.09 :   b8a95b: pop    %rbp
+    1.02 :   b8a95c: pop    %r12
+    0.83 :   b8a95e: pop    %r13
+    4.07 :   b8a960: pop    %r14
+    0.09 :   b8a962: pop    %r15
+    1.67 :   b8a964: ret
+    0.00 :   b8a965: nopl   (%rax)
+    0.00 :   b8a968: lea    0x8(%rsp),%rdi
+    0.00 :   b8a96d: mov    %rbx,%rsi
+    0.00 :   b8a970: call   b7ee20 <qlever::IdBase<foldedValueId::ValueId, unsigned long, unsigned long, unsigned char>::compareThreeWayWithLocalVocab(foldedValueId::ValueId const&) const [clone .isra.0]>
+    0.00 :   b8a975: test   %al,%al
+    0.00 :   b8a977: sete   %dl
+    0.00 :   b8a97a: jmp    b8a900 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x40>
+    0.00 :   b8a97c: nopl   0x0(%rax)
+    1.67 :   b8a980: mov    %rbx,%r13
+    0.00 :   b8a983: shr    $0x3c,%r13
+    0.19 :   b8a987: mov    %r13d,%edx
+    3.24 :   b8a98a: cmp    $0xc,%r13d
+    0.00 :   b8a98e: ja     b8ab45 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x285>
+    0.00 :   b8a994: lea    -0x59e07b(%rip),%rcx        # 5ec920 <std::nullopt+0x3b7>
+    0.00 :   b8a99b: movslq (%rcx,%r13,4),%rax
+    4.81 :   b8a99f: add    %rcx,%rax
+    0.37 :   b8a9a2: notrack jmp *%rax
+    0.00 :   b8a9a5: nopl   (%rax)
+    0.00 :   b8a9a8: movabs $0xfffffffffffffff,%rax
+    0.00 :   b8a9b2: and    %r12,%rax
+    0.00 :   b8a9b5: cmp    (%r14),%rax
+    0.00 :   b8a9b8: jb     b8aaa0 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x1e0>
+    0.00 :   b8a9be: cmp    0x8(%r14),%rax
+    0.00 :   b8a9c2: jae    b8aaa0 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x1e0>
+    0.00 :   b8a9c8: mov    $0x2,%r15d
+    0.00 :   b8a9ce: mov    %rbx,%r13
+    0.00 :   b8a9d1: shr    $0x3c,%r13
+    0.00 :   b8a9d5: mov    %r13d,%edx
+    0.00 :   b8a9d8: cmp    $0xc,%r13d
+    0.00 :   b8a9dc: ja     b8ab50 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x290>
+    0.00 :   b8a9e2: lea    -0x59e095(%rip),%rcx        # 5ec954 <std::nullopt+0x3eb>
+    0.00 :   b8a9e9: movslq (%rcx,%r13,4),%rax
+    0.00 :   b8a9ed: add    %rcx,%rax
+    0.00 :   b8a9f0: notrack jmp *%rax
+    0.00 :   b8a9f3: nopl   0x0(%rax,%rax,1)
+    0.00 :   b8a9f8: cmp    $0x2,%r15b
+    0.00 :   b8a9fc: jne    b8ab78 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x2b8>
+    0.00 :   b8aa02: nopw   0x0(%rax,%rax,1)
+    7.22 :   b8aa08: lea    -0x2(%rbp),%eax
+    0.00 :   b8aa0b: mov    %rsi,%rdi
+    0.00 :   b8aa0e: cmp    $0x1,%eax
+    2.78 :   b8aa11: ja     b8a935 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x75>
+    0.00 :   b8aa17: lea    -0x2(%r13),%eax
+    0.00 :   b8aa1b: cmp    $0x1,%eax
+    0.00 :   b8aa1e: ja     b8a94e <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x8e>
+    0.00 :   b8aa24: mov    %r12,%rdi
+    0.09 :   b8aa27: mov    %rbx,%r8
+    0.00 :   b8aa2a: shl    $0x4,%rdi
+    4.07 :   b8aa2e: cmp    $0x3,%ebp
+    0.00 :   b8aa31: movq   %rdi,%xmm1
+    0.00 :   b8aa36: sete   %al
+    2.69 :   b8aa39: ucomisd %xmm1,%xmm1
+    0.09 :   b8aa3d: setp   %sil
+    0.37 :   b8aa41: shl    $0x4,%r8
+    0.00 :   b8aa45: cmp    $0x3,%edx
+    3.33 :   b8aa48: movq   %r8,%xmm0
+    0.09 :   b8aa4d: sete   %cl
+    0.09 :   b8aa50: ucomisd %xmm0,%xmm0
+    2.59 :   b8aa54: setp   %r9b
+    5.37 :   b8aa58: and    %r9d,%ecx
+    0.09 :   b8aa5b: and    %sil,%al
+    0.00 :   b8aa5e: jne    b8abe0 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x320>
+    1.94 :   b8aa64: test   %cl,%cl
+    4.72 :   b8aa66: jne    b8abe0 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x320>
+    0.00 :   b8aa6c: cmp    $0x2,%rbp
+    0.00 :   b8aa70: jne    b8abed <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x32d>
+    0.00 :   b8aa76: cmp    $0x2,%edx
+    0.93 :   b8aa79: jne    b8ac10 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x350>
+    0.00 :   b8aa7f: sar    $0x4,%r8
+    0.00 :   b8aa83: sar    $0x4,%rdi
+    0.00 :   b8aa87: xor    %eax,%eax
+    0.00 :   b8aa89: cmp    %rdi,%r8
+    0.00 :   b8aa8c: setg   %dl
+    1.11 :   b8aa8f: setl   %al
+    3.06 :   b8aa92: movzbl %dl,%edx
+    0.09 :   b8aa95: sub    %edx,%eax
+    0.83 :   b8aa97: jmp    b8a956 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x96>
+    0.00 :   b8aa9c: nopl   0x0(%rax)
+    0.00 :   b8aaa0: mov    %rbx,%r13
+    0.00 :   b8aaa3: shr    $0x3c,%r13
+    0.00 :   b8aaa7: mov    %r13d,%edx
+    0.00 :   b8aaaa: cmp    $0xc,%r13d
+    0.00 :   b8aaae: ja     b8ab45 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x285>
+    0.00 :   b8aab4: lea    -0x59e133(%rip),%rcx        # 5ec988 <std::nullopt+0x41f>
+    0.00 :   b8aabb: movslq (%rcx,%r13,4),%rax
+    0.00 :   b8aabf: add    %rcx,%rax
+    0.00 :   b8aac2: notrack jmp *%rax
+    0.00 :   b8aac5: nopl   (%rax)
+    0.00 :   b8aac8: mov    %rsi,%rdi
+    0.00 :   b8aacb: call   b89a80 <OrderByComparator::getTermKindSlow(foldedValueId::ValueId)>
+    0.00 :   b8aad0: mov    %eax,%r15d
+    0.00 :   b8aad3: mov    %rbx,%r13
+    0.00 :   b8aad6: shr    $0x3c,%r13
+    0.00 :   b8aada: mov    %r13d,%edx
+    0.00 :   b8aadd: cmp    $0xc,%r13d
+    0.00 :   b8aae1: ja     b8ab50 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x290>
+    0.00 :   b8aae3: lea    -0x59e12e(%rip),%rcx        # 5ec9bc <std::nullopt+0x453>
+    0.00 :   b8aaea: movslq (%rcx,%r13,4),%rax
+    0.00 :   b8aaee: add    %rcx,%rax
+    0.00 :   b8aaf1: notrack jmp *%rax
+    0.00 :   b8aaf4: mov    $0x3,%r15d
+    0.00 :   b8aafa: nopw   0x0(%rax,%rax,1)
+    0.00 :   b8ab00: movabs $0xfffffffffffffff,%rax
+    0.00 :   b8ab0a: mov    $0x4,%edx
+    0.00 :   b8ab0f: mov    $0x4,%r13d
+    0.00 :   b8ab15: and    %rbx,%rax
+    0.00 :   b8ab18: cmp    0x8(%r14),%rax
+    0.00 :   b8ab1c: jae    b8ab82 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x2c2>
+    0.00 :   b8ab1e: cmp    (%r14),%rax
+    0.00 :   b8ab21: jb     b8ab82 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x2c2>
+    0.00 :   b8ab23: mov    $0x2,%eax
+    0.00 :   b8ab28: mov    0x8(%rsp),%rsi
+    0.00 :   b8ab2d: cmp    %r15b,%al
+    0.00 :   b8ab30: je     b8aa08 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x148>
+    0.00 :   b8ab36: cmp    %al,%r15b
+    0.00 :   b8ab39: jb     b8ab78 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x2b8>
+    0.00 :   b8ab3b: mov    $0x1,%eax
+    0.00 :   b8ab40: jmp    b8a956 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x96>
+    0.00 :   b8ab45: mov    $0x3,%r15d
+    0.00 :   b8ab4b: nopl   0x0(%rax,%rax,1)
+    0.00 :   b8ab50: mov    %rbx,%rdi
+    0.00 :   b8ab53: mov    %edx,(%rsp)
+    0.00 :   b8ab56: call   b89a80 <OrderByComparator::getTermKindSlow(foldedValueId::ValueId)>
+    0.00 :   b8ab5b: mov    (%rsp),%edx
+    0.00 :   b8ab5e: jmp    b8ab28 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x268>
+    0.00 :   b8ab60: xor    %eax,%eax
+    0.00 :   b8ab62: cmp    %r12,%rbx
+    0.00 :   b8ab65: setb   %al
+    0.00 :   b8ab68: cmp    %rbx,%r12
+    0.00 :   b8ab6b: sbb    $0x0,%eax
+    0.00 :   b8ab6e: jmp    b8a956 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x96>
+    0.00 :   b8ab73: nopl   0x0(%rax,%rax,1)
+    0.00 :   b8ab78: mov    $0xffffffff,%eax
+    0.00 :   b8ab7d: jmp    b8a956 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x96>
+    0.00 :   b8ab82: mov    $0x3,%eax
+    0.00 :   b8ab87: jmp    b8ab28 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x268>
+    0.00 :   b8ab89: nopl   0x0(%rax)
+    0.00 :   b8ab90: xor    %r15d,%r15d
+    0.00 :   b8ab93: jmp    b8aad3 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x213>
+    0.00 :   b8ab98: nopl   0x0(%rax,%rax,1)
+    0.00 :   b8aba0: mov    $0x1,%r15d
+    0.00 :   b8aba6: jmp    b8a9ce <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x10e>
+    0.00 :   b8abab: nopl   0x0(%rax,%rax,1)
+    0.00 :   b8abb0: test   %r15b,%r15b
+    0.00 :   b8abb3: jne    b8ab3b <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x27b>
+    0.00 :   b8abb5: mov    0x8(%rsp),%rdi
+    0.00 :   b8abba: jmp    b8a935 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x75>
+    0.00 :   b8abbf: nop
+    0.00 :   b8abc0: mov    $0xb,%r13d
+    0.00 :   b8abc6: mov    $0x1,%eax
+    0.00 :   b8abcb: jmp    b8ab28 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x268>
+    0.00 :   b8abd0: mov    $0x3,%r15d
+    0.00 :   b8abd6: mov    $0x2,%eax
+    0.00 :   b8abdb: jmp    b8ab36 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x276>
+    0.00 :   b8abe0: movzbl %al,%eax
+    0.00 :   b8abe3: movzbl %cl,%ecx
+    0.00 :   b8abe6: sub    %ecx,%eax
+    0.00 :   b8abe8: jmp    b8a956 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x96>
+    0.00 :   b8abed: cmp    $0x2,%r13
+    0.00 :   b8abf1: je     b8aca0 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x3e0>
+    0.00 :   b8abf7: xor    %eax,%eax
+    0.00 :   b8abf9: comisd %xmm0,%xmm1
+    0.00 :   b8abfd: seta   %al
+    0.00 :   b8ac00: xor    %edx,%edx
+    0.00 :   b8ac02: comisd %xmm1,%xmm0
+    0.00 :   b8ac06: seta   %dl
+    0.00 :   b8ac09: sub    %edx,%eax
+    0.00 :   b8ac0b: jmp    b8a956 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x96>
+    0.00 :   b8ac10: cmp    $0x2,%rbp
+    0.00 :   b8ac14: jne    b8abed <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x32d>
+    0.00 :   b8ac16: comisd -0x1baabe(%rip),%xmm0        # 9d0160 <.LC10>
+    0.00 :   b8ac1e: mov    $0xffffffff,%eax
+    0.00 :   b8ac23: jae    b8a956 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x96>
+    0.00 :   b8ac29: movsd  -0x1badf1(%rip),%xmm1        # 9cfe40 <.LC101>
+    0.00 :   b8ac31: mov    $0x1,%eax
+    0.00 :   b8ac36: comisd %xmm0,%xmm1
+    0.00 :   b8ac3a: ja     b8a956 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x96>
+    0.00 :   b8ac40: movsd  -0x1ba1c8(%rip),%xmm1        # 9d0a80 <.LC101>
+    0.00 :   b8ac48: mov    %r12,%rax
+    0.00 :   b8ac4b: movapd %xmm0,%xmm3
+    0.00 :   b8ac4f: movapd %xmm0,%xmm2
+    0.00 :   b8ac53: movsd  -0x1bab3b(%rip),%xmm4        # 9d0120 <.LC1>
+    0.00 :   b8ac5b: shl    $0x4,%rax
+    0.00 :   b8ac5f: andpd  %xmm1,%xmm3
+    0.00 :   b8ac63: sar    $0x4,%rax
+    0.00 :   b8ac67: ucomisd %xmm3,%xmm4
+    0.00 :   b8ac6b: jbe    b8ac87 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x3c7>
+    0.00 :   b8ac6d: cvttsd2si %xmm0,%rdx
+    0.00 :   b8ac72: pxor   %xmm3,%xmm3
+    0.00 :   b8ac76: andnpd %xmm0,%xmm1
+    0.00 :   b8ac7a: cvtsi2sd %rdx,%xmm3
+    0.00 :   b8ac7f: movapd %xmm3,%xmm2
+    0.00 :   b8ac83: orpd   %xmm1,%xmm2
+    0.00 :   b8ac87: cvttsd2si %xmm2,%rdx
+    0.00 :   b8ac8c: cmp    %rdx,%rax
+    0.00 :   b8ac8f: je     b8acf8 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x438>
+    0.00 :   b8ac91: setge  %al
+    0.00 :   b8ac94: movzbl %al,%eax
+    0.00 :   b8ac97: lea    -0x1(%rax,%rax,1),%eax
+    0.00 :   b8ac9b: jmp    b8a956 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x96>
+    0.00 :   b8aca0: comisd -0x1bab48(%rip),%xmm1        # 9d0160 <.LC10>
+    0.00 :   b8aca8: mov    $0xffffffff,%eax
+    0.00 :   b8acad: jae    b8acf1 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x431>
+    0.00 :   b8acaf: movsd  -0x1bae77(%rip),%xmm0        # 9cfe40 <.LC101>
+    0.00 :   b8acb7: mov    $0x1,%eax
+    0.00 :   b8acbc: comisd %xmm1,%xmm0
+    0.00 :   b8acc0: ja     b8acf1 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x431>
+    0.00 :   b8acc2: movapd %xmm1,%xmm0
+    0.00 :   b8acc6: movsd  %xmm1,(%rsp)
+    0.00 :   b8accb: shl    $0x4,%rbx
+    0.00 :   b8accf: call   9d5b00 <trunc$plt>
+    0.00 :   b8acd4: sar    $0x4,%rbx
+    0.00 :   b8acd8: movsd  (%rsp),%xmm1
+    0.00 :   b8acdd: cvttsd2si %xmm0,%rax
+    0.00 :   b8ace2: cmp    %rax,%rbx
+    0.00 :   b8ace5: je     b8ad1b <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x45b>
+    0.00 :   b8ace7: setge  %al
+    0.00 :   b8acea: movzbl %al,%eax
+    0.00 :   b8aced: lea    -0x1(%rax,%rax,1),%eax
+    0.00 :   b8acf1: neg    %eax
+    0.00 :   b8acf3: jmp    b8a956 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x96>
+    0.00 :   b8acf8: subsd  %xmm2,%xmm0
+    0.00 :   b8acfc: pxor   %xmm1,%xmm1
+    0.00 :   b8ad00: or     $0xffffffff,%eax
+    0.00 :   b8ad03: comisd %xmm1,%xmm0
+    0.00 :   b8ad07: ja     b8a956 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x96>
+    0.00 :   b8ad0d: xor    %eax,%eax
+    0.00 :   b8ad0f: comisd %xmm0,%xmm1
+    0.00 :   b8ad13: seta   %al
+    0.00 :   b8ad16: jmp    b8a956 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x96>
+    0.00 :   b8ad1b: subsd  %xmm0,%xmm1
+    0.00 :   b8ad1f: pxor   %xmm0,%xmm0
+    0.00 :   b8ad23: or     $0xffffffff,%eax
+    0.00 :   b8ad26: comisd %xmm0,%xmm1
+    0.00 :   b8ad2a: ja     b8acf1 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x431>
+    0.00 :   b8ad2c: xor    %eax,%eax
+    0.00 :   b8ad2e: comisd %xmm1,%xmm0
+    0.00 :   b8ad32: seta   %al
+    0.00 :   b8ad35: neg    %eax
+    0.00 :   b8ad37: jmp    b8a956 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const+0x96>
+
+=== 0x00000000000778ed
+
+
+=== std::__detail::__variant::__gen_vtable_impl<std::__detail::__variant::_Multi_array<std::__detail::__variant::__deduce_visit_result<void> (*)(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)>, std::integer_sequence<unsigned long, 3ul, 5ul> >::__visit_invoke(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)
+ Percent |	Source code & Disassembly of qlever-server for cpu-clock (457 samples, percent: local period)
+-------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3      Disassembly of section .text:
+         :
+         : 5      0000000000b86ea0 <std::__detail::__variant::__gen_vtable_impl<std::__detail::__variant::_Multi_array<std::__detail::__variant::__deduce_visit_result<void> (*)(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)>, std::integer_sequence<unsigned long, 3ul, 5ul> >::__visit_invoke(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)>:
+    0.00 :   b86ea0: endbr64
+    0.00 :   b86ea4: push   %r15
+    0.00 :   b86ea6: mov    %rdi,%r15
+    0.00 :   b86ea9: mov    %rdx,%rdi
+    0.00 :   b86eac: push   %r14
+    0.00 :   b86eae: push   %r13
+    0.00 :   b86eb0: mov    %rsi,%r13
+    0.00 :   b86eb3: push   %r12
+    0.00 :   b86eb5: push   %rbp
+    0.00 :   b86eb6: push   %rbx
+    0.00 :   b86eb7: sub    $0xf8,%rsp
+    0.00 :   b86ebe: mov    0x8(%r15),%rdx
+    0.00 :   b86ec2: mov    (%r15),%rsi
+    0.00 :   b86ec5: mov    %fs:0x28,%rax
+    0.00 :   b86ece: mov    %rax,0xe8(%rsp)
+    0.00 :   b86ed6: xor    %eax,%eax
+    0.00 :   b86ed8: call   b7f2f0 <auto sparqlExpression::detail::makeGenerator<Variable, ql::identity>(Variable&&, unsigned long, sparqlExpression::EvaluationContext const*, ql::identity) [clone .isra.0]>
+    0.00 :   b86edd: mov    %rax,%rbp
+    0.00 :   b86ee0: lea    (%rax,%rdx,8),%rax
+    0.00 :   b86ee4: mov    %rax,(%rsp)
+    0.00 :   b86ee8: cmp    %rax,%rbp
+    0.00 :   b86eeb: je     b86fc0 <std::__detail::__variant::__gen_vtable_impl<std::__detail::__variant::_Multi_array<std::__detail::__variant::__deduce_visit_result<void> (*)(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)>, std::integer_sequence<unsigned long, 3ul, 5ul> >::__visit_invoke(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)+0x120>
+    0.00 :   b86ef1: movabs $0x5000000000000000,%rdx
+    0.00 :   b86efb: lea    0x40(%rsp),%rax
+    0.00 :   b86f00: shr    $0x4,%rax
+    0.00 :   b86f04: or     %rdx,%rax
+    0.00 :   b86f07: mov    %rax,0x20(%rsp)
+    0.00 :   b86f0c: jmp    b86f67 <std::__detail::__variant::__gen_vtable_impl<std::__detail::__variant::_Multi_array<std::__detail::__variant::__deduce_visit_result<void> (*)(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)>, std::integer_sequence<unsigned long, 3ul, 5ul> >::__visit_invoke(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)+0xc7>
+    0.00 :   b86f0e: xchg   %ax,%ax
+    0.44 :   b86f10: cmp    $0xff,%al
+    0.44 :   b86f12: je     b87227 <std::__detail::__variant::__gen_vtable_impl<std::__detail::__variant::_Multi_array<std::__detail::__variant::__deduce_visit_result<void> (*)(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)>, std::integer_sequence<unsigned long, 3ul, 5ul> >::__visit_invoke(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)+0x387>
+    0.00 :   b86f18: test   %al,%al
+    1.97 :   b86f1a: jne    b87010 <std::__detail::__variant::__gen_vtable_impl<std::__detail::__variant::_Multi_array<std::__detail::__variant::__deduce_visit_result<void> (*)(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)>, std::integer_sequence<unsigned long, 3ul, 5ul> >::__visit_invoke(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)+0x170>
+    0.00 :   b86f20: mov    (%rbx),%rdx
+    0.44 :   b86f23: lea    0x1c8(%r14),%rdi
+    0.22 :   b86f2a: mov    %r12,%rsi
+    8.53 :   b86f2d: call   b8a8c0 <OrderByComparator::compare(foldedValueId::ValueId, foldedValueId::ValueId) const>
+    0.88 :   b86f32: test   %eax,%eax
+    0.00 :   b86f34: jle    b86f46 <std::__detail::__variant::__gen_vtable_impl<std::__detail::__variant::_Multi_array<std::__detail::__variant::__deduce_visit_result<void> (*)(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)>, std::integer_sequence<unsigned long, 3ul, 5ul> >::__visit_invoke(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)+0xa6>
+    0.00 :   b86f36: lea    0x80(%rsp),%rsi
+    0.00 :   b86f3e: mov    %rbx,%rdi
+    0.00 :   b86f41: call   b85a70 <decltype(auto) std::__do_visit<std::__detail::__variant::__variant_idx_cookie, std::__detail::__variant::_Copy_assign_base<false, foldedValueId::ValueId, LocalVocabEntry>::operator=(std::__detail::__variant::_Copy_assign_base<false, foldedValueId::ValueId, LocalVocabEntry> const&)::{lambda(auto:1&&, auto:2)#1}, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&>(std::__detail::__variant::_Copy_assign_base<false, foldedValueId::ValueId, LocalVocabEntry>::operator=(std::__detail::__variant::_Copy_assign_base<false, foldedValueId::ValueId, LocalVocabEntry> const&)::{lambda(auto:1&&, auto:2)#1}&&, std::variant<foldedValueId::ValueId, LocalVocabEntry> const&) [clone .isra.0]>
+    0.00 :   b86f46: cmpb   $0xff,0xd0(%rsp)
+    3.94 :   b86f4e: je     b86fb0 <std::__detail::__variant::__gen_vtable_impl<std::__detail::__variant::_Multi_array<std::__detail::__variant::__deduce_visit_result<void> (*)(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)>, std::integer_sequence<unsigned long, 3ul, 5ul> >::__visit_invoke(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)+0x110>
+    3.28 :   b86f50: lea    0x80(%rsp),%rdi
+    6.13 :   b86f58: add    $0x8,%rbp
+    0.00 :   b86f5c: call   b7f270 <decltype(auto) std::__do_visit<void, std::__detail::__variant::_Variant_storage<false, foldedValueId::ValueId, LocalVocabEntry>::_M_reset()::{lambda(auto:1&&)#1}, std::variant<foldedValueId::ValueId, LocalVocabEntry>&>(std::__detail::__variant::_Variant_storage<false, foldedValueId::ValueId, LocalVocabEntry>::_M_reset()::{lambda(auto:1&&)#1}&&, std::variant<foldedValueId::ValueId, LocalVocabEntry>&) [clone .isra.0]>
+   54.05 :   b86f61: cmp    %rbp,(%rsp)
+    0.22 :   b86f65: je     b86fc0 <std::__detail::__variant::__gen_vtable_impl<std::__detail::__variant::_Multi_array<std::__detail::__variant::__deduce_visit_result<void> (*)(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)>, std::integer_sequence<unsigned long, 3ul, 5ul> >::__visit_invoke(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)+0x120>
+    0.00 :   b86f67: mov    0x10(%r13),%rbx
+    0.44 :   b86f6b: cmp    %rbx,0x18(%r13)
+    0.66 :   b86f6f: je     b871cc <std::__detail::__variant::__gen_vtable_impl<std::__detail::__variant::_Multi_array<std::__detail::__variant::__deduce_visit_result<void> (*)(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)>, std::integer_sequence<unsigned long, 3ul, 5ul> >::__visit_invoke(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)+0x32c>
+    0.00 :   b86f75: mov    0x0(%rbp),%r12
+    1.53 :   b86f79: cmpb   $0x0,0x60(%rbx)
+    3.72 :   b86f7d: movb   $0x0,0xd0(%rsp)
+    0.22 :   b86f85: mov    0x8(%r15),%r14
+   10.94 :   b86f89: mov    %r12,0x80(%rsp)
+    0.00 :   b86f91: movzbl 0x50(%rbx),%eax
+    1.75 :   b86f95: jne    b86f10 <std::__detail::__variant::__gen_vtable_impl<std::__detail::__variant::_Multi_array<std::__detail::__variant::__deduce_visit_result<void> (*)(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)>, std::integer_sequence<unsigned long, 3ul, 5ul> >::__visit_invoke(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)+0x70>
+    0.00 :   b86f9b: test   %al,%al
+    0.00 :   b86f9d: jne    b86ff0 <std::__detail::__variant::__gen_vtable_impl<std::__detail::__variant::_Multi_array<std::__detail::__variant::__deduce_visit_result<void> (*)(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)>, std::integer_sequence<unsigned long, 3ul, 5ul> >::__visit_invoke(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)+0x150>
+    0.00 :   b86f9f: mov    %r12,(%rbx)
+    0.00 :   b86fa2: cmpb   $0xff,0xd0(%rsp)
+    0.00 :   b86faa: movb   $0x1,0x60(%rbx)
+    0.00 :   b86fae: jne    b86f50 <std::__detail::__variant::__gen_vtable_impl<std::__detail::__variant::_Multi_array<std::__detail::__variant::__deduce_visit_result<void> (*)(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)>, std::integer_sequence<unsigned long, 3ul, 5ul> >::__visit_invoke(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)+0xb0>
+    0.00 :   b86fb0: add    $0x8,%rbp
+    0.00 :   b86fb4: cmp    %rbp,(%rsp)
+    0.00 :   b86fb8: jne    b86f67 <std::__detail::__variant::__gen_vtable_impl<std::__detail::__variant::_Multi_array<std::__detail::__variant::__deduce_visit_result<void> (*)(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)>, std::integer_sequence<unsigned long, 3ul, 5ul> >::__visit_invoke(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)+0xc7>
+    0.00 :   b86fba: nopw   0x0(%rax,%rax,1)
+    0.00 :   b86fc0: mov    0xe8(%rsp),%rax
+    0.00 :   b86fc8: sub    %fs:0x28,%rax
+    0.22 :   b86fd1: jne    b87222 <std::__detail::__variant::__gen_vtable_impl<std::__detail::__variant::_Multi_array<std::__detail::__variant::__deduce_visit_result<void> (*)(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)>, std::integer_sequence<unsigned long, 3ul, 5ul> >::__visit_invoke(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)+0x382>
+    0.00 :   b86fd7: add    $0xf8,%rsp
+    0.00 :   b86fde: pop    %rbx
+    0.00 :   b86fdf: pop    %rbp
+    0.00 :   b86fe0: pop    %r12
+    0.00 :   b86fe2: pop    %r13
+    0.00 :   b86fe4: pop    %r14
+    0.00 :   b86fe6: pop    %r15
+    0.00 :   b86fe8: ret
+    0.00 :   b86fe9: nopl   0x0(%rax)
+    0.00 :   b86ff0: cmp    $0xff,%al
+    0.00 :   b86ff2: je     b86ffc <std::__detail::__variant::__gen_vtable_impl<std::__detail::__variant::_Multi_array<std::__detail::__variant::__deduce_visit_result<void> (*)(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)>, std::integer_sequence<unsigned long, 3ul, 5ul> >::__visit_invoke(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)+0x15c>
+    0.00 :   b86ff4: mov    %rbx,%rdi
+    0.00 :   b86ff7: call   b7f270 <decltype(auto) std::__do_visit<void, std::__detail::__variant::_Variant_storage<false, foldedValueId::ValueId, LocalVocabEntry>::_M_reset()::{lambda(auto:1&&)#1}, std::variant<foldedValueId::ValueId, LocalVocabEntry>&>(std::__detail::__variant::_Variant_storage<false, foldedValueId::ValueId, LocalVocabEntry>::_M_reset()::{lambda(auto:1&&)#1}&&, std::variant<foldedValueId::ValueId, LocalVocabEntry>&) [clone .isra.0]>
+    0.00 :   b86ffc: mov    0x80(%rsp),%rax
+    0.00 :   b87004: movb   $0x0,0x50(%rbx)
+    0.00 :   b87008: mov    %rax,(%rbx)
+    0.00 :   b8700b: jmp    b86fa2 <std::__detail::__variant::__gen_vtable_impl<std::__detail::__variant::_Multi_array<std::__detail::__variant::__deduce_visit_result<void> (*)(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)>, std::integer_sequence<unsigned long, 3ul, 5ul> >::__visit_invoke(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)+0x102>
+    0.00 :   b8700d: nopl   (%rax)
+    0.00 :   b87010: cmpb   $0xff,0x28(%rbx)
+    0.00 :   b87014: je     b87246 <std::__detail::__variant::__gen_vtable_impl<std::__detail::__variant::_Multi_array<std::__detail::__variant::__deduce_visit_result<void> (*)(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)>, std::integer_sequence<unsigned long, 3ul, 5ul> >::__visit_invoke(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)+0x3a6>
+    0.00 :   b8701a: mov    0x8(%rbx),%rax
+    0.00 :   b8701e: mov    (%rbx),%rcx
+    0.00 :   b87021: mov    %rbx,%rdi
+    0.00 :   b87024: mov    %rax,0x10(%rsp)
+    0.00 :   b87029: mov    %rcx,0x8(%rsp)
+    0.00 :   b8702e: call   2665100 <ad_utility::triple_component::BasicLiteralOrIri<true>::isIri() const>
+    0.00 :   b87033: mov    %rbx,%rdi
+    0.00 :   b87036: test   %al,%al
+    0.00 :   b87038: je     b87128 <std::__detail::__variant::__gen_vtable_impl<std::__detail::__variant::_Multi_array<std::__detail::__variant::__deduce_visit_result<void> (*)(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)>, std::integer_sequence<unsigned long, 3ul, 5ul> >::__visit_invoke(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)+0x288>
+    0.00 :   b8703e: call   2665230 <ad_utility::triple_component::BasicLiteralOrIri<true>::getIri() const>
+    0.00 :   b87043: mov    0x10(%rsp),%rsi
+    0.00 :   b87048: mov    0x8(%rsp),%rdx
+    0.00 :   b8704d: lea    0x30(%rsp),%rdi
+    0.00 :   b87052: mov    %rdi,0x18(%rsp)
+    0.00 :   b87057: call   265f790 <ad_utility::triple_component::BasicIri<false>::BasicIri(std::basic_string_view<char, std::char_traits<char> >)>
+    0.00 :   b8705c: mov    0x30(%rsp),%rax
+    0.00 :   b87061: mov    %rax,0x10(%rsp)
+    0.00 :   b87066: mov    0x38(%rsp),%rax
+    0.00 :   b8706b: mov    %rax,0x8(%rsp)
+    0.00 :   b87070: xor    %eax,%eax
+    0.00 :   b87072: mov    0x10(%rsp),%rcx
+    0.00 :   b87077: mov    %al,0x58(%rsp)
+    0.00 :   b8707b: mov    0x30(%rbx),%rax
+    0.00 :   b8707f: mov    %rcx,0x40(%rsp)
+    0.00 :   b87084: mov    0x8(%rsp),%rcx
+    0.00 :   b87089: mov    %rax,0x60(%rsp)
+    0.00 :   b8708e: mov    %rcx,0x48(%rsp)
+    0.00 :   b87093: mov    0x28(%rsp),%rcx
+    0.00 :   b87098: mov    %rcx,0x50(%rsp)
+    0.00 :   b8709d: mov    0x38(%rbx),%rax
+    0.00 :   b870a1: mov    %rax,0x68(%rsp)
+    0.00 :   b870a6: mov    0x40(%rbx),%rax
+    0.00 :   b870aa: mov    %rax,0x70(%rsp)
+    0.00 :   b870af: movzbl 0x48(%rbx),%eax
+    0.00 :   b870b3: test   %al,%al
+    0.00 :   b870b5: mov    %r12,0x30(%rsp)
+    0.00 :   b870ba: setne  0x78(%rsp)
+    0.00 :   b870bf: mov    0x20(%rsp),%rsi
+    0.00 :   b870c4: mov    0x18(%rsp),%rdi
+    0.00 :   b870c9: call   b7ee20 <qlever::IdBase<foldedValueId::ValueId, unsigned long, unsigned long, unsigned char>::compareThreeWayWithLocalVocab(foldedValueId::ValueId const&) const [clone .isra.0]>
+    0.00 :   b870ce: test   %al,%al
+    0.00 :   b870d0: je     b86f46 <std::__detail::__variant::__gen_vtable_impl<std::__detail::__variant::_Multi_array<std::__detail::__variant::__deduce_visit_result<void> (*)(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)>, std::integer_sequence<unsigned long, 3ul, 5ul> >::__visit_invoke(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)+0xa6>
+    0.00 :   b870d6: mov    %r12,%rax
+    0.00 :   b870d9: mov    0x30(%rsp),%rdi
+    0.00 :   b870de: shr    $0x3c,%rax
+    0.00 :   b870e2: cmp    $0xc,%eax
+    0.00 :   b870e5: ja     b871b4 <std::__detail::__variant::__gen_vtable_impl<std::__detail::__variant::_Multi_array<std::__detail::__variant::__deduce_visit_result<void> (*)(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)>, std::integer_sequence<unsigned long, 3ul, 5ul> >::__visit_invoke(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)+0x314>
+    0.00 :   b870eb: lea    -0x59a532(%rip),%rdx        # 5ecbc0 <std::nullopt+0x657>
+    0.00 :   b870f2: movslq (%rdx,%rax,4),%rax
+    0.00 :   b870f6: add    %rdx,%rax
+    0.00 :   b870f9: notrack jmp *%rax
+    0.00 :   b870fc: nopl   0x0(%rax)
+    0.00 :   b87100: mov    $0x3,%r12d
+    0.00 :   b87106: mov    0x20(%rsp),%rdi
+    0.00 :   b8710b: call   b89a80 <OrderByComparator::getTermKindSlow(foldedValueId::ValueId)>
+    0.00 :   b87110: cmp    %al,%r12b
+    0.00 :   b87113: je     b871a0 <std::__detail::__variant::__gen_vtable_impl<std::__detail::__variant::_Multi_array<std::__detail::__variant::__deduce_visit_result<void> (*)(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)>, std::integer_sequence<unsigned long, 3ul, 5ul> >::__visit_invoke(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)+0x300>
+    0.00 :   b87119: jae    b86f36 <std::__detail::__variant::__gen_vtable_impl<std::__detail::__variant::_Multi_array<std::__detail::__variant::__deduce_visit_result<void> (*)(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)>, std::integer_sequence<unsigned long, 3ul, 5ul> >::__visit_invoke(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)+0x96>
+    0.00 :   b8711f: jmp    b86f46 <std::__detail::__variant::__gen_vtable_impl<std::__detail::__variant::_Multi_array<std::__detail::__variant::__deduce_visit_result<void> (*)(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)>, std::integer_sequence<unsigned long, 3ul, 5ul> >::__visit_invoke(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)+0xa6>
+    0.00 :   b87124: nopl   0x0(%rax)
+    0.00 :   b87128: call   2666520 <ad_utility::triple_component::BasicLiteralOrIri<true>::getLiteral() const>
+    0.00 :   b8712d: mov    0x20(%rax),%rax
+    0.00 :   b87131: lea    0x30(%rsp),%rcx
+    0.00 :   b87136: mov    %rcx,0x18(%rsp)
+    0.00 :   b8713b: mov    %rax,0x28(%rsp)
+    0.00 :   b87140: mov    $0x1,%eax
+    0.00 :   b87145: jmp    b87072 <std::__detail::__variant::__gen_vtable_impl<std::__detail::__variant::_Multi_array<std::__detail::__variant::__deduce_visit_result<void> (*)(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)>, std::integer_sequence<unsigned long, 3ul, 5ul> >::__visit_invoke(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)+0x1d2>
+    0.00 :   b8714a: nopw   0x0(%rax,%rax,1)
+    0.00 :   b87150: mov    $0x2,%r12d
+    0.00 :   b87156: jmp    b87106 <std::__detail::__variant::__gen_vtable_impl<std::__detail::__variant::_Multi_array<std::__detail::__variant::__deduce_visit_result<void> (*)(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)>, std::integer_sequence<unsigned long, 3ul, 5ul> >::__visit_invoke(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)+0x266>
+    0.00 :   b87158: movabs $0xfffffffffffffff,%rax
+    0.00 :   b87162: and    %rax,%r12
+    0.00 :   b87165: cmp    0x1c8(%r14),%r12
+    0.00 :   b8716c: setae  %al
+    0.00 :   b8716f: cmp    0x1d0(%r14),%r12
+    0.00 :   b87176: setb   %dl
+    0.00 :   b87179: and    %edx,%eax
+    0.00 :   b8717b: mov    $0x3,%edx
+    0.00 :   b87180: sub    %eax,%edx
+    0.00 :   b87182: mov    %edx,%r12d
+    0.00 :   b87185: jmp    b87106 <std::__detail::__variant::__gen_vtable_impl<std::__detail::__variant::_Multi_array<std::__detail::__variant::__deduce_visit_result<void> (*)(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)>, std::integer_sequence<unsigned long, 3ul, 5ul> >::__visit_invoke(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)+0x266>
+    0.00 :   b8718a: mov    0x20(%rsp),%rdi
+    0.00 :   b8718f: call   b89a80 <OrderByComparator::getTermKindSlow(foldedValueId::ValueId)>
+    0.00 :   b87194: test   %al,%al
+    0.00 :   b87196: jne    b86f46 <std::__detail::__variant::__gen_vtable_impl<std::__detail::__variant::_Multi_array<std::__detail::__variant::__deduce_visit_result<void> (*)(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)>, std::integer_sequence<unsigned long, 3ul, 5ul> >::__visit_invoke(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)+0xa6>
+    0.00 :   b8719c: nopl   0x0(%rax)
+    0.00 :   b871a0: mov    0x20(%rsp),%rsi
+    0.00 :   b871a5: mov    0x30(%rsp),%rdi
+    0.00 :   b871aa: call   b8a850 <OrderByComparator::compareWithCompareIds(foldedValueId::ValueId, foldedValueId::ValueId)>
+    0.00 :   b871af: jmp    b86f32 <std::__detail::__variant::__gen_vtable_impl<std::__detail::__variant::_Multi_array<std::__detail::__variant::__deduce_visit_result<void> (*)(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)>, std::integer_sequence<unsigned long, 3ul, 5ul> >::__visit_invoke(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)+0x92>
+    0.00 :   b871b4: call   b89a80 <OrderByComparator::getTermKindSlow(foldedValueId::ValueId)>
+    0.00 :   b871b9: mov    %eax,%r12d
+    0.00 :   b871bc: jmp    b87106 <std::__detail::__variant::__gen_vtable_impl<std::__detail::__variant::_Multi_array<std::__detail::__variant::__deduce_visit_result<void> (*)(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)>, std::integer_sequence<unsigned long, 3ul, 5ul> >::__visit_invoke(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)+0x266>
+    0.00 :   b871c1: mov    $0x1,%r12d
+    0.00 :   b871c7: jmp    b87106 <std::__detail::__variant::__gen_vtable_impl<std::__detail::__variant::_Multi_array<std::__detail::__variant::__deduce_visit_result<void> (*)(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)>, std::integer_sequence<unsigned long, 3ul, 5ul> >::__visit_invoke(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)+0x266>
+    0.00 :   b871cc: mov    0xe8(%rsp),%rax
+    0.00 :   b871d4: sub    %fs:0x28,%rax
+    0.00 :   b871dd: jne    b87222 <std::__detail::__variant::__gen_vtable_impl<std::__detail::__variant::_Multi_array<std::__detail::__variant::__deduce_visit_result<void> (*)(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)>, std::integer_sequence<unsigned long, 3ul, 5ul> >::__visit_invoke(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)+0x382>
+    0.00 :   b871df: xor    %edx,%edx
+    0.00 :   b871e1: xor    %esi,%esi
+    0.00 :   b871e3: lea    -0x2d3852(%rip),%rdi        # 8b3998 <.LC1>
+    0.00 :   b871ea: xor    %eax,%eax
+    0.00 :   b871ec: call   9d57c0 <_ZSt24__throw_out_of_range_fmtPKcz$plt>
+    0.00 :   b871f1: endbr64
+    0.00 :   b871f5: cmpb   $0xff,0xd0(%rsp)
+    0.00 :   b871fd: mov    %rax,%rbx
+    0.00 :   b87200: je     b8720f <std::__detail::__variant::__gen_vtable_impl<std::__detail::__variant::_Multi_array<std::__detail::__variant::__deduce_visit_result<void> (*)(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)>, std::integer_sequence<unsigned long, 3ul, 5ul> >::__visit_invoke(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)+0x36f>
+    0.00 :   b87202: lea    0x80(%rsp),%rdi
+    0.00 :   b8720a: call   b7f270 <decltype(auto) std::__do_visit<void, std::__detail::__variant::_Variant_storage<false, foldedValueId::ValueId, LocalVocabEntry>::_M_reset()::{lambda(auto:1&&)#1}, std::variant<foldedValueId::ValueId, LocalVocabEntry>&>(std::__detail::__variant::_Variant_storage<false, foldedValueId::ValueId, LocalVocabEntry>::_M_reset()::{lambda(auto:1&&)#1}&&, std::variant<foldedValueId::ValueId, LocalVocabEntry>&) [clone .isra.0]>
+    0.00 :   b8720f: mov    0xe8(%rsp),%rax
+    0.00 :   b87217: sub    %fs:0x28,%rax
+    0.00 :   b87220: je     b87265 <std::__detail::__variant::__gen_vtable_impl<std::__detail::__variant::_Multi_array<std::__detail::__variant::__deduce_visit_result<void> (*)(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)>, std::integer_sequence<unsigned long, 3ul, 5ul> >::__visit_invoke(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)+0x3c5>
+    0.00 :   b87222: call   9d5d50 <__stack_chk_fail$plt>
+    0.00 :   b87227: mov    0xe8(%rsp),%rax
+    0.00 :   b8722f: sub    %fs:0x28,%rax
+    0.00 :   b87238: jne    b87222 <std::__detail::__variant::__gen_vtable_impl<std::__detail::__variant::_Multi_array<std::__detail::__variant::__deduce_visit_result<void> (*)(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)>, std::integer_sequence<unsigned long, 3ul, 5ul> >::__visit_invoke(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)+0x382>
+    0.00 :   b8723a: lea    -0x290801(%rip),%rdi        # 8f6a40 <.LC100>
+    0.00 :   b87241: call   a05eb3 <std::__throw_bad_variant_access(char const*)>
+    0.00 :   b87246: mov    0xe8(%rsp),%rax
+    0.00 :   b8724e: sub    %fs:0x28,%rax
+    0.00 :   b87257: jne    b87222 <std::__detail::__variant::__gen_vtable_impl<std::__detail::__variant::_Multi_array<std::__detail::__variant::__deduce_visit_result<void> (*)(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)>, std::integer_sequence<unsigned long, 3ul, 5ul> >::__visit_invoke(LazyGroupBy::processChunk(sparqlExpression::EvaluationContext&, unsigned long, unsigned long)::{lambda<typename $T0, typename $T1>($T0&, $T1&&)#1} const&, std::variant<ad_utility::VectorWithMemoryLimit<AvgAggregationData>, ad_utility::VectorWithMemoryLimit<CountAggregationData>, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)0> >, ad_utility::VectorWithMemoryLimit<ExtremumAggregationData<(valueIdComparators::Comparison)5> >, ad_utility::VectorWithMemoryLimit<SumAggregationData>, ad_utility::VectorWithMemoryLimit<GroupConcatAggregationData>, ad_utility::VectorWithMemoryLimit<SampleAggregationData> >&, std::variant<std::variant<foldedValueId::ValueId, LocalVocabEntry>, foldedValueId::ValueId, ad_utility::VectorWithMemoryLimit<std::variant<foldedValueId::ValueId, LocalVocabEntry> >, ad_utility::VectorWithMemoryLimit<foldedValueId::ValueId>, ad_utility::SetOfIntervals, Variable>&&)+0x382>
+    0.00 :   b87259: lea    -0x290820(%rip),%rdi        # 8f6a40 <.LC100>
+    0.00 :   b87260: call   a05eb3 <std::__throw_bad_variant_access(char const*)>
+    0.00 :   b87265: mov    %rbx,%rdi
+    0.00 :   b87268: call   9d5c00 <_Unwind_Resume$plt>
