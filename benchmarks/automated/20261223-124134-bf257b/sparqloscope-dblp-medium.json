@@ -1,0 +1,1087 @@
+{
+  "dataset": "dblp-medium",
+  "rounds": 3,
+  "timeout": "180s",
+  "accept": "text/tab-separated-values",
+  "server_args": [
+    "-i",
+    "dblp-medium",
+    "-j",
+    "3",
+    "-p",
+    "7099",
+    "-m",
+    "11G",
+    "-c",
+    "1G",
+    "-e",
+    "1G",
+    "-k",
+    "200",
+    "-s",
+    "180s",
+    "--index-description",
+    "DBLP computer science bibliography + citations from OpenCitations, data from https://sparql.dblp.org/download/dblp_KG_with_associated_data.tar, version 24.11.2026 17:19"
+  ],
+  "cpus": "6,8,10",
+  "client_cpus": "0,2,4",
+  "memory": "13g",
+  "cpu_state": {
+    "boost": "0",
+    "smt": "off",
+    "governor": "performance"
+  },
+  "quiet": true,
+  "environment": {
+    "kernel": "6.12.121+deb13-amd64",
+    "qlever_cli": "qlever 0.7.0",
+    "docker": "26.1.5+dfsg1",
+    "cpu": "AMD Ryzen 5 2600 Six-Core Processor"
+  },
+  "entries": {
+    "local-kern-master-4142-fa1f3f84-20261223124007-split": {
+      "key": "local-kern-master-4142-fa1f3f84-20261223124007",
+      "layout": "split",
+      "index_key": "local-kern-master-4142-fa1f3f84-20261223102838",
+      "index": {
+        "dataset": "dblp-medium",
+        "key": "local-kern-master-4142-fa1f3f84-20261223102838",
+        "layout": "split",
+        "date": "2026-12-23 11:06",
+        "seconds": 1907,
+        "wall_seconds": 1908,
+        "peak_rss_mb": 6015,
+        "size_mb": 10628,
+        "cpus": "6,8,10",
+        "memory": "13g",
+        "cpu_state": {
+          "boost": "0",
+          "smt": "off",
+          "governor": "performance"
+        },
+        "quiet": true,
+        "dropped_caches": true,
+        "load_before": 3.5
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "load_before": 1.72,
+          "dropped_caches": true,
+          "peak_rss_mb": 5636,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "group-by-count-object-high-multiplicity [GROUP BY with COUNT, for object with high multiplicity]",
+              "client_s": 0.02305459976196289,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "group-by-count-object-low-multiplicity [GROUP BY with COUNT, for object with low multiplicity]",
+              "client_s": 1.73319411277771,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "group-by-count-object-wrong-sort-order [GROUP BY with COUNT, for object but not sorted by object]",
+              "client_s": 1.6933279037475586,
+              "size": 8,
+              "error": null
+            },
+            {
+              "name": "group-by-complex-aggregate [GROUP BY with COUNT and MIN and MAX and SAMPLE]",
+              "client_s": 3.309492588043213,
+              "size": 8,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-baseline [Implicit GROUP BY with COUNT on numeric predicate as baseline]",
+              "client_s": 0.010821819305419922,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-sum [Implicit GROUP BY with SUM on numeric predicate]",
+              "client_s": 0.24114608764648438,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-min [Implicit GROUP BY with MIN on numeric predicate]",
+              "client_s": 0.24227523803710938,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-max [Implicit GROUP BY with MAX on numeric predicate]",
+              "client_s": 0.24243974685668945,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-avg [Implicit GROUP BY with AVG on numeric predicate]",
+              "client_s": 0.24004554748535156,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-string-baseline [Implicit GROUP BY with COUNT on string predicate as baseline]",
+              "client_s": 0.011757850646972656,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-string-min [Implicit GROUP BY with MIN on string predicate]",
+              "client_s": 0.8256654739379883,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-string-max [Implicit GROUP BY with MAX on string predicate]",
+              "client_s": 0.8355216979980469,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-string-groupconcat [GROUP BY with GROUP_CONCAT on string predicate with high subject multiplicity]",
+              "client_s": 97.12104773521423,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "distinct-count-object-high-multiplicity [COUNT DISTINCT, for object with high multiplicity]",
+              "client_s": 2.74515700340271,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "distinct-count-object-low-multiplicity [COUNT DISTINCT, for object with low multiplicity]",
+              "client_s": 5.571002244949341,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "distinct-count-object-wrong-sort-order [COUNT DISTINCT, for object but not sorted by object]",
+              "client_s": 1.089315414428711,
+              "size": 1,
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "load_before": 1.03,
+          "dropped_caches": true,
+          "peak_rss_mb": 5695,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "group-by-count-object-high-multiplicity [GROUP BY with COUNT, for object with high multiplicity]",
+              "client_s": 0.02305293083190918,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "group-by-count-object-low-multiplicity [GROUP BY with COUNT, for object with low multiplicity]",
+              "client_s": 1.7408266067504883,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "group-by-count-object-wrong-sort-order [GROUP BY with COUNT, for object but not sorted by object]",
+              "client_s": 1.6927955150604248,
+              "size": 8,
+              "error": null
+            },
+            {
+              "name": "group-by-complex-aggregate [GROUP BY with COUNT and MIN and MAX and SAMPLE]",
+              "client_s": 3.302661895751953,
+              "size": 8,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-baseline [Implicit GROUP BY with COUNT on numeric predicate as baseline]",
+              "client_s": 0.010720491409301758,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-sum [Implicit GROUP BY with SUM on numeric predicate]",
+              "client_s": 0.23964905738830566,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-min [Implicit GROUP BY with MIN on numeric predicate]",
+              "client_s": 0.24239540100097656,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-max [Implicit GROUP BY with MAX on numeric predicate]",
+              "client_s": 0.2423114776611328,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-avg [Implicit GROUP BY with AVG on numeric predicate]",
+              "client_s": 0.24001049995422363,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-string-baseline [Implicit GROUP BY with COUNT on string predicate as baseline]",
+              "client_s": 0.011260509490966797,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-string-min [Implicit GROUP BY with MIN on string predicate]",
+              "client_s": 0.826230525970459,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-string-max [Implicit GROUP BY with MAX on string predicate]",
+              "client_s": 0.8354048728942871,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-string-groupconcat [GROUP BY with GROUP_CONCAT on string predicate with high subject multiplicity]",
+              "client_s": 97.3136715888977,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "distinct-count-object-high-multiplicity [COUNT DISTINCT, for object with high multiplicity]",
+              "client_s": 2.746314764022827,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "distinct-count-object-low-multiplicity [COUNT DISTINCT, for object with low multiplicity]",
+              "client_s": 5.577340126037598,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "distinct-count-object-wrong-sort-order [COUNT DISTINCT, for object but not sorted by object]",
+              "client_s": 1.0786669254302979,
+              "size": 1,
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "load_before": 1.27,
+          "dropped_caches": true,
+          "peak_rss_mb": 5542,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "group-by-count-object-high-multiplicity [GROUP BY with COUNT, for object with high multiplicity]",
+              "client_s": 0.022734642028808594,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "group-by-count-object-low-multiplicity [GROUP BY with COUNT, for object with low multiplicity]",
+              "client_s": 1.7443938255310059,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "group-by-count-object-wrong-sort-order [GROUP BY with COUNT, for object but not sorted by object]",
+              "client_s": 1.694930076599121,
+              "size": 8,
+              "error": null
+            },
+            {
+              "name": "group-by-complex-aggregate [GROUP BY with COUNT and MIN and MAX and SAMPLE]",
+              "client_s": 3.310896396636963,
+              "size": 8,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-baseline [Implicit GROUP BY with COUNT on numeric predicate as baseline]",
+              "client_s": 0.010707855224609375,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-sum [Implicit GROUP BY with SUM on numeric predicate]",
+              "client_s": 0.23895025253295898,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-min [Implicit GROUP BY with MIN on numeric predicate]",
+              "client_s": 0.24199819564819336,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-max [Implicit GROUP BY with MAX on numeric predicate]",
+              "client_s": 0.24178481101989746,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-avg [Implicit GROUP BY with AVG on numeric predicate]",
+              "client_s": 0.23998808860778809,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-string-baseline [Implicit GROUP BY with COUNT on string predicate as baseline]",
+              "client_s": 0.011425495147705078,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-string-min [Implicit GROUP BY with MIN on string predicate]",
+              "client_s": 0.8268420696258545,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-string-max [Implicit GROUP BY with MAX on string predicate]",
+              "client_s": 0.8354811668395996,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-string-groupconcat [GROUP BY with GROUP_CONCAT on string predicate with high subject multiplicity]",
+              "client_s": 97.44636416435242,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "distinct-count-object-high-multiplicity [COUNT DISTINCT, for object with high multiplicity]",
+              "client_s": 2.7497949600219727,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "distinct-count-object-low-multiplicity [COUNT DISTINCT, for object with low multiplicity]",
+              "client_s": 5.596534252166748,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "distinct-count-object-wrong-sort-order [COUNT DISTINCT, for object but not sorted by object]",
+              "client_s": 1.0704739093780518,
+              "size": 1,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    "local-kern-master-4142-fa1f3f84-20261223124007-legacy": {
+      "key": "local-kern-master-4142-fa1f3f84-20261223124007",
+      "layout": "legacy",
+      "index_key": "local-kern-master-4142-fa1f3f84-20261223102838",
+      "index": {
+        "dataset": "dblp-medium",
+        "key": "local-kern-master-4142-fa1f3f84-20261223102838",
+        "layout": "legacy",
+        "date": "2026-12-23 11:23",
+        "seconds": 1021,
+        "wall_seconds": 1022,
+        "peak_rss_mb": 6100,
+        "size_mb": 10484,
+        "cpus": "6,8,10",
+        "memory": "13g",
+        "cpu_state": {
+          "boost": "0",
+          "smt": "off",
+          "governor": "performance"
+        },
+        "quiet": true,
+        "dropped_caches": true,
+        "load_before": 5.12
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "load_before": 1.16,
+          "dropped_caches": true,
+          "peak_rss_mb": 4296,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "group-by-count-object-high-multiplicity [GROUP BY with COUNT, for object with high multiplicity]",
+              "client_s": 0.020696640014648438,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "group-by-count-object-low-multiplicity [GROUP BY with COUNT, for object with low multiplicity]",
+              "client_s": 0.5551283359527588,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "group-by-count-object-wrong-sort-order [GROUP BY with COUNT, for object but not sorted by object]",
+              "client_s": 0.9411067962646484,
+              "size": 8,
+              "error": null
+            },
+            {
+              "name": "group-by-complex-aggregate [GROUP BY with COUNT and MIN and MAX and SAMPLE]",
+              "client_s": 1.4593713283538818,
+              "size": 8,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-baseline [Implicit GROUP BY with COUNT on numeric predicate as baseline]",
+              "client_s": 0.010513067245483398,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-sum [Implicit GROUP BY with SUM on numeric predicate]",
+              "client_s": 0.08906388282775879,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-min [Implicit GROUP BY with MIN on numeric predicate]",
+              "client_s": 0.08871030807495117,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-max [Implicit GROUP BY with MAX on numeric predicate]",
+              "client_s": 0.08908653259277344,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-avg [Implicit GROUP BY with AVG on numeric predicate]",
+              "client_s": 0.0881965160369873,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-string-baseline [Implicit GROUP BY with COUNT on string predicate as baseline]",
+              "client_s": 0.010578393936157227,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-string-min [Implicit GROUP BY with MIN on string predicate]",
+              "client_s": 0.2819976806640625,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-string-max [Implicit GROUP BY with MAX on string predicate]",
+              "client_s": 0.28263020515441895,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-string-groupconcat [GROUP BY with GROUP_CONCAT on string predicate with high subject multiplicity]",
+              "client_s": 91.98634243011475,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "distinct-count-object-high-multiplicity [COUNT DISTINCT, for object with high multiplicity]",
+              "client_s": 0.9840106964111328,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "distinct-count-object-low-multiplicity [COUNT DISTINCT, for object with low multiplicity]",
+              "client_s": 3.1205406188964844,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "distinct-count-object-wrong-sort-order [COUNT DISTINCT, for object but not sorted by object]",
+              "client_s": 0.5472095012664795,
+              "size": 1,
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "load_before": 1.06,
+          "dropped_caches": true,
+          "peak_rss_mb": 4444,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "group-by-count-object-high-multiplicity [GROUP BY with COUNT, for object with high multiplicity]",
+              "client_s": 0.021047353744506836,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "group-by-count-object-low-multiplicity [GROUP BY with COUNT, for object with low multiplicity]",
+              "client_s": 0.5566306114196777,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "group-by-count-object-wrong-sort-order [GROUP BY with COUNT, for object but not sorted by object]",
+              "client_s": 0.9411962032318115,
+              "size": 8,
+              "error": null
+            },
+            {
+              "name": "group-by-complex-aggregate [GROUP BY with COUNT and MIN and MAX and SAMPLE]",
+              "client_s": 1.4517631530761719,
+              "size": 8,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-baseline [Implicit GROUP BY with COUNT on numeric predicate as baseline]",
+              "client_s": 0.010719537734985352,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-sum [Implicit GROUP BY with SUM on numeric predicate]",
+              "client_s": 0.08923912048339844,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-min [Implicit GROUP BY with MIN on numeric predicate]",
+              "client_s": 0.08999180793762207,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-max [Implicit GROUP BY with MAX on numeric predicate]",
+              "client_s": 0.08999180793762207,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-avg [Implicit GROUP BY with AVG on numeric predicate]",
+              "client_s": 0.08844685554504395,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-string-baseline [Implicit GROUP BY with COUNT on string predicate as baseline]",
+              "client_s": 0.01056528091430664,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-string-min [Implicit GROUP BY with MIN on string predicate]",
+              "client_s": 0.27942824363708496,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-string-max [Implicit GROUP BY with MAX on string predicate]",
+              "client_s": 0.288449764251709,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-string-groupconcat [GROUP BY with GROUP_CONCAT on string predicate with high subject multiplicity]",
+              "client_s": 92.04302978515625,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "distinct-count-object-high-multiplicity [COUNT DISTINCT, for object with high multiplicity]",
+              "client_s": 0.9823405742645264,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "distinct-count-object-low-multiplicity [COUNT DISTINCT, for object with low multiplicity]",
+              "client_s": 3.0828349590301514,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "distinct-count-object-wrong-sort-order [COUNT DISTINCT, for object but not sorted by object]",
+              "client_s": 0.5582559108734131,
+              "size": 1,
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "load_before": 1.1,
+          "dropped_caches": true,
+          "peak_rss_mb": 4276,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "group-by-count-object-high-multiplicity [GROUP BY with COUNT, for object with high multiplicity]",
+              "client_s": 0.020988941192626953,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "group-by-count-object-low-multiplicity [GROUP BY with COUNT, for object with low multiplicity]",
+              "client_s": 0.5574374198913574,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "group-by-count-object-wrong-sort-order [GROUP BY with COUNT, for object but not sorted by object]",
+              "client_s": 0.9290335178375244,
+              "size": 8,
+              "error": null
+            },
+            {
+              "name": "group-by-complex-aggregate [GROUP BY with COUNT and MIN and MAX and SAMPLE]",
+              "client_s": 1.4462456703186035,
+              "size": 8,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-baseline [Implicit GROUP BY with COUNT on numeric predicate as baseline]",
+              "client_s": 0.010401248931884766,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-sum [Implicit GROUP BY with SUM on numeric predicate]",
+              "client_s": 0.08906006813049316,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-min [Implicit GROUP BY with MIN on numeric predicate]",
+              "client_s": 0.08901166915893555,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-max [Implicit GROUP BY with MAX on numeric predicate]",
+              "client_s": 0.0888054370880127,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-avg [Implicit GROUP BY with AVG on numeric predicate]",
+              "client_s": 0.08806967735290527,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-string-baseline [Implicit GROUP BY with COUNT on string predicate as baseline]",
+              "client_s": 0.010567188262939453,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-string-min [Implicit GROUP BY with MIN on string predicate]",
+              "client_s": 0.27992963790893555,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-string-max [Implicit GROUP BY with MAX on string predicate]",
+              "client_s": 0.2888979911804199,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-string-groupconcat [GROUP BY with GROUP_CONCAT on string predicate with high subject multiplicity]",
+              "client_s": 93.16082239151001,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "distinct-count-object-high-multiplicity [COUNT DISTINCT, for object with high multiplicity]",
+              "client_s": 0.9910762310028076,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "distinct-count-object-low-multiplicity [COUNT DISTINCT, for object with low multiplicity]",
+              "client_s": 3.1040971279144287,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "distinct-count-object-wrong-sort-order [COUNT DISTINCT, for object but not sorted by object]",
+              "client_s": 0.559117317199707,
+              "size": 1,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    "local-jk-plus-4142-55fcdcce-20261223124050-split": {
+      "key": "local-jk-plus-4142-55fcdcce-20261223124050",
+      "layout": "split",
+      "index_key": "local-kern-master-4142-fa1f3f84-20261223102838",
+      "index": {
+        "dataset": "dblp-medium",
+        "key": "local-kern-master-4142-fa1f3f84-20261223102838",
+        "layout": "split",
+        "date": "2026-12-23 11:06",
+        "seconds": 1907,
+        "wall_seconds": 1908,
+        "peak_rss_mb": 6015,
+        "size_mb": 10628,
+        "cpus": "6,8,10",
+        "memory": "13g",
+        "cpu_state": {
+          "boost": "0",
+          "smt": "off",
+          "governor": "performance"
+        },
+        "quiet": true,
+        "dropped_caches": true,
+        "load_before": 3.5
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "load_before": 1.11,
+          "dropped_caches": true,
+          "peak_rss_mb": 5680,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "group-by-count-object-high-multiplicity [GROUP BY with COUNT, for object with high multiplicity]",
+              "client_s": 0.023017168045043945,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "group-by-count-object-low-multiplicity [GROUP BY with COUNT, for object with low multiplicity]",
+              "client_s": 1.743628740310669,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "group-by-count-object-wrong-sort-order [GROUP BY with COUNT, for object but not sorted by object]",
+              "client_s": 1.4261884689331055,
+              "size": 8,
+              "error": null
+            },
+            {
+              "name": "group-by-complex-aggregate [GROUP BY with COUNT and MIN and MAX and SAMPLE]",
+              "client_s": 3.075683116912842,
+              "size": 8,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-baseline [Implicit GROUP BY with COUNT on numeric predicate as baseline]",
+              "client_s": 0.010658025741577148,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-sum [Implicit GROUP BY with SUM on numeric predicate]",
+              "client_s": 0.24005556106567383,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-min [Implicit GROUP BY with MIN on numeric predicate]",
+              "client_s": 0.24205970764160156,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-max [Implicit GROUP BY with MAX on numeric predicate]",
+              "client_s": 0.2420032024383545,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-avg [Implicit GROUP BY with AVG on numeric predicate]",
+              "client_s": 0.2397303581237793,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-string-baseline [Implicit GROUP BY with COUNT on string predicate as baseline]",
+              "client_s": 0.012118816375732422,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-string-min [Implicit GROUP BY with MIN on string predicate]",
+              "client_s": 0.8268163204193115,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-string-max [Implicit GROUP BY with MAX on string predicate]",
+              "client_s": 0.8330392837524414,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-string-groupconcat [GROUP BY with GROUP_CONCAT on string predicate with high subject multiplicity]",
+              "client_s": 95.78690814971924,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "distinct-count-object-high-multiplicity [COUNT DISTINCT, for object with high multiplicity]",
+              "client_s": 2.745162010192871,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "distinct-count-object-low-multiplicity [COUNT DISTINCT, for object with low multiplicity]",
+              "client_s": 5.611087799072266,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "distinct-count-object-wrong-sort-order [COUNT DISTINCT, for object but not sorted by object]",
+              "client_s": 0.9649233818054199,
+              "size": 1,
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "load_before": 1.06,
+          "dropped_caches": true,
+          "peak_rss_mb": 5823,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "group-by-count-object-high-multiplicity [GROUP BY with COUNT, for object with high multiplicity]",
+              "client_s": 0.022587299346923828,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "group-by-count-object-low-multiplicity [GROUP BY with COUNT, for object with low multiplicity]",
+              "client_s": 1.7445359230041504,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "group-by-count-object-wrong-sort-order [GROUP BY with COUNT, for object but not sorted by object]",
+              "client_s": 1.4195334911346436,
+              "size": 8,
+              "error": null
+            },
+            {
+              "name": "group-by-complex-aggregate [GROUP BY with COUNT and MIN and MAX and SAMPLE]",
+              "client_s": 3.0737383365631104,
+              "size": 8,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-baseline [Implicit GROUP BY with COUNT on numeric predicate as baseline]",
+              "client_s": 0.010713577270507812,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-sum [Implicit GROUP BY with SUM on numeric predicate]",
+              "client_s": 0.2399308681488037,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-min [Implicit GROUP BY with MIN on numeric predicate]",
+              "client_s": 0.24207162857055664,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-max [Implicit GROUP BY with MAX on numeric predicate]",
+              "client_s": 0.242051362991333,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-avg [Implicit GROUP BY with AVG on numeric predicate]",
+              "client_s": 0.23912572860717773,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-string-baseline [Implicit GROUP BY with COUNT on string predicate as baseline]",
+              "client_s": 0.011606931686401367,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-string-min [Implicit GROUP BY with MIN on string predicate]",
+              "client_s": 0.8271141052246094,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-string-max [Implicit GROUP BY with MAX on string predicate]",
+              "client_s": 0.8328008651733398,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-string-groupconcat [GROUP BY with GROUP_CONCAT on string predicate with high subject multiplicity]",
+              "client_s": 96.35157322883606,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "distinct-count-object-high-multiplicity [COUNT DISTINCT, for object with high multiplicity]",
+              "client_s": 2.751438856124878,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "distinct-count-object-low-multiplicity [COUNT DISTINCT, for object with low multiplicity]",
+              "client_s": 5.59293270111084,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "distinct-count-object-wrong-sort-order [COUNT DISTINCT, for object but not sorted by object]",
+              "client_s": 0.9644021987915039,
+              "size": 1,
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "load_before": 1.0,
+          "dropped_caches": true,
+          "peak_rss_mb": 5710,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "group-by-count-object-high-multiplicity [GROUP BY with COUNT, for object with high multiplicity]",
+              "client_s": 0.022930145263671875,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "group-by-count-object-low-multiplicity [GROUP BY with COUNT, for object with low multiplicity]",
+              "client_s": 1.7469868659973145,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "group-by-count-object-wrong-sort-order [GROUP BY with COUNT, for object but not sorted by object]",
+              "client_s": 1.4227714538574219,
+              "size": 8,
+              "error": null
+            },
+            {
+              "name": "group-by-complex-aggregate [GROUP BY with COUNT and MIN and MAX and SAMPLE]",
+              "client_s": 3.0754544734954834,
+              "size": 8,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-baseline [Implicit GROUP BY with COUNT on numeric predicate as baseline]",
+              "client_s": 0.010527849197387695,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-sum [Implicit GROUP BY with SUM on numeric predicate]",
+              "client_s": 0.23945307731628418,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-min [Implicit GROUP BY with MIN on numeric predicate]",
+              "client_s": 0.24453282356262207,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-max [Implicit GROUP BY with MAX on numeric predicate]",
+              "client_s": 0.2418820858001709,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-numeric-avg [Implicit GROUP BY with AVG on numeric predicate]",
+              "client_s": 0.2395000457763672,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-string-baseline [Implicit GROUP BY with COUNT on string predicate as baseline]",
+              "client_s": 0.011247396469116211,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-string-min [Implicit GROUP BY with MIN on string predicate]",
+              "client_s": 0.8264877796173096,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-implicit-string-max [Implicit GROUP BY with MAX on string predicate]",
+              "client_s": 0.8322303295135498,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "group-by-string-groupconcat [GROUP BY with GROUP_CONCAT on string predicate with high subject multiplicity]",
+              "client_s": 95.82021403312683,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "distinct-count-object-high-multiplicity [COUNT DISTINCT, for object with high multiplicity]",
+              "client_s": 2.752197265625,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "distinct-count-object-low-multiplicity [COUNT DISTINCT, for object with low multiplicity]",
+              "client_s": 5.5716331005096436,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "distinct-count-object-wrong-sort-order [COUNT DISTINCT, for object but not sorted by object]",
+              "client_s": 0.9602274894714355,
+              "size": 1,
+              "error": null
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
