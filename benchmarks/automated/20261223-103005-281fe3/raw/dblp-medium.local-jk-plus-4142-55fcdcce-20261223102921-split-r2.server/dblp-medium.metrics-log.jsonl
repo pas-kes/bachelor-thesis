@@ -1,0 +1,32 @@
+{"ts-ms":1798021882746,"event":"start","qid":"6673104232014751850","type":"query","client-ip":"","query":"PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT ?object (COUNT(?subject) AS ?count) { ?subject rdf:type ?object } GROUP BY ?object ORDER BY DESC(?count) LIMIT 10"}
+{"ts-ms":1798021882755,"event":"end","qid":"6673104232014751850","status":"ok"}
+{"ts-ms":1798021883354,"event":"start","qid":"12719578908298412079","type":"query","client-ip":"","query":"PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT ?object (COUNT(?subject) AS ?count) { ?subject dblp:hasSignature ?object } GROUP BY ?object ORDER BY DESC(?count) LIMIT 10"}
+{"ts-ms":1798021885091,"event":"end","qid":"12719578908298412079","status":"ok"}
+{"ts-ms":1798021885579,"event":"start","qid":"6968747506118439237","type":"query","client-ip":"","query":"PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT ?o1 (COUNT(?s) AS ?count) { ?s dblp:bibtexType ?o1 . ?s dblp:hasSignature ?o2 } GROUP BY ?o1 ORDER BY DESC(?count) LIMIT 10"}
+{"ts-ms":1798021887243,"event":"end","qid":"6968747506118439237","status":"ok"}
+{"ts-ms":1798021887820,"event":"start","qid":"4438330751779649358","type":"query","client-ip":"","query":"PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT ?o1 (COUNT(?s) AS ?count) (MIN(?s) AS ?min) (MAX(?s) AS ?max) (SAMPLE(?s) AS ?sample) { ?s dblp:bibtexType ?o1 . ?s dblp:hasSignature ?o2 } GROUP BY ?o1 ORDER BY DESC(?count) LIMIT 10"}
+{"ts-ms":1798021891139,"event":"end","qid":"4438330751779649358","status":"ok"}
+{"ts-ms":1798021891672,"event":"start","qid":"7578038649926050108","type":"query","client-ip":"","query":"PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT (COUNT(?o) AS ?count) { ?s dblp:numberOfCreators ?o }"}
+{"ts-ms":1798021891674,"event":"end","qid":"7578038649926050108","status":"ok"}
+{"ts-ms":1798021892248,"event":"start","qid":"10738320482126383868","type":"query","client-ip":"","query":"PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT (SUM(?o) AS ?sum) { ?s dblp:numberOfCreators ?o }"}
+{"ts-ms":1798021892479,"event":"end","qid":"10738320482126383868","status":"ok"}
+{"ts-ms":1798021893006,"event":"start","qid":"5418169382623700027","type":"query","client-ip":"","query":"PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT (MIN(?o) AS ?min) { ?s dblp:numberOfCreators ?o }"}
+{"ts-ms":1798021893240,"event":"end","qid":"5418169382623700027","status":"ok"}
+{"ts-ms":1798021893767,"event":"start","qid":"9641650387403140310","type":"query","client-ip":"","query":"PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT (MAX(?o) AS ?max) { ?s dblp:numberOfCreators ?o }"}
+{"ts-ms":1798021894002,"event":"end","qid":"9641650387403140310","status":"ok"}
+{"ts-ms":1798021894556,"event":"start","qid":"9932479355840623251","type":"query","client-ip":"","query":"PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT (AVG(?o) AS ?avg) { ?s dblp:numberOfCreators ?o }"}
+{"ts-ms":1798021894787,"event":"end","qid":"9932479355840623251","status":"ok"}
+{"ts-ms":1798021895354,"event":"start","qid":"69690387037082046","type":"query","client-ip":"","query":"PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT (COUNT(?o) AS ?count) { ?s dblp:signatureDblpName ?o }"}
+{"ts-ms":1798021895358,"event":"end","qid":"69690387037082046","status":"ok"}
+{"ts-ms":1798021895923,"event":"start","qid":"13803010782008817197","type":"query","client-ip":"","query":"PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT (MIN(?o) AS ?min) { ?s dblp:signatureDblpName ?o }"}
+{"ts-ms":1798021896742,"event":"end","qid":"13803010782008817197","status":"ok"}
+{"ts-ms":1798021897278,"event":"start","qid":"17819662594446225160","type":"query","client-ip":"","query":"PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT (MAX(?o) AS ?max) { ?s dblp:signatureDblpName ?o }"}
+{"ts-ms":1798021898102,"event":"end","qid":"17819662594446225160","status":"ok"}
+{"ts-ms":1798021898657,"event":"start","qid":"13370590029874281977","type":"query","client-ip":"","query":"PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT (SUM(STRLEN(?cat)) AS ?sum) { { SELECT (GROUP_CONCAT(?o; SEPARATOR=\" \") AS ?cat) { ?s dblp:signatureDblpName ?o } GROUP BY ?s } }"}
+{"ts-ms":1798021995154,"event":"end","qid":"13370590029874281977","status":"ok"}
+{"ts-ms":1798021995744,"event":"start","qid":"14596808893273076544","type":"query","client-ip":"","query":"PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT (COUNT(DISTINCT ?object) AS ?count) { ?subject rdf:type ?object }"}
+{"ts-ms":1798021998478,"event":"end","qid":"14596808893273076544","status":"ok"}
+{"ts-ms":1798021998969,"event":"start","qid":"11663434204557799904","type":"query","client-ip":"","query":"PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT (COUNT(DISTINCT ?object) AS ?count) { ?subject dblp:hasSignature ?object }"}
+{"ts-ms":1798022004577,"event":"end","qid":"11663434204557799904","status":"ok"}
+{"ts-ms":1798022005119,"event":"start","qid":"17288009665170491567","type":"query","client-ip":"","query":"PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT (COUNT(DISTINCT ?o1) AS ?count) { ?s dblp:bibtexType ?o1 . ?s dblp:hasSignature ?o2 }"}
+{"ts-ms":1798022006065,"event":"end","qid":"17288009665170491567","status":"ok"}

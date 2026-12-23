@@ -1,0 +1,142 @@
+{
+  "dataset": "dblp-medium",
+  "queries": [
+    "group-by-count-object-wrong-sort-order"
+  ],
+  "seconds": 10.0,
+  "sample_hz": 199,
+  "event": "cpu-clock",
+  "instruction_period": 1000000,
+  "reps": 0,
+  "addresses": [],
+  "server_args": [
+    "-i",
+    "dblp-medium",
+    "-j",
+    "3",
+    "-p",
+    "7099",
+    "-m",
+    "11G",
+    "-c",
+    "1G",
+    "-e",
+    "1G",
+    "-k",
+    "200",
+    "-s",
+    "180s",
+    "--index-description",
+    "DBLP computer science bibliography + citations from OpenCitations, data from https://sparql.dblp.org/download/dblp_KG_with_associated_data.tar, version 24.11.2026 17:19"
+  ],
+  "cpus": "6,8,10",
+  "perf_cpus": "0,2,4",
+  "memory": "13g",
+  "cpu_state": {
+    "boost": "0",
+    "smt": "off",
+    "governor": "performance"
+  },
+  "quiet": true,
+  "environment": {
+    "kernel": "6.12.121+deb13-amd64",
+    "qlever_cli": "qlever 0.7.0",
+    "docker": "26.1.5+dfsg1",
+    "cpu": "AMD Ryzen 5 2600 Six-Core Processor"
+  },
+  "builds": {
+    "local-kern-master-4142-fa1f3f84-20261223102838-split": {
+      "key": "local-kern-master-4142-fa1f3f84-20261223102838",
+      "layout": "split",
+      "index_key": "local-kern-master-4142-fa1f3f84-20261223102838",
+      "queries": {
+        "group-by-count-object-wrong-sort-order": {
+          "min_s": 1.7633267559995147,
+          "reps": 6,
+          "warm_s": 1.7010526499998377,
+          "stat": {
+            "cycles": 8183065362.0,
+            "instructions": 18264500823.166668,
+            "branches": 2969927759.0,
+            "branch-misses": 25603926.666666668,
+            "stalled-cycles-frontend": 95066267.66666667,
+            "stalled-cycles-backend": 4367712894.0,
+            "L1-icache-load-misses": 6639478.666666667,
+            "L1-dcache-load-misses": 176737991.0,
+            "iTLB-load-misses": 38306.833333333336,
+            "cache-misses": 18860524.0
+          },
+          "stat_ls": {
+            "loads": 6021047473.833333,
+            "stores": 2434595173.8333335,
+            "stlf": 1090564021.1666667,
+            "stli": 356118301.8333333,
+            "misaligned": 47923128.833333336
+          }
+        }
+      }
+    },
+    "local-kern-master-4142-fa1f3f84-20261223102838-legacy": {
+      "key": "local-kern-master-4142-fa1f3f84-20261223102838",
+      "layout": "legacy",
+      "index_key": "local-kern-master-4142-fa1f3f84-20261223102838",
+      "queries": {
+        "group-by-count-object-wrong-sort-order": {
+          "min_s": 0.9713009970000712,
+          "reps": 11,
+          "warm_s": 0.9388187270005801,
+          "stat": {
+            "cycles": 5146662534.727273,
+            "instructions": 13938258650.272728,
+            "branches": 2639028101.0,
+            "branch-misses": 26634423.0,
+            "stalled-cycles-frontend": 42786470.27272727,
+            "stalled-cycles-backend": 1946839424.8181818,
+            "L1-icache-load-misses": 6103907.545454546,
+            "L1-dcache-load-misses": 160407696.63636363,
+            "iTLB-load-misses": 30600.909090909092,
+            "cache-misses": 15625447.181818182
+          },
+          "stat_ls": {
+            "loads": 4132943217.6363635,
+            "stores": 1401162399.909091,
+            "stlf": 610446661.8181819,
+            "stli": 50624382.81818182,
+            "misaligned": 57672724.45454545
+          }
+        }
+      }
+    },
+    "local-jk-plus-4142-55fcdcce-20261223102921-split": {
+      "key": "local-jk-plus-4142-55fcdcce-20261223102921",
+      "layout": "split",
+      "index_key": "local-kern-master-4142-fa1f3f84-20261223102838",
+      "queries": {
+        "group-by-count-object-wrong-sort-order": {
+          "min_s": 1.7000966069999777,
+          "reps": 6,
+          "warm_s": 1.6738201129992376,
+          "stat": {
+            "cycles": 7909406718.166667,
+            "instructions": 10995804975.166666,
+            "branches": 1897416410.0,
+            "branch-misses": 26360090.666666668,
+            "stalled-cycles-frontend": 92321601.83333333,
+            "stalled-cycles-backend": 5254258354.5,
+            "L1-icache-load-misses": 7238823.833333333,
+            "L1-dcache-load-misses": 244206723.0,
+            "iTLB-load-misses": 23949.0,
+            "cache-misses": 22458457.166666668
+          },
+          "stat_ls": {
+            "loads": 3651717284.1666665,
+            "stores": 2347613563.0,
+            "stlf": 731113926.5,
+            "stli": 617266395.6666666,
+            "misaligned": 67264247.16666667
+          }
+        }
+      }
+    }
+  }
+}
