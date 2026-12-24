@@ -1,0 +1,548 @@
+{
+  "reps": 9,
+  "cpus": "6,8,10",
+  "memory": "13g",
+  "cpu_state": {
+    "boost": "0",
+    "smt": "off",
+    "governor": "performance"
+  },
+  "quiet": true,
+  "load_min": 1.02,
+  "load_max": 3.34,
+  "environment": {
+    "kernel": "6.12.121+deb13-amd64",
+    "qlever_cli": "qlever 0.7.0",
+    "docker": "26.1.5+dfsg1",
+    "cpu": "AMD Ryzen 5 2600 Six-Core Processor"
+  },
+  "entries": {
+    "local-opt-bench-base-fa1f3f84-20261224015623-split": {
+      "key": "local-opt-bench-base-fa1f3f84-20261224015623",
+      "layout": "split",
+      "benchmarks": {
+        "AddCombinedRowToTableBenchmark": {
+          "Benchmarks for writing the result of a join / each row has one partner, 3 columns": 0.10125400125980377,
+          "Benchmarks for writing the result of a join / each row has one partner, 9 columns": 0.2967100143432617,
+          "Benchmarks for writing the result of a join / every 10th join value on the left is UNDEF": 0.10222800076007843,
+          "Benchmarks for writing the result of a join / every 4th row has a partner": 0.10948900133371353,
+          "Benchmarks for writing the result of a join / groups of 10 times 10 rows": 0.10808499902486801,
+          "Benchmarks for writing the result of a join / OPTIONAL, every second row has a partner": 0.10933999717235565
+        },
+        "BlockZipperJoinBenchmark": {
+          "Benchmarks for the join of sorted blocks on one column / each row has one partner": 0.13114799559116364,
+          "Benchmarks for the join of sorted blocks on one column / every 100th row has a partner": 0.042433001101017,
+          "Benchmarks for the join of sorted blocks on one column / right input is 100 times smaller": 0.0059899999760091305,
+          "Benchmarks for the join of sorted blocks on one column / 10 rows per subject on the left": 0.10479900240898132,
+          "Benchmarks for the join of sorted blocks on one column / three datatypes, one only on the left": 0.0821089968085289,
+          "Benchmarks for the join of sorted blocks on one column / each row has one partner, blocks of 1000 rows": 0.13074800372123718,
+          "Benchmarks for the join of sorted blocks on one column / OPTIONAL, every second row has a partner": 0.14586800336837769,
+          "Benchmarks for the join of sorted blocks on one column / each row has one partner, 1000 LocalVocabIndex": 0.14391300082206726
+        },
+        "FilterBenchmark": {
+          "Benchmarks for the `Filter` operation / 1 % of the rows, 1 columns": 0.2070239931344986,
+          "Benchmarks for the `Filter` operation / 50 % of the rows, 1 columns": 0.2374819964170456,
+          "Benchmarks for the `Filter` operation / 99 % of the rows, 1 columns": 0.23842699825763702,
+          "Benchmarks for the `Filter` operation / 1 % of the rows, 3 columns": 0.20882800221443176,
+          "Benchmarks for the `Filter` operation / 50 % of the rows, 3 columns": 0.27082300186157227,
+          "Benchmarks for the `Filter` operation / 99 % of the rows, 3 columns": 0.3048020005226135,
+          "Benchmarks for the `Filter` operation / 50 % of the rows, sorted, 3 columns": 0.011331000365316868,
+          "Benchmarks for the `Filter` operation / 1 % of the rows, 8 columns": 0.2133679986000061,
+          "Benchmarks for the `Filter` operation / 50 % of the rows, 8 columns": 0.36392998695373535,
+          "Benchmarks for the `Filter` operation / 99 % of the rows, 8 columns": 0.49000799655914307
+        },
+        "SortByOneColumnBenchmark": {
+          "Benchmarks for sorting an `IdTable` by one column / 8 different keys, 2 columns": 0.15811100602149963,
+          "Benchmarks for sorting an `IdTable` by one column / 100000 different keys, 2 columns": 0.4799030125141144,
+          "Benchmarks for sorting an `IdTable` by one column / almost all keys different, 1 columns": 0.6215289831161499,
+          "Benchmarks for sorting an `IdTable` by one column / almost all keys different, 2 columns": 0.7227839827537537,
+          "Benchmarks for sorting an `IdTable` by one column / almost all keys different, 5 columns": 1.0967129468917847,
+          "Benchmarks for sorting an `IdTable` by one column / already sorted, 2 columns": 0.008923999965190887,
+          "Benchmarks for sorting an `IdTable` by one column / three datatypes, 2 columns": 0.717739999294281,
+          "Benchmarks for sorting an `IdTable` by one column / 1000 LocalVocabIndex, 2 columns": 0.8759130239486694
+        },
+        "SortedGroupByBenchmark": {
+          "Benchmarks for `GROUP BY` on sorted input / groups of 625000 rows, no aggregate": 0.017689000815153122,
+          "Benchmarks for `GROUP BY` on sorted input / groups of 625000 rows, COUNT": 0.10241200029850006,
+          "Benchmarks for `GROUP BY` on sorted input / groups of 1000 rows, no aggregate": 0.017867999151349068,
+          "Benchmarks for `GROUP BY` on sorted input / groups of 1000 rows, COUNT": 0.10318399965763092,
+          "Benchmarks for `GROUP BY` on sorted input / two group columns, no aggregate": 0.2661469876766205,
+          "Benchmarks for `GROUP BY` on sorted input / groups of 4 rows, no aggregate": 0.05110900104045868,
+          "Benchmarks for `GROUP BY` on sorted input / groups of 4 rows, COUNT": 0.26988300681114197,
+          "Benchmarks for `GROUP BY` on sorted input / groups of 1 rows, no aggregate": 0.129038006067276,
+          "Benchmarks for `GROUP BY` on sorted input / groups of 1 rows, COUNT": 0.7672370076179504,
+          "Benchmarks for `GROUP BY` on sorted input / groups of 1000 rows, 1000 LocalVocabIndex, no aggregate": 0.01787799969315529
+        }
+      },
+      "stat": {
+        "AddCombinedRowToTableBenchmark": {
+          "stat": {
+            "cycles": 7713341715.0,
+            "instructions": 9131403980.0,
+            "branches": 1129430513.0,
+            "branch-misses": 16096438.0,
+            "stalled-cycles-frontend": 21859293.0,
+            "stalled-cycles-backend": 5957561329.0,
+            "L1-icache-load-misses": 7041783.0,
+            "L1-dcache-load-misses": 471225076.0,
+            "iTLB-load-misses": 8066.0,
+            "cache-misses": 28507021.0
+          },
+          "stat_ls": {
+            "loads": 2473702131.0,
+            "stores": 1821789857.0,
+            "stlf": 522502679.0,
+            "stli": 11611880.0,
+            "misaligned": 14230.0
+          }
+        },
+        "BlockZipperJoinBenchmark": {
+          "stat": {
+            "cycles": 12113159856.0,
+            "instructions": 21840184836.0,
+            "branches": 3912605221.0,
+            "branch-misses": 26224433.0,
+            "stalled-cycles-frontend": 108339265.0,
+            "stalled-cycles-backend": 7727250770.0,
+            "L1-icache-load-misses": 14556262.0,
+            "L1-dcache-load-misses": 425366589.0,
+            "iTLB-load-misses": 48053.0,
+            "cache-misses": 31830970.0
+          },
+          "stat_ls": {
+            "loads": 6433698722.0,
+            "stores": 3114262022.0,
+            "stlf": 1554976358.0,
+            "stli": 429806031.0,
+            "misaligned": 1531052.0
+          }
+        },
+        "FilterBenchmark": {
+          "stat": {
+            "cycles": 29175036925.0,
+            "instructions": 32794697437.0,
+            "branches": 4972940862.0,
+            "branch-misses": 87795508.0,
+            "stalled-cycles-frontend": 188695104.0,
+            "stalled-cycles-backend": 21666573926.0,
+            "L1-icache-load-misses": 20349349.0,
+            "L1-dcache-load-misses": 633480285.0,
+            "iTLB-load-misses": 29991.0,
+            "cache-misses": 56296622.0
+          },
+          "stat_ls": {
+            "loads": 10145185778.0,
+            "stores": 10251700657.0,
+            "stlf": 2976610840.0,
+            "stli": 1392231579.0,
+            "misaligned": 172866078.0
+          }
+        },
+        "SortByOneColumnBenchmark": {
+          "stat": {
+            "cycles": 43107802608.0,
+            "instructions": 71805349783.0,
+            "branches": 11580079256.0,
+            "branch-misses": 498642417.0,
+            "stalled-cycles-frontend": 587462850.0,
+            "stalled-cycles-backend": 14008601596.0,
+            "L1-icache-load-misses": 7463942.0,
+            "L1-dcache-load-misses": 566776909.0,
+            "iTLB-load-misses": 43805.0,
+            "cache-misses": 40484497.0
+          },
+          "stat_ls": {
+            "loads": 38778087182.0,
+            "stores": 10498680681.0,
+            "stlf": 3815171169.0,
+            "stli": 883907546.0,
+            "misaligned": 3842485.0
+          }
+        },
+        "SortedGroupByBenchmark": {
+          "stat": {
+            "cycles": 18304622042.0,
+            "instructions": 33606582649.0,
+            "branches": 5361069660.0,
+            "branch-misses": 30796738.0,
+            "stalled-cycles-frontend": 69656418.0,
+            "stalled-cycles-backend": 10753659213.0,
+            "L1-icache-load-misses": 14373610.0,
+            "L1-dcache-load-misses": 351298679.0,
+            "iTLB-load-misses": 25177.0,
+            "cache-misses": 32378740.0
+          },
+          "stat_ls": {
+            "loads": 10392481563.0,
+            "stores": 6459565441.0,
+            "stlf": 2786921572.0,
+            "stli": 702046542.0,
+            "misaligned": 25459050.0
+          }
+        }
+      }
+    },
+    "local-opt-bench-base-fa1f3f84-20261224015623-legacy": {
+      "key": "local-opt-bench-base-fa1f3f84-20261224015623",
+      "layout": "legacy",
+      "benchmarks": {
+        "AddCombinedRowToTableBenchmark": {
+          "Benchmarks for writing the result of a join / each row has one partner, 3 columns": 0.08355399966239929,
+          "Benchmarks for writing the result of a join / each row has one partner, 9 columns": 0.24838300049304962,
+          "Benchmarks for writing the result of a join / every 10th join value on the left is UNDEF": 0.08542700111865997,
+          "Benchmarks for writing the result of a join / every 4th row has a partner": 0.09609899669885635,
+          "Benchmarks for writing the result of a join / groups of 10 times 10 rows": 0.0857589989900589,
+          "Benchmarks for writing the result of a join / OPTIONAL, every second row has a partner": 0.0913039967417717
+        },
+        "BlockZipperJoinBenchmark": {
+          "Benchmarks for the join of sorted blocks on one column / each row has one partner": 0.11709100008010864,
+          "Benchmarks for the join of sorted blocks on one column / every 100th row has a partner": 0.03473300114274025,
+          "Benchmarks for the join of sorted blocks on one column / right input is 100 times smaller": 0.004631999880075455,
+          "Benchmarks for the join of sorted blocks on one column / 10 rows per subject on the left": 0.08352799713611603,
+          "Benchmarks for the join of sorted blocks on one column / three datatypes, one only on the left": 0.07570099830627441,
+          "Benchmarks for the join of sorted blocks on one column / each row has one partner, blocks of 1000 rows": 0.1122559979557991,
+          "Benchmarks for the join of sorted blocks on one column / OPTIONAL, every second row has a partner": 0.12694600224494934,
+          "Benchmarks for the join of sorted blocks on one column / each row has one partner, 1000 LocalVocabIndex": 0.1266629993915558
+        },
+        "FilterBenchmark": {
+          "Benchmarks for the `Filter` operation / 1 % of the rows, 1 columns": 0.05175400152802467,
+          "Benchmarks for the `Filter` operation / 50 % of the rows, 1 columns": 0.09167700260877609,
+          "Benchmarks for the `Filter` operation / 99 % of the rows, 1 columns": 0.07840800285339355,
+          "Benchmarks for the `Filter` operation / 1 % of the rows, 3 columns": 0.05356699973344803,
+          "Benchmarks for the `Filter` operation / 50 % of the rows, 3 columns": 0.1282919943332672,
+          "Benchmarks for the `Filter` operation / 99 % of the rows, 3 columns": 0.1446239948272705,
+          "Benchmarks for the `Filter` operation / 50 % of the rows, sorted, 3 columns": 0.010126999579370022,
+          "Benchmarks for the `Filter` operation / 1 % of the rows, 8 columns": 0.05508999899029732,
+          "Benchmarks for the `Filter` operation / 50 % of the rows, 8 columns": 0.1728699952363968,
+          "Benchmarks for the `Filter` operation / 99 % of the rows, 8 columns": 0.2409690022468567
+        },
+        "SortByOneColumnBenchmark": {
+          "Benchmarks for sorting an `IdTable` by one column / 8 different keys, 2 columns": 0.13006100058555603,
+          "Benchmarks for sorting an `IdTable` by one column / 100000 different keys, 2 columns": 0.4060969948768616,
+          "Benchmarks for sorting an `IdTable` by one column / almost all keys different, 1 columns": 0.5141100287437439,
+          "Benchmarks for sorting an `IdTable` by one column / almost all keys different, 2 columns": 0.5543180108070374,
+          "Benchmarks for sorting an `IdTable` by one column / almost all keys different, 5 columns": 0.623278021812439,
+          "Benchmarks for sorting an `IdTable` by one column / already sorted, 2 columns": 0.007189000025391579,
+          "Benchmarks for sorting an `IdTable` by one column / three datatypes, 2 columns": 0.5437009930610657,
+          "Benchmarks for sorting an `IdTable` by one column / 1000 LocalVocabIndex, 2 columns": 0.586438000202179
+        },
+        "SortedGroupByBenchmark": {
+          "Benchmarks for `GROUP BY` on sorted input / groups of 625000 rows, no aggregate": 0.01424499973654747,
+          "Benchmarks for `GROUP BY` on sorted input / groups of 625000 rows, COUNT": 0.02999800071120262,
+          "Benchmarks for `GROUP BY` on sorted input / groups of 1000 rows, no aggregate": 0.014407999813556671,
+          "Benchmarks for `GROUP BY` on sorted input / groups of 1000 rows, COUNT": 0.030736999586224556,
+          "Benchmarks for `GROUP BY` on sorted input / two group columns, no aggregate": 0.13234299421310425,
+          "Benchmarks for `GROUP BY` on sorted input / groups of 4 rows, no aggregate": 0.03063499927520752,
+          "Benchmarks for `GROUP BY` on sorted input / groups of 4 rows, COUNT": 0.17564499378204346,
+          "Benchmarks for `GROUP BY` on sorted input / groups of 1 rows, no aggregate": 0.08212299644947052,
+          "Benchmarks for `GROUP BY` on sorted input / groups of 1 rows, COUNT": 0.5895119905471802,
+          "Benchmarks for `GROUP BY` on sorted input / groups of 1000 rows, 1000 LocalVocabIndex, no aggregate": 0.015782000496983528
+        }
+      },
+      "stat": {
+        "AddCombinedRowToTableBenchmark": {
+          "stat": {
+            "cycles": 6525133775.0,
+            "instructions": 7772011300.0,
+            "branches": 1265943866.0,
+            "branch-misses": 14737384.0,
+            "stalled-cycles-frontend": 108794088.0,
+            "stalled-cycles-backend": 4560033734.0,
+            "L1-icache-load-misses": 5467314.0,
+            "L1-dcache-load-misses": 435864315.0,
+            "iTLB-load-misses": 7138.0,
+            "cache-misses": 24934817.0
+          },
+          "stat_ls": {
+            "loads": 1958083779.0,
+            "stores": 1754031019.0,
+            "stlf": 573992591.0,
+            "stli": 2987455.0,
+            "misaligned": 14068.0
+          }
+        },
+        "BlockZipperJoinBenchmark": {
+          "stat": {
+            "cycles": 8511532005.0,
+            "instructions": 17921149567.0,
+            "branches": 3366865906.0,
+            "branch-misses": 23492994.0,
+            "stalled-cycles-frontend": 216790409.0,
+            "stalled-cycles-backend": 3936922595.0,
+            "L1-icache-load-misses": 11327071.0,
+            "L1-dcache-load-misses": 352054941.0,
+            "iTLB-load-misses": 42622.0,
+            "cache-misses": 25650677.0
+          },
+          "stat_ls": {
+            "loads": 4116854042.0,
+            "stores": 2329427616.0,
+            "stlf": 1169915938.0,
+            "stli": 3697276.0,
+            "misaligned": 918043.0
+          }
+        },
+        "FilterBenchmark": {
+          "stat": {
+            "cycles": 11840240083.0,
+            "instructions": 22840521025.0,
+            "branches": 4530273253.0,
+            "branch-misses": 63500685.0,
+            "stalled-cycles-frontend": 130458752.0,
+            "stalled-cycles-backend": 5315070475.0,
+            "L1-icache-load-misses": 12331356.0,
+            "L1-dcache-load-misses": 398436209.0,
+            "iTLB-load-misses": 19185.0,
+            "cache-misses": 31450135.0
+          },
+          "stat_ls": {
+            "loads": 6765786671.0,
+            "stores": 4288017700.0,
+            "stlf": 2721675905.0,
+            "stli": 19284950.0,
+            "misaligned": 3189108.0
+          }
+        },
+        "SortByOneColumnBenchmark": {
+          "stat": {
+            "cycles": 29184123644.0,
+            "instructions": 49031214482.0,
+            "branches": 9796975017.0,
+            "branch-misses": 486966978.0,
+            "stalled-cycles-frontend": 597794811.0,
+            "stalled-cycles-backend": 2497174072.0,
+            "L1-icache-load-misses": 5640484.0,
+            "L1-dcache-load-misses": 354906998.0,
+            "iTLB-load-misses": 10696.0,
+            "cache-misses": 18248808.0
+          },
+          "stat_ls": {
+            "loads": 22790040944.0,
+            "stores": 4654208475.0,
+            "stlf": 1383130775.0,
+            "stli": 21307092.0,
+            "misaligned": 3856837.0
+          }
+        },
+        "SortedGroupByBenchmark": {
+          "stat": {
+            "cycles": 10993749698.0,
+            "instructions": 25529106423.0,
+            "branches": 4783188425.0,
+            "branch-misses": 12352435.0,
+            "stalled-cycles-frontend": 244636698.0,
+            "stalled-cycles-backend": 2972467613.0,
+            "L1-icache-load-misses": 7389639.0,
+            "L1-dcache-load-misses": 212658518.0,
+            "iTLB-load-misses": 11900.0,
+            "cache-misses": 18113498.0
+          },
+          "stat_ls": {
+            "loads": 7597604356.0,
+            "stores": 3608266286.0,
+            "stlf": 1827347083.0,
+            "stli": 19863884.0,
+            "misaligned": 25147443.0
+          }
+        }
+      }
+    },
+    "local-split_layout_block_zipper_join-fa1f3f84-20261224035210-split": {
+      "key": "local-split_layout_block_zipper_join-fa1f3f84-20261224035210",
+      "layout": "split",
+      "benchmarks": {
+        "BlockZipperJoinBenchmark": {
+          "Benchmarks for the join of sorted blocks on one column / each row has one partner": 0.105772003531456,
+          "Benchmarks for the join of sorted blocks on one column / every 100th row has a partner": 0.012849000282585621,
+          "Benchmarks for the join of sorted blocks on one column / right input is 100 times smaller": 0.005367000121623278,
+          "Benchmarks for the join of sorted blocks on one column / 10 rows per subject on the left": 0.09851600229740143,
+          "Benchmarks for the join of sorted blocks on one column / three datatypes, one only on the left": 0.06558500230312347,
+          "Benchmarks for the join of sorted blocks on one column / each row has one partner, blocks of 1000 rows": 0.10371600091457367,
+          "Benchmarks for the join of sorted blocks on one column / OPTIONAL, every second row has a partner": 0.1073250025510788,
+          "Benchmarks for the join of sorted blocks on one column / each row has one partner, 1000 LocalVocabIndex": 0.11728399991989136
+        }
+      },
+      "stat": {
+        "BlockZipperJoinBenchmark": {
+          "stat": {
+            "cycles": 10776040457.0,
+            "instructions": 15896071717.0,
+            "branches": 2793875612.0,
+            "branch-misses": 26361122.0,
+            "stalled-cycles-frontend": 413134295.0,
+            "stalled-cycles-backend": 6919461703.0,
+            "L1-icache-load-misses": 14334679.0,
+            "L1-dcache-load-misses": 419536997.0,
+            "iTLB-load-misses": 39805.0,
+            "cache-misses": 30645149.0
+          },
+          "stat_ls": {
+            "loads": 4673939937.0,
+            "stores": 2500911856.0,
+            "stlf": 784159517.0,
+            "stli": 399260528.0,
+            "misaligned": 1493090.0
+          }
+        }
+      }
+    },
+    "local-speed_up_join_result_flush-fa1f3f84-20261224035217-split": {
+      "key": "local-speed_up_join_result_flush-fa1f3f84-20261224035217",
+      "layout": "split",
+      "benchmarks": {
+        "AddCombinedRowToTableBenchmark": {
+          "Benchmarks for writing the result of a join / each row has one partner, 3 columns": 0.08134099841117859,
+          "Benchmarks for writing the result of a join / each row has one partner, 9 columns": 0.2412949949502945,
+          "Benchmarks for writing the result of a join / every 10th join value on the left is UNDEF": 0.08328600227832794,
+          "Benchmarks for writing the result of a join / every 4th row has a partner": 0.09832900017499924,
+          "Benchmarks for writing the result of a join / groups of 10 times 10 rows": 0.08639799803495407,
+          "Benchmarks for writing the result of a join / OPTIONAL, every second row has a partner": 0.09020200371742249
+        }
+      },
+      "stat": {
+        "AddCombinedRowToTableBenchmark": {
+          "stat": {
+            "cycles": 6607485522.0,
+            "instructions": 7973180852.0,
+            "branches": 964243158.0,
+            "branch-misses": 17576736.0,
+            "stalled-cycles-frontend": 508009121.0,
+            "stalled-cycles-backend": 4186439591.0,
+            "L1-icache-load-misses": 6727225.0,
+            "L1-dcache-load-misses": 464744536.0,
+            "iTLB-load-misses": 6381.0,
+            "cache-misses": 27740242.0
+          },
+          "stat_ls": {
+            "loads": 2073696410.0,
+            "stores": 1820487356.0,
+            "stlf": 219668013.0,
+            "stli": 4239956.0,
+            "misaligned": 14204.0
+          }
+        }
+      }
+    },
+    "local-filter_copy_rows_in_chunks-fa1f3f84-20261224035223-split": {
+      "key": "local-filter_copy_rows_in_chunks-fa1f3f84-20261224035223",
+      "layout": "split",
+      "benchmarks": {
+        "FilterBenchmark": {
+          "Benchmarks for the `Filter` operation / 1 % of the rows, 1 columns": 0.20455099642276764,
+          "Benchmarks for the `Filter` operation / 50 % of the rows, 1 columns": 0.2325430065393448,
+          "Benchmarks for the `Filter` operation / 99 % of the rows, 1 columns": 0.23792900145053864,
+          "Benchmarks for the `Filter` operation / 1 % of the rows, 3 columns": 0.20510900020599365,
+          "Benchmarks for the `Filter` operation / 50 % of the rows, 3 columns": 0.2515510022640228,
+          "Benchmarks for the `Filter` operation / 99 % of the rows, 3 columns": 0.2763260006904602,
+          "Benchmarks for the `Filter` operation / 50 % of the rows, sorted, 3 columns": 0.0113129997625947,
+          "Benchmarks for the `Filter` operation / 1 % of the rows, 8 columns": 0.20636199414730072,
+          "Benchmarks for the `Filter` operation / 50 % of the rows, 8 columns": 0.30344900488853455,
+          "Benchmarks for the `Filter` operation / 99 % of the rows, 8 columns": 0.373865008354187
+        }
+      },
+      "stat": {
+        "FilterBenchmark": {
+          "stat": {
+            "cycles": 27387580074.0,
+            "instructions": 28998727020.0,
+            "branches": 4357470030.0,
+            "branch-misses": 89366844.0,
+            "stalled-cycles-frontend": 262277110.0,
+            "stalled-cycles-backend": 19962507564.0,
+            "L1-icache-load-misses": 20916870.0,
+            "L1-dcache-load-misses": 634632146.0,
+            "iTLB-load-misses": 30996.0,
+            "cache-misses": 51808204.0
+          },
+          "stat_ls": {
+            "loads": 8100839068.0,
+            "stores": 9929323078.0,
+            "stlf": 2473369415.0,
+            "stli": 1378738869.0,
+            "misaligned": 184662690.0
+          }
+        }
+      }
+    },
+    "local-split_layout_sort_single_column-fa1f3f84-20261224035230-split": {
+      "key": "local-split_layout_sort_single_column-fa1f3f84-20261224035230",
+      "layout": "split",
+      "benchmarks": {
+        "SortByOneColumnBenchmark": {
+          "Benchmarks for sorting an `IdTable` by one column / 8 different keys, 2 columns": 0.10621199756860733,
+          "Benchmarks for sorting an `IdTable` by one column / 100000 different keys, 2 columns": 0.2985909879207611,
+          "Benchmarks for sorting an `IdTable` by one column / almost all keys different, 1 columns": 0.31432199478149414,
+          "Benchmarks for sorting an `IdTable` by one column / almost all keys different, 2 columns": 0.3526169955730438,
+          "Benchmarks for sorting an `IdTable` by one column / almost all keys different, 5 columns": 0.45541998744010925,
+          "Benchmarks for sorting an `IdTable` by one column / already sorted, 2 columns": 0.005696999840438366,
+          "Benchmarks for sorting an `IdTable` by one column / three datatypes, 2 columns": 0.3491860032081604,
+          "Benchmarks for sorting an `IdTable` by one column / 1000 LocalVocabIndex, 2 columns": 0.8753209710121155
+        }
+      },
+      "stat": {
+        "SortByOneColumnBenchmark": {
+          "stat": {
+            "cycles": 28307422317.0,
+            "instructions": 28908705373.0,
+            "branches": 5276972277.0,
+            "branch-misses": 508696064.0,
+            "stalled-cycles-frontend": 1151267439.0,
+            "stalled-cycles-backend": 8220876749.0,
+            "L1-icache-load-misses": 8252120.0,
+            "L1-dcache-load-misses": 714492297.0,
+            "iTLB-load-misses": 39740.0,
+            "cache-misses": 157690073.0
+          },
+          "stat_ls": {
+            "loads": 14973091785.0,
+            "stores": 5595272807.0,
+            "stlf": 1163263716.0,
+            "stli": 336885616.0,
+            "misaligned": 3831937.0
+          }
+        }
+      }
+    },
+    "local-split_layout_group_by_boundaries-fa1f3f84-20261224035238-split": {
+      "key": "local-split_layout_group_by_boundaries-fa1f3f84-20261224035238",
+      "layout": "split",
+      "benchmarks": {
+        "SortedGroupByBenchmark": {
+          "Benchmarks for `GROUP BY` on sorted input / groups of 625000 rows, no aggregate": 0.0030849999748170376,
+          "Benchmarks for `GROUP BY` on sorted input / groups of 625000 rows, COUNT": 0.08779300004243851,
+          "Benchmarks for `GROUP BY` on sorted input / groups of 1000 rows, no aggregate": 0.003315000096336007,
+          "Benchmarks for `GROUP BY` on sorted input / groups of 1000 rows, COUNT": 0.08868400007486343,
+          "Benchmarks for `GROUP BY` on sorted input / two group columns, no aggregate": 0.26212799549102783,
+          "Benchmarks for `GROUP BY` on sorted input / groups of 4 rows, no aggregate": 0.030053000897169113,
+          "Benchmarks for `GROUP BY` on sorted input / groups of 4 rows, COUNT": 0.25051701068878174,
+          "Benchmarks for `GROUP BY` on sorted input / groups of 1 rows, no aggregate": 0.12033899873495102,
+          "Benchmarks for `GROUP BY` on sorted input / groups of 1 rows, COUNT": 0.7487170100212097,
+          "Benchmarks for `GROUP BY` on sorted input / groups of 1000 rows, 1000 LocalVocabIndex, no aggregate": 0.017921000719070435
+        }
+      },
+      "stat": {
+        "SortedGroupByBenchmark": {
+          "stat": {
+            "cycles": 17353776748.0,
+            "instructions": 28740769711.0,
+            "branches": 4434938921.0,
+            "branch-misses": 33429200.0,
+            "stalled-cycles-frontend": 64455830.0,
+            "stalled-cycles-backend": 10955269496.0,
+            "L1-icache-load-misses": 13970334.0,
+            "L1-dcache-load-misses": 332154941.0,
+            "iTLB-load-misses": 22914.0,
+            "cache-misses": 28877072.0
+          },
+          "stat_ls": {
+            "loads": 8763296717.0,
+            "stores": 6198870515.0,
+            "stlf": 2494390780.0,
+            "stli": 723693715.0,
+            "misaligned": 25136463.0
+          }
+        }
+      }
+    }
+  }
+}
