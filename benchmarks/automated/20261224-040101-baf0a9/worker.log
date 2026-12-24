@@ -1,0 +1,1701 @@
+[2026-12-24 05:05:33] job 20261224-040101-baf0a9 started
+[2026-12-24 05:05:33] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-source local-opt-bench-base-fa1f3f84-20261224015623
+[2026-12-24 05:05:33] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-source local-speed_up_join_result_flush-fa1f3f84-20261224040053
+[2026-12-24 05:05:33] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-build local-opt-bench-base-fa1f3f84-20261224015623 split AddCombinedRowToTableBenchmark --log /home/bench/qlbench/runs/20261224-040101-baf0a9/worker.log
+[2026-12-24 05:05:33] local-opt-bench-base-fa1f3f84-20261224015623-split: all targets exist
+[2026-12-24 05:05:33] local-opt-bench-base-fa1f3f84-20261224015623-split: all targets exist
+[2026-12-24 05:05:33] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-build local-opt-bench-base-fa1f3f84-20261224015623 legacy AddCombinedRowToTableBenchmark --log /home/bench/qlbench/runs/20261224-040101-baf0a9/worker.log
+[2026-12-24 05:05:33] local-opt-bench-base-fa1f3f84-20261224015623-legacy: all targets exist
+[2026-12-24 05:05:33] local-opt-bench-base-fa1f3f84-20261224015623-legacy: all targets exist
+[2026-12-24 05:05:33] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-build local-speed_up_join_result_flush-fa1f3f84-20261224040053 split AddCombinedRowToTableBenchmark --log /home/bench/qlbench/runs/20261224-040101-baf0a9/worker.log
+[2026-12-24 05:05:39] dependencies from /home/bench/qlbench/cache/deps/a9c0b5fc00a6d4f1
+[2026-12-24 05:05:39] dependencies from /home/bench/qlbench/cache/deps/a9c0b5fc00a6d4f1
+[2026-12-24 05:05:39] $ docker run --name qlbench-build-local-speed_up_join_result_flush-fa1f3f84-20261224040053-split --memory 14410m --memory-swap 14410m -v /home/bench/qlbench/incoming/speed_up_join_result_flush-fa1f3f84-20261224040053:/qlever:ro -v /home/bench/qlbench/tmp/build-local-speed_up_join_result_flush-fa1f3f84-20261224040053-split:/build -v qlbench-ccache:/ccache -e CCACHE_DIR=/ccache -e CCACHE_MAXSIZE=40G -e CCACHE_SLOPPINESS=pch_defines,time_macros,include_file_mtime,include_file_ctime -w /build qlbench-builder:23d183c83ffd bash -c "$@"; s=$?; awk '/oom_kill /{print $2}' /sys/fs/cgroup/memory.events > /build/.oom_kills; exit $s _ cmake -DCMAKE_BUILD_TYPE=Release -DLOGLEVEL=INFO -D_NO_TIMING_TESTS=ON -DCOMPILER_SUPPORTS_MARCH_NATIVE=FALSE -DQLEVER_ENABLE_LTO=false -DCMAKE_EXE_LINKER_FLAGS=-fuse-ld=mold -DCMAKE_SHARED_LINKER_FLAGS=-fuse-ld=mold -DCMAKE_GTEST_DISCOVER_TESTS_DISCOVERY_MODE=PRE_TEST -DCMAKE_CXX_FLAGS=-Wno-psabi -GNinja -DUSE_SPLIT_LAYOUT=ON -DFETCHCONTENT_SOURCE_DIR_ABSEIL=/build/_deps-cache/abseil-src -DFETCHCONTENT_SOURCE_DIR_ANTLR=/build/_deps-cache/antlr-src -DFETCHCONTENT_SOURCE_DIR_CTRE=/build/_deps-cache/ctre-src -DFETCHCONTENT_SOURCE_DIR_FSST=/build/_deps-cache/fsst-src -DFETCHCONTENT_SOURCE_DIR_GOOGLETEST=/build/_deps-cache/googletest-src -DFETCHCONTENT_SOURCE_DIR_NLOHMANN-JSON=/build/_deps-cache/nlohmann-json-src -DFETCHCONTENT_SOURCE_DIR_OPENTELEMETRY-CPP=/build/_deps-cache/opentelemetry-cpp-src -DFETCHCONTENT_SOURCE_DIR_RANGE-V3=/build/_deps-cache/range-v3-src -DFETCHCONTENT_SOURCE_DIR_RE2=/build/_deps-cache/re2-src -DFETCHCONTENT_SOURCE_DIR_S2=/build/_deps-cache/s2-src -DFETCHCONTENT_SOURCE_DIR_SPATIALJOIN=/build/_deps-cache/spatialjoin-src -DFETCHCONTENT_SOURCE_DIR_YAML-CPP=/build/_deps-cache/yaml-cpp-src -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DCMAKE_C_COMPILER_LAUNCHER=ccache -S /qlever -B /build
+[2026-12-24 05:05:39] $ docker run --name qlbench-build-local-speed_up_join_result_flush-fa1f3f84-20261224040053-split --memory 14410m --memory-swap 14410m -v /home/bench/qlbench/incoming/speed_up_join_result_flush-fa1f3f84-20261224040053:/qlever:ro -v /home/bench/qlbench/tmp/build-local-speed_up_join_result_flush-fa1f3f84-20261224040053-split:/build -v qlbench-ccache:/ccache -e CCACHE_DIR=/ccache -e CCACHE_MAXSIZE=40G -e CCACHE_SLOPPINESS=pch_defines,time_macros,include_file_mtime,include_file_ctime -w /build qlbench-builder:23d183c83ffd bash -c "$@"; s=$?; awk '/oom_kill /{print $2}' /sys/fs/cgroup/memory.events > /build/.oom_kills; exit $s _ cmake -DCMAKE_BUILD_TYPE=Release -DLOGLEVEL=INFO -D_NO_TIMING_TESTS=ON -DCOMPILER_SUPPORTS_MARCH_NATIVE=FALSE -DQLEVER_ENABLE_LTO=false -DCMAKE_EXE_LINKER_FLAGS=-fuse-ld=mold -DCMAKE_SHARED_LINKER_FLAGS=-fuse-ld=mold -DCMAKE_GTEST_DISCOVER_TESTS_DISCOVERY_MODE=PRE_TEST -DCMAKE_CXX_FLAGS=-Wno-psabi -GNinja -DUSE_SPLIT_LAYOUT=ON -DFETCHCONTENT_SOURCE_DIR_ABSEIL=/build/_deps-cache/abseil-src -DFETCHCONTENT_SOURCE_DIR_ANTLR=/build/_deps-cache/antlr-src -DFETCHCONTENT_SOURCE_DIR_CTRE=/build/_deps-cache/ctre-src -DFETCHCONTENT_SOURCE_DIR_FSST=/build/_deps-cache/fsst-src -DFETCHCONTENT_SOURCE_DIR_GOOGLETEST=/build/_deps-cache/googletest-src -DFETCHCONTENT_SOURCE_DIR_NLOHMANN-JSON=/build/_deps-cache/nlohmann-json-src -DFETCHCONTENT_SOURCE_DIR_OPENTELEMETRY-CPP=/build/_deps-cache/opentelemetry-cpp-src -DFETCHCONTENT_SOURCE_DIR_RANGE-V3=/build/_deps-cache/range-v3-src -DFETCHCONTENT_SOURCE_DIR_RE2=/build/_deps-cache/re2-src -DFETCHCONTENT_SOURCE_DIR_S2=/build/_deps-cache/s2-src -DFETCHCONTENT_SOURCE_DIR_SPATIALJOIN=/build/_deps-cache/spatialjoin-src -DFETCHCONTENT_SOURCE_DIR_YAML-CPP=/build/_deps-cache/yaml-cpp-src -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DCMAKE_C_COMPILER_LAUNCHER=ccache -S /qlever -B /build
+-- The C compiler identification is GNU 13.3.0
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- QLEVER_NO_UNDEFINED_SYMBOLS is OFF
+-- QLever allocator backend: limit (AllocatorWithLimit)
+-- Performing Test QLEVER_STDLIB_PROVIDES_OWNING_VIEW
+-- Performing Test QLEVER_STDLIB_PROVIDES_OWNING_VIEW - Success
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Found ICU: /usr/include (found suitable version "74.2", minimum required is "60") found components: uc i18n
+-- Found PkgConfig: /usr/bin/pkg-config (found version "1.8.1")
+-- Checking for module 'jemalloc'
+--   Found jemalloc, version 5.3.0_0
+-- Found liburing, enabling io_uring support
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.13")
+-- Linking with mold, whose .eh_frame_hdr breaks unwinding through GCC's cold partitions; adding -fno-reorder-blocks-and-partition
+-- Performing Test ABSL_INTERNAL_AT_LEAST_CXX17
+-- Performing Test ABSL_INTERNAL_AT_LEAST_CXX17 - Success
+-- Performing Test ABSL_INTERNAL_AT_LEAST_CXX20
+-- Performing Test ABSL_INTERNAL_AT_LEAST_CXX20 - Success
+CMake Warning (deprecated) at /build/_deps-cache/fsst-src/CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+-- Using the multi-header code from /build/_deps-cache/nlohmann-json-src/include/
+-- Building without demo. To enable demo build use: -DWITH_DEMO=True
+CMake Warning (deprecated) at /build/_deps-cache/range-v3-src/CMakeLists.txt:8 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+-- Found Git: /usr/bin/git (found version "2.43.0")
+-- [range-v3]: C++ std=2a
+-- Performing Test RANGES_HAS_CXXSTD
+-- Performing Test RANGES_HAS_CXXSTD - Success
+-- Performing Test RANGES_HAS_WALL
+-- Performing Test RANGES_HAS_WALL - Success
+-- Performing Test RANGES_HAS_WEXTRA
+-- Performing Test RANGES_HAS_WEXTRA - Success
+-- Performing Test RANGES_HAS_WERROR
+-- Performing Test RANGES_HAS_WERROR - Success
+-- Performing Test RANGES_HAS_FDIAGNOSTIC_SHOW_TEMPLATE_TREE
+-- Performing Test RANGES_HAS_FDIAGNOSTIC_SHOW_TEMPLATE_TREE - Success
+-- Performing Test RANGES_HAS_FTEMPLATE_BACKTRACE_LIMIT
+-- Performing Test RANGES_HAS_FTEMPLATE_BACKTRACE_LIMIT - Success
+-- Performing Test RANGES_HAS_FMACRO_BACKTRACE_LIMIT
+-- Performing Test RANGES_HAS_FMACRO_BACKTRACE_LIMIT - Failed
+-- Performing Test RANGES_HAS_OMIT_FRAME_POINTER
+-- Performing Test RANGES_HAS_OMIT_FRAME_POINTER - Success
+-- Performing Test RANGES_HAS_OFAST
+-- Performing Test RANGES_HAS_OFAST - Success
+-- Performing Test RANGES_HAS_STRICT_ALIASING
+-- Performing Test RANGES_HAS_STRICT_ALIASING - Success
+-- Performing Test RANGES_HAS_STRICT_VTABLE_POINTERS
+-- Performing Test RANGES_HAS_STRICT_VTABLE_POINTERS - Failed
+-- Performing Test RANGES_HAS_FAST_MATH
+-- Performing Test RANGES_HAS_FAST_MATH - Success
+-- Performing Test RANGES_HAS_VECTORIZE
+-- Performing Test RANGES_HAS_VECTORIZE - Failed
+-- Performing Test RANGES_HAS_SIZED_DEALLOCATION
+-- Performing Test RANGES_HAS_SIZED_DEALLOCATION - Success
+-- Performing Test RANGES_HAS_MARCH_NATIVE
+-- Performing Test RANGES_HAS_MARCH_NATIVE - Success
+-- Performing Test RANGES_HAS_MTUNE_NATIVE
+-- Performing Test RANGES_HAS_MTUNE_NATIVE - Success
+-- Performing Test RANGE_V3_ALIGNED_NEW_PROBE
+-- Performing Test RANGE_V3_ALIGNED_NEW_PROBE - Success
+-- Performing Test RANGE_V3_HAS_FCONCEPTS
+-- Performing Test RANGE_V3_HAS_FCONCEPTS - Success
+-- Could NOT find BZip2 (missing: BZIP2_LIBRARIES BZIP2_INCLUDE_DIR) 
+-- Could NOT find ZLIB (missing: ZLIB_LIBRARY ZLIB_INCLUDE_DIR) 
+-- Could NOT find BZip2 (missing: BZIP2_LIBRARIES BZIP2_INCLUDE_DIR) 
+-- Could NOT find ZLIB (missing: ZLIB_LIBRARY ZLIB_INCLUDE_DIR) 
+-- Performing Test check_cxx_compiler_flag_-Wno-type-limits
+-- Performing Test check_cxx_compiler_flag_-Wno-type-limits - Success
+-- Performing Test check_cxx_compiler_flag_-Wno-deprecated-declarations
+-- Performing Test check_cxx_compiler_flag_-Wno-deprecated-declarations - Success
+-- Performing Test check_cxx_compiler_flag_-Wno-unused-parameter
+-- Performing Test check_cxx_compiler_flag_-Wno-unused-parameter - Success
+-- Performing Test HAVE_CXX_ATOMICS_WITHOUT_LIB
+-- Performing Test HAVE_CXX_ATOMICS_WITHOUT_LIB - Success
+-- Performing Test COMPILER_HAS_HIDDEN_VISIBILITY
+-- Performing Test COMPILER_HAS_HIDDEN_VISIBILITY - Success
+-- Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY
+-- Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY - Success
+-- Performing Test COMPILER_HAS_DEPRECATED_ATTR
+-- Performing Test COMPILER_HAS_DEPRECATED_ATTR - Success
+-- The following features have been enabled:
+
+ * Pull, support for pulling metrics
+ * pkg-config, generate pkg-config files
+
+-- The following REQUIRED packages have been found:
+
+ * ICU (required version >= 60)
+ * boost_iostreams (required version == 1.83.0)
+ * boost_program_options (required version == 1.83.0)
+ * boost_url (required version == 1.83.0)
+ * boost_headers (required version == 1.83.0)
+ * boost_container (required version == 1.83.0)
+ * Boost (required version >= 1.81)
+ * OpenSSL
+ * Threads
+ * civetweb-3rdparty
+
+-- The following features have been disabled:
+
+ * Push, support for pushing metrics to a push-gateway
+ * Compression, support for zlib compression of metrics
+ * IYWU, include-what-you-use
+
+-- The following OPTIONAL packages have not been found:
+
+ * BZip2
+ * ZLIB
+
+-- ---------------------------------------------
+-- build settings
+-- ---------------------------------------------
+-- OpenTelemetry VERSION: 1.26.0
+-- OpenTelemetry ABI: 2
+-- CMAKE_SYSTEM_PROCESSOR: x86_64
+-- CXX: GNU 13.3.0
+-- CMAKE_BUILD_TYPE: Release
+-- CXXFLAGS: -Wno-psabi  -Wall -Wextra 
+-- CMAKE_CXX_STANDARD: 20
+-- CMAKE_TOOLCHAIN_FILE: 
+-- BUILD_SHARED_LIBS: OFF
+-- ---------------------------------------------
+-- opentelemetry-cpp build options
+-- ---------------------------------------------
+-- WITH_API_ONLY: OFF
+-- WITH_NO_DEPRECATED_CODE: OFF
+-- WITH_ABI_VERSION_1: OFF
+-- WITH_ABI_VERSION_2: ON
+-- OTELCPP_VERSIONED_LIBS: OFF
+-- OTELCPP_MAINTAINER_MODE: OFF
+-- WITH_STL: ON
+-- WITH_GSL: OFF
+-- WITH_NO_GETENV: OFF
+-- OPENTELEMETRY_INSTALL: OFF
+-- ---------------------------------------------
+-- opentelemetry-cpp cmake component options
+-- ---------------------------------------------
+-- WITH_OTLP_GRPC: OFF
+-- WITH_OTLP_HTTP: OFF
+-- WITH_OTLP_FILE: OFF
+-- WITH_HTTP_CLIENT_CURL: OFF
+-- WITH_ZIPKIN: OFF
+-- WITH_PROMETHEUS: ON
+-- WITH_ELASTICSEARCH: OFF
+-- WITH_OPENTRACING: OFF
+-- WITH_ETW: 
+-- OPENTELEMETRY_BUILD_DLL: 
+-- WITH_CONFIGURATION: OFF
+-- ---------------------------------------------
+-- feature preview options
+-- ---------------------------------------------
+-- WITH_ASYNC_EXPORT_PREVIEW: OFF
+-- WITH_THREAD_INSTRUMENTATION_PREVIEW: OFF
+-- WITH_METRICS_EXEMPLAR_PREVIEW: OFF
+-- WITH_OTLP_GRPC_SSL_MTLS_PREVIEW: OFF
+-- WITH_OTLP_GRPC_CREDENTIAL_PREVIEW: OFF
+-- WITH_OTLP_RETRY_PREVIEW: OFF
+-- ---------------------------------------------
+-- third-party options
+-- ---------------------------------------------
+-- WITH_NLOHMANN_JSON: OFF
+-- WITH_CURL_LOGGING: OFF
+-- WITH_OTLP_HTTP_COMPRESSION: OFF
+-- ---------------------------------------------
+-- examples and test options
+-- ---------------------------------------------
+-- WITH_BENCHMARK: OFF
+-- WITH_EXAMPLES: OFF
+-- WITH_EXAMPLES_HTTP: OFF
+-- WITH_FUNC_TESTS: OFF
+-- BUILD_W3CTRACECONTEXT_TEST: OFF
+-- BUILD_TESTING: OFF
+-- ---------------------------------------------
+-- versions
+-- ---------------------------------------------
+-- CMake: 4.5.1
+-- GTest:  ()
+-- benchmark:  ()
+-- prometheus-cpp: 1.3.0 (fetch_source)
+-- ---------------------------------------------
+-- Building WITH_STL=ON
+-- The following features have been enabled:
+
+ * Pull, support for pulling metrics
+ * pkg-config, generate pkg-config files
+
+-- The following REQUIRED packages have been found:
+
+ * ICU (required version >= 60)
+ * boost_iostreams (required version == 1.83.0)
+ * boost_program_options (required version == 1.83.0)
+ * boost_url (required version == 1.83.0)
+ * boost_headers (required version == 1.83.0)
+ * boost_container (required version == 1.83.0)
+ * Boost (required version >= 1.81)
+ * OpenSSL
+ * Threads
+ * civetweb-3rdparty
+
+-- The following features have been disabled:
+
+ * Push, support for pushing metrics to a push-gateway
+ * Compression, support for zlib compression of metrics
+ * IYWU, include-what-you-use
+ * SHARED_LIBS, builds shared libraries instead of static.
+ * PYTHON, provides python interface to S2
+ * S2_USE_SYSTEM_INCLUDES, Silence warnings in s2 headers by marking them as SYSTEM includes.
+
+-- The following OPTIONAL packages have not been found:
+
+ * BZip2
+ * ZLIB
+
+-- ---
+-- CXX_FLAGS are : -Wno-psabi  -Wall -Wextra 
+-- CXX_FLAGS_RELEASE are : -O3 -DNDEBUG -O3
+-- CXX_FLAGS_DEBUG are : -g
+-- IMPORTANT: Make sure you have selected the desired CMAKE_BUILD_TYPE
+-- CMAKE_BUILD_TYPE is Release
+-- ---
+CMake Warning at CMakeLists.txt:958 (message):
+  USE_SPLIT_LAYOUT is experimental and not usable yet
+
+
+CMake Warning at CMakeLists.txt:975 (message):
+  `QUERY_CANCELLATION_MODE` is set to `ENABLED`, but the log level is set to
+  INFO; therefore, cancellation check messages, which have log level `DEBUG`,
+  are not printed (but the server still runs a watchdog that decides when to
+  print those messages)
+
+
+-- The tests are split over multiple binaries
+-- Configuring done (2.6s)
+-- Generating done (4.6s)
+-- Build files have been written to: /build
+[2026-12-24 05:05:47] $ docker run --name qlbench-build-local-speed_up_join_result_flush-fa1f3f84-20261224040053-split --memory 14410m --memory-swap 14410m -v /home/bench/qlbench/incoming/speed_up_join_result_flush-fa1f3f84-20261224040053:/qlever:ro -v /home/bench/qlbench/tmp/build-local-speed_up_join_result_flush-fa1f3f84-20261224040053-split:/build -v qlbench-ccache:/ccache -e CCACHE_DIR=/ccache -e CCACHE_MAXSIZE=40G -e CCACHE_SLOPPINESS=pch_defines,time_macros,include_file_mtime,include_file_ctime -w /build qlbench-builder:23d183c83ffd bash -c "$@"; s=$?; awk '/oom_kill /{print $2}' /sys/fs/cgroup/memory.events > /build/.oom_kills; exit $s _ cmake --build . -j 10 --target AddCombinedRowToTableBenchmark
+[2026-12-24 05:05:47] $ docker run --name qlbench-build-local-speed_up_join_result_flush-fa1f3f84-20261224040053-split --memory 14410m --memory-swap 14410m -v /home/bench/qlbench/incoming/speed_up_join_result_flush-fa1f3f84-20261224040053:/qlever:ro -v /home/bench/qlbench/tmp/build-local-speed_up_join_result_flush-fa1f3f84-20261224040053-split:/build -v qlbench-ccache:/ccache -e CCACHE_DIR=/ccache -e CCACHE_MAXSIZE=40G -e CCACHE_SLOPPINESS=pch_defines,time_macros,include_file_mtime,include_file_ctime -w /build qlbench-builder:23d183c83ffd bash -c "$@"; s=$?; awk '/oom_kill /{print $2}' /sys/fs/cgroup/memory.events > /build/.oom_kills; exit $s _ cmake --build . -j 10 --target AddCombinedRowToTableBenchmark
+[0/2] Re-checking globbed directories...
+[1/897] Building CXX object _deps/abseil-build/absl/base/CMakeFiles/raw_logging_internal.dir/internal/raw_logging.cc.o
+[2/897] Building CXX object _deps/abseil-build/absl/base/CMakeFiles/spinlock_wait.dir/internal/spinlock_wait.cc.o
+[3/897] Building CXX object _deps/abseil-build/absl/base/CMakeFiles/log_severity.dir/log_severity.cc.o
+[4/897] Building CXX object _deps/abseil-build/absl/base/CMakeFiles/base.dir/casts.cc.o
+[5/897] Building CXX object _deps/abseil-build/absl/base/CMakeFiles/base.dir/internal/cycleclock.cc.o
+[6/897] Building CXX object _deps/abseil-build/absl/base/CMakeFiles/base.dir/internal/spinlock.cc.o
+[7/897] Building CXX object _deps/abseil-build/absl/base/CMakeFiles/base.dir/internal/sysinfo.cc.o
+[8/897] Building CXX object _deps/googletest-build/googlemock/CMakeFiles/gmock.dir/src/gmock-all.cc.o
+[9/897] Building CXX object _deps/abseil-build/absl/base/CMakeFiles/malloc_internal.dir/internal/low_level_alloc.cc.o
+[10/897] Building CXX object _deps/googletest-build/googletest/CMakeFiles/gtest.dir/src/gtest-all.cc.o
+[11/897] Building CXX object _deps/abseil-build/absl/base/CMakeFiles/base.dir/internal/unscaledcycleclock.cc.o
+[12/897] Building CXX object _deps/abseil-build/absl/base/CMakeFiles/tracing_internal.dir/internal/tracing.cc.o
+[13/897] Building CXX object _deps/abseil-build/absl/base/CMakeFiles/base.dir/internal/thread_identity.cc.o
+[14/897] Building CXX object _deps/abseil-build/absl/base/CMakeFiles/strerror.dir/internal/strerror.cc.o
+[15/897] Building CXX object _deps/abseil-build/absl/base/CMakeFiles/throw_delegate.dir/internal/throw_delegate.cc.o
+[16/897] Building CXX object _deps/abseil-build/absl/container/CMakeFiles/hashtablez_sampler.dir/internal/hashtablez_sampler.cc.o
+[17/897] Linking CXX static library lib/libabsl_spinlock_wait.a
+[18/897] Linking CXX static library lib/libabsl_log_severity.a
+[19/897] Building CXX object _deps/abseil-build/absl/container/CMakeFiles/hashtablez_sampler.dir/internal/hashtablez_sampler_force_weak_definition.cc.o
+[20/897] Building CXX object _deps/abseil-build/absl/crc/CMakeFiles/crc_cpu_detect.dir/internal/cpu_detect.cc.o
+[21/897] Building CXX object _deps/abseil-build/absl/crc/CMakeFiles/crc_internal.dir/internal/crc.cc.o
+[22/897] Building CXX object _deps/abseil-build/absl/container/CMakeFiles/raw_hash_set.dir/internal/raw_hash_set.cc.o
+[23/897] Building CXX object _deps/abseil-build/absl/crc/CMakeFiles/crc_internal.dir/internal/crc_x86_arm_combined.cc.o
+[24/897] Building CXX object _deps/abseil-build/absl/crc/CMakeFiles/crc32c.dir/crc32c.cc.o
+[25/897] Building CXX object _deps/abseil-build/absl/crc/CMakeFiles/crc32c.dir/internal/crc_memcpy_fallback.cc.o
+[26/897] Building CXX object _deps/abseil-build/absl/crc/CMakeFiles/crc32c.dir/internal/crc_memcpy_x86_arm_combined.cc.o
+[27/897] Linking CXX static library lib/libabsl_strerror.a
+[28/897] Linking CXX static library lib/libgtest.a
+[29/897] Linking CXX static library lib/libabsl_raw_logging_internal.a
+[30/897] Building CXX object _deps/abseil-build/absl/crc/CMakeFiles/crc32c.dir/internal/crc_non_temporal_memcpy.cc.o
+[31/897] Building CXX object _deps/abseil-build/absl/crc/CMakeFiles/crc_cord_state.dir/internal/crc_cord_state.cc.o
+[32/897] Building CXX object _deps/abseil-build/absl/debugging/CMakeFiles/stacktrace.dir/stacktrace.cc.o
+[33/897] Building CXX object _deps/abseil-build/absl/debugging/CMakeFiles/debugging_internal.dir/internal/address_is_readable.cc.o
+[34/897] Building CXX object _deps/abseil-build/absl/debugging/CMakeFiles/borrowed_fixup_buffer.dir/internal/borrowed_fixup_buffer.cc.o
+[35/897] Building CXX object _deps/abseil-build/absl/debugging/CMakeFiles/examine_stack.dir/internal/examine_stack.cc.o
+[36/897] Building CXX object _deps/abseil-build/absl/debugging/CMakeFiles/debugging_internal.dir/internal/elf_mem_image.cc.o
+[37/897] Building CXX object _deps/abseil-build/absl/debugging/CMakeFiles/symbolize.dir/symbolize.cc.o
+[38/897] Building CXX object _deps/abseil-build/absl/debugging/CMakeFiles/demangle_rust.dir/internal/demangle_rust.cc.o
+[39/897] Building CXX object _deps/abseil-build/absl/debugging/CMakeFiles/demangle_internal.dir/internal/demangle.cc.o
+[40/897] Building CXX object _deps/abseil-build/absl/debugging/CMakeFiles/utf8_for_code_point.dir/internal/utf8_for_code_point.cc.o
+[41/897] Building CXX object _deps/abseil-build/absl/debugging/CMakeFiles/leak_check.dir/leak_check.cc.o
+[42/897] Building CXX object _deps/abseil-build/absl/debugging/CMakeFiles/debugging_internal.dir/internal/vdso_support.cc.o
+[43/897] Building CXX object _deps/abseil-build/absl/debugging/CMakeFiles/decode_rust_punycode.dir/internal/decode_rust_punycode.cc.o
+[44/897] Linking CXX static library lib/libabsl_base.a
+[45/897] Linking CXX static library lib/libgmock.a
+[46/897] Linking CXX static library lib/libabsl_throw_delegate.a
+[47/897] Building CXX object _deps/abseil-build/absl/flags/CMakeFiles/flags_program_name.dir/internal/program_name.cc.o
+[48/897] Building CXX object _deps/abseil-build/absl/flags/CMakeFiles/flags_commandlineflag_internal.dir/internal/commandlineflag.cc.o
+[49/897] Building CXX object _deps/abseil-build/absl/flags/CMakeFiles/flags_config.dir/usage_config.cc.o
+[50/897] Building CXX object _deps/abseil-build/absl/flags/CMakeFiles/flags_marshalling.dir/marshalling.cc.o
+[51/897] Linking CXX static library lib/libabsl_utf8_for_code_point.a
+[52/897] Linking CXX static library lib/libabsl_leak_check.a
+[53/897] Linking CXX static library lib/libabsl_debugging_internal.a
+[54/897] Building CXX object _deps/abseil-build/absl/flags/CMakeFiles/flags_commandlineflag.dir/commandlineflag.cc.o
+[55/897] Linking CXX static library lib/libabsl_malloc_internal.a
+[56/897] Linking CXX static library lib/libabsl_tracing_internal.a
+[57/897] Linking CXX static library lib/libabsl_crc_cpu_detect.a
+[58/897] Building CXX object _deps/abseil-build/absl/flags/CMakeFiles/flags_private_handle_accessor.dir/internal/private_handle_accessor.cc.o
+[59/897] Linking CXX static library lib/libabsl_flags_commandlineflag_internal.a
+[60/897] Building CXX object _deps/abseil-build/absl/flags/CMakeFiles/flags_reflection.dir/reflection.cc.o
+[61/897] Building CXX object _deps/abseil-build/absl/hash/CMakeFiles/city.dir/internal/city.cc.o
+[62/897] Building CXX object _deps/abseil-build/absl/log/CMakeFiles/log_internal_conditions.dir/internal/conditions.cc.o
+[63/897] Building CXX object _deps/abseil-build/absl/flags/CMakeFiles/flags_internal.dir/internal/flag.cc.o
+[64/897] Building CXX object _deps/abseil-build/absl/hash/CMakeFiles/hash.dir/internal/hash.cc.o
+[65/897] Linking CXX static library lib/libabsl_decode_rust_punycode.a
+[66/897] Building CXX object _deps/abseil-build/absl/log/CMakeFiles/log_internal_check_op.dir/internal/check_op.cc.o
+[67/897] Building CXX object _deps/abseil-build/absl/log/CMakeFiles/log_internal_globals.dir/internal/globals.cc.o
+[68/897] Building CXX object _deps/abseil-build/absl/log/CMakeFiles/log_internal_format.dir/internal/log_format.cc.o
+[69/897] Linking CXX static library lib/libabsl_crc_internal.a
+[70/897] Building CXX object _deps/abseil-build/absl/log/CMakeFiles/log_internal_nullguard.dir/internal/nullguard.cc.o
+[71/897] Building CXX object _deps/abseil-build/absl/log/CMakeFiles/log_internal_proto.dir/internal/proto.cc.o
+[72/897] Building CXX object _deps/abseil-build/absl/log/CMakeFiles/log_internal_log_sink_set.dir/internal/log_sink_set.cc.o
+[73/897] Building CXX object _deps/abseil-build/absl/log/CMakeFiles/log_internal_message.dir/internal/log_message.cc.o
+[74/897] Linking CXX static library lib/libabsl_log_internal_conditions.a
+[75/897] Linking CXX static library lib/libabsl_city.a
+[76/897] Building CXX object _deps/abseil-build/absl/log/CMakeFiles/log_entry.dir/log_entry.cc.o
+[77/897] Linking CXX static library lib/libabsl_demangle_rust.a
+[78/897] Building CXX object _deps/abseil-build/absl/log/CMakeFiles/log_globals.dir/globals.cc.o
+[79/897] Building CXX object _deps/abseil-build/absl/log/CMakeFiles/log_sink.dir/log_sink.cc.o
+[80/897] Building CXX object _deps/abseil-build/absl/log/CMakeFiles/log_internal_fnmatch.dir/internal/fnmatch.cc.o
+[81/897] Building CXX object _deps/abseil-build/absl/log/CMakeFiles/log_internal_structured_proto.dir/internal/structured_proto.cc.o
+[82/897] Building CXX object _deps/abseil-build/absl/log/CMakeFiles/vlog_config_internal.dir/internal/vlog_config.cc.o
+[83/897] Building CXX object _deps/abseil-build/absl/profiling/CMakeFiles/exponential_biased.dir/internal/exponential_biased.cc.o
+[84/897] Linking CXX static library lib/libabsl_log_internal_nullguard.a
+[85/897] Building CXX object _deps/abseil-build/absl/numeric/CMakeFiles/int128.dir/int128.cc.o
+[86/897] Building CXX object _deps/abseil-build/absl/status/CMakeFiles/status.dir/internal/status_internal.cc.o
+[87/897] Building CXX object _deps/abseil-build/absl/strings/CMakeFiles/strings.dir/ascii.cc.o
+[88/897] Building CXX object _deps/abseil-build/absl/status/CMakeFiles/status.dir/status.cc.o
+[89/897] Building CXX object _deps/abseil-build/absl/status/CMakeFiles/status.dir/status_payload_printer.cc.o
+[90/897] Building CXX object _deps/abseil-build/absl/status/CMakeFiles/statusor.dir/statusor.cc.o
+[91/897] Linking CXX static library lib/libabsl_demangle_internal.a
+[92/897] Building CXX object _deps/abseil-build/absl/strings/CMakeFiles/strings.dir/charconv.cc.o
+[93/897] Building CXX object _deps/abseil-build/absl/strings/CMakeFiles/strings.dir/escaping.cc.o
+[94/897] Building CXX object _deps/abseil-build/absl/strings/CMakeFiles/strings.dir/internal/damerau_levenshtein_distance.cc.o
+[95/897] Linking CXX static library lib/libabsl_exponential_biased.a
+[96/897] Building CXX object _deps/abseil-build/absl/strings/CMakeFiles/strings.dir/internal/charconv_bigint.cc.o
+[97/897] Building CXX object _deps/abseil-build/absl/strings/CMakeFiles/strings.dir/internal/charconv_parse.cc.o
+[98/897] Linking CXX static library lib/libabsl_int128.a
+[99/897] Building CXX object _deps/abseil-build/absl/strings/CMakeFiles/strings.dir/internal/memutil.cc.o
+[100/897] Building CXX object _deps/abseil-build/absl/strings/CMakeFiles/strings.dir/internal/stringify_sink.cc.o
+[101/897] Building CXX object _deps/abseil-build/absl/strings/CMakeFiles/strings.dir/match.cc.o
+[102/897] Building CXX object _deps/abseil-build/absl/strings/CMakeFiles/strings.dir/numbers.cc.o
+[103/897] Building CXX object _deps/abseil-build/absl/strings/CMakeFiles/strings.dir/str_cat.cc.o
+[104/897] Building CXX object _deps/abseil-build/absl/strings/CMakeFiles/strings_internal.dir/internal/utf8.cc.o
+[105/897] Building CXX object _deps/abseil-build/absl/strings/CMakeFiles/strings_internal.dir/internal/ostringstream.cc.o
+[106/897] Building CXX object _deps/abseil-build/absl/strings/CMakeFiles/strings.dir/str_split.cc.o
+[107/897] Building CXX object _deps/abseil-build/absl/strings/CMakeFiles/strings.dir/str_replace.cc.o
+[108/897] Building CXX object _deps/abseil-build/absl/strings/CMakeFiles/strings.dir/substitute.cc.o
+[109/897] Building CXX object _deps/abseil-build/absl/strings/CMakeFiles/strings_internal.dir/internal/escaping.cc.o
+[110/897] Building CXX object _deps/abseil-build/absl/strings/CMakeFiles/str_format_internal.dir/internal/str_format/bind.cc.o
+[111/897] Building CXX object _deps/abseil-build/absl/strings/CMakeFiles/str_format_internal.dir/internal/str_format/arg.cc.o
+[112/897] Building CXX object _deps/abseil-build/absl/strings/CMakeFiles/str_format_internal.dir/internal/str_format/extension.cc.o
+[113/897] Building CXX object _deps/abseil-build/absl/strings/CMakeFiles/str_format_internal.dir/internal/str_format/output.cc.o
+[114/897] Building CXX object _deps/abseil-build/absl/strings/CMakeFiles/str_format_internal.dir/internal/str_format/float_conversion.cc.o
+[115/897] Building CXX object _deps/abseil-build/absl/strings/CMakeFiles/str_format_internal.dir/internal/str_format/parser.cc.o
+[116/897] Building CXX object _deps/abseil-build/absl/strings/CMakeFiles/cord_internal.dir/internal/cord_rep_btree.cc.o
+[117/897] Building CXX object _deps/abseil-build/absl/strings/CMakeFiles/cord_internal.dir/internal/cord_internal.cc.o
+[118/897] Building CXX object _deps/abseil-build/absl/strings/CMakeFiles/cord_internal.dir/internal/cord_rep_btree_navigator.cc.o
+[119/897] Building CXX object _deps/abseil-build/absl/strings/CMakeFiles/cord_internal.dir/internal/cord_rep_btree_reader.cc.o
+[120/897] Building CXX object _deps/abseil-build/absl/strings/CMakeFiles/cordz_functions.dir/internal/cordz_functions.cc.o
+[121/897] Building CXX object _deps/abseil-build/absl/strings/CMakeFiles/cord_internal.dir/internal/cord_rep_crc.cc.o
+[122/897] Building CXX object _deps/abseil-build/absl/strings/CMakeFiles/cord_internal.dir/internal/cord_rep_consume.cc.o
+[123/897] Linking CXX static library lib/libabsl_strings_internal.a
+[124/897] Building CXX object _deps/abseil-build/absl/strings/CMakeFiles/cordz_handle.dir/internal/cordz_handle.cc.o
+[125/897] Building CXX object _deps/abseil-build/absl/synchronization/CMakeFiles/graphcycles_internal.dir/internal/graphcycles.cc.o
+[126/897] Building CXX object _deps/abseil-build/absl/strings/CMakeFiles/cordz_info.dir/internal/cordz_info.cc.o
+[127/897] Building CXX object _deps/abseil-build/absl/strings/CMakeFiles/cord.dir/cord_analysis.cc.o
+[128/897] Building CXX object _deps/abseil-build/absl/strings/CMakeFiles/cord.dir/cord.cc.o
+[129/897] Building CXX object _deps/abseil-build/absl/synchronization/CMakeFiles/kernel_timeout_internal.dir/internal/kernel_timeout.cc.o
+[130/897] Building CXX object _deps/abseil-build/absl/synchronization/CMakeFiles/synchronization.dir/blocking_counter.cc.o
+[131/897] Building CXX object _deps/abseil-build/absl/synchronization/CMakeFiles/synchronization.dir/barrier.cc.o
+[132/897] Building CXX object _deps/abseil-build/absl/synchronization/CMakeFiles/synchronization.dir/internal/create_thread_identity.cc.o
+[133/897] Linking CXX static library lib/libabsl_cordz_functions.a
+[134/897] Building CXX object _deps/abseil-build/absl/synchronization/CMakeFiles/synchronization.dir/internal/futex_waiter.cc.o
+[135/897] Building CXX object _deps/abseil-build/absl/synchronization/CMakeFiles/synchronization.dir/internal/per_thread_sem.cc.o
+[136/897] Linking CXX static library lib/libabsl_graphcycles_internal.a
+[137/897] Building CXX object _deps/abseil-build/absl/synchronization/CMakeFiles/synchronization.dir/internal/pthread_waiter.cc.o
+[138/897] Building CXX object _deps/abseil-build/absl/synchronization/CMakeFiles/synchronization.dir/internal/sem_waiter.cc.o
+[139/897] Building CXX object _deps/abseil-build/absl/synchronization/CMakeFiles/synchronization.dir/internal/stdcpp_waiter.cc.o
+[140/897] Building CXX object _deps/abseil-build/absl/synchronization/CMakeFiles/synchronization.dir/internal/win32_waiter.cc.o
+[141/897] Building CXX object _deps/abseil-build/absl/synchronization/CMakeFiles/synchronization.dir/internal/waiter_base.cc.o
+[142/897] Linking CXX static library lib/libabsl_strings.a
+[143/897] Building CXX object _deps/abseil-build/absl/synchronization/CMakeFiles/synchronization.dir/notification.cc.o
+[144/897] Building CXX object _deps/abseil-build/absl/synchronization/CMakeFiles/synchronization.dir/mutex.cc.o
+[145/897] Building CXX object _deps/abseil-build/absl/time/CMakeFiles/time.dir/civil_time.cc.o
+[146/897] Building CXX object _deps/abseil-build/absl/time/CMakeFiles/time.dir/clock.cc.o
+[147/897] Building CXX object _deps/abseil-build/absl/time/CMakeFiles/time.dir/format.cc.o
+[148/897] Building CXX object _deps/abseil-build/absl/time/CMakeFiles/civil_time.dir/internal/cctz/src/civil_time_detail.cc.o
+[149/897] Building CXX object _deps/abseil-build/absl/time/CMakeFiles/time.dir/duration.cc.o
+[150/897] Building CXX object _deps/abseil-build/absl/time/CMakeFiles/time.dir/time.cc.o
+[151/897] Building CXX object _deps/abseil-build/absl/time/CMakeFiles/time_zone.dir/internal/cctz/src/time_zone_fixed.cc.o
+[152/897] Linking CXX static library lib/libabsl_symbolize.a
+[153/897] Building CXX object _deps/abseil-build/absl/time/CMakeFiles/time_zone.dir/internal/cctz/src/time_zone_if.cc.o
+[154/897] Building CXX object _deps/abseil-build/absl/time/CMakeFiles/time_zone.dir/internal/cctz/src/time_zone_impl.cc.o
+[155/897] Linking CXX static library lib/libabsl_flags_commandlineflag.a
+[156/897] Linking CXX static library lib/libabsl_log_internal_fnmatch.a
+[157/897] Linking CXX static library lib/libabsl_hash.a
+[158/897] Linking CXX static library lib/libabsl_log_internal_proto.a
+[159/897] Building CXX object _deps/abseil-build/absl/time/CMakeFiles/time_zone.dir/internal/cctz/src/time_zone_format.cc.o
+[160/897] Linking CXX static library lib/libabsl_civil_time.a
+[161/897] Linking CXX static library lib/libabsl_str_format_internal.a
+[162/897] Building CXX object _deps/abseil-build/absl/time/CMakeFiles/time_zone.dir/internal/cctz/src/time_zone_info.cc.o
+[163/897] Building CXX object _deps/abseil-build/absl/time/CMakeFiles/time_zone.dir/internal/cctz/src/time_zone_libc.cc.o
+[164/897] Building CXX object _deps/abseil-build/absl/time/CMakeFiles/time_zone.dir/internal/cctz/src/time_zone_lookup.cc.o
+[165/897] Building CXX object _deps/abseil-build/absl/time/CMakeFiles/time_zone.dir/internal/cctz/src/time_zone_posix.cc.o
+[166/897] Building CXX object _deps/abseil-build/absl/time/CMakeFiles/time_zone.dir/internal/cctz/src/zone_info_source.cc.o
+[167/897] Building CXX object _deps/fsst-build/CMakeFiles/fsst.dir/libfsst.cpp.o
+[168/897] Linking CXX static library lib/libabsl_log_internal_structured_proto.a
+[169/897] Linking CXX static library lib/libabsl_flags_private_handle_accessor.a
+[170/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/ANTLRErrorStrategy.cpp.o
+[171/897] Linking CXX static library lib/libabsl_borrowed_fixup_buffer.a
+[172/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/ANTLRErrorListener.cpp.o
+[173/897] Building CXX object _deps/fsst-build/CMakeFiles/fsst.dir/fsst_avx512.cpp.o
+[174/897] Linking CXX static library lib/libabsl_flags_marshalling.a
+[175/897] Linking CXX static library lib/libabsl_crc32c.a
+[176/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/ANTLRInputStream.cpp.o
+[177/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/ANTLRFileStream.cpp.o
+[178/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/BailErrorStrategy.cpp.o
+[179/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/BaseErrorListener.cpp.o
+[180/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/BufferedTokenStream.cpp.o
+[181/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/CharStream.cpp.o
+[182/897] Linking CXX static library lib/libabsl_stacktrace.a
+[183/897] Linking CXX static library lib/libabsl_time_zone.a
+[184/897] Linking CXX static library lib/libfsst.a
+[185/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/CommonToken.cpp.o
+[186/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/CommonTokenFactory.cpp.o
+[187/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/CommonTokenStream.cpp.o
+[188/897] Linking CXX static library lib/libabsl_crc_cord_state.a
+[189/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/ConsoleErrorListener.cpp.o
+[190/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/DefaultErrorStrategy.cpp.o
+[191/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/DiagnosticErrorListener.cpp.o
+[192/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/Exceptions.cpp.o
+[193/897] Linking CXX static library lib/libabsl_examine_stack.a
+[194/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/FailedPredicateException.cpp.o
+[195/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/IntStream.cpp.o
+[196/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/InterpreterRuleContext.cpp.o
+[197/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/InputMismatchException.cpp.o
+[198/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/Lexer.cpp.o
+[199/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/LexerInterpreter.cpp.o
+[200/897] Linking CXX static library lib/libabsl_time.a
+[201/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/ListTokenSource.cpp.o
+[202/897] Linking CXX static library lib/libabsl_cord_internal.a
+[203/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/LexerNoViableAltException.cpp.o
+[204/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/NoViableAltException.cpp.o
+[205/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/ParserRuleContext.cpp.o
+[206/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/Parser.cpp.o
+[207/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/ParserInterpreter.cpp.o
+[208/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/ProxyErrorListener.cpp.o
+[209/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/RecognitionException.cpp.o
+[210/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/RuleContext.cpp.o
+[211/897] Linking CXX static library lib/libabsl_log_internal_globals.a
+[212/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/Recognizer.cpp.o
+[213/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/RuleContextWithAltNum.cpp.o
+[214/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/Token.cpp.o
+[215/897] Linking CXX static library lib/libabsl_log_entry.a
+[216/897] Linking CXX static library lib/libabsl_kernel_timeout_internal.a
+[217/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/RuntimeMetaData.cpp.o
+[218/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/TokenSource.cpp.o
+[219/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/TokenStream.cpp.o
+[220/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/UnbufferedCharStream.cpp.o
+[221/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/UnbufferedTokenStream.cpp.o
+[222/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/Vocabulary.cpp.o
+[223/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/TokenStreamRewriter.cpp.o
+[224/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/WritableToken.cpp.o
+[225/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/ATN.cpp.o
+[226/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/ATNConfig.cpp.o
+[227/897] Linking CXX static library lib/libabsl_log_internal_format.a
+[228/897] Linking CXX static library lib/libabsl_log_sink.a
+[229/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/ATNDeserializationOptions.cpp.o
+[230/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/ATNConfigSet.cpp.o
+[231/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/ATNSimulator.cpp.o
+[232/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/ATNStateType.cpp.o
+[233/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/ATNState.cpp.o
+[234/897] Linking CXX static library lib/libabsl_synchronization.a
+[235/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/ActionTransition.cpp.o
+[236/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/ATNDeserializer.cpp.o
+[237/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/AmbiguityInfo.cpp.o
+[238/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/ArrayPredictionContext.cpp.o
+[239/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/ContextSensitivityInfo.cpp.o
+[240/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/AtomTransition.cpp.o
+[241/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/DecisionInfo.cpp.o
+[242/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/DecisionEventInfo.cpp.o
+[243/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/DecisionState.cpp.o
+[244/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/EpsilonTransition.cpp.o
+[245/897] Linking CXX static library lib/libabsl_flags_program_name.a
+[246/897] Linking CXX static library lib/libabsl_hashtablez_sampler.a
+[247/897] Linking CXX static library lib/libabsl_vlog_config_internal.a
+[248/897] Linking CXX static library lib/libabsl_cordz_handle.a
+[249/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/ErrorInfo.cpp.o
+[250/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/LexerAction.cpp.o
+[251/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/LexerATNConfig.cpp.o
+[252/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/LexerATNSimulator.cpp.o
+[253/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/LL1Analyzer.cpp.o
+[254/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/LexerActionExecutor.cpp.o
+[255/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/LexerChannelAction.cpp.o
+[256/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/LexerCustomAction.cpp.o
+[257/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/LexerIndexedCustomAction.cpp.o
+[258/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/LexerModeAction.cpp.o
+[259/897] Linking CXX static library lib/libabsl_log_globals.a
+[260/897] Linking CXX static library lib/libabsl_flags_config.a
+[261/897] Linking CXX static library lib/libabsl_cordz_info.a
+[262/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/LexerPopModeAction.cpp.o
+[263/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/LexerMoreAction.cpp.o
+[264/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/LexerSkipAction.cpp.o
+[265/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/LexerPushModeAction.cpp.o
+[266/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/LexerTypeAction.cpp.o
+[267/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/LookaheadEventInfo.cpp.o
+[268/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/NotSetTransition.cpp.o
+[269/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/OrderedATNConfigSet.cpp.o
+[270/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/ParseInfo.cpp.o
+[271/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/PrecedencePredicateTransition.cpp.o
+[272/897] Linking CXX static library lib/libabsl_log_internal_log_sink_set.a
+[273/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/ParserATNSimulator.cpp.o
+[274/897] Linking CXX static library lib/libabsl_flags_internal.a
+[275/897] Linking CXX static library lib/libabsl_cord.a
+[276/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/PredicateEvalInfo.cpp.o
+[277/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/PredicateTransition.cpp.o
+[278/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/PredictionContextCache.cpp.o
+[279/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/PredictionContext.cpp.o
+[280/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/PredictionMode.cpp.o
+[281/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/PredictionContextMergeCache.cpp.o
+[282/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/ProfilingATNSimulator.cpp.o
+[283/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/RangeTransition.cpp.o
+[284/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/RuleTransition.cpp.o
+[285/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/SetTransition.cpp.o
+[286/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/SemanticContext.cpp.o
+[287/897] Linking CXX static library lib/libabsl_log_internal_message.a
+[288/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/SingletonPredictionContext.cpp.o
+[289/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/StarLoopbackState.cpp.o
+[290/897] Linking CXX static library lib/libabsl_status.a
+[291/897] Linking CXX static library lib/libabsl_raw_hash_set.a
+[292/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/Transition.cpp.o
+[293/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/TransitionType.cpp.o
+[294/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/atn/WildcardTransition.cpp.o
+[295/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/dfa/DFASerializer.cpp.o
+[296/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/dfa/DFA.cpp.o
+[297/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/dfa/LexerDFASerializer.cpp.o
+[298/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/dfa/DFAState.cpp.o
+[299/897] Linking CXX static library lib/libabsl_log_internal_check_op.a
+[300/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/internal/Synchronization.cpp.o
+[301/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/misc/InterpreterDataReader.cpp.o
+[302/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/misc/Interval.cpp.o
+[303/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/misc/IntervalSet.cpp.o
+[304/897] Linking CXX static library lib/libabsl_statusor.a
+[305/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/misc/MurmurHash.cpp.o
+[306/897] Linking CXX static library lib/libabsl_flags_reflection.a
+[307/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/misc/Predicate.cpp.o
+[308/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/support/Any.cpp.o
+[309/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/support/Arrays.cpp.o
+[310/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/support/CPPUtils.cpp.o
+[311/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/support/StringUtils.cpp.o
+[312/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/support/Utf8.cpp.o
+[313/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/tree/ErrorNodeImpl.cpp.o
+[314/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/tree/IterativeParseTreeWalker.cpp.o
+[315/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/tree/ParseTree.cpp.o
+[316/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/tree/ParseTreeListener.cpp.o
+[317/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/tree/ParseTreeVisitor.cpp.o
+[318/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/tree/ParseTreeWalker.cpp.o
+[319/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/tree/TerminalNodeImpl.cpp.o
+[320/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/tree/Trees.cpp.o
+[321/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/tree/pattern/Chunk.cpp.o
+[322/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/tree/pattern/ParseTreeMatch.cpp.o
+[323/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/tree/pattern/ParseTreePattern.cpp.o
+[324/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/tree/pattern/RuleTagToken.cpp.o
+[325/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/tree/pattern/ParseTreePatternMatcher.cpp.o
+[326/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/tree/pattern/TagChunk.cpp.o
+[327/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/tree/pattern/TokenTagToken.cpp.o
+[328/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/tree/pattern/TextChunk.cpp.o
+[329/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/tree/xpath/XPathElement.cpp.o
+[330/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/tree/xpath/XPathLexerErrorListener.cpp.o
+[331/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/tree/xpath/XPathRuleAnywhereElement.cpp.o
+[332/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/tree/xpath/XPathRuleElement.cpp.o
+[333/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/tree/xpath/XPath.cpp.o
+[334/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/tree/xpath/XPathLexer.cpp.o
+[335/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/tree/xpath/XPathTokenAnywhereElement.cpp.o
+[336/897] Building CXX object _deps/spatialjoin-build/src/util/CMakeFiles/pb_util.dir/3rdparty/MurmurHash3.cpp.o
+[337/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/tree/xpath/XPathTokenElement.cpp.o
+[338/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/tree/xpath/XPathWildcardAnywhereElement.cpp.o
+[339/897] Building CXX object _deps/antlr-build/runtime/CMakeFiles/antlr4_static.dir/src/tree/xpath/XPathWildcardElement.cpp.o
+[340/897] Building CXX object _deps/spatialjoin-build/src/util/CMakeFiles/pb_util.dir/BlockReader.cpp.o
+[341/897] Building CXX object _deps/spatialjoin-build/src/util/CMakeFiles/pb_util.dir/Misc.cpp.o
+[342/897] Building CXX object _deps/spatialjoin-build/src/util/CMakeFiles/pb_util_geo.dir/geo/Geo.cpp.o
+[343/897] Building CXX object _deps/spatialjoin-build/src/util/CMakeFiles/pb_util_geo.dir/geo/output/GeoJsonOutput.cpp.o
+[344/897] Building CXX object _deps/spatialjoin-build/src/util/CMakeFiles/pb_util_json.dir/json/Writer.cpp.o
+[345/897] Building CXX object _deps/spatialjoin-build/src/spatialjoin/CMakeFiles/spatialjoin-dev.dir/GeometryCache.cpp.o
+[346/897] Building CXX object _deps/spatialjoin-build/src/spatialjoin/CMakeFiles/spatialjoin-dev.dir/SweepEventList.cpp.o
+[347/897] Building CXX object _deps/spatialjoin-build/src/spatialjoin/CMakeFiles/spatialjoin-dev.dir/GeometryStore.cpp.o
+[348/897] Building CXX object _deps/spatialjoin-build/src/spatialjoin/CMakeFiles/spatialjoin-dev.dir/SpatialJoinMain.cpp.o
+[349/897] Building CXX object _deps/prometheus-cpp-build/core/CMakeFiles/core.dir/src/check_names.cc.o
+[350/897] Building CXX object _deps/spatialjoin-build/src/spatialjoin/CMakeFiles/spatialjoin-dev.dir/Sweeper.cpp.o
+[351/897] Building CXX object _deps/spatialjoin-build/src/spatialjoin/CMakeFiles/spatialjoin-dev.dir/WKTParse.cpp.o
+[352/897] Building CXX object _deps/prometheus-cpp-build/core/CMakeFiles/core.dir/src/counter.cc.o
+[353/897] Building CXX object _deps/prometheus-cpp-build/core/CMakeFiles/core.dir/src/detail/builder.cc.o
+[354/897] Linking CXX static library lib/libpb_util_json.a
+[355/897] Building CXX object _deps/prometheus-cpp-build/core/CMakeFiles/core.dir/src/detail/time_window_quantiles.cc.o
+[356/897] Building CXX object _deps/prometheus-cpp-build/core/CMakeFiles/core.dir/src/detail/utils.cc.o
+[357/897] Linking CXX static library lib/libpb_util.a
+[358/897] Building CXX object _deps/prometheus-cpp-build/core/CMakeFiles/core.dir/src/detail/ckms_quantiles.cc.o
+[359/897] Building CXX object _deps/prometheus-cpp-build/core/CMakeFiles/core.dir/src/gauge.cc.o
+[360/897] Building CXX object _deps/prometheus-cpp-build/core/CMakeFiles/core.dir/src/histogram.cc.o
+[361/897] Building CXX object _deps/prometheus-cpp-build/core/CMakeFiles/core.dir/src/family.cc.o
+[362/897] Building CXX object _deps/prometheus-cpp-build/core/CMakeFiles/core.dir/src/info.cc.o
+[363/897] Building CXX object _deps/prometheus-cpp-build/core/CMakeFiles/core.dir/src/serializer.cc.o
+[364/897] Building CXX object _deps/prometheus-cpp-build/core/CMakeFiles/core.dir/src/registry.cc.o
+[365/897] Building CXX object _deps/prometheus-cpp-build/core/CMakeFiles/core.dir/src/summary.cc.o
+[366/897] Building CXX object _deps/prometheus-cpp-build/core/CMakeFiles/core.dir/src/text_serializer.cc.o
+[367/897] Building CXX object _deps/prometheus-cpp-build/pull/CMakeFiles/civetweb.dir/__/__/__/_deps-cache/opentelemetry-cpp-src/third_party/prometheus-cpp/3rdparty/civetweb/src/CivetServer.cpp.o
+[368/897] Building CXX object _deps/prometheus-cpp-build/pull/CMakeFiles/pull.dir/src/basic_auth.cc.o
+[369/897] Building CXX object _deps/prometheus-cpp-build/pull/CMakeFiles/pull.dir/src/endpoint.cc.o
+[370/897] Building C object _deps/prometheus-cpp-build/pull/CMakeFiles/civetweb.dir/__/__/__/_deps-cache/opentelemetry-cpp-src/third_party/prometheus-cpp/3rdparty/civetweb/src/civetweb.c.o
+[371/897] Linking CXX static library lib/libpb_util_geo.a
+[372/897] Building CXX object _deps/prometheus-cpp-build/pull/CMakeFiles/pull.dir/src/exposer.cc.o
+[373/897] Building CXX object _deps/prometheus-cpp-build/pull/CMakeFiles/pull.dir/src/metrics_collector.cc.o
+[374/897] Building CXX object _deps/prometheus-cpp-build/pull/CMakeFiles/pull.dir/src/handler.cc.o
+[375/897] Building CXX object _deps/opentelemetry-cpp-build/sdk/src/common/CMakeFiles/opentelemetry_common.dir/random.cc.o
+[376/897] Building CXX object _deps/opentelemetry-cpp-build/sdk/src/common/CMakeFiles/opentelemetry_common.dir/global_log_handler.cc.o
+[377/897] Building CXX object _deps/opentelemetry-cpp-build/sdk/src/common/CMakeFiles/opentelemetry_common.dir/base64.cc.o
+[378/897] Building CXX object _deps/opentelemetry-cpp-build/sdk/src/common/CMakeFiles/opentelemetry_common.dir/platform/fork_unix.cc.o
+[379/897] Building CXX object _deps/opentelemetry-cpp-build/sdk/src/common/CMakeFiles/opentelemetry_common.dir/env_variables.cc.o
+[380/897] Building CXX object _deps/opentelemetry-cpp-build/sdk/src/common/CMakeFiles/opentelemetry_common.dir/disabled.cc.o
+[381/897] Building CXX object _deps/opentelemetry-cpp-build/sdk/src/metrics/CMakeFiles/opentelemetry_metrics.dir/async_instruments.cc.o
+[382/897] Building CXX object _deps/opentelemetry-cpp-build/sdk/src/metrics/CMakeFiles/opentelemetry_metrics.dir/meter_config.cc.o
+[383/897] Building CXX object _deps/opentelemetry-cpp-build/sdk/src/metrics/CMakeFiles/opentelemetry_metrics.dir/provider.cc.o
+[384/897] Linking CXX static library _deps/prometheus-cpp-build/lib/libprometheus-cpp-core.a
+[385/897] Building CXX object _deps/opentelemetry-cpp-build/sdk/src/metrics/CMakeFiles/opentelemetry_metrics.dir/meter_provider_factory.cc.o
+[386/897] Building CXX object _deps/opentelemetry-cpp-build/sdk/src/metrics/CMakeFiles/opentelemetry_metrics.dir/meter.cc.o
+[387/897] Building CXX object _deps/opentelemetry-cpp-build/sdk/src/metrics/CMakeFiles/opentelemetry_metrics.dir/meter_provider.cc.o
+[388/897] Building CXX object _deps/opentelemetry-cpp-build/sdk/src/metrics/CMakeFiles/opentelemetry_metrics.dir/meter_context_factory.cc.o
+[389/897] Building CXX object _deps/opentelemetry-cpp-build/sdk/src/metrics/CMakeFiles/opentelemetry_metrics.dir/meter_context.cc.o
+[390/897] Building CXX object _deps/opentelemetry-cpp-build/sdk/src/metrics/CMakeFiles/opentelemetry_metrics.dir/metric_reader.cc.o
+[391/897] Linking CXX static library lib/libopentelemetry_common.a
+[392/897] Building CXX object _deps/opentelemetry-cpp-build/sdk/src/metrics/CMakeFiles/opentelemetry_metrics.dir/instrument_metadata_validator.cc.o
+[393/897] Building CXX object _deps/opentelemetry-cpp-build/sdk/src/metrics/CMakeFiles/opentelemetry_metrics.dir/multi_observer_result.cc.o
+[394/897] Building CXX object _deps/opentelemetry-cpp-build/sdk/src/metrics/CMakeFiles/opentelemetry_metrics.dir/export/periodic_exporting_metric_reader.cc.o
+[395/897] Building CXX object _deps/opentelemetry-cpp-build/sdk/src/metrics/CMakeFiles/opentelemetry_metrics.dir/export/periodic_exporting_metric_reader_options.cc.o
+[396/897] Building CXX object _deps/opentelemetry-cpp-build/sdk/src/metrics/CMakeFiles/opentelemetry_metrics.dir/export/periodic_exporting_metric_reader_factory.cc.o
+[397/897] Building CXX object _deps/opentelemetry-cpp-build/sdk/src/metrics/CMakeFiles/opentelemetry_metrics.dir/state/filtered_ordered_attribute_map.cc.o
+[398/897] Linking CXX static library lib/libspatialjoin-dev.a
+[399/897] Building CXX object _deps/opentelemetry-cpp-build/sdk/src/metrics/CMakeFiles/opentelemetry_metrics.dir/state/metric_collector.cc.o
+[400/897] Linking CXX static library _deps/prometheus-cpp-build/lib/libprometheus-cpp-pull.a
+[401/897] Building CXX object _deps/opentelemetry-cpp-build/sdk/src/metrics/CMakeFiles/opentelemetry_metrics.dir/state/observable_registry.cc.o
+[402/897] Building CXX object _deps/opentelemetry-cpp-build/sdk/src/metrics/CMakeFiles/opentelemetry_metrics.dir/state/sync_metric_storage.cc.o
+[403/897] Building CXX object _deps/opentelemetry-cpp-build/sdk/src/metrics/CMakeFiles/opentelemetry_metrics.dir/aggregation/base2_exponential_histogram_indexer.cc.o
+[404/897] Building CXX object _deps/opentelemetry-cpp-build/sdk/src/metrics/CMakeFiles/opentelemetry_metrics.dir/exemplar/reservoir.cc.o
+[405/897] Building CXX object _deps/opentelemetry-cpp-build/sdk/src/metrics/CMakeFiles/opentelemetry_metrics.dir/aggregation/base2_exponential_histogram_aggregation.cc.o
+[406/897] Building CXX object _deps/opentelemetry-cpp-build/sdk/src/metrics/CMakeFiles/opentelemetry_metrics.dir/state/temporal_metric_storage.cc.o
+[407/897] Building CXX object _deps/opentelemetry-cpp-build/sdk/src/metrics/CMakeFiles/opentelemetry_metrics.dir/aggregation/histogram_aggregation.cc.o
+[408/897] Building CXX object _deps/opentelemetry-cpp-build/sdk/src/metrics/CMakeFiles/opentelemetry_metrics.dir/aggregation/lastvalue_aggregation.cc.o
+[409/897] Building CXX object _deps/opentelemetry-cpp-build/sdk/src/metrics/CMakeFiles/opentelemetry_metrics.dir/aggregation/sum_aggregation.cc.o
+[410/897] Building CXX object _deps/opentelemetry-cpp-build/sdk/src/metrics/CMakeFiles/opentelemetry_metrics.dir/data/circular_buffer.cc.o
+[411/897] Building CXX object _deps/opentelemetry-cpp-build/sdk/src/metrics/CMakeFiles/opentelemetry_metrics.dir/view/meter_selector_factory.cc.o
+[412/897] Building CXX object _deps/opentelemetry-cpp-build/sdk/src/metrics/CMakeFiles/opentelemetry_metrics.dir/view/instrument_selector_factory.cc.o
+[413/897] Building CXX object _deps/opentelemetry-cpp-build/sdk/src/metrics/CMakeFiles/opentelemetry_metrics.dir/view/view_factory.cc.o
+[414/897] Building CXX object _deps/opentelemetry-cpp-build/sdk/src/metrics/CMakeFiles/opentelemetry_metrics.dir/view/view_registry_factory.cc.o
+[415/897] Building CXX object _deps/opentelemetry-cpp-build/sdk/src/metrics/CMakeFiles/opentelemetry_metrics.dir/sync_instruments.cc.o
+[416/897] Building CXX object _deps/opentelemetry-cpp-build/sdk/src/resource/CMakeFiles/opentelemetry_resources.dir/resource.cc.o
+[417/897] Building CXX object _deps/opentelemetry-cpp-build/sdk/src/resource/CMakeFiles/opentelemetry_resources.dir/resource_detector.cc.o
+[418/897] Building CXX object _deps/opentelemetry-cpp-build/exporters/ostream/CMakeFiles/opentelemetry_exporter_ostream_metrics.dir/src/metric_exporter.cc.o
+[419/897] Building CXX object _deps/opentelemetry-cpp-build/exporters/ostream/CMakeFiles/opentelemetry_exporter_ostream_metrics.dir/src/metric_exporter_factory.cc.o
+[420/897] Building CXX object _deps/opentelemetry-cpp-build/exporters/prometheus/CMakeFiles/opentelemetry_exporter_prometheus.dir/src/exporter_options.cc.o
+[421/897] Building CXX object _deps/opentelemetry-cpp-build/exporters/prometheus/CMakeFiles/opentelemetry_exporter_prometheus.dir/src/exporter.cc.o
+[422/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/base/malloc_extension.cc.o
+[423/897] Building CXX object _deps/opentelemetry-cpp-build/exporters/prometheus/CMakeFiles/opentelemetry_exporter_prometheus.dir/src/exporter_factory.cc.o
+[424/897] Building CXX object _deps/opentelemetry-cpp-build/exporters/prometheus/CMakeFiles/opentelemetry_exporter_prometheus.dir/src/collector.cc.o
+[425/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/encoded_s2cell_id_vector.cc.o
+[426/897] Building CXX object _deps/opentelemetry-cpp-build/exporters/prometheus/CMakeFiles/opentelemetry_exporter_prometheus.dir/src/exporter_utils.cc.o
+[427/897] Linking CXX static library lib/libantlr4-runtime.a
+[428/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/encoded_string_vector.cc.o
+[429/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/encoded_s2shape_index.cc.o
+[430/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/id_set_lexicon.cc.o
+[431/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/encoded_s2point_vector.cc.o
+[432/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/internal/s2incident_edge_tracker.cc.o
+[433/897] Linking CXX static library lib/libopentelemetry_resources.a
+[434/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/internal/s2index_cell_data.cc.o
+[435/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/r2rect.cc.o
+[436/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s1angle.cc.o
+[437/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s1chord_angle.cc.o
+[438/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s1interval.cc.o
+[439/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/mutable_s2shape_index.cc.o
+[440/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2boolean_operation.cc.o
+[441/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2buffer_operation.cc.o
+[442/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2builder.cc.o
+[443/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2builderutil_closed_set_normalizer.cc.o
+[444/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2builder_graph.cc.o
+[445/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2builderutil_find_polygon_degeneracies.cc.o
+[446/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2builderutil_get_snapped_winding_delta.cc.o
+[447/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2builderutil_lax_polygon_layer.cc.o
+[448/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2builderutil_lax_polyline_layer.cc.o
+[449/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2builderutil_s2polygon_layer.cc.o
+[450/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2builderutil_s2point_vector_layer.cc.o
+[451/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2builderutil_s2polyline_layer.cc.o
+[452/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2builderutil_s2polyline_vector_layer.cc.o
+[453/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2cap.cc.o
+[454/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2cell.cc.o
+[455/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2builderutil_snap_functions.cc.o
+[456/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2cell_id.cc.o
+[457/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2cell_index.cc.o
+[458/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2cell_union.cc.o
+[459/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2centroids.cc.o
+[460/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2chain_interpolation_query.cc.o
+[461/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2closest_cell_query.cc.o
+[462/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2closest_point_query.cc.o
+[463/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2closest_edge_query.cc.o
+[464/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2contains_vertex_query.cc.o
+[465/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2coords.cc.o
+[466/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2convex_hull_query.cc.o
+[467/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2crossing_edge_query.cc.o
+[468/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2debug.cc.o
+[469/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2density_tree.cc.o
+[470/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2edge_clipping.cc.o
+[471/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2earth.cc.o
+[472/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2edge_crosser.cc.o
+[473/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2edge_crossings.cc.o
+[474/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2edge_distances.cc.o
+[475/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2error.cc.o
+[476/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2edge_tessellator.cc.o
+[477/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2fractal.cc.o
+[478/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2furthest_edge_query.cc.o
+[479/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2latlng.cc.o
+[480/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2hausdorff_distance_query.cc.o
+[481/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2latlng_rect.cc.o
+[482/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2latlng_rect_bounder.cc.o
+[483/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2lax_loop_shape.cc.o
+[484/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2lax_polygon_shape.cc.o
+[485/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2lax_polyline_shape.cc.o
+[486/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2loop.cc.o
+[487/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2loop_measures.cc.o
+[488/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2measures.cc.o
+[489/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2memory_tracker.cc.o
+[490/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2max_distance_targets.cc.o
+[491/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2metrics.cc.o
+[492/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2padded_cell.cc.o
+[493/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2point_compression.cc.o
+[494/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2min_distance_targets.cc.o
+[495/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2point_region.cc.o
+[496/897] Linking CXX static library lib/libopentelemetry_metrics.a
+[497/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2pointutil.cc.o
+[498/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2polyline_measures.cc.o
+[499/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2polygon.cc.o
+[500/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2polyline.cc.o
+[501/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2polyline_alignment.cc.o
+[502/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2polyline_simplifier.cc.o
+[503/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2predicates.cc.o
+[504/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2projections.cc.o
+[505/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2r2rect.cc.o
+[506/897] Linking CXX static library lib/libopentelemetry_exporter_ostream_metrics.a
+[507/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2random.cc.o
+[508/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2region_coverer.cc.o
+[509/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2region_intersection.cc.o
+[510/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2shape_index.cc.o
+[511/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2region_sharder.cc.o
+[512/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2region_term_indexer.cc.o
+[513/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2region_union.cc.o
+[514/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2shape_index_buffered_region.cc.o
+[515/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2shape_index_measures.cc.o
+[516/897] Linking CXX static library lib/libopentelemetry_exporter_prometheus.a
+[517/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2shape_measures.cc.o
+[518/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2shape_nesting_query.cc.o
+[519/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2shapeutil_contains_brute_force.cc.o
+[520/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2shapeutil_build_polygon_boundaries.cc.o
+[521/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2shapeutil_coding.cc.o
+[522/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2shapeutil_conversion.cc.o
+[523/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2shapeutil_count_vertices.cc.o
+[524/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2shapeutil_edge_iterator.cc.o
+[525/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2shapeutil_edge_wrap.cc.o
+[526/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/util/bits/bit-interleave.cc.o
+[527/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2shapeutil_get_reference_point.cc.o
+[528/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2shapeutil_visit_crossing_edge_pairs.cc.o
+[529/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2wedge_relations.cc.o
+[530/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/util/coding/coder.cc.o
+[531/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2text_format.cc.o
+[532/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/util/coding/varint.cc.o
+[533/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/s2winding_operation.cc.o
+[534/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/util/math/mathutil.cc.o
+[535/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/util/units/length-units.cc.o
+[536/897] Building CXX object _deps/s2-build/CMakeFiles/s2.dir/src/s2/util/math/exactfloat/exactfloat.cc.o
+[537/897] Building CXX object _deps/re2-build/CMakeFiles/re2.dir/re2/bitmap256.cc.o
+[538/897] Building CXX object _deps/re2-build/CMakeFiles/re2.dir/re2/bitstate.cc.o
+[539/897] Building CXX object _deps/re2-build/CMakeFiles/re2.dir/re2/perl_groups.cc.o
+[540/897] Building CXX object _deps/re2-build/CMakeFiles/re2.dir/re2/compile.cc.o
+[541/897] Building CXX object _deps/re2-build/CMakeFiles/re2.dir/re2/filtered_re2.cc.o
+[542/897] Building CXX object _deps/re2-build/CMakeFiles/re2.dir/re2/mimics_pcre.cc.o
+[543/897] Building CXX object _deps/re2-build/CMakeFiles/re2.dir/re2/onepass.cc.o
+[544/897] Building CXX object _deps/re2-build/CMakeFiles/re2.dir/re2/dfa.cc.o
+[545/897] Building CXX object _deps/re2-build/CMakeFiles/re2.dir/re2/nfa.cc.o
+[546/897] Building CXX object _deps/re2-build/CMakeFiles/re2.dir/re2/parse.cc.o
+[547/897] Building CXX object _deps/re2-build/CMakeFiles/re2.dir/re2/unicode_casefold.cc.o
+[548/897] Building CXX object _deps/re2-build/CMakeFiles/re2.dir/re2/prefilter.cc.o
+[549/897] Building CXX object _deps/re2-build/CMakeFiles/re2.dir/re2/prefilter_tree.cc.o
+[550/897] Building CXX object _deps/re2-build/CMakeFiles/re2.dir/re2/prog.cc.o
+[551/897] Building CXX object _deps/re2-build/CMakeFiles/re2.dir/re2/re2.cc.o
+[552/897] Building CXX object _deps/re2-build/CMakeFiles/re2.dir/re2/set.cc.o
+[553/897] Building CXX object _deps/re2-build/CMakeFiles/re2.dir/re2/simplify.cc.o
+[554/897] Building CXX object _deps/re2-build/CMakeFiles/re2.dir/re2/tostring.cc.o
+[555/897] Building CXX object _deps/re2-build/CMakeFiles/re2.dir/re2/unicode_groups.cc.o
+[556/897] Building CXX object _deps/re2-build/CMakeFiles/re2.dir/re2/regexp.cc.o
+[557/897] Building CXX object _deps/re2-build/CMakeFiles/re2.dir/util/rune.cc.o
+[558/897] Building CXX object _deps/re2-build/CMakeFiles/re2.dir/util/strutil.cc.o
+[559/897] Building CXX object src/parser/CMakeFiles/basicParser.dir/PropertyPath.cpp.o
+[560/897] Building CXX object src/parser/CMakeFiles/basicParser.dir/Tokenizer.cpp.o
+[561/897] Building CXX object src/parser/CMakeFiles/basicParser.dir/AsyncBlockSource.cpp.o
+[562/897] Building CXX object src/parser/CMakeFiles/basicParser.dir/WordsAndDocsFileParser.cpp.o
+[563/897] Building CXX object src/parser/CMakeFiles/basicParser.dir/TripleComponent.cpp.o
+[564/897] Building CXX object src/parser/CMakeFiles/basicParser.dir/PayloadVariables.cpp.o
+[565/897] Building CXX object src/parser/CMakeFiles/basicParser.dir/ParsedTripleTerm.cpp.o
+[566/897] Linking CXX static library lib/libre2.a
+[567/897] Building CXX object src/parser/CMakeFiles/rdfParser.dir/AsyncFileBlockDriver.cpp.o
+[568/897] Building CXX object src/parser/CMakeFiles/rdfParser.dir/RdfParser.cpp.o
+[569/897] Building CXX object src/parser/CMakeFiles/rdfParser.dir/AsyncSerialParserAdapter.cpp.o
+[570/897] Building CXX object src/parser/data/CMakeFiles/parserData.dir/BlankNode.cpp.o
+[571/897] Building CXX object src/parser/CMakeFiles/rdfParser.dir/RdfAsyncParallelParser.cpp.o
+[572/897] Building CXX object src/parser/CMakeFiles/rdfParser.dir/RdfAsyncMultifileParser.cpp.o
+[573/897] Building CXX object src/parser/CMakeFiles/rdfParser.dir/BlankNodeAdder.cpp.o
+[574/897] Building CXX object src/index/CMakeFiles/localVocab.dir/LocalVocabEntry.cpp.o
+[575/897] Building CXX object src/engine/filterFacts/CMakeFiles/filterFacts.dir/Recognizers.cpp.o
+[576/897] Building CXX object src/index/CMakeFiles/localVocab.dir/LocalVocabContext.cpp.o
+[577/897] Building CXX object src/engine/filterFacts/CMakeFiles/filterFacts.dir/Canonicalizer.cpp.o
+[578/897] Linking CXX static library lib/libs2.a
+[579/897] Building CXX object src/index/CMakeFiles/localVocab.dir/LocalVocab.cpp.o
+[580/897] Building CXX object src/index/vocabulary/CMakeFiles/vocabulary.dir/VocabularyInMemory.cpp.o
+[581/897] Building CXX object src/index/vocabulary/CMakeFiles/vocabulary.dir/VocabularyInMemoryBinSearch.cpp.o
+[582/897] Building CXX object src/index/vocabulary/CMakeFiles/vocabulary.dir/BuildFilteredVocabulary.cpp.o
+[583/897] Building CXX object src/index/vocabulary/CMakeFiles/vocabulary.dir/VocabularyInternalExternal.cpp.o
+[584/897] Building CXX object src/index/vocabulary/CMakeFiles/vocabulary.dir/VocabularyOnDisk.cpp.o
+[585/897] Building CXX object src/index/vocabulary/CMakeFiles/vocabulary.dir/GeoVocabulary.cpp.o
+[586/897] Building CXX object src/index/vocabulary/CMakeFiles/vocabulary.dir/SplitVocabulary.cpp.o
+[587/897] Building CXX object src/index/vocabulary/CMakeFiles/vocabulary.dir/EncodedIriManager.cpp.o
+[588/897] Building CXX object src/index/vocabulary/CMakeFiles/vocabulary.dir/PolymorphicVocabulary.cpp.o
+[589/897] Building CXX object src/index/vocabulary/CMakeFiles/vocabulary.dir/Vocabulary.cpp.o
+[590/897] Building CXX object src/index/vocabulary/CMakeFiles/vocabulary.dir/PrefixHeuristic.cpp.o
+[591/897] Building CXX object src/index/vocabulary/CMakeFiles/vocabulary.dir/EncodedIriPattern.cpp.o
+[592/897] Building CXX object src/util/CMakeFiles/parsedIri.dir/ParsedIri.cpp.o
+[593/897] Building CXX object src/index/vocabulary/CMakeFiles/vocabulary.dir/SecondaryVocabulary.cpp.o
+[594/897] Building CXX object src/util/CMakeFiles/antlrErrorHandling.dir/antlr/ANTLRErrorHandling.cpp.o
+[595/897] Building CXX object src/util/CMakeFiles/stringUtils.dir/StringUtils.cpp.o
+[596/897] Building CXX object src/util/CMakeFiles/antlrErrorHandling.dir/antlr/GenerateAntlrExceptionMetadata.cpp.o
+[597/897] Building CXX object src/util/CMakeFiles/antlrErrorHandling.dir/ParseException.cpp.o
+[598/897] Building CXX object src/util/configManager/CMakeFiles/configManager.dir/generated/ConfigShorthandLexer.cpp.o
+[599/897] Building CXX object src/util/configManager/CMakeFiles/configManager.dir/generated/ConfigShorthandParser.cpp.o
+[600/897] Building CXX object src/util/configManager/CMakeFiles/configManager.dir/ConfigOption.cpp.o
+[601/897] Building CXX object src/util/configManager/CMakeFiles/configManager.dir/ConfigManager.cpp.o
+[602/897] Building CXX object src/util/configManager/CMakeFiles/configManager.dir/ConfigUtil.cpp.o
+[603/897] Building CXX object src/util/configManager/CMakeFiles/configManager.dir/ConfigShorthandVisitor.cpp.o
+[604/897] Building CXX object src/util/configManager/CMakeFiles/configManager.dir/ConfigExceptions.cpp.o
+[605/897] Building CXX object src/util/memorySize/CMakeFiles/memorySize.dir/MemorySize.cpp.o
+[606/897] Building CXX object src/util/configManager/CMakeFiles/configManager.dir/Validator.cpp.o
+[607/897] Linking CXX static library lib/libmemorySize.a
+[608/897] Linking CXX static library lib/libparserData.a
+[609/897] Linking CXX static library lib/libstringUtils.a
+[610/897] Building CXX object src/parser/sparqlParser/CMakeFiles/antlrParser.dir/cmake_pch.hxx.gch
+[611/897] Linking CXX static library lib/libparsedIri.a
+[612/897] Building CXX object src/parser/sparqlParser/CMakeFiles/antlrParser.dir/generated/SparqlAutomaticBaseListener.cpp.o
+[613/897] Building CXX object src/parser/sparqlParser/CMakeFiles/antlrParser.dir/generated/SparqlAutomaticLexer.cpp.o
+[614/897] Building CXX object src/util/http/httpParser/CMakeFiles/httpParser.dir/cmake_pch.hxx.gch
+[615/897] Building CXX object src/parser/sparqlParser/CMakeFiles/antlrParser.dir/generated/SparqlAutomaticParser.cpp.o
+[616/897] Building CXX object src/parser/sparqlParser/CMakeFiles/antlrParser.dir/generated/SparqlAutomaticListener.cpp.o
+[617/897] Linking CXX static library lib/libantlrErrorHandling.a
+[618/897] Building CXX object src/parser/sparqlParser/CMakeFiles/antlrParser.dir/generated/SparqlAutomaticVisitor.cpp.o
+[619/897] Linking CXX static library lib/libantlrParser.a
+[620/897] Building CXX object src/util/http/httpParser/CMakeFiles/httpParser.dir/generated/AcceptHeaderBaseListener.cpp.o
+[621/897] Building CXX object src/util/http/httpParser/CMakeFiles/httpParser.dir/AcceptHeaderQleverVisitor.cpp.o
+[622/897] Building CXX object src/util/http/CMakeFiles/mediaTypes.dir/cmake_pch.hxx.gch
+[623/897] Building CXX object src/util/http/httpParser/CMakeFiles/httpParser.dir/generated/AcceptHeaderLexer.cpp.o
+[624/897] Building CXX object src/util/CMakeFiles/qlever_util.dir/cmake_pch.hxx.gch
+[625/897] Building CXX object src/util/http/httpParser/CMakeFiles/httpParser.dir/generated/AcceptHeaderListener.cpp.o
+[626/897] Building CXX object src/util/http/httpParser/CMakeFiles/httpParser.dir/generated/AcceptHeaderParser.cpp.o
+[627/897] Building CXX object src/util/http/httpParser/CMakeFiles/httpParser.dir/generated/AcceptHeaderVisitor.cpp.o
+[628/897] Building CXX object src/util/CMakeFiles/qlever_util.dir/FairShareExecutor.cpp.o
+[629/897] Building CXX object src/util/http/CMakeFiles/mediaTypes.dir/MediaTypes.cpp.o
+[630/897] Building CXX object src/util/CMakeFiles/qlever_util.dir/GlobalExecutor.cpp.o
+[631/897] Building CXX object src/util/CMakeFiles/qlever_util.dir/RegexSet.cpp.o
+[632/897] Building CXX object src/util/CMakeFiles/qlever_util.dir/BinaryDiffApplier.cpp.o
+[633/897] Building CXX object src/index/CMakeFiles/index.dir/cmake_pch.hxx.gch
+[634/897] Building CXX object src/util/CMakeFiles/qlever_util.dir/ParseableDuration.cpp.o
+[635/897] Building CXX object src/util/CMakeFiles/qlever_util.dir/UnitOfMeasurement.cpp.o
+[636/897] Building CXX object src/util/CMakeFiles/qlever_util.dir/Date.cpp.o
+[637/897] Building CXX object src/util/http/CMakeFiles/http.dir/cmake_pch.hxx.gch
+[638/897] Building CXX object src/util/CMakeFiles/qlever_util.dir/DateYearDuration.cpp.o
+[639/897] Building CXX object src/util/CMakeFiles/qlever_util.dir/Duration.cpp.o
+[640/897] Building CXX object src/index/CMakeFiles/index.dir/IndexImpl.Text.cpp.o
+[641/897] Building CXX object src/index/CMakeFiles/index.dir/IndexImpl.cpp.o
+[642/897] Building CXX object src/index/CMakeFiles/index.dir/Index.cpp.o
+[643/897] Building CXX object src/index/CMakeFiles/index.dir/IndexMetaData.cpp.o
+[644/897] Building CXX object src/index/CMakeFiles/index.dir/IndexFormatVersion.cpp.o
+[645/897] Building CXX object src/parser/CMakeFiles/sparqlParser.dir/cmake_pch.hxx.gch
+[646/897] Building CXX object src/index/CMakeFiles/index.dir/MetaDataHandler.cpp.o
+[647/897] Building CXX object src/index/CMakeFiles/index.dir/LocatedTriples.cpp.o
+[648/897] Building CXX object src/engine/sparqlExpressions/CMakeFiles/sparqlExpressions.dir/cmake_pch.hxx.gch
+[649/897] Building CXX object src/engine/CMakeFiles/engine.dir/cmake_pch.hxx.gch
+[650/897] Building CXX object src/index/CMakeFiles/index.dir/Permutation.cpp.o
+[651/897] Building CXX object src/index/CMakeFiles/index.dir/TextMetaData.cpp.o
+[652/897] Building CXX object src/index/CMakeFiles/index.dir/DocsDB.cpp.o
+[653/897] Building CXX object src/index/CMakeFiles/index.dir/FTSAlgorithms.cpp.o
+[654/897] Building CXX object src/index/CMakeFiles/index.dir/CompressedRelationMetadata.cpp.o
+[655/897] Building CXX object src/parser/CMakeFiles/sparqlParser.dir/ParsedQuery.cpp.o
+[656/897] Building CXX object src/parser/CMakeFiles/sparqlParser.dir/data/GraphTerm.cpp.o
+[657/897] Building CXX object src/parser/CMakeFiles/sparqlParser.dir/SelectClause.cpp.o
+[658/897] Building CXX object src/parser/CMakeFiles/sparqlParser.dir/GraphPattern.cpp.o
+[659/897] Building CXX object src/parser/CMakeFiles/sparqlParser.dir/DatasetClauses.cpp.o
+[660/897] Building CXX object src/parser/CMakeFiles/sparqlParser.dir/TextSearchQuery.cpp.o
+[661/897] Building CXX object src/parser/CMakeFiles/sparqlParser.dir/sparqlParser/SparqlQleverVisitor.cpp.o
+[662/897] Building CXX object src/parser/CMakeFiles/sparqlParser.dir/MaterializedViewQuery.cpp.o
+[663/897] Building CXX object src/parser/CMakeFiles/sparqlParser.dir/UpdateTriples.cpp.o
+[664/897] Building CXX object src/parser/CMakeFiles/sparqlParser.dir/Quads.cpp.o
+[665/897] Building CXX object src/parser/CMakeFiles/sparqlParser.dir/SparqlParser.cpp.o
+[666/897] Building CXX object src/parser/CMakeFiles/sparqlParser.dir/GraphPatternAnalysis.cpp.o
+[667/897] Building CXX object src/parser/CMakeFiles/sparqlParser.dir/ExternalValuesQuery.cpp.o
+[668/897] Building CXX object src/parser/CMakeFiles/sparqlParser.dir/RowNumberQuery.cpp.o
+[669/897] Building CXX object src/parser/CMakeFiles/sparqlParser.dir/VariableCounter.cpp.o
+[670/897] Building CXX object src/parser/CMakeFiles/sparqlParser.dir/SparqlParserHelpers.cpp.o
+[671/897] Building CXX object src/parser/CMakeFiles/sparqlParser.dir/MagicServiceQuery.cpp.o
+[672/897] Building CXX object src/parser/CMakeFiles/sparqlParser.dir/GraphPatternOperation.cpp.o
+[673/897] Building CXX object src/parser/CMakeFiles/sparqlParser.dir/NamedCachedResult.cpp.o
+[674/897] Building CXX object src/parser/CMakeFiles/sparqlParser.dir/PathQuery.cpp.o
+[675/897] Building CXX object src/parser/CMakeFiles/sparqlParser.dir/data/SparqlFilter.cpp.o
+[676/897] Building CXX object src/parser/CMakeFiles/sparqlParser.dir/SpatialQuery.cpp.o
+[677/897] Building CXX object src/engine/CMakeFiles/engine.dir/QueryExecutionTree.cpp.o
+[678/897] Building CXX object src/engine/CMakeFiles/engine.dir/CheckUsePatternTrick.cpp.o
+[679/897] Building CXX object src/engine/CMakeFiles/engine.dir/VariableToColumnMap.cpp.o
+[680/897] Building CXX object src/engine/CMakeFiles/engine.dir/ExportQueryExecutionTrees.cpp.o
+[681/897] Building CXX object src/engine/CMakeFiles/engine.dir/LazyGroupBy.cpp.o
+[682/897] Building CXX object src/engine/CMakeFiles/engine.dir/GroupByHashMapOptimization.cpp.o
+[683/897] Building CXX object src/engine/CMakeFiles/engine.dir/CountConnectedSubgraphs.cpp.o
+[684/897] Building CXX object src/engine/CMakeFiles/engine.dir/ExecuteUpdate.cpp.o
+[685/897] Building CXX object src/engine/CMakeFiles/engine.dir/GraphStoreProtocol.cpp.o
+[686/897] Building CXX object src/engine/CMakeFiles/engine.dir/SpatialJoinParser.cpp.o
+[687/897] Building CXX object src/engine/CMakeFiles/engine.dir/SpatialJoinCachedIndex.cpp.o
+[688/897] Building CXX object src/engine/CMakeFiles/engine.dir/QueryExecutionContext.cpp.o
+[689/897] Building CXX object src/engine/CMakeFiles/engine.dir/OrderByOnSortedNumericInput.cpp.o
+[690/897] Building CXX object src/engine/CMakeFiles/engine.dir/SparqlProtocol.cpp.o
+[691/897] Building CXX object src/engine/CMakeFiles/engine.dir/ParsedRequestBuilder.cpp.o
+[692/897] Building CXX object src/engine/CMakeFiles/engine.dir/NamedResultCache.cpp.o
+[693/897] Building CXX object src/engine/CMakeFiles/engine.dir/PermutationSelector.cpp.o
+[694/897] Building CXX object src/engine/CMakeFiles/engine.dir/MaterializedViews.cpp.o
+[695/897] Building CXX object src/engine/CMakeFiles/engine.dir/ConstructTripleGenerator.cpp.o
+[696/897] Building CXX object src/engine/CMakeFiles/engine.dir/ConstructTripleInstantiator.cpp.o
+[697/897] Building CXX object src/engine/CMakeFiles/engine.dir/ConstructTemplatePreprocessor.cpp.o
+[698/897] Building CXX object src/engine/CMakeFiles/engine.dir/ConstructBatchEvaluator.cpp.o
+[699/897] Building CXX object src/engine/CMakeFiles/engine.dir/ConstructDeduplicator.cpp.o
+[700/897] Building CXX object src/engine/CMakeFiles/engine.dir/MaterializedViewsQueryAnalysis.cpp.o
+[701/897] Building CXX object src/engine/CMakeFiles/engine.dir/MaterializedViewsPatternMatcher.cpp.o
+[702/897] Building CXX object src/engine/CMakeFiles/engine.dir/UpdateMetadata.cpp.o
+[703/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/Bind.cpp.o
+[704/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/CartesianProductJoin.cpp.o
+[705/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/CountAvailablePredicates.cpp.o
+[706/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/Describe.cpp.o
+[707/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/Distinct.cpp.o
+[708/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/DistinctGraphs.cpp.o
+[709/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/EmptyPath.cpp.o
+[710/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/ExistsJoin.cpp.o
+[711/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/ExternalValues.cpp.o
+[712/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/ExplicitIdTableOperation.cpp.o
+[713/897] Building CXX object src/engine/CMakeFiles/engine.dir/ResultPrefix.cpp.o
+[714/897] Building CXX object src/engine/CMakeFiles/engine.dir/Result.cpp.o
+[715/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/GroupBy.cpp.o
+[716/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/HasPredicateScan.cpp.o
+[717/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/Filter.cpp.o
+[718/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/Join.cpp.o
+[719/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/IndexScan.cpp.o
+[720/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/GroupByImpl.cpp.o
+[721/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/Load.cpp.o
+[722/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/NeutralOptional.cpp.o
+[723/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/JoinImpl.cpp.o
+[724/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/Operation.cpp.o
+[725/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/Minus.cpp.o
+[726/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/OptionalJoinWithoutJoinColumns.cpp.o
+[727/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/OptionalJoin.cpp.o
+[728/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/PathSearch.cpp.o
+[729/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/OrderBy.cpp.o
+[730/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/RowNumber.cpp.o
+[731/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/RuntimeInformation.cpp.o
+[732/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/RuntimeJoinFilter.cpp.o
+[733/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/StripColumns.cpp.o
+[734/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/Sort.cpp.o
+[735/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/Service.cpp.o
+[736/897] Building CXX object src/engine/CMakeFiles/engine.dir/NumericRun.cpp.o
+[737/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/TextIndexScanForEntity.cpp.o
+[738/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/TextIndexScanForWord.cpp.o
+[739/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/TextLimit.cpp.o
+[740/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/TransitivePathHashMap.cpp.o
+[741/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/TransitivePathBinSearch.cpp.o
+[742/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/Union.cpp.o
+[743/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/TransitivePathBase.cpp.o
+[744/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/Values.cpp.o
+[745/897] Building CXX object src/engine/CMakeFiles/engine.dir/spatialJoinAlgorithms/SpatialJoinAlgorithmBase.cpp.o
+[746/897] Building CXX object src/engine/CMakeFiles/engine.dir/spatialJoinAlgorithms/S2GeometryAlgorithm.cpp.o
+[747/897] Building CXX object src/engine/CMakeFiles/engine.dir/spatialJoinAlgorithms/S2PointPolylineAlgorithm.cpp.o
+[748/897] Building CXX object src/engine/CMakeFiles/engine.dir/spatialJoinAlgorithms/LibspatialjoinAlgorithm.cpp.o
+[749/897] Building CXX object src/engine/CMakeFiles/engine.dir/spatialJoinAlgorithms/BaselineAlgorithm.cpp.o
+[750/897] Building CXX object src/engine/CMakeFiles/engine.dir/operation/SpatialJoin.cpp.o
+[751/897] Building CXX object src/engine/CMakeFiles/engine.dir/spatialJoinAlgorithms/RtreeEntryAlgorithm.cpp.o
+[752/897] Building CXX object src/engine/CMakeFiles/engine.dir/binaryExport/StringMapping.cpp.o
+[753/897] Building CXX object src/engine/CMakeFiles/engine.dir/binaryExport/BinaryFormat.cpp.o
+[754/897] Building CXX object src/engine/CMakeFiles/engine.dir/spatialJoinAlgorithms/BoundingBoxAlgorithm.cpp.o
+[755/897] Building CXX object src/engine/CMakeFiles/engine.dir/binaryExport/BinaryExport.cpp.o
+[756/897] Building CXX object src/engine/CMakeFiles/engine.dir/binaryExport/IdRewriter.cpp.o
+[757/897] Building CXX object src/engine/CMakeFiles/engine.dir/binaryExport/EncodedIriRewriter.cpp.o
+[758/897] Building CXX object src/engine/CMakeFiles/engine.dir/binaryExport/BlankNodeRewriter.cpp.o
+[759/897] Building CXX object src/engine/CMakeFiles/engine.dir/binaryExport/BinaryImport.cpp.o
+[760/897] Building CXX object src/engine/CMakeFiles/engine.dir/SortHelpers.cpp.o
+[761/897] Building CXX object src/engine/CMakeFiles/engine.dir/QueryRewriteUtils.cpp.o
+[762/897] Building CXX object src/engine/CMakeFiles/engine.dir/QueryPlanner.cpp.o
+[763/897] Building CXX object src/engine/CMakeFiles/engine.dir/OptionalJoinConditionFilter.cpp.o
+[764/897] Building CXX object src/engine/CMakeFiles/engine.dir/OptionalJoinConditionPlanning.cpp.o
+[765/897] Building CXX object src/engine/sparqlExpressions/CMakeFiles/sparqlExpressions.dir/SparqlExpressionPimpl.cpp.o
+[766/897] Building CXX object src/engine/sparqlExpressions/CMakeFiles/sparqlExpressions.dir/PrefixMatchExpression.cpp.o
+[767/897] Building CXX object src/engine/sparqlExpressions/CMakeFiles/sparqlExpressions.dir/NumericUnaryExpressions.cpp.o
+[768/897] Building CXX object src/engine/sparqlExpressions/CMakeFiles/sparqlExpressions.dir/NumericBinaryExpressions.cpp.o
+[769/897] Building CXX object src/engine/sparqlExpressions/CMakeFiles/sparqlExpressions.dir/DateExpressions.cpp.o
+[770/897] Building CXX object src/engine/sparqlExpressions/CMakeFiles/sparqlExpressions.dir/StringExpressions.cpp.o
+[771/897] Building CXX object src/engine/sparqlExpressions/CMakeFiles/sparqlExpressions.dir/HashExpressions.cpp.o
+[772/897] Building CXX object src/engine/sparqlExpressions/CMakeFiles/sparqlExpressions.dir/SubstringExpressions.cpp.o
+[773/897] Building CXX object src/engine/sparqlExpressions/CMakeFiles/sparqlExpressions.dir/StringMatchingExpressions.cpp.o
+[774/897] Building CXX object src/engine/sparqlExpressions/CMakeFiles/sparqlExpressions.dir/ReplaceExpression.cpp.o
+[775/897] Building CXX object src/engine/sparqlExpressions/CMakeFiles/sparqlExpressions.dir/ConcatExpression.cpp.o
+[776/897] Building CXX object src/engine/sparqlExpressions/CMakeFiles/sparqlExpressions.dir/StrLangAndStrDtExpressions.cpp.o
+[777/897] Building CXX object src/engine/sparqlExpressions/CMakeFiles/sparqlExpressions.dir/IsSomethingExpressions.cpp.o
+[778/897] Building CXX object src/engine/sparqlExpressions/CMakeFiles/sparqlExpressions.dir/ConditionalExpressions.cpp.o
+[779/897] Building CXX object src/engine/sparqlExpressions/CMakeFiles/sparqlExpressions.dir/SparqlExpressionTypes.cpp.o
+[780/897] Building CXX object src/engine/sparqlExpressions/CMakeFiles/sparqlExpressions.dir/SparqlExpression.cpp.o
+[781/897] Building CXX object src/engine/sparqlExpressions/CMakeFiles/sparqlExpressions.dir/ConvertToDtypeConstructor.cpp.o
+[782/897] Building CXX object src/engine/sparqlExpressions/CMakeFiles/sparqlExpressions.dir/RdfTermExpressions.cpp.o
+[783/897] Building CXX object src/engine/sparqlExpressions/CMakeFiles/sparqlExpressions.dir/LangExpression.cpp.o
+[784/897] Building CXX object src/engine/sparqlExpressions/CMakeFiles/sparqlExpressions.dir/CountStarExpression.cpp.o
+[785/897] Building CXX object src/engine/sparqlExpressions/CMakeFiles/sparqlExpressions.dir/RelationalExpressions.cpp.o
+[786/897] Building CXX object src/engine/sparqlExpressions/CMakeFiles/sparqlExpressions.dir/PrefilterExpressionIndex.cpp.o
+[787/897] Building CXX object src/engine/sparqlExpressions/CMakeFiles/sparqlExpressions.dir/GeoExpression.cpp.o
+[788/897] Building CXX object src/engine/sparqlExpressions/CMakeFiles/sparqlExpressions.dir/GeoDistanceExpression.cpp.o
+[789/897] Building CXX object src/engine/sparqlExpressions/CMakeFiles/sparqlExpressions.dir/GeoRelationExpression.cpp.o
+[790/897] Building CXX object src/engine/sparqlExpressions/CMakeFiles/sparqlExpressions.dir/GeometryInfoExpression.cpp.o
+[791/897] Building CXX object src/engine/sparqlExpressions/CMakeFiles/sparqlExpressions.dir/BlankNodeExpression.cpp.o
+[792/897] Building CXX object src/engine/sparqlExpressions/CMakeFiles/sparqlExpressions.dir/TripleComponentExpression.cpp.o
+[793/897] Building CXX object src/engine/sparqlExpressions/CMakeFiles/sparqlExpressions.dir/GroupConcatExpression.cpp.o
+[794/897] Building CXX object src/index/CMakeFiles/index.dir/CompressedRelationReaderBlockSelection.cpp.o
+[795/897] Building CXX object src/index/CMakeFiles/index.dir/CompressedRelationReader.cpp.o
+[796/897] Building CXX object src/index/CMakeFiles/index.dir/chunkwisePermutationWriter/BoundaryConsolidator.cpp.o
+[797/897] Building CXX object src/index/CMakeFiles/index.dir/compressedRelationWriter/CompressedRelationWriter.cpp.o
+[798/897] Building CXX object src/index/CMakeFiles/index.dir/chunkwisePermutationWriter/ChunkwisePermutationWriter.cpp.o
+[799/897] Building CXX object src/index/CMakeFiles/index.dir/chunkwisePermutationWriter/ChunkWriter.cpp.o
+[800/897] Building CXX object src/index/CMakeFiles/index.dir/chunkwisePermutationWriter/ConcurrentCallbackDispatcher.cpp.o
+[801/897] Building CXX object src/index/CMakeFiles/index.dir/chunkwisePermutationWriter/Statistics.cpp.o
+[802/897] Building CXX object src/index/CMakeFiles/index.dir/DistinctCol0Ids.cpp.o
+[803/897] Building CXX object src/index/CMakeFiles/index.dir/PatternCreator.cpp.o
+[804/897] Building CXX object src/index/CMakeFiles/index.dir/ScanSpecification.cpp.o
+[805/897] Building CXX object src/index/CMakeFiles/index.dir/DeltaTriples.cpp.o
+[806/897] Building CXX object src/index/CMakeFiles/index.dir/TextScoringEnum.cpp.o
+[807/897] Building CXX object src/index/CMakeFiles/index.dir/TextScoring.cpp.o
+[808/897] Building CXX object src/index/CMakeFiles/index.dir/TextIndexReadWrite.cpp.o
+[809/897] Building CXX object src/index/CMakeFiles/index.dir/GraphFilter.cpp.o
+[810/897] Building CXX object src/index/CMakeFiles/index.dir/TextIndexBuilder.cpp.o
+[811/897] Building CXX object src/index/CMakeFiles/index.dir/GraphNameManager.cpp.o
+[812/897] Building CXX object src/index/CMakeFiles/index.dir/IndexRebuilder.cpp.o
+[813/897] Building CXX object src/index/CMakeFiles/index.dir/IndexSwap.cpp.o
+[814/897] Building CXX object src/index/CMakeFiles/index.dir/IndexFormatConverter.cpp.o
+[815/897] Building CXX object src/index/CMakeFiles/index.dir/IdTableUtils.cpp.o
+[816/897] Building CXX object src/index/CMakeFiles/index.dir/ExportIds.cpp.o
+[817/897] Building CXX object src/index/CMakeFiles/index.dir/LocalVocabContextImpl.cpp.o
+[818/897] Building CXX object src/index/CMakeFiles/index.dir/InputFileSpecification.cpp.o
+[819/897] Building CXX object src/index/CMakeFiles/index.dir/CompressedExternalIdTableSorterInstantiations.cpp.o
+[820/897] Building CXX object src/index/CMakeFiles/index.dir/TripleComponentConversions.cpp.o
+[821/897] Building CXX object src/engine/sparqlExpressions/CMakeFiles/sparqlExpressions.dir/SampleExpression.cpp.o
+[822/897] Building CXX object src/engine/sparqlExpressions/CMakeFiles/sparqlExpressions.dir/SparqlExpressionValueGetters.cpp.o
+[823/897] Building CXX object src/engine/sparqlExpressions/CMakeFiles/sparqlExpressions.dir/SetOfIntervals.cpp.o
+[824/897] Building CXX object src/engine/sparqlExpressions/CMakeFiles/sparqlExpressions.dir/SparqlExpressionGenerators.cpp.o
+[825/897] Building CXX object src/util/CMakeFiles/qlever_util.dir/CancellationHandle.cpp.o
+[826/897] Building CXX object src/util/CMakeFiles/qlever_util.dir/ResourceMonitor.cpp.o
+[827/897] Building CXX object src/util/CMakeFiles/qlever_util.dir/KernelBugWorkaround.cpp.o
+[828/897] Building CXX object src/engine/sparqlExpressions/CMakeFiles/sparqlExpressions.dir/AggregateExpression.cpp.o
+[829/897] Building CXX object src/util/CMakeFiles/qlever_util.dir/LazyJsonParser.cpp.o
+[830/897] Building CXX object src/util/CMakeFiles/qlever_util.dir/IoUringManager.cpp.o
+[831/897] Building CXX object src/util/CMakeFiles/qlever_util.dir/FilesystemHelpers.cpp.o
+[832/897] Building CXX object src/util/CMakeFiles/qlever_util.dir/QueryEventLog.cpp.o
+[833/897] Building CXX object src/util/CMakeFiles/qlever_util.dir/BlankNodeManager.cpp.o
+[834/897] Building CXX object src/engine/sparqlExpressions/CMakeFiles/sparqlExpressions.dir/StdevExpression.cpp.o
+[835/897] Building CXX object src/engine/sparqlExpressions/CMakeFiles/sparqlExpressions.dir/RegexHelpers.cpp.o
+[836/897] Building CXX object src/engine/sparqlExpressions/CMakeFiles/sparqlExpressions.dir/RegexExpression.cpp.o
+[837/897] Building CXX object src/util/http/CMakeFiles/http.dir/HttpServer.cpp.o
+[838/897] Building CXX object src/util/http/CMakeFiles/http.dir/websocket/UpdateFetcher.cpp.o
+[839/897] Building CXX object src/util/metrics/CMakeFiles/metrics.dir/Metrics.cpp.o
+[840/897] Building CXX object src/util/metrics/CMakeFiles/metrics.dir/Resource.cpp.o
+[841/897] Building CXX object src/util/http/CMakeFiles/http.dir/HttpUtils.cpp.o
+[842/897] Building CXX object src/util/metrics/CMakeFiles/metrics.dir/ServerMetrics.cpp.o
+[843/897] Building CXX object src/util/http/CMakeFiles/http.dir/websocket/QueryToSocketDistributor.cpp.o
+[844/897] Building CXX object src/util/http/CMakeFiles/http.dir/HttpClient.cpp.o
+[845/897] Building CXX object src/util/metrics/CMakeFiles/metrics.dir/InstrumentedExecutor.cpp.o
+[846/897] Building CXX object src/global/CMakeFiles/global.dir/RuntimeParameters.cpp.o
+[847/897] Building CXX object benchmark/CMakeFiles/benchmark.dir/infrastructure/Benchmark.cpp.o
+[848/897] Building CXX object benchmark/CMakeFiles/benchmark.dir/infrastructure/BenchmarkMeasurementContainer.cpp.o
+[849/897] Building CXX object benchmark/CMakeFiles/benchmark.dir/infrastructure/BenchmarkToJson.cpp.o
+[850/897] Building CXX object benchmark/CMakeFiles/benchmark.dir/infrastructure/BenchmarkToString.cpp.o
+[851/897] Building CXX object src/util/http/CMakeFiles/http.dir/HttpClientEmscripten.cpp.o
+[852/897] Building CXX object benchmark/CMakeFiles/benchmarkWithMain.dir/infrastructure/BenchmarkMain.cpp.o
+[853/897] Building CXX object src/util/http/CMakeFiles/http.dir/HttpProxyConfig.cpp.o
+[854/897] Building CXX object src/util/http/CMakeFiles/http.dir/UrlParser.cpp.o
+[855/897] Building CXX object src/util/http/CMakeFiles/http.dir/websocket/WebSocketSession.cpp.o
+[856/897] Building CXX object src/util/http/CMakeFiles/http.dir/websocket/MessageSender.cpp.o
+[857/897] Building CXX object src/util/http/CMakeFiles/http.dir/websocket/QueryHub.cpp.o
+[858/897] Building CXX object src/rdfTypes/CMakeFiles/rdfTypes.dir/cmake_pch.hxx.gch
+[859/897] Building CXX object src/rdfTypes/CMakeFiles/rdfEscaping.dir/cmake_pch.hxx.gch
+[860/897] Building CXX object src/rdfTypes/CMakeFiles/rdfTypes.dir/GeometryInfo.cpp.o
+[861/897] Building CXX object src/rdfTypes/CMakeFiles/rdfEscaping.dir/RdfEscaping.cpp.o
+[862/897] Linking CXX static library lib/librdfEscaping.a
+[863/897] Building CXX object src/rdfTypes/CMakeFiles/rdfTypes.dir/GeoCellGrid.cpp.o
+[864/897] Building CXX object src/rdfTypes/CMakeFiles/rdfTypes.dir/Variable.cpp.o
+[865/897] Building CXX object src/rdfTypes/CMakeFiles/rdfTypes.dir/Iri.cpp.o
+[866/897] Building CXX object src/rdfTypes/CMakeFiles/rdfTypes.dir/LiteralOrIri.cpp.o
+[867/897] Building CXX object src/rdfTypes/CMakeFiles/rdfTypes.dir/Literal.cpp.o
+[868/897] Building CXX object src/rdfTypes/CMakeFiles/rdfTypes.dir/GeoPoint.cpp.o
+[869/897] Building CXX object src/rdfTypes/CMakeFiles/rdfTypes.dir/GeoSparqlHelpers.cpp.o
+[870/897] Linking CXX static library lib/librdfTypes.a
+[871/897] Linking CXX static library lib/libqlever_util.a
+[872/897] Linking CXX static library lib/libglobal.a
+[873/897] Linking CXX static library lib/liblocalVocab.a
+[874/897] Linking CXX static library lib/libhttpParser.a
+[875/897] Linking CXX static library lib/libmetrics.a
+[876/897] Linking CXX static library lib/libmediaTypes.a
+[877/897] Linking CXX static library lib/libconfigManager.a
+[878/897] Linking CXX static library lib/libbasicParser.a
+[879/897] Linking CXX static library lib/libvocabulary.a
+[880/897] Linking CXX static library lib/librdfParser.a
+[881/897] Building CXX object test/util/CMakeFiles/testUtil.dir/cmake_pch.hxx.gch
+[882/897] Building CXX object test/util/CMakeFiles/testUtil.dir/BenchmarkMeasurementContainerHelpers.cpp.o
+[883/897] Linking CXX static library lib/libindex.a
+[884/897] Building CXX object test/util/CMakeFiles/testUtil.dir/IndexTestHelpers.cpp.o
+[885/897] Building CXX object test/util/CMakeFiles/testUtil.dir/RandomTestHelpers.cpp.o
+[886/897] Building CXX object test/util/CMakeFiles/testUtil.dir/ValidatorHelpers.cpp.o
+[887/897] Building CXX object test/util/CMakeFiles/testUtil.dir/IdTableHelpers.cpp.o
+[888/897] Linking CXX static library lib/libsparqlExpressions.a
+[889/897] Linking CXX static library lib/libsparqlParser.a
+[890/897] Linking CXX static library lib/libbenchmark.a
+[891/897] Linking CXX static library lib/libfilterFacts.a
+[892/897] Linking CXX static library lib/libbenchmarkWithMain.a
+[893/897] Linking CXX static library lib/libhttp.a
+[894/897] Linking CXX static library lib/libengine.a
+[895/897] Linking CXX static library lib/libtestUtil.a
+[896/897] Building CXX object benchmark/CMakeFiles/AddCombinedRowToTableBenchmark.dir/AddCombinedRowToTableBenchmark.cpp.o
+[897/897] Linking CXX executable benchmark/AddCombinedRowToTableBenchmark
+[2026-12-24 05:06:14] local-speed_up_join_result_flush-fa1f3f84-20261224040053-split: built AddCombinedRowToTableBenchmark in 41 s
+[2026-12-24 05:06:14] local-speed_up_join_result_flush-fa1f3f84-20261224040053-split: built AddCombinedRowToTableBenchmark in 41 s
+[2026-12-24 05:06:14] $ sudo /usr/local/sbin/bench-cpu quiet
+[2026-12-24 05:06:14] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-micro local-opt-bench-base-fa1f3f84-20261224015623:split local-opt-bench-base-fa1f3f84-20261224015623:legacy local-speed_up_join_result_flush-fa1f3f84-20261224040053:split --benchmarks AddCombinedRowToTableBenchmark --out /home/bench/qlbench/runs/20261224-040101-baf0a9 --reps 9 --stat --log /home/bench/qlbench/runs/20261224-040101-baf0a9/worker.log
+[2026-12-24 05:06:15] AddCombinedRowToTableBenchmark rep 1/9: local-opt-bench-base-fa1f3f84-20261224015623:split
+[2026-12-24 05:06:15] AddCombinedRowToTableBenchmark rep 1/9: local-opt-bench-base-fa1f3f84-20261224015623:split
+[2026-12-24 05:06:15] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-split.r1.json
+[2026-12-24 05:06:15] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-split.r1.json
+2026-12-24 04:06:15.484 - INFO: Running measurement "each row has one partner, 3 columns" ...
+2026-12-24 04:06:15.585 - INFO: Done in 0.101235 seconds.
+2026-12-24 04:06:15.959 - INFO: Running measurement "each row has one partner, 9 columns" ...
+2026-12-24 04:06:16.257 - INFO: Done in 0.298092 seconds.
+2026-12-24 04:06:16.418 - INFO: Running measurement "every 10th join value on the left is UNDEF" ...
+2026-12-24 04:06:16.520 - INFO: Done in 0.102705 seconds.
+2026-12-24 04:06:16.782 - INFO: Running measurement "every 4th row has a partner" ...
+2026-12-24 04:06:16.891 - INFO: Done in 0.109237 seconds.
+2026-12-24 04:06:17.009 - INFO: Running measurement "groups of 10 times 10 rows" ...
+2026-12-24 04:06:17.117 - INFO: Done in 0.107774 seconds.
+2026-12-24 04:06:17.235 - INFO: Running measurement "OPTIONAL, every second row has a partner" ...
+2026-12-24 04:06:17.345 - INFO: Done in 0.109742 seconds.
+[2026-12-24 05:06:17] AddCombinedRowToTableBenchmark rep 1/9: local-opt-bench-base-fa1f3f84-20261224015623:legacy
+[2026-12-24 05:06:17] AddCombinedRowToTableBenchmark rep 1/9: local-opt-bench-base-fa1f3f84-20261224015623:legacy
+[2026-12-24 05:06:17] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-legacy.r1.json
+[2026-12-24 05:06:17] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-legacy.r1.json
+2026-12-24 04:06:17.891 - INFO: Running measurement "each row has one partner, 3 columns" ...
+2026-12-24 04:06:17.975 - INFO: Done in 0.083683 seconds.
+2026-12-24 04:06:18.291 - INFO: Running measurement "each row has one partner, 9 columns" ...
+2026-12-24 04:06:18.541 - INFO: Done in 0.24982 seconds.
+2026-12-24 04:06:18.677 - INFO: Running measurement "every 10th join value on the left is UNDEF" ...
+2026-12-24 04:06:18.763 - INFO: Done in 0.085573 seconds.
+2026-12-24 04:06:18.991 - INFO: Running measurement "every 4th row has a partner" ...
+2026-12-24 04:06:19.087 - INFO: Done in 0.096192 seconds.
+2026-12-24 04:06:19.181 - INFO: Running measurement "groups of 10 times 10 rows" ...
+2026-12-24 04:06:19.267 - INFO: Done in 0.085657 seconds.
+2026-12-24 04:06:19.365 - INFO: Running measurement "OPTIONAL, every second row has a partner" ...
+2026-12-24 04:06:19.456 - INFO: Done in 0.090645 seconds.
+[2026-12-24 05:06:19] AddCombinedRowToTableBenchmark rep 1/9: local-speed_up_join_result_flush-fa1f3f84-20261224040053:split
+[2026-12-24 05:06:19] AddCombinedRowToTableBenchmark rep 1/9: local-speed_up_join_result_flush-fa1f3f84-20261224040053:split
+[2026-12-24 05:06:19] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-speed_up_join_result_flush-fa1f3f84-20261224040053-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-speed_up_join_result_flush-fa1f3f84-20261224040053-split.r1.json
+[2026-12-24 05:06:19] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-speed_up_join_result_flush-fa1f3f84-20261224040053-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-speed_up_join_result_flush-fa1f3f84-20261224040053-split.r1.json
+2026-12-24 04:06:19.955 - INFO: Running measurement "each row has one partner, 3 columns" ...
+2026-12-24 04:06:20.036 - INFO: Done in 0.081226 seconds.
+2026-12-24 04:06:20.353 - INFO: Running measurement "each row has one partner, 9 columns" ...
+2026-12-24 04:06:20.593 - INFO: Done in 0.239888 seconds.
+2026-12-24 04:06:20.733 - INFO: Running measurement "every 10th join value on the left is UNDEF" ...
+2026-12-24 04:06:20.816 - INFO: Done in 0.082876 seconds.
+2026-12-24 04:06:21.067 - INFO: Running measurement "every 4th row has a partner" ...
+2026-12-24 04:06:21.165 - INFO: Done in 0.097998 seconds.
+2026-12-24 04:06:21.262 - INFO: Running measurement "groups of 10 times 10 rows" ...
+2026-12-24 04:06:21.348 - INFO: Done in 0.086198 seconds.
+2026-12-24 04:06:21.446 - INFO: Running measurement "OPTIONAL, every second row has a partner" ...
+2026-12-24 04:06:21.536 - INFO: Done in 0.089586 seconds.
+[2026-12-24 05:06:21] AddCombinedRowToTableBenchmark rep 2/9: local-opt-bench-base-fa1f3f84-20261224015623:legacy
+[2026-12-24 05:06:21] AddCombinedRowToTableBenchmark rep 2/9: local-opt-bench-base-fa1f3f84-20261224015623:legacy
+[2026-12-24 05:06:21] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-legacy.r2.json
+[2026-12-24 05:06:21] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-legacy.r2.json
+2026-12-24 04:06:22.033 - INFO: Running measurement "each row has one partner, 3 columns" ...
+2026-12-24 04:06:22.117 - INFO: Done in 0.0843 seconds.
+2026-12-24 04:06:22.437 - INFO: Running measurement "each row has one partner, 9 columns" ...
+2026-12-24 04:06:22.684 - INFO: Done in 0.247933 seconds.
+2026-12-24 04:06:22.820 - INFO: Running measurement "every 10th join value on the left is UNDEF" ...
+2026-12-24 04:06:22.907 - INFO: Done in 0.086221 seconds.
+2026-12-24 04:06:23.134 - INFO: Running measurement "every 4th row has a partner" ...
+2026-12-24 04:06:23.230 - INFO: Done in 0.095736 seconds.
+2026-12-24 04:06:23.324 - INFO: Running measurement "groups of 10 times 10 rows" ...
+2026-12-24 04:06:23.410 - INFO: Done in 0.086026 seconds.
+2026-12-24 04:06:23.509 - INFO: Running measurement "OPTIONAL, every second row has a partner" ...
+2026-12-24 04:06:23.600 - INFO: Done in 0.090537 seconds.
+[2026-12-24 05:06:23] AddCombinedRowToTableBenchmark rep 2/9: local-speed_up_join_result_flush-fa1f3f84-20261224040053:split
+[2026-12-24 05:06:23] AddCombinedRowToTableBenchmark rep 2/9: local-speed_up_join_result_flush-fa1f3f84-20261224040053:split
+[2026-12-24 05:06:23] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-speed_up_join_result_flush-fa1f3f84-20261224040053-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-speed_up_join_result_flush-fa1f3f84-20261224040053-split.r2.json
+[2026-12-24 05:06:23] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-speed_up_join_result_flush-fa1f3f84-20261224040053-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-speed_up_join_result_flush-fa1f3f84-20261224040053-split.r2.json
+2026-12-24 04:06:24.114 - INFO: Running measurement "each row has one partner, 3 columns" ...
+2026-12-24 04:06:24.196 - INFO: Done in 0.081847 seconds.
+2026-12-24 04:06:24.515 - INFO: Running measurement "each row has one partner, 9 columns" ...
+2026-12-24 04:06:24.756 - INFO: Done in 0.240648 seconds.
+2026-12-24 04:06:24.897 - INFO: Running measurement "every 10th join value on the left is UNDEF" ...
+2026-12-24 04:06:24.980 - INFO: Done in 0.08291 seconds.
+2026-12-24 04:06:25.230 - INFO: Running measurement "every 4th row has a partner" ...
+2026-12-24 04:06:25.328 - INFO: Done in 0.097732 seconds.
+2026-12-24 04:06:25.424 - INFO: Running measurement "groups of 10 times 10 rows" ...
+2026-12-24 04:06:25.510 - INFO: Done in 0.085786 seconds.
+2026-12-24 04:06:25.609 - INFO: Running measurement "OPTIONAL, every second row has a partner" ...
+2026-12-24 04:06:25.699 - INFO: Done in 0.0899 seconds.
+[2026-12-24 05:06:25] AddCombinedRowToTableBenchmark rep 2/9: local-opt-bench-base-fa1f3f84-20261224015623:split
+[2026-12-24 05:06:25] AddCombinedRowToTableBenchmark rep 2/9: local-opt-bench-base-fa1f3f84-20261224015623:split
+[2026-12-24 05:06:25] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-split.r2.json
+[2026-12-24 05:06:25] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-split.r2.json
+2026-12-24 04:06:26.216 - INFO: Running measurement "each row has one partner, 3 columns" ...
+2026-12-24 04:06:26.317 - INFO: Done in 0.101199 seconds.
+2026-12-24 04:06:26.694 - INFO: Running measurement "each row has one partner, 9 columns" ...
+2026-12-24 04:06:26.991 - INFO: Done in 0.297685 seconds.
+2026-12-24 04:06:27.151 - INFO: Running measurement "every 10th join value on the left is UNDEF" ...
+2026-12-24 04:06:27.254 - INFO: Done in 0.102648 seconds.
+2026-12-24 04:06:27.514 - INFO: Running measurement "every 4th row has a partner" ...
+2026-12-24 04:06:27.624 - INFO: Done in 0.109936 seconds.
+2026-12-24 04:06:27.742 - INFO: Running measurement "groups of 10 times 10 rows" ...
+2026-12-24 04:06:27.850 - INFO: Done in 0.107836 seconds.
+2026-12-24 04:06:27.969 - INFO: Running measurement "OPTIONAL, every second row has a partner" ...
+2026-12-24 04:06:28.078 - INFO: Done in 0.109468 seconds.
+[2026-12-24 05:06:28] AddCombinedRowToTableBenchmark rep 3/9: local-speed_up_join_result_flush-fa1f3f84-20261224040053:split
+[2026-12-24 05:06:28] AddCombinedRowToTableBenchmark rep 3/9: local-speed_up_join_result_flush-fa1f3f84-20261224040053:split
+[2026-12-24 05:06:28] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-speed_up_join_result_flush-fa1f3f84-20261224040053-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-speed_up_join_result_flush-fa1f3f84-20261224040053-split.r3.json
+[2026-12-24 05:06:28] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-speed_up_join_result_flush-fa1f3f84-20261224040053-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-speed_up_join_result_flush-fa1f3f84-20261224040053-split.r3.json
+2026-12-24 04:06:28.558 - INFO: Running measurement "each row has one partner, 3 columns" ...
+2026-12-24 04:06:28.638 - INFO: Done in 0.080494 seconds.
+2026-12-24 04:06:28.957 - INFO: Running measurement "each row has one partner, 9 columns" ...
+2026-12-24 04:06:29.198 - INFO: Done in 0.240781 seconds.
+2026-12-24 04:06:29.340 - INFO: Running measurement "every 10th join value on the left is UNDEF" ...
+2026-12-24 04:06:29.422 - INFO: Done in 0.082591 seconds.
+2026-12-24 04:06:29.673 - INFO: Running measurement "every 4th row has a partner" ...
+2026-12-24 04:06:29.771 - INFO: Done in 0.097364 seconds.
+2026-12-24 04:06:29.868 - INFO: Running measurement "groups of 10 times 10 rows" ...
+2026-12-24 04:06:29.954 - INFO: Done in 0.086114 seconds.
+2026-12-24 04:06:30.052 - INFO: Running measurement "OPTIONAL, every second row has a partner" ...
+2026-12-24 04:06:30.142 - INFO: Done in 0.090264 seconds.
+[2026-12-24 05:06:30] AddCombinedRowToTableBenchmark rep 3/9: local-opt-bench-base-fa1f3f84-20261224015623:split
+[2026-12-24 05:06:30] AddCombinedRowToTableBenchmark rep 3/9: local-opt-bench-base-fa1f3f84-20261224015623:split
+[2026-12-24 05:06:30] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-split.r3.json
+[2026-12-24 05:06:30] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-split.r3.json
+2026-12-24 04:06:30.673 - INFO: Running measurement "each row has one partner, 3 columns" ...
+2026-12-24 04:06:30.774 - INFO: Done in 0.10132 seconds.
+2026-12-24 04:06:31.147 - INFO: Running measurement "each row has one partner, 9 columns" ...
+2026-12-24 04:06:31.445 - INFO: Done in 0.297559 seconds.
+2026-12-24 04:06:31.605 - INFO: Running measurement "every 10th join value on the left is UNDEF" ...
+2026-12-24 04:06:31.707 - INFO: Done in 0.102506 seconds.
+2026-12-24 04:06:31.970 - INFO: Running measurement "every 4th row has a partner" ...
+2026-12-24 04:06:32.080 - INFO: Done in 0.11032 seconds.
+2026-12-24 04:06:32.199 - INFO: Running measurement "groups of 10 times 10 rows" ...
+2026-12-24 04:06:32.307 - INFO: Done in 0.108267 seconds.
+2026-12-24 04:06:32.425 - INFO: Running measurement "OPTIONAL, every second row has a partner" ...
+2026-12-24 04:06:32.535 - INFO: Done in 0.109443 seconds.
+[2026-12-24 05:06:32] AddCombinedRowToTableBenchmark rep 3/9: local-opt-bench-base-fa1f3f84-20261224015623:legacy
+[2026-12-24 05:06:32] AddCombinedRowToTableBenchmark rep 3/9: local-opt-bench-base-fa1f3f84-20261224015623:legacy
+[2026-12-24 05:06:32] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-legacy.r3.json
+[2026-12-24 05:06:32] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-legacy.r3.json
+2026-12-24 04:06:33.067 - INFO: Running measurement "each row has one partner, 3 columns" ...
+2026-12-24 04:06:33.151 - INFO: Done in 0.083933 seconds.
+2026-12-24 04:06:33.469 - INFO: Running measurement "each row has one partner, 9 columns" ...
+2026-12-24 04:06:33.720 - INFO: Done in 0.250365 seconds.
+2026-12-24 04:06:33.856 - INFO: Running measurement "every 10th join value on the left is UNDEF" ...
+2026-12-24 04:06:33.942 - INFO: Done in 0.085678 seconds.
+2026-12-24 04:06:34.169 - INFO: Running measurement "every 4th row has a partner" ...
+2026-12-24 04:06:34.266 - INFO: Done in 0.096717 seconds.
+2026-12-24 04:06:34.360 - INFO: Running measurement "groups of 10 times 10 rows" ...
+2026-12-24 04:06:34.446 - INFO: Done in 0.085643 seconds.
+2026-12-24 04:06:34.544 - INFO: Running measurement "OPTIONAL, every second row has a partner" ...
+2026-12-24 04:06:34.635 - INFO: Done in 0.090933 seconds.
+[2026-12-24 05:06:34] AddCombinedRowToTableBenchmark rep 4/9: local-opt-bench-base-fa1f3f84-20261224015623:split
+[2026-12-24 05:06:34] AddCombinedRowToTableBenchmark rep 4/9: local-opt-bench-base-fa1f3f84-20261224015623:split
+[2026-12-24 05:06:34] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-split.r4.json
+[2026-12-24 05:06:34] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-split.r4.json
+2026-12-24 04:06:35.195 - INFO: Running measurement "each row has one partner, 3 columns" ...
+2026-12-24 04:06:35.296 - INFO: Done in 0.101073 seconds.
+2026-12-24 04:06:35.667 - INFO: Running measurement "each row has one partner, 9 columns" ...
+2026-12-24 04:06:35.965 - INFO: Done in 0.297313 seconds.
+2026-12-24 04:06:36.125 - INFO: Running measurement "every 10th join value on the left is UNDEF" ...
+2026-12-24 04:06:36.227 - INFO: Done in 0.102027 seconds.
+2026-12-24 04:06:36.488 - INFO: Running measurement "every 4th row has a partner" ...
+2026-12-24 04:06:36.598 - INFO: Done in 0.10983 seconds.
+2026-12-24 04:06:36.724 - INFO: Running measurement "groups of 10 times 10 rows" ...
+2026-12-24 04:06:36.832 - INFO: Done in 0.108536 seconds.
+2026-12-24 04:06:36.950 - INFO: Running measurement "OPTIONAL, every second row has a partner" ...
+2026-12-24 04:06:37.060 - INFO: Done in 0.109507 seconds.
+[2026-12-24 05:06:37] AddCombinedRowToTableBenchmark rep 4/9: local-opt-bench-base-fa1f3f84-20261224015623:legacy
+[2026-12-24 05:06:37] AddCombinedRowToTableBenchmark rep 4/9: local-opt-bench-base-fa1f3f84-20261224015623:legacy
+[2026-12-24 05:06:37] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-legacy.r4.json
+[2026-12-24 05:06:37] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-legacy.r4.json
+2026-12-24 04:06:37.584 - INFO: Running measurement "each row has one partner, 3 columns" ...
+2026-12-24 04:06:37.668 - INFO: Done in 0.083654 seconds.
+2026-12-24 04:06:37.986 - INFO: Running measurement "each row has one partner, 9 columns" ...
+2026-12-24 04:06:38.234 - INFO: Done in 0.248694 seconds.
+2026-12-24 04:06:38.371 - INFO: Running measurement "every 10th join value on the left is UNDEF" ...
+2026-12-24 04:06:38.456 - INFO: Done in 0.085543 seconds.
+2026-12-24 04:06:38.684 - INFO: Running measurement "every 4th row has a partner" ...
+2026-12-24 04:06:38.780 - INFO: Done in 0.096542 seconds.
+2026-12-24 04:06:38.875 - INFO: Running measurement "groups of 10 times 10 rows" ...
+2026-12-24 04:06:38.961 - INFO: Done in 0.085892 seconds.
+2026-12-24 04:06:39.059 - INFO: Running measurement "OPTIONAL, every second row has a partner" ...
+2026-12-24 04:06:39.150 - INFO: Done in 0.091262 seconds.
+[2026-12-24 05:06:39] AddCombinedRowToTableBenchmark rep 4/9: local-speed_up_join_result_flush-fa1f3f84-20261224040053:split
+[2026-12-24 05:06:39] AddCombinedRowToTableBenchmark rep 4/9: local-speed_up_join_result_flush-fa1f3f84-20261224040053:split
+[2026-12-24 05:06:39] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-speed_up_join_result_flush-fa1f3f84-20261224040053-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-speed_up_join_result_flush-fa1f3f84-20261224040053-split.r4.json
+[2026-12-24 05:06:39] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-speed_up_join_result_flush-fa1f3f84-20261224040053-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-speed_up_join_result_flush-fa1f3f84-20261224040053-split.r4.json
+2026-12-24 04:06:39.691 - INFO: Running measurement "each row has one partner, 3 columns" ...
+2026-12-24 04:06:39.773 - INFO: Done in 0.081328 seconds.
+2026-12-24 04:06:40.086 - INFO: Running measurement "each row has one partner, 9 columns" ...
+2026-12-24 04:06:40.328 - INFO: Done in 0.241848 seconds.
+2026-12-24 04:06:40.469 - INFO: Running measurement "every 10th join value on the left is UNDEF" ...
+2026-12-24 04:06:40.552 - INFO: Done in 0.082929 seconds.
+2026-12-24 04:06:40.803 - INFO: Running measurement "every 4th row has a partner" ...
+2026-12-24 04:06:40.902 - INFO: Done in 0.09853 seconds.
+2026-12-24 04:06:40.998 - INFO: Running measurement "groups of 10 times 10 rows" ...
+2026-12-24 04:06:41.085 - INFO: Done in 0.086575 seconds.
+2026-12-24 04:06:41.184 - INFO: Running measurement "OPTIONAL, every second row has a partner" ...
+2026-12-24 04:06:41.274 - INFO: Done in 0.090129 seconds.
+[2026-12-24 05:06:41] AddCombinedRowToTableBenchmark rep 5/9: local-opt-bench-base-fa1f3f84-20261224015623:legacy
+[2026-12-24 05:06:41] AddCombinedRowToTableBenchmark rep 5/9: local-opt-bench-base-fa1f3f84-20261224015623:legacy
+[2026-12-24 05:06:41] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-legacy.r5.json
+[2026-12-24 05:06:41] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-legacy.r5.json
+2026-12-24 04:06:41.750 - INFO: Running measurement "each row has one partner, 3 columns" ...
+2026-12-24 04:06:41.835 - INFO: Done in 0.084786 seconds.
+2026-12-24 04:06:42.154 - INFO: Running measurement "each row has one partner, 9 columns" ...
+2026-12-24 04:06:42.402 - INFO: Done in 0.248371 seconds.
+2026-12-24 04:06:42.538 - INFO: Running measurement "every 10th join value on the left is UNDEF" ...
+2026-12-24 04:06:42.623 - INFO: Done in 0.08552 seconds.
+2026-12-24 04:06:42.850 - INFO: Running measurement "every 4th row has a partner" ...
+2026-12-24 04:06:42.946 - INFO: Done in 0.096552 seconds.
+2026-12-24 04:06:43.041 - INFO: Running measurement "groups of 10 times 10 rows" ...
+2026-12-24 04:06:43.126 - INFO: Done in 0.08549 seconds.
+2026-12-24 04:06:43.226 - INFO: Running measurement "OPTIONAL, every second row has a partner" ...
+2026-12-24 04:06:43.317 - INFO: Done in 0.090972 seconds.
+[2026-12-24 05:06:43] AddCombinedRowToTableBenchmark rep 5/9: local-speed_up_join_result_flush-fa1f3f84-20261224040053:split
+[2026-12-24 05:06:43] AddCombinedRowToTableBenchmark rep 5/9: local-speed_up_join_result_flush-fa1f3f84-20261224040053:split
+[2026-12-24 05:06:43] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-speed_up_join_result_flush-fa1f3f84-20261224040053-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-speed_up_join_result_flush-fa1f3f84-20261224040053-split.r5.json
+[2026-12-24 05:06:43] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-speed_up_join_result_flush-fa1f3f84-20261224040053-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-speed_up_join_result_flush-fa1f3f84-20261224040053-split.r5.json
+2026-12-24 04:06:43.872 - INFO: Running measurement "each row has one partner, 3 columns" ...
+2026-12-24 04:06:43.953 - INFO: Done in 0.081307 seconds.
+2026-12-24 04:06:44.267 - INFO: Running measurement "each row has one partner, 9 columns" ...
+2026-12-24 04:06:44.507 - INFO: Done in 0.240244 seconds.
+2026-12-24 04:06:44.649 - INFO: Running measurement "every 10th join value on the left is UNDEF" ...
+2026-12-24 04:06:44.732 - INFO: Done in 0.083067 seconds.
+2026-12-24 04:06:44.981 - INFO: Running measurement "every 4th row has a partner" ...
+2026-12-24 04:06:45.080 - INFO: Done in 0.098445 seconds.
+2026-12-24 04:06:45.176 - INFO: Running measurement "groups of 10 times 10 rows" ...
+2026-12-24 04:06:45.263 - INFO: Done in 0.086336 seconds.
+2026-12-24 04:06:45.362 - INFO: Running measurement "OPTIONAL, every second row has a partner" ...
+2026-12-24 04:06:45.452 - INFO: Done in 0.089944 seconds.
+[2026-12-24 05:06:45] AddCombinedRowToTableBenchmark rep 5/9: local-opt-bench-base-fa1f3f84-20261224015623:split
+[2026-12-24 05:06:45] AddCombinedRowToTableBenchmark rep 5/9: local-opt-bench-base-fa1f3f84-20261224015623:split
+[2026-12-24 05:06:45] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-split.r5.json
+[2026-12-24 05:06:45] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-split.r5.json
+2026-12-24 04:06:46.002 - INFO: Running measurement "each row has one partner, 3 columns" ...
+2026-12-24 04:06:46.104 - INFO: Done in 0.101531 seconds.
+2026-12-24 04:06:46.477 - INFO: Running measurement "each row has one partner, 9 columns" ...
+2026-12-24 04:06:46.774 - INFO: Done in 0.297558 seconds.
+2026-12-24 04:06:46.934 - INFO: Running measurement "every 10th join value on the left is UNDEF" ...
+2026-12-24 04:06:47.037 - INFO: Done in 0.102316 seconds.
+2026-12-24 04:06:47.298 - INFO: Running measurement "every 4th row has a partner" ...
+2026-12-24 04:06:47.408 - INFO: Done in 0.110195 seconds.
+2026-12-24 04:06:47.527 - INFO: Running measurement "groups of 10 times 10 rows" ...
+2026-12-24 04:06:47.635 - INFO: Done in 0.107917 seconds.
+2026-12-24 04:06:47.753 - INFO: Running measurement "OPTIONAL, every second row has a partner" ...
+2026-12-24 04:06:47.862 - INFO: Done in 0.109153 seconds.
+[2026-12-24 05:06:48] AddCombinedRowToTableBenchmark rep 6/9: local-speed_up_join_result_flush-fa1f3f84-20261224040053:split
+[2026-12-24 05:06:48] AddCombinedRowToTableBenchmark rep 6/9: local-speed_up_join_result_flush-fa1f3f84-20261224040053:split
+[2026-12-24 05:06:48] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-speed_up_join_result_flush-fa1f3f84-20261224040053-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-speed_up_join_result_flush-fa1f3f84-20261224040053-split.r6.json
+[2026-12-24 05:06:48] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-speed_up_join_result_flush-fa1f3f84-20261224040053-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-speed_up_join_result_flush-fa1f3f84-20261224040053-split.r6.json
+2026-12-24 04:06:48.364 - INFO: Running measurement "each row has one partner, 3 columns" ...
+2026-12-24 04:06:48.445 - INFO: Done in 0.080959 seconds.
+2026-12-24 04:06:48.763 - INFO: Running measurement "each row has one partner, 9 columns" ...
+2026-12-24 04:06:49.008 - INFO: Done in 0.244901 seconds.
+2026-12-24 04:06:49.150 - INFO: Running measurement "every 10th join value on the left is UNDEF" ...
+2026-12-24 04:06:49.233 - INFO: Done in 0.08313 seconds.
+2026-12-24 04:06:49.485 - INFO: Running measurement "every 4th row has a partner" ...
+2026-12-24 04:06:49.583 - INFO: Done in 0.097739 seconds.
+2026-12-24 04:06:49.680 - INFO: Running measurement "groups of 10 times 10 rows" ...
+2026-12-24 04:06:49.766 - INFO: Done in 0.086289 seconds.
+2026-12-24 04:06:49.864 - INFO: Running measurement "OPTIONAL, every second row has a partner" ...
+2026-12-24 04:06:49.954 - INFO: Done in 0.089304 seconds.
+[2026-12-24 05:06:50] AddCombinedRowToTableBenchmark rep 6/9: local-opt-bench-base-fa1f3f84-20261224015623:split
+[2026-12-24 05:06:50] AddCombinedRowToTableBenchmark rep 6/9: local-opt-bench-base-fa1f3f84-20261224015623:split
+[2026-12-24 05:06:50] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-split.r6.json
+[2026-12-24 05:06:50] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-split.r6.json
+2026-12-24 04:06:50.509 - INFO: Running measurement "each row has one partner, 3 columns" ...
+2026-12-24 04:06:50.611 - INFO: Done in 0.101217 seconds.
+2026-12-24 04:06:50.980 - INFO: Running measurement "each row has one partner, 9 columns" ...
+2026-12-24 04:06:51.277 - INFO: Done in 0.297192 seconds.
+2026-12-24 04:06:51.438 - INFO: Running measurement "every 10th join value on the left is UNDEF" ...
+2026-12-24 04:06:51.540 - INFO: Done in 0.102127 seconds.
+2026-12-24 04:06:51.801 - INFO: Running measurement "every 4th row has a partner" ...
+2026-12-24 04:06:51.911 - INFO: Done in 0.11003 seconds.
+2026-12-24 04:06:52.030 - INFO: Running measurement "groups of 10 times 10 rows" ...
+2026-12-24 04:06:52.138 - INFO: Done in 0.108272 seconds.
+2026-12-24 04:06:52.256 - INFO: Running measurement "OPTIONAL, every second row has a partner" ...
+2026-12-24 04:06:52.365 - INFO: Done in 0.109086 seconds.
+[2026-12-24 05:06:52] AddCombinedRowToTableBenchmark rep 6/9: local-opt-bench-base-fa1f3f84-20261224015623:legacy
+[2026-12-24 05:06:52] AddCombinedRowToTableBenchmark rep 6/9: local-opt-bench-base-fa1f3f84-20261224015623:legacy
+[2026-12-24 05:06:52] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-legacy.r6.json
+[2026-12-24 05:06:52] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-legacy.r6.json
+2026-12-24 04:06:52.874 - INFO: Running measurement "each row has one partner, 3 columns" ...
+2026-12-24 04:06:52.958 - INFO: Done in 0.083729 seconds.
+2026-12-24 04:06:53.275 - INFO: Running measurement "each row has one partner, 9 columns" ...
+2026-12-24 04:06:53.524 - INFO: Done in 0.249489 seconds.
+2026-12-24 04:06:53.662 - INFO: Running measurement "every 10th join value on the left is UNDEF" ...
+2026-12-24 04:06:53.749 - INFO: Done in 0.086923 seconds.
+2026-12-24 04:06:53.978 - INFO: Running measurement "every 4th row has a partner" ...
+2026-12-24 04:06:54.074 - INFO: Done in 0.09675 seconds.
+2026-12-24 04:06:54.169 - INFO: Running measurement "groups of 10 times 10 rows" ...
+2026-12-24 04:06:54.256 - INFO: Done in 0.08614 seconds.
+2026-12-24 04:06:54.354 - INFO: Running measurement "OPTIONAL, every second row has a partner" ...
+2026-12-24 04:06:54.444 - INFO: Done in 0.090202 seconds.
+[2026-12-24 05:06:54] AddCombinedRowToTableBenchmark rep 7/9: local-opt-bench-base-fa1f3f84-20261224015623:split
+[2026-12-24 05:06:54] AddCombinedRowToTableBenchmark rep 7/9: local-opt-bench-base-fa1f3f84-20261224015623:split
+[2026-12-24 05:06:54] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-split.r7.json
+[2026-12-24 05:06:54] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-split.r7.json
+2026-12-24 04:06:54.952 - INFO: Running measurement "each row has one partner, 3 columns" ...
+2026-12-24 04:06:55.053 - INFO: Done in 0.101365 seconds.
+2026-12-24 04:06:55.427 - INFO: Running measurement "each row has one partner, 9 columns" ...
+2026-12-24 04:06:55.725 - INFO: Done in 0.298206 seconds.
+2026-12-24 04:06:55.885 - INFO: Running measurement "every 10th join value on the left is UNDEF" ...
+2026-12-24 04:06:55.987 - INFO: Done in 0.10278 seconds.
+2026-12-24 04:06:56.250 - INFO: Running measurement "every 4th row has a partner" ...
+2026-12-24 04:06:56.360 - INFO: Done in 0.109882 seconds.
+2026-12-24 04:06:56.479 - INFO: Running measurement "groups of 10 times 10 rows" ...
+2026-12-24 04:06:56.587 - INFO: Done in 0.107951 seconds.
+2026-12-24 04:06:56.705 - INFO: Running measurement "OPTIONAL, every second row has a partner" ...
+2026-12-24 04:06:56.815 - INFO: Done in 0.109575 seconds.
+[2026-12-24 05:06:56] AddCombinedRowToTableBenchmark rep 7/9: local-opt-bench-base-fa1f3f84-20261224015623:legacy
+[2026-12-24 05:06:56] AddCombinedRowToTableBenchmark rep 7/9: local-opt-bench-base-fa1f3f84-20261224015623:legacy
+[2026-12-24 05:06:56] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-legacy.r7.json
+[2026-12-24 05:06:56] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-legacy.r7.json
+2026-12-24 04:06:57.355 - INFO: Running measurement "each row has one partner, 3 columns" ...
+2026-12-24 04:06:57.438 - INFO: Done in 0.083677 seconds.
+2026-12-24 04:06:57.756 - INFO: Running measurement "each row has one partner, 9 columns" ...
+2026-12-24 04:06:58.008 - INFO: Done in 0.25129 seconds.
+2026-12-24 04:06:58.143 - INFO: Running measurement "every 10th join value on the left is UNDEF" ...
+2026-12-24 04:06:58.229 - INFO: Done in 0.085464 seconds.
+2026-12-24 04:06:58.455 - INFO: Running measurement "every 4th row has a partner" ...
+2026-12-24 04:06:58.551 - INFO: Done in 0.095848 seconds.
+2026-12-24 04:06:58.645 - INFO: Running measurement "groups of 10 times 10 rows" ...
+2026-12-24 04:06:58.731 - INFO: Done in 0.085877 seconds.
+2026-12-24 04:06:58.828 - INFO: Running measurement "OPTIONAL, every second row has a partner" ...
+2026-12-24 04:06:58.919 - INFO: Done in 0.091444 seconds.
+[2026-12-24 05:06:59] AddCombinedRowToTableBenchmark rep 7/9: local-speed_up_join_result_flush-fa1f3f84-20261224040053:split
+[2026-12-24 05:06:59] AddCombinedRowToTableBenchmark rep 7/9: local-speed_up_join_result_flush-fa1f3f84-20261224040053:split
+[2026-12-24 05:06:59] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-speed_up_join_result_flush-fa1f3f84-20261224040053-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-speed_up_join_result_flush-fa1f3f84-20261224040053-split.r7.json
+[2026-12-24 05:06:59] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-speed_up_join_result_flush-fa1f3f84-20261224040053-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-speed_up_join_result_flush-fa1f3f84-20261224040053-split.r7.json
+2026-12-24 04:06:59.417 - INFO: Running measurement "each row has one partner, 3 columns" ...
+2026-12-24 04:06:59.498 - INFO: Done in 0.081192 seconds.
+2026-12-24 04:06:59.813 - INFO: Running measurement "each row has one partner, 9 columns" ...
+2026-12-24 04:07:00.053 - INFO: Done in 0.240205 seconds.
+2026-12-24 04:07:00.195 - INFO: Running measurement "every 10th join value on the left is UNDEF" ...
+2026-12-24 04:07:00.278 - INFO: Done in 0.083184 seconds.
+2026-12-24 04:07:00.530 - INFO: Running measurement "every 4th row has a partner" ...
+2026-12-24 04:07:00.628 - INFO: Done in 0.097945 seconds.
+2026-12-24 04:07:00.724 - INFO: Running measurement "groups of 10 times 10 rows" ...
+2026-12-24 04:07:00.810 - INFO: Done in 0.086511 seconds.
+2026-12-24 04:07:00.910 - INFO: Running measurement "OPTIONAL, every second row has a partner" ...
+2026-12-24 04:07:01.000 - INFO: Done in 0.089907 seconds.
+[2026-12-24 05:07:01] AddCombinedRowToTableBenchmark rep 8/9: local-opt-bench-base-fa1f3f84-20261224015623:legacy
+[2026-12-24 05:07:01] AddCombinedRowToTableBenchmark rep 8/9: local-opt-bench-base-fa1f3f84-20261224015623:legacy
+[2026-12-24 05:07:01] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-legacy.r8.json
+[2026-12-24 05:07:01] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-legacy.r8.json
+2026-12-24 04:07:01.581 - INFO: Running measurement "each row has one partner, 3 columns" ...
+2026-12-24 04:07:01.665 - INFO: Done in 0.083846 seconds.
+2026-12-24 04:07:01.980 - INFO: Running measurement "each row has one partner, 9 columns" ...
+2026-12-24 04:07:02.228 - INFO: Done in 0.247859 seconds.
+2026-12-24 04:07:02.365 - INFO: Running measurement "every 10th join value on the left is UNDEF" ...
+2026-12-24 04:07:02.450 - INFO: Done in 0.085612 seconds.
+2026-12-24 04:07:02.678 - INFO: Running measurement "every 4th row has a partner" ...
+2026-12-24 04:07:02.774 - INFO: Done in 0.096046 seconds.
+2026-12-24 04:07:02.868 - INFO: Running measurement "groups of 10 times 10 rows" ...
+2026-12-24 04:07:02.954 - INFO: Done in 0.086226 seconds.
+2026-12-24 04:07:03.052 - INFO: Running measurement "OPTIONAL, every second row has a partner" ...
+2026-12-24 04:07:03.143 - INFO: Done in 0.090368 seconds.
+[2026-12-24 05:07:03] AddCombinedRowToTableBenchmark rep 8/9: local-speed_up_join_result_flush-fa1f3f84-20261224040053:split
+[2026-12-24 05:07:03] AddCombinedRowToTableBenchmark rep 8/9: local-speed_up_join_result_flush-fa1f3f84-20261224040053:split
+[2026-12-24 05:07:03] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-speed_up_join_result_flush-fa1f3f84-20261224040053-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-speed_up_join_result_flush-fa1f3f84-20261224040053-split.r8.json
+[2026-12-24 05:07:03] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-speed_up_join_result_flush-fa1f3f84-20261224040053-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-speed_up_join_result_flush-fa1f3f84-20261224040053-split.r8.json
+2026-12-24 04:07:03.651 - INFO: Running measurement "each row has one partner, 3 columns" ...
+2026-12-24 04:07:03.733 - INFO: Done in 0.081878 seconds.
+2026-12-24 04:07:04.051 - INFO: Running measurement "each row has one partner, 9 columns" ...
+2026-12-24 04:07:04.291 - INFO: Done in 0.24019 seconds.
+2026-12-24 04:07:04.433 - INFO: Running measurement "every 10th join value on the left is UNDEF" ...
+2026-12-24 04:07:04.516 - INFO: Done in 0.083301 seconds.
+2026-12-24 04:07:04.768 - INFO: Running measurement "every 4th row has a partner" ...
+2026-12-24 04:07:04.866 - INFO: Done in 0.097888 seconds.
+2026-12-24 04:07:04.963 - INFO: Running measurement "groups of 10 times 10 rows" ...
+2026-12-24 04:07:05.049 - INFO: Done in 0.086162 seconds.
+2026-12-24 04:07:05.148 - INFO: Running measurement "OPTIONAL, every second row has a partner" ...
+2026-12-24 04:07:05.238 - INFO: Done in 0.089344 seconds.
+[2026-12-24 05:07:05] AddCombinedRowToTableBenchmark rep 8/9: local-opt-bench-base-fa1f3f84-20261224015623:split
+[2026-12-24 05:07:05] AddCombinedRowToTableBenchmark rep 8/9: local-opt-bench-base-fa1f3f84-20261224015623:split
+[2026-12-24 05:07:05] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-split.r8.json
+[2026-12-24 05:07:05] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-split.r8.json
+2026-12-24 04:07:05.761 - INFO: Running measurement "each row has one partner, 3 columns" ...
+2026-12-24 04:07:05.862 - INFO: Done in 0.100842 seconds.
+2026-12-24 04:07:06.238 - INFO: Running measurement "each row has one partner, 9 columns" ...
+2026-12-24 04:07:06.536 - INFO: Done in 0.298114 seconds.
+2026-12-24 04:07:06.697 - INFO: Running measurement "every 10th join value on the left is UNDEF" ...
+2026-12-24 04:07:06.800 - INFO: Done in 0.102953 seconds.
+2026-12-24 04:07:07.062 - INFO: Running measurement "every 4th row has a partner" ...
+2026-12-24 04:07:07.172 - INFO: Done in 0.110019 seconds.
+2026-12-24 04:07:07.291 - INFO: Running measurement "groups of 10 times 10 rows" ...
+2026-12-24 04:07:07.398 - INFO: Done in 0.10779 seconds.
+2026-12-24 04:07:07.517 - INFO: Running measurement "OPTIONAL, every second row has a partner" ...
+2026-12-24 04:07:07.626 - INFO: Done in 0.109762 seconds.
+[2026-12-24 05:07:07] AddCombinedRowToTableBenchmark rep 9/9: local-speed_up_join_result_flush-fa1f3f84-20261224040053:split
+[2026-12-24 05:07:07] AddCombinedRowToTableBenchmark rep 9/9: local-speed_up_join_result_flush-fa1f3f84-20261224040053:split
+[2026-12-24 05:07:07] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-speed_up_join_result_flush-fa1f3f84-20261224040053-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-speed_up_join_result_flush-fa1f3f84-20261224040053-split.r9.json
+[2026-12-24 05:07:07] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-speed_up_join_result_flush-fa1f3f84-20261224040053-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-speed_up_join_result_flush-fa1f3f84-20261224040053-split.r9.json
+2026-12-24 04:07:08.137 - INFO: Running measurement "each row has one partner, 3 columns" ...
+2026-12-24 04:07:08.218 - INFO: Done in 0.080986 seconds.
+2026-12-24 04:07:08.538 - INFO: Running measurement "each row has one partner, 9 columns" ...
+2026-12-24 04:07:08.779 - INFO: Done in 0.241174 seconds.
+2026-12-24 04:07:08.921 - INFO: Running measurement "every 10th join value on the left is UNDEF" ...
+2026-12-24 04:07:09.003 - INFO: Done in 0.082632 seconds.
+2026-12-24 04:07:09.253 - INFO: Running measurement "every 4th row has a partner" ...
+2026-12-24 04:07:09.351 - INFO: Done in 0.097576 seconds.
+2026-12-24 04:07:09.447 - INFO: Running measurement "groups of 10 times 10 rows" ...
+2026-12-24 04:07:09.534 - INFO: Done in 0.086551 seconds.
+2026-12-24 04:07:09.633 - INFO: Running measurement "OPTIONAL, every second row has a partner" ...
+2026-12-24 04:07:09.723 - INFO: Done in 0.090192 seconds.
+[2026-12-24 05:07:09] AddCombinedRowToTableBenchmark rep 9/9: local-opt-bench-base-fa1f3f84-20261224015623:split
+[2026-12-24 05:07:09] AddCombinedRowToTableBenchmark rep 9/9: local-opt-bench-base-fa1f3f84-20261224015623:split
+[2026-12-24 05:07:09] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-split.r9.json
+[2026-12-24 05:07:09] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-split.r9.json
+2026-12-24 04:07:10.244 - INFO: Running measurement "each row has one partner, 3 columns" ...
+2026-12-24 04:07:10.345 - INFO: Done in 0.101023 seconds.
+2026-12-24 04:07:10.718 - INFO: Running measurement "each row has one partner, 9 columns" ...
+2026-12-24 04:07:11.016 - INFO: Done in 0.297828 seconds.
+2026-12-24 04:07:11.176 - INFO: Running measurement "every 10th join value on the left is UNDEF" ...
+2026-12-24 04:07:11.278 - INFO: Done in 0.102633 seconds.
+2026-12-24 04:07:11.540 - INFO: Running measurement "every 4th row has a partner" ...
+2026-12-24 04:07:11.649 - INFO: Done in 0.109679 seconds.
+2026-12-24 04:07:11.768 - INFO: Running measurement "groups of 10 times 10 rows" ...
+2026-12-24 04:07:11.876 - INFO: Done in 0.108145 seconds.
+2026-12-24 04:07:11.994 - INFO: Running measurement "OPTIONAL, every second row has a partner" ...
+2026-12-24 04:07:12.104 - INFO: Done in 0.109701 seconds.
+[2026-12-24 05:07:12] AddCombinedRowToTableBenchmark rep 9/9: local-opt-bench-base-fa1f3f84-20261224015623:legacy
+[2026-12-24 05:07:12] AddCombinedRowToTableBenchmark rep 9/9: local-opt-bench-base-fa1f3f84-20261224015623:legacy
+[2026-12-24 05:07:12] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-legacy.r9.json
+[2026-12-24 05:07:12] $ docker run --rm --name qlbench-micro --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/raw:/out qlbench-builder:23d183c83ffd /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-legacy.r9.json
+2026-12-24 04:07:12.634 - INFO: Running measurement "each row has one partner, 3 columns" ...
+2026-12-24 04:07:12.717 - INFO: Done in 0.08335 seconds.
+2026-12-24 04:07:13.034 - INFO: Running measurement "each row has one partner, 9 columns" ...
+2026-12-24 04:07:13.284 - INFO: Done in 0.249683 seconds.
+2026-12-24 04:07:13.419 - INFO: Running measurement "every 10th join value on the left is UNDEF" ...
+2026-12-24 04:07:13.506 - INFO: Done in 0.086255 seconds.
+2026-12-24 04:07:13.733 - INFO: Running measurement "every 4th row has a partner" ...
+2026-12-24 04:07:13.829 - INFO: Done in 0.096413 seconds.
+2026-12-24 04:07:13.923 - INFO: Running measurement "groups of 10 times 10 rows" ...
+2026-12-24 04:07:14.009 - INFO: Done in 0.085962 seconds.
+2026-12-24 04:07:14.108 - INFO: Running measurement "OPTIONAL, every second row has a partner" ...
+2026-12-24 04:07:14.200 - INFO: Done in 0.091894 seconds.
+[2026-12-24 05:07:14] $ docker run --rm --name qlbench-micro --privileged --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/stat:/out --entrypoint /usr/local/bin/perf qlbench-perf:fb5338b1f515 stat -e cycles,instructions,branches,branch-misses,stalled-cycles-frontend,stalled-cycles-backend,L1-icache-load-misses,L1-dcache-load-misses,iTLB-load-misses,cache-misses -x , -o /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-split.stat.csv /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-split.stat.json
+[2026-12-24 05:07:14] $ docker run --rm --name qlbench-micro --privileged --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/stat:/out --entrypoint /usr/local/bin/perf qlbench-perf:fb5338b1f515 stat -e cycles,instructions,branches,branch-misses,stalled-cycles-frontend,stalled-cycles-backend,L1-icache-load-misses,L1-dcache-load-misses,iTLB-load-misses,cache-misses -x , -o /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-split.stat.csv /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-split.stat.json
+2026-12-24 04:07:15.223 - INFO: Running measurement "each row has one partner, 3 columns" ...
+2026-12-24 04:07:15.324 - INFO: Done in 0.101319 seconds.
+2026-12-24 04:07:15.700 - INFO: Running measurement "each row has one partner, 9 columns" ...
+2026-12-24 04:07:15.997 - INFO: Done in 0.29755 seconds.
+2026-12-24 04:07:16.159 - INFO: Running measurement "every 10th join value on the left is UNDEF" ...
+2026-12-24 04:07:16.262 - INFO: Done in 0.103211 seconds.
+2026-12-24 04:07:16.525 - INFO: Running measurement "every 4th row has a partner" ...
+2026-12-24 04:07:16.635 - INFO: Done in 0.109682 seconds.
+2026-12-24 04:07:16.754 - INFO: Running measurement "groups of 10 times 10 rows" ...
+2026-12-24 04:07:16.862 - INFO: Done in 0.107982 seconds.
+2026-12-24 04:07:16.980 - INFO: Running measurement "OPTIONAL, every second row has a partner" ...
+2026-12-24 04:07:17.091 - INFO: Done in 0.110147 seconds.
+[2026-12-24 05:07:17] $ docker run --rm --name qlbench-micro --privileged --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/stat:/out --entrypoint /usr/local/bin/perf qlbench-perf:fb5338b1f515 stat -e r0129,r0229,r35,r0224,r47 -x , -o /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-split.stat_ls.csv /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-split.stat_ls.json
+[2026-12-24 05:07:17] $ docker run --rm --name qlbench-micro --privileged --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/stat:/out --entrypoint /usr/local/bin/perf qlbench-perf:fb5338b1f515 stat -e r0129,r0229,r35,r0224,r47 -x , -o /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-split.stat_ls.csv /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-split.stat_ls.json
+2026-12-24 04:07:17.636 - INFO: Running measurement "each row has one partner, 3 columns" ...
+2026-12-24 04:07:17.737 - INFO: Done in 0.100898 seconds.
+2026-12-24 04:07:18.110 - INFO: Running measurement "each row has one partner, 9 columns" ...
+2026-12-24 04:07:18.408 - INFO: Done in 0.298157 seconds.
+2026-12-24 04:07:18.569 - INFO: Running measurement "every 10th join value on the left is UNDEF" ...
+2026-12-24 04:07:18.671 - INFO: Done in 0.102114 seconds.
+2026-12-24 04:07:18.933 - INFO: Running measurement "every 4th row has a partner" ...
+2026-12-24 04:07:19.042 - INFO: Done in 0.109356 seconds.
+2026-12-24 04:07:19.161 - INFO: Running measurement "groups of 10 times 10 rows" ...
+2026-12-24 04:07:19.269 - INFO: Done in 0.108035 seconds.
+2026-12-24 04:07:19.387 - INFO: Running measurement "OPTIONAL, every second row has a partner" ...
+2026-12-24 04:07:19.496 - INFO: Done in 0.109288 seconds.
+[2026-12-24 05:07:19] $ docker run --rm --name qlbench-micro --privileged --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/stat:/out --entrypoint /usr/local/bin/perf qlbench-perf:fb5338b1f515 stat -e cycles,instructions,branches,branch-misses,stalled-cycles-frontend,stalled-cycles-backend,L1-icache-load-misses,L1-dcache-load-misses,iTLB-load-misses,cache-misses -x , -o /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-legacy.stat.csv /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-legacy.stat.json
+[2026-12-24 05:07:19] $ docker run --rm --name qlbench-micro --privileged --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/stat:/out --entrypoint /usr/local/bin/perf qlbench-perf:fb5338b1f515 stat -e cycles,instructions,branches,branch-misses,stalled-cycles-frontend,stalled-cycles-backend,L1-icache-load-misses,L1-dcache-load-misses,iTLB-load-misses,cache-misses -x , -o /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-legacy.stat.csv /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-legacy.stat.json
+2026-12-24 04:07:20.045 - INFO: Running measurement "each row has one partner, 3 columns" ...
+2026-12-24 04:07:20.129 - INFO: Done in 0.083579 seconds.
+2026-12-24 04:07:20.447 - INFO: Running measurement "each row has one partner, 9 columns" ...
+2026-12-24 04:07:20.697 - INFO: Done in 0.249649 seconds.
+2026-12-24 04:07:20.833 - INFO: Running measurement "every 10th join value on the left is UNDEF" ...
+2026-12-24 04:07:20.919 - INFO: Done in 0.085765 seconds.
+2026-12-24 04:07:21.150 - INFO: Running measurement "every 4th row has a partner" ...
+2026-12-24 04:07:21.246 - INFO: Done in 0.096572 seconds.
+2026-12-24 04:07:21.341 - INFO: Running measurement "groups of 10 times 10 rows" ...
+2026-12-24 04:07:21.427 - INFO: Done in 0.085944 seconds.
+2026-12-24 04:07:21.526 - INFO: Running measurement "OPTIONAL, every second row has a partner" ...
+2026-12-24 04:07:21.618 - INFO: Done in 0.091748 seconds.
+[2026-12-24 05:07:21] $ docker run --rm --name qlbench-micro --privileged --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/stat:/out --entrypoint /usr/local/bin/perf qlbench-perf:fb5338b1f515 stat -e r0129,r0229,r35,r0224,r47 -x , -o /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-legacy.stat_ls.csv /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-legacy.stat_ls.json
+[2026-12-24 05:07:21] $ docker run --rm --name qlbench-micro --privileged --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-opt-bench-base-fa1f3f84-20261224015623-legacy:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/stat:/out --entrypoint /usr/local/bin/perf qlbench-perf:fb5338b1f515 stat -e r0129,r0229,r35,r0224,r47 -x , -o /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-legacy.stat_ls.csv /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-opt-bench-base-fa1f3f84-20261224015623-legacy.stat_ls.json
+2026-12-24 04:07:22.106 - INFO: Running measurement "each row has one partner, 3 columns" ...
+2026-12-24 04:07:22.190 - INFO: Done in 0.083503 seconds.
+2026-12-24 04:07:22.505 - INFO: Running measurement "each row has one partner, 9 columns" ...
+2026-12-24 04:07:22.754 - INFO: Done in 0.249622 seconds.
+2026-12-24 04:07:22.891 - INFO: Running measurement "every 10th join value on the left is UNDEF" ...
+2026-12-24 04:07:22.977 - INFO: Done in 0.085838 seconds.
+2026-12-24 04:07:23.203 - INFO: Running measurement "every 4th row has a partner" ...
+2026-12-24 04:07:23.299 - INFO: Done in 0.096157 seconds.
+2026-12-24 04:07:23.393 - INFO: Running measurement "groups of 10 times 10 rows" ...
+2026-12-24 04:07:23.480 - INFO: Done in 0.086087 seconds.
+2026-12-24 04:07:23.579 - INFO: Running measurement "OPTIONAL, every second row has a partner" ...
+2026-12-24 04:07:23.670 - INFO: Done in 0.090406 seconds.
+[2026-12-24 05:07:23] $ docker run --rm --name qlbench-micro --privileged --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-speed_up_join_result_flush-fa1f3f84-20261224040053-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/stat:/out --entrypoint /usr/local/bin/perf qlbench-perf:fb5338b1f515 stat -e cycles,instructions,branches,branch-misses,stalled-cycles-frontend,stalled-cycles-backend,L1-icache-load-misses,L1-dcache-load-misses,iTLB-load-misses,cache-misses -x , -o /out/AddCombinedRowToTableBenchmark.local-speed_up_join_result_flush-fa1f3f84-20261224040053-split.stat.csv /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-speed_up_join_result_flush-fa1f3f84-20261224040053-split.stat.json
+[2026-12-24 05:07:23] $ docker run --rm --name qlbench-micro --privileged --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-speed_up_join_result_flush-fa1f3f84-20261224040053-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/stat:/out --entrypoint /usr/local/bin/perf qlbench-perf:fb5338b1f515 stat -e cycles,instructions,branches,branch-misses,stalled-cycles-frontend,stalled-cycles-backend,L1-icache-load-misses,L1-dcache-load-misses,iTLB-load-misses,cache-misses -x , -o /out/AddCombinedRowToTableBenchmark.local-speed_up_join_result_flush-fa1f3f84-20261224040053-split.stat.csv /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-speed_up_join_result_flush-fa1f3f84-20261224040053-split.stat.json
+2026-12-24 04:07:24.222 - INFO: Running measurement "each row has one partner, 3 columns" ...
+2026-12-24 04:07:24.304 - INFO: Done in 0.081545 seconds.
+2026-12-24 04:07:24.618 - INFO: Running measurement "each row has one partner, 9 columns" ...
+2026-12-24 04:07:24.860 - INFO: Done in 0.242571 seconds.
+2026-12-24 04:07:25.002 - INFO: Running measurement "every 10th join value on the left is UNDEF" ...
+2026-12-24 04:07:25.086 - INFO: Done in 0.08369 seconds.
+2026-12-24 04:07:25.339 - INFO: Running measurement "every 4th row has a partner" ...
+2026-12-24 04:07:25.438 - INFO: Done in 0.098677 seconds.
+2026-12-24 04:07:25.535 - INFO: Running measurement "groups of 10 times 10 rows" ...
+2026-12-24 04:07:25.621 - INFO: Done in 0.086399 seconds.
+2026-12-24 04:07:25.721 - INFO: Running measurement "OPTIONAL, every second row has a partner" ...
+2026-12-24 04:07:25.810 - INFO: Done in 0.089554 seconds.
+[2026-12-24 05:07:25] $ docker run --rm --name qlbench-micro --privileged --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-speed_up_join_result_flush-fa1f3f84-20261224040053-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/stat:/out --entrypoint /usr/local/bin/perf qlbench-perf:fb5338b1f515 stat -e r0129,r0229,r35,r0224,r47 -x , -o /out/AddCombinedRowToTableBenchmark.local-speed_up_join_result_flush-fa1f3f84-20261224040053-split.stat_ls.csv /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-speed_up_join_result_flush-fa1f3f84-20261224040053-split.stat_ls.json
+[2026-12-24 05:07:25] $ docker run --rm --name qlbench-micro --privileged --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g -v /home/bench/qlbench/bin/local-speed_up_join_result_flush-fa1f3f84-20261224040053-split:/qlever/bin:ro -v /home/bench/qlbench/runs/20261224-040101-baf0a9/stat:/out --entrypoint /usr/local/bin/perf qlbench-perf:fb5338b1f515 stat -e r0129,r0229,r35,r0224,r47 -x , -o /out/AddCombinedRowToTableBenchmark.local-speed_up_join_result_flush-fa1f3f84-20261224040053-split.stat_ls.csv /qlever/bin/AddCombinedRowToTableBenchmark -w /out/AddCombinedRowToTableBenchmark.local-speed_up_join_result_flush-fa1f3f84-20261224040053-split.stat_ls.json
+2026-12-24 04:07:26.312 - INFO: Running measurement "each row has one partner, 3 columns" ...
+2026-12-24 04:07:26.392 - INFO: Done in 0.080163 seconds.
+2026-12-24 04:07:26.707 - INFO: Running measurement "each row has one partner, 9 columns" ...
+2026-12-24 04:07:26.950 - INFO: Done in 0.242963 seconds.
+2026-12-24 04:07:27.092 - INFO: Running measurement "every 10th join value on the left is UNDEF" ...
+2026-12-24 04:07:27.175 - INFO: Done in 0.083266 seconds.
+2026-12-24 04:07:27.426 - INFO: Running measurement "every 4th row has a partner" ...
+2026-12-24 04:07:27.524 - INFO: Done in 0.09776 seconds.
+2026-12-24 04:07:27.620 - INFO: Running measurement "groups of 10 times 10 rows" ...
+2026-12-24 04:07:27.707 - INFO: Done in 0.08617 seconds.
+2026-12-24 04:07:27.805 - INFO: Running measurement "OPTIONAL, every second row has a partner" ...
+2026-12-24 04:07:27.895 - INFO: Done in 0.0897 seconds.
+[2026-12-24 05:07:28] results in /home/bench/qlbench/runs/20261224-040101-baf0a9/micro.json
+[2026-12-24 05:07:28] results in /home/bench/qlbench/runs/20261224-040101-baf0a9/micro.json
+[2026-12-24 05:07:28] $ sudo /usr/local/sbin/bench-cpu normal
+[2026-12-24 05:07:28] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-report /home/bench/qlbench/runs/20261224-040101-baf0a9
