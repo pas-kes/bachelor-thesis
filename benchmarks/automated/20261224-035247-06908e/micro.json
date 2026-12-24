@@ -1,0 +1,169 @@
+{
+  "reps": 9,
+  "cpus": "6,8,10",
+  "memory": "13g",
+  "cpu_state": {
+    "boost": "0",
+    "smt": "off",
+    "governor": "performance"
+  },
+  "quiet": true,
+  "load_min": 1.57,
+  "load_max": 3.8,
+  "environment": {
+    "kernel": "6.12.121+deb13-amd64",
+    "qlever_cli": "qlever 0.7.0",
+    "docker": "26.1.5+dfsg1",
+    "cpu": "AMD Ryzen 5 2600 Six-Core Processor"
+  },
+  "entries": {
+    "local-opt-bench-base-fa1f3f84-20261224015623-legacy": {
+      "key": "local-opt-bench-base-fa1f3f84-20261224015623",
+      "layout": "legacy",
+      "benchmarks": {
+        "AddCombinedRowToTableBenchmark": {
+          "Benchmarks for writing the result of a join / each row has one partner, 3 columns": 0.08434200286865234,
+          "Benchmarks for writing the result of a join / each row has one partner, 9 columns": 0.2490829974412918,
+          "Benchmarks for writing the result of a join / every 10th join value on the left is UNDEF": 0.08588500320911407,
+          "Benchmarks for writing the result of a join / every 4th row has a partner": 0.09621500223875046,
+          "Benchmarks for writing the result of a join / groups of 10 times 10 rows": 0.0854479968547821,
+          "Benchmarks for writing the result of a join / OPTIONAL, every second row has a partner": 0.09185999631881714
+        },
+        "FilterBenchmark": {
+          "Benchmarks for the `Filter` operation / 1 % of the rows, 1 columns": 0.05172799900174141,
+          "Benchmarks for the `Filter` operation / 50 % of the rows, 1 columns": 0.09164699912071228,
+          "Benchmarks for the `Filter` operation / 99 % of the rows, 1 columns": 0.07843399792909622,
+          "Benchmarks for the `Filter` operation / 1 % of the rows, 3 columns": 0.05417599901556969,
+          "Benchmarks for the `Filter` operation / 50 % of the rows, 3 columns": 0.1311199963092804,
+          "Benchmarks for the `Filter` operation / 99 % of the rows, 3 columns": 0.14326700568199158,
+          "Benchmarks for the `Filter` operation / 50 % of the rows, sorted, 3 columns": 0.010112999938428402,
+          "Benchmarks for the `Filter` operation / 1 % of the rows, 8 columns": 0.05510300025343895,
+          "Benchmarks for the `Filter` operation / 50 % of the rows, 8 columns": 0.17378099262714386,
+          "Benchmarks for the `Filter` operation / 99 % of the rows, 8 columns": 0.2412630021572113
+        }
+      },
+      "stat": {
+        "AddCombinedRowToTableBenchmark": {
+          "stat": {
+            "cycles": 6519340557.0,
+            "instructions": 7794948195.0,
+            "branches": 1276413272.0,
+            "branch-misses": 14586030.0,
+            "stalled-cycles-frontend": 115088775.0,
+            "stalled-cycles-backend": 4564850871.0,
+            "L1-icache-load-misses": 5759075.0,
+            "L1-dcache-load-misses": 436831359.0,
+            "iTLB-load-misses": 7373.0,
+            "cache-misses": 24606160.0
+          },
+          "stat_ls": {
+            "loads": 1959309706.0,
+            "stores": 1754446564.0,
+            "stlf": 584837422.0,
+            "stli": 2885080.0,
+            "misaligned": 13918.0
+          }
+        },
+        "FilterBenchmark": {
+          "stat": {
+            "cycles": 11819339554.0,
+            "instructions": 22812875173.0,
+            "branches": 4455558894.0,
+            "branch-misses": 63871802.0,
+            "stalled-cycles-frontend": 133030959.0,
+            "stalled-cycles-backend": 5421238742.0,
+            "L1-icache-load-misses": 12489989.0,
+            "L1-dcache-load-misses": 386748876.0,
+            "iTLB-load-misses": 21459.0,
+            "cache-misses": 31946622.0
+          },
+          "stat_ls": {
+            "loads": 6773590622.0,
+            "stores": 4313630279.0,
+            "stlf": 2721134104.0,
+            "stli": 10704767.0,
+            "misaligned": 3193964.0
+          }
+        }
+      }
+    },
+    "local-speed_up_join_result_flush-fa1f3f84-20261224035217-legacy": {
+      "key": "local-speed_up_join_result_flush-fa1f3f84-20261224035217",
+      "layout": "legacy",
+      "benchmarks": {
+        "AddCombinedRowToTableBenchmark": {
+          "Benchmarks for writing the result of a join / each row has one partner, 3 columns": 0.07661899924278259,
+          "Benchmarks for writing the result of a join / each row has one partner, 9 columns": 0.2322710007429123,
+          "Benchmarks for writing the result of a join / every 10th join value on the left is UNDEF": 0.07907100021839142,
+          "Benchmarks for writing the result of a join / every 4th row has a partner": 0.09313999861478806,
+          "Benchmarks for writing the result of a join / groups of 10 times 10 rows": 0.07602400332689285,
+          "Benchmarks for writing the result of a join / OPTIONAL, every second row has a partner": 0.0828540027141571
+        }
+      },
+      "stat": {
+        "AddCombinedRowToTableBenchmark": {
+          "stat": {
+            "cycles": 6127411251.0,
+            "instructions": 6666305450.0,
+            "branches": 1079518626.0,
+            "branch-misses": 15653831.0,
+            "stalled-cycles-frontend": 327462253.0,
+            "stalled-cycles-backend": 3841997048.0,
+            "L1-icache-load-misses": 6181784.0,
+            "L1-dcache-load-misses": 434652540.0,
+            "iTLB-load-misses": 6714.0,
+            "cache-misses": 24775960.0
+          },
+          "stat_ls": {
+            "loads": 1930820383.0,
+            "stores": 1599974264.0,
+            "stlf": 217207570.0,
+            "stli": 2225139.0,
+            "misaligned": 14158.0
+          }
+        }
+      }
+    },
+    "local-filter_copy_rows_in_chunks-fa1f3f84-20261224035223-legacy": {
+      "key": "local-filter_copy_rows_in_chunks-fa1f3f84-20261224035223",
+      "layout": "legacy",
+      "benchmarks": {
+        "FilterBenchmark": {
+          "Benchmarks for the `Filter` operation / 1 % of the rows, 1 columns": 0.04791799932718277,
+          "Benchmarks for the `Filter` operation / 50 % of the rows, 1 columns": 0.08818800002336502,
+          "Benchmarks for the `Filter` operation / 99 % of the rows, 1 columns": 0.07234100252389908,
+          "Benchmarks for the `Filter` operation / 1 % of the rows, 3 columns": 0.048128001391887665,
+          "Benchmarks for the `Filter` operation / 50 % of the rows, 3 columns": 0.10646799951791763,
+          "Benchmarks for the `Filter` operation / 99 % of the rows, 3 columns": 0.10612399876117706,
+          "Benchmarks for the `Filter` operation / 50 % of the rows, sorted, 3 columns": 0.010134000331163406,
+          "Benchmarks for the `Filter` operation / 1 % of the rows, 8 columns": 0.04869899898767471,
+          "Benchmarks for the `Filter` operation / 50 % of the rows, 8 columns": 0.151761993765831,
+          "Benchmarks for the `Filter` operation / 99 % of the rows, 8 columns": 0.196725994348526
+        }
+      },
+      "stat": {
+        "FilterBenchmark": {
+          "stat": {
+            "cycles": 10551743504.0,
+            "instructions": 20020052145.0,
+            "branches": 4112815065.0,
+            "branch-misses": 66752941.0,
+            "stalled-cycles-frontend": 288600798.0,
+            "stalled-cycles-backend": 4402386432.0,
+            "L1-icache-load-misses": 11149995.0,
+            "L1-dcache-load-misses": 422548688.0,
+            "iTLB-load-misses": 15877.0,
+            "cache-misses": 31123197.0
+          },
+          "stat_ls": {
+            "loads": 5350405507.0,
+            "stores": 4350351925.0,
+            "stlf": 2067304404.0,
+            "stli": 15536979.0,
+            "misaligned": 3098391.0
+          }
+        }
+      }
+    }
+  }
+}
