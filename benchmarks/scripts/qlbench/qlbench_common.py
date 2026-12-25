@@ -45,6 +45,8 @@ DATASETS = ["dblp-medium", "dblp-part", "olympics", "scientists"]
 LAYOUTS = ["legacy", "split"]
 CPP_VERSIONS = [20, 17]
 BUILD_LAYOUTS = LAYOUTS + [f"{layout}-cpp17" for layout in LAYOUTS]
+# What a check job can run, see qlbench-check.
+CHECKS = ["cpp17", "asan-ubsan"]
 
 
 def build_layout(layout, cpp):

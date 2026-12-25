@@ -41,6 +41,10 @@ queries in between and an index rebuild at the end, N rounds per build. With
 names match one of these patterns (`fnmatch`), `"skip_queries"` leaves out
 the matching ones. Both apply to all builds of the job.
 
+`"checks": ["cpp17", "asan-ubsan"]` makes a job that measures nothing, but
+builds the targets like these CI jobs (qlbench-check). `"tests": ["JoinTest"]`
+are the tests that run with the sanitizers. Such a job needs no base.
+
 Branches are resolved to their SHA now, so the job measures what was
 submitted, even if it waits in the queue for hours. Anything that does not
 fit the format is rejected with exit code 2. A job that is already queued or
@@ -65,7 +69,7 @@ DEFAULTS = {"priority": 5, "base": "master", "layouts": ["legacy"],
             "cpp": [20], "profile": [], "queries": [], "skip_queries": [],
             "profile_event": "cpu-clock", "profile_reps": 0,
             "profile_addresses": [], "update_rounds": 0,
-            "micro_stat": False}
+            "micro_stat": False, "checks": [], "tests": []}
 ALLOWED = set(DEFAULTS) | {"targets"}
 
 
@@ -100,6 +104,7 @@ def as_list(value, field):
 
 
 def check(job):
+    has_base = "base" in job
     unknown = set(job) - ALLOWED
     if unknown:
         reject(f"unknown fields {sorted(unknown)}")
@@ -115,7 +120,7 @@ def check(job):
         reject("priority must be between 1 (highest) and 9")
     job["targets"] = as_list(job.get("targets", []), "targets")
     for field in ("layouts", "datasets", "micro", "profile", "queries",
-                  "skip_queries", "profile_addresses"):
+                  "skip_queries", "profile_addresses", "checks", "tests"):
         job[field] = as_list(job[field], field)
     for pattern in job["queries"] + job["skip_queries"]:
         if not re.fullmatch(r"[A-Za-z0-9_*?-]{1,100}", pattern):
@@ -143,8 +148,19 @@ def check(job):
                "http library), so only micro benchmarks")
     if set(job["datasets"]) - set(c.DATASETS):
         reject(f"datasets must be some of {c.DATASETS}")
-    if not job["datasets"] and not job["micro"]:
-        reject("give datasets or micro benchmarks (or both)")
+    if set(job["checks"]) - set(c.CHECKS):
+        reject(f"checks must be some of {c.CHECKS}")
+    if job["checks"] and (job["datasets"] or job["micro"]):
+        reject("a job either checks or measures")
+    if not job["datasets"] and not job["micro"] and not job["checks"]:
+        reject("give datasets or micro benchmarks (or both), or checks")
+    if ("asan-ubsan" in job["checks"]) != bool(job["tests"]):
+        reject("asan-ubsan needs tests, and only asan-ubsan runs tests")
+    for name in job["tests"]:
+        if not c.NAME_RE.match(name):
+            reject(f"invalid test name {name}")
+    if job["checks"] and not has_base:
+        job["base"] = job["targets"][0]
     for name in job["micro"]:
         if not c.NAME_RE.match(name):
             reject(f"invalid benchmark name {name}")

@@ -29,6 +29,10 @@ file and moves the job to cancelled/, without publishing it. Per job:
    and push. If the push fails,
    the commit stays and goes out with the next job.
 
+A job with `"checks"` measures nothing: after step 1 it runs qlbench-check for
+every target, layout and check on the normal CPUs, and then publishes the
+report like step 6.
+
 When the queue was empty for 10 minutes, nobody is connected over SSH, no
 tmux runs and ~/qlbench/no-poweroff does not exist, it runs `sudo poweroff`.
 """
@@ -182,6 +186,29 @@ def wait_for_uploads(log):
         time.sleep(10)
 
 
+def run_checks(job, run, log):
+    """The job only checks its targets, see qlbench-check. A check that could
+    not run doesn't stop the other ones."""
+    checks = [(t["key"], layout, check) for check in job["checks"]
+              for layout in job["layouts"] for t in job["targets"]]
+    total = len(checks)
+    for i, (key, layout, check) in enumerate(checks, 1):
+        c.report_status(f"check {i}/{total}: {check} "
+                        f"{c.entry_label(key, layout)}", kind="check",
+                        dataset="", done=i - 1, total=total)
+        tests = ["--tests", *job["tests"]] if check == "asan-ubsan" else []
+        try:
+            script("qlbench-check", key, layout, check, "--out", run, *tests,
+                   "--log", log, log=log)
+        except JobFailed as error:
+            c.write_json(run / f"check-{check}-{key}-{layout}.json",
+                         {"key": key, "commit": key[-20:], "layout": layout,
+                          "check": check, "status": "error",
+                          "summary": "the check did not run, see worker.log",
+                          "details": [str(error)[:300]], "seconds": 0})
+    script("qlbench-check", "report", run, log=log)
+
+
 def run_job(job, run, log):
     sources = [job["base"], *job["targets"]]
     for s in sources:
@@ -191,6 +218,9 @@ def run_job(job, run, log):
         if key != s["key"]:
             raise JobFailed(f"qlbench-source gave {key}, expected {s['key']}")
         touch(c.source_dir(key))
+    if job.get("checks"):
+        run_checks(job, run, log)
+        return
 
     base = job["base"]["key"]
     layouts = [c.build_layout(layout, cpp) for cpp in job.get("cpp", [20])

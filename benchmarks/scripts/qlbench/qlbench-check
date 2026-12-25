@@ -1,0 +1,253 @@
+#!/usr/bin/env python3
+"""Check a build like the CI, without measuring anything.
+
+    qlbench-check <key> <layout> <check> --out DIR [--tests A B ...] [--log FILE]
+    qlbench-check report <run dir>
+
+Checks:
+
+cpp17       builds LibQLeverExample like the CI job `CPP17 libQLever` with
+            GCC 8 (qlbench-build with the layout `<layout>-cpp17`).
+asan-ubsan  builds the given tests with clang 16 and AddressSanitizer plus
+            UndefinedBehaviorSanitizer (the CMake options of the CI jobs, both
+            sanitizers in one build, toolchain from Dockerfile.sanitize) and
+            runs them with ctest.
+
+The result goes to DIR/check-<check>-<key>-<layout>.json, the output of the
+tests to DIR/check-<check>-<key>-<layout>-tests.log. A check that finds
+something is a result, so the exit code is 0 then as well. `report` writes
+report.md for all results in the run directory.
+"""
+import argparse
+import importlib.machinery
+import importlib.util
+import re
+import shutil
+import subprocess
+import sys
+import time
+from datetime import datetime
+from pathlib import Path
+
+import qlbench_common as c
+
+# Jobs of the sanitizer build. A TU needs up to 3 GB, so if the kernel kills a
+# compiler, the build goes on with fewer jobs.
+JOBS = [6, 3]
+FLAGS = "-fsanitize=address,undefined -fno-omit-frame-pointer"
+RELWITHDEBINFO = "-O2 -gline-tables-only -DNDEBUG"
+# The options of `.github/workflows/native-build-steps`, but with debug info
+# only for lines (smaller, the stack traces keep file and line).
+CMAKE_ARGS = [
+    "-GNinja", "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+    "-DCMAKE_TOOLCHAIN_FILE=/qlever/toolchains/clang16.cmake",
+    f"-DADDITIONAL_COMPILER_FLAGS={FLAGS}",
+    "-DADDITIONAL_LINKER_FLAGS=-fuse-ld=lld -Wl,--allow-shlib-undefined",
+    f"-DCMAKE_CXX_FLAGS_RELWITHDEBINFO={RELWITHDEBINFO}",
+    f"-DCMAKE_C_FLAGS_RELWITHDEBINFO={RELWITHDEBINFO}",
+    "-DRUN_EXPENSIVE_TESTS=false", "-DENABLE_EXPENSIVE_CHECKS=true",
+    "-D_NO_TIMING_TESTS=ON", "-DBUILD_SHARED_LIBS=ON",
+    "-DQLEVER_ONE_TEST_CASE_PER_FILE=ON", "-DUSE_PRECOMPILED_HEADERS=ON",
+    "-DCHEAPER_COMPILATION=OFF", "-DQLEVER_ALLOCATOR_BACKEND=limit",
+    "-DCMAKE_C_COMPILER_LAUNCHER=ccache",
+    "-DCMAKE_CXX_COMPILER_LAUNCHER=ccache"]
+SYMBOLIZER = "external_symbolizer_path=/usr/lib/llvm-16/bin/llvm-symbolizer"
+FINDING_RE = re.compile(
+    r"runtime error:.*|ERROR: (?:Address|Leak)Sanitizer.*")
+ERROR_RE = re.compile(r"(?:fatal )?error:|^FAILED:|undefined reference")
+
+
+def qlbench_build():
+    """The script qlbench-build as a module, for its helpers."""
+    path = str(c.SCRIPTS / "qlbench-build")
+    loader = importlib.machinery.SourceFileLoader("qlbench_build", path)
+    spec = importlib.util.spec_from_loader("qlbench_build", loader)
+    module = importlib.util.module_from_spec(spec)
+    # No qlbench-buildc file in the clone of the repository.
+    sys.dont_write_bytecode = True
+    loader.exec_module(module)
+    return module
+
+
+def new_lines(log, start):
+    """The lines of `log` from the byte position `start` on."""
+    with open(log, "rb") as f:
+        f.seek(start)
+        return f.read().decode(errors="replace").splitlines()
+
+
+def errors_of(lines):
+    found = [c.strip_ansi(line).strip() for line in lines]
+    return list(dict.fromkeys(
+        line[:300] for line in found if ERROR_RE.search(line)))[:30]
+
+
+def check_cpp17(args, log):
+    start = log.stat().st_size if log.exists() else 0
+    code = subprocess.run(
+        [sys.executable, str(c.SCRIPTS / "qlbench-build"), args.key,
+         c.build_layout(args.layout, 17), "LibQLeverExample", "--log",
+         str(log)]).returncode
+    if code == 0:
+        return {"status": "ok", "summary": "LibQLeverExample built"}
+    return {"status": "failed", "summary": "the build failed",
+            "details": errors_of(new_lines(log, start))}
+
+
+def check_asan_ubsan(args, log):
+    b = qlbench_build()
+    src = c.source_dir(args.key)
+    image = b.image_from((c.SCRIPTS / "Dockerfile.sanitize").read_text(),
+                         "qlbench-sanitize", log)
+    label = f"{args.key}-{args.layout}"
+    build = c.ROOT / "tmp" / f"check-{label}"
+    shutil.rmtree(build, ignore_errors=True)
+    build.mkdir(parents=True)
+    name = f"qlbench-check-{label}"
+    limit = f"{b.memory_limit_mb()}m"
+
+    def in_container(command, cwd="/build"):
+        """Returns (exit code, number of killed processes), like the function
+        of the same name in qlbench-build.
+
+        NOTE: `setarch -R` switches off the address randomization, because the
+        shadow memory of clang 16 doesn't work with the 32 random bits of newer
+        kernels. This needs the system call `personality`, which the seccomp
+        profile of Docker blocks. The LeakSanitizer needs ptrace. The ccache is
+        not the one of the benchmark builds, so that it can't push out theirs.
+        """
+        c.docker_rm(name)
+        script = ('"$@"; s=$?; awk \'/oom_kill /{print $2}\' '
+                  "/sys/fs/cgroup/memory.events > /build/.oom_kills; exit $s")
+        code = c.run(
+            ["docker", "run", "--name", name, "--memory", limit,
+             "--memory-swap", limit, "--cap-add", "SYS_PTRACE",
+             "--security-opt", "seccomp=unconfined",
+             "-v", f"{src}:/qlever:ro", "-v", f"{build}:/build",
+             "-v", "qlbench-ccache-sanitize:/ccache",
+             "-e", "CCACHE_MAXSIZE=12G", "-e", "CTEST_OUTPUT_ON_FAILURE=1",
+             "-e", f"ASAN_OPTIONS={SYMBOLIZER}",
+             "-e", f"UBSAN_OPTIONS=print_stacktrace=1:{SYMBOLIZER}",
+             "-w", cwd, image, "bash", "-c", script, "_",
+             "setarch", "-R", *command], log, check=False)
+        kills = build / ".oom_kills"
+        text = kills.read_text().strip() if kills.exists() else ""
+        killed = int(text) if text.isdigit() else 0
+        if c.container_oom(name):
+            killed = max(killed, 1)
+        c.docker_rm(name)
+        return code, killed
+
+    try:
+        cached = b.restore_deps(b.deps_cache(src), build, log)
+        split = "ON" if c.is_split(args.layout) else "OFF"
+        start = log.stat().st_size if log.exists() else 0
+        code, _ = in_container(["cmake", *CMAKE_ARGS, *cached,
+                                f"-DUSE_SPLIT_LAYOUT={split}",
+                                "-S", "/qlever", "-B", "/build"])
+        if code != 0:
+            return {"status": "failed", "summary": "cmake failed",
+                    "details": [line[:300] for line in
+                                new_lines(log, start)[-20:]]}
+        for jobs in JOBS:
+            start = log.stat().st_size
+            code, killed = in_container(["ninja", "-k", "0", "-j", str(jobs),
+                                         *args.tests])
+            if code == 0 or not killed:
+                break
+            c.say(f"the kernel killed {killed} process(es) with -j {jobs}", log)
+        if code != 0:
+            return {"status": "failed", "summary": "the build failed",
+                    "details": errors_of(new_lines(log, start))}
+        start = log.stat().st_size
+        code, _ = in_container(["ctest", "-j", "6", "--timeout", "1500", "-R",
+                                f"^({'|'.join(args.tests)})$", "."],
+                               cwd="/build/test")
+        lines = [c.strip_ansi(line) for line in new_lines(log, start)]
+        # The output of all the tests. UBSan findings don't fail a test.
+        last = build / "test/Testing/Temporary/LastTest.log"
+        output = last.read_text(errors="replace") if last.exists() else ""
+        (args.out / f"check-{args.check}-{label}-tests.log").write_text(output)
+    finally:
+        shutil.rmtree(build, ignore_errors=True)
+    total = re.search(r"(\d+) tests failed out of (\d+)", "\n".join(lines))
+    failed, ran = map(int, total.groups()) if total else (0, 0)
+    findings = {}
+    for match in FINDING_RE.finditer(output):
+        # Without the process id and the addresses, to count equal findings.
+        text = re.sub(r"0x[0-9a-f]+", "0x...", match.group(0))[:300]
+        findings[text] = findings.get(text, 0) + 1
+    details = [line.strip() for line in lines
+               if re.search(r"\*\*\*(Failed|Timeout|Exception)", line)
+               or line.startswith("[  FAILED  ]")][:30]
+    details += [f"{n}x {text}" for text, n in
+                sorted(findings.items(), key=lambda f: -f[1])[:30]]
+    good = code == 0 and ran == len(args.tests) and not findings
+    return {"status": "ok" if good else "failed",
+            "summary": f"{ran - failed} of {len(args.tests)} test binaries "
+                       f"passed, {sum(findings.values())} sanitizer findings",
+            "details": details}
+
+
+def report(run):
+    job = c.read_json(run / "job.json")
+    results = [c.read_json(p) for p in sorted(run.glob("check-*.json"))]
+    failed = sum(r["status"] != "ok" for r in results)
+    lines = [f"# Automated check {job['id']}", "",
+             f"Submitted {job['submitted']}, finished "
+             f"{datetime.now():%Y-%m-%d %H:%M}. {len(results) - failed} of "
+             f"{len(results)} checks passed.", "",
+             "| Build | Commit | Layout | Check | Result | Summary | Minutes |",
+             "|---|---|---|---|---|---|---|"]
+    for r in results:
+        lines.append(f"| {r['key']} | `{r['commit']}` | {r['layout']} | "
+                     f"{r['check']} | {r['status']} | {r['summary']} | "
+                     f"{r['seconds'] / 60:.0f} |")
+    if job.get("tests"):
+        lines += ["", "Tests: " + ", ".join(job["tests"])]
+    for r in results:
+        if r.get("details"):
+            lines += ["", f"## {r['check']} {r['key']} {r['layout']}", "",
+                      "```", *r["details"], "```"]
+    (run / "report.md").write_text("\n".join(lines) + "\n")
+
+
+def main():
+    if sys.argv[1:2] == ["report"] and len(sys.argv) == 3:
+        report(Path(sys.argv[2]))
+        return
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("key")
+    parser.add_argument("layout", choices=c.LAYOUTS)
+    parser.add_argument("check", choices=c.CHECKS)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--tests", nargs="+", default=[])
+    parser.add_argument("--log", type=Path)
+    args = parser.parse_args()
+    for test in args.tests:
+        if not c.NAME_RE.match(test):
+            sys.exit(f"invalid test: {test}")
+    if args.check == "asan-ubsan" and not args.tests:
+        sys.exit("asan-ubsan needs --tests")
+    if not (c.source_dir(args.key) / "CMakeLists.txt").exists():
+        sys.exit(f"no sources of {args.key}, run qlbench-source first")
+    log = args.log or args.out / "check.log"
+    info = c.source_dir(args.key) / ".qlbench-source.json"
+    source = c.read_json(info) if info.exists() else {}
+    commit = source.get("head", args.key)[:12] \
+        + ("+dirty" if source.get("dirty") else "")
+    start = time.time()
+    check = check_cpp17 if args.check == "cpp17" else check_asan_ubsan
+    result = {"key": args.key, "commit": commit, "layout": args.layout,
+              "check": args.check, **check(args, log)}
+    result["seconds"] = round(time.time() - start)
+    c.write_json(args.out / f"check-{args.check}-{args.key}-{args.layout}.json",
+                 result)
+    c.say(f"{args.check} {args.key} {args.layout}: {result['status']}, "
+          f"{result['summary']}", log)
+
+
+if __name__ == "__main__":
+    main()

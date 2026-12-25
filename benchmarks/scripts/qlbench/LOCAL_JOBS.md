@@ -10,6 +10,7 @@ How I benchmark a local, possibly uncommitted state on the qlbench PC. Q is this
    # Sparqloscope instead: --datasets dblp-medium --rounds 3
    # Without the slow string queries (about 80 % of the query time): --skip-queries 'regex-*,str*,group-by-string-*,result-size-xlarge'
    # Only perf profiles of some queries: --datasets dblp-medium --rounds 0 --profile optional-join-large-small
+   # Only check like the CI, C++17 build and sanitizers: --layouts legacy,split --checks cpp17,asan-ubsan --tests JoinTest,FilterTest
    # Only SPARQL updates (delta triples, rebuild): --datasets dblp-part --rounds 0 --update-rounds 3
    ```
    Then the script checks over ssh that the job is in the queue. If Home Assistant has not queued it 90 s after the PC answers, the script enqueues the same job directly. The last line has the job id (`queued by Home Assistant: <id>`, `queued <id>` or `already queued <id>`). If the PC does not answer at all, it prints the ssh command to enqueue the job by hand.
