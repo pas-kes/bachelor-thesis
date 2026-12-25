@@ -1,0 +1,79 @@
+[2026-12-25 18:58:26] job 20261225-185811-579572 started
+[2026-12-25 18:58:26] clean-up: deleting /home/bench/qlbench/incoming/ai-base-567cd002-20261225171441
+[2026-12-25 18:58:26] clean-up: deleting /home/bench/qlbench/incoming/ai-log-inl-567cd002-20261225171447
+[2026-12-25 18:58:26] clean-up: deleting /home/bench/qlbench/bin/local-ai-base-567cd002-20261225171441-legacy
+[2026-12-25 18:58:26] clean-up: deleting /home/bench/qlbench/bin/local-ai-base-567cd002-20261225171441-split
+[2026-12-25 18:58:26] clean-up: deleting /home/bench/qlbench/bin/local-ai-log-inl-567cd002-20261225171447-legacy
+[2026-12-25 18:58:26] clean-up: deleting /home/bench/qlbench/incoming/split-all-three-fa1f3f84-20261225171458
+[2026-12-25 18:58:26] clean-up: deleting /home/bench/qlbench/incoming/compact-located-triple-fa1f3f84-20261225171440
+[2026-12-25 18:58:26] clean-up: deleting /home/bench/qlbench/bin/local-split-all-three-fa1f3f84-20261225171458-split
+[2026-12-25 18:58:26] clean-up: deleting /home/bench/qlbench/bin/local-compact-located-triple-fa1f3f84-20261225171440-split
+[2026-12-25 18:58:26] clean-up: deleting /home/bench/qlbench/bin/local-split-all-three-fa1f3f84-20261225171458-legacy
+[2026-12-25 18:58:26] clean-up: deleting /home/bench/qlbench/bin/local-compact-located-triple-fa1f3f84-20261225171440-legacy
+[2026-12-25 18:58:26] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-source local-speed_up_join_result_flush-f79d2dde-20261225185802
+[2026-12-25 18:58:26] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-source local-speed_up_join_result_flush-f79d2dde-20261225185802
+[2026-12-25 18:58:26] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-source local-filter_copy_rows_in_chunks-3f1143a6-20261225185804
+[2026-12-25 18:58:26] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-check local-speed_up_join_result_flush-f79d2dde-20261225185802 legacy asan-ubsan --out /home/bench/qlbench/runs/20261225-185811-579572 --tests JoinTest OptionalJoinTest MinusTest AddCombinedRowToTableTest FilterTest IdTableTest --log /home/bench/qlbench/runs/20261225-185811-579572/worker.log
+[2026-12-25 18:58:26] building the image qlbench-sanitize:ad439d1327da
+[2026-12-25 18:58:26] building the image qlbench-sanitize:ad439d1327da
+#0 building with "rootless" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.61kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/ubuntu:24.04
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/library/ubuntu:24.04
+#4 DONE 0.0s
+
+#5 [2/3] RUN apt-get update && apt-get install -y --no-install-recommends       build-essential clang-16 libclang-rt-16-dev clang-17 libclang-rt-17-dev       llvm-16 lld-16 clang-tools-16 clang-tools-17       ca-certificates git cmake ninja-build ccache rsync pkg-config       libboost1.83-all-dev libboost-url1.83-dev libboost-container1.83-dev       libboost-filesystem1.83-dev       libicu-dev tzdata libzstd-dev libjemalloc-dev libssl-dev uuid-dev       python3 python3-yaml python3-icu unzip curl     && rm -rf /var/lib/apt/lists/*
+#5 CACHED
+
+#6 [3/3] WORKDIR /work
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers done
+#7 writing image sha256:0e418113a1d8e7122534526623566f282e0ccc7c14c1caa931075241e3d4af34 done
+#7 naming to docker.io/library/qlbench-sanitize:ad439d1327da done
+#7 DONE 0.0s
+[2026-12-25 18:58:32] dependencies from /home/bench/qlbench/cache/deps/a9c0b5fc00a6d4f1
+[2026-12-25 18:58:32] dependencies from /home/bench/qlbench/cache/deps/a9c0b5fc00a6d4f1
+[2026-12-25 18:58:32] $ docker run --name qlbench-check-local-speed_up_join_result_flush-f79d2dde-20261225185802-legacy --memory 14410m --memory-swap 14410m --cap-add SYS_PTRACE --security-opt seccomp=unconfined -v /home/bench/qlbench/incoming/speed_up_join_result_flush-f79d2dde-20261225185802:/qlever:ro -v /home/bench/qlbench/tmp/check-local-speed_up_join_result_flush-f79d2dde-20261225185802-legacy:/build -v qlbench-ccache-sanitize:/ccache -e CCACHE_MAXSIZE=12G -e CTEST_OUTPUT_ON_FAILURE=1 -e ASAN_OPTIONS=external_symbolizer_path=/usr/lib/llvm-16/bin/llvm-symbolizer -e UBSAN_OPTIONS=print_stacktrace=1:external_symbolizer_path=/usr/lib/llvm-16/bin/llvm-symbolizer -w /build qlbench-sanitize:ad439d1327da bash -c "$@"; s=$?; awk '/oom_kill /{print $2}' /sys/fs/cgroup/memory.events > /build/.oom_kills; exit $s _ setarch -R cmake -GNinja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_TOOLCHAIN_FILE=/qlever/toolchains/clang16.cmake -DADDITIONAL_COMPILER_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer -DADDITIONAL_LINKER_FLAGS=-fuse-ld=lld -Wl,--allow-shlib-undefined -DCMAKE_CXX_FLAGS_RELWITHDEBINFO=-O2 -gline-tables-only -DNDEBUG -DCMAKE_C_FLAGS_RELWITHDEBINFO=-O2 -gline-tables-only -DNDEBUG -DRUN_EXPENSIVE_TESTS=false -DENABLE_EXPENSIVE_CHECKS=true -D_NO_TIMING_TESTS=ON -DBUILD_SHARED_LIBS=ON -DQLEVER_ONE_TEST_CASE_PER_FILE=ON -DUSE_PRECOMPILED_HEADERS=ON -DCHEAPER_COMPILATION=OFF -DQLEVER_ALLOCATOR_BACKEND=limit -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DFETCHCONTENT_SOURCE_DIR_ABSEIL=/build/_deps-cache/abseil-src -DFETCHCONTENT_SOURCE_DIR_ANTLR=/build/_deps-cache/antlr-src -DFETCHCONTENT_SOURCE_DIR_CTRE=/build/_deps-cache/ctre-src -DFETCHCONTENT_SOURCE_DIR_FSST=/build/_deps-cache/fsst-src -DFETCHCONTENT_SOURCE_DIR_GOOGLETEST=/build/_deps-cache/googletest-src -DFETCHCONTENT_SOURCE_DIR_NLOHMANN-JSON=/build/_deps-cache/nlohmann-json-src -DFETCHCONTENT_SOURCE_DIR_OPENTELEMETRY-CPP=/build/_deps-cache/opentelemetry-cpp-src -DFETCHCONTENT_SOURCE_DIR_RANGE-V3=/build/_deps-cache/range-v3-src -DFETCHCONTENT_SOURCE_DIR_RE2=/build/_deps-cache/re2-src -DFETCHCONTENT_SOURCE_DIR_S2=/build/_deps-cache/s2-src -DFETCHCONTENT_SOURCE_DIR_SPATIALJOIN=/build/_deps-cache/spatialjoin-src -DFETCHCONTENT_SOURCE_DIR_YAML-CPP=/build/_deps-cache/yaml-cpp-src -DUSE_SPLIT_LAYOUT=OFF -S /qlever -B /build
+[2026-12-25 18:58:32] $ docker run --name qlbench-check-local-speed_up_join_result_flush-f79d2dde-20261225185802-legacy --memory 14410m --memory-swap 14410m --cap-add SYS_PTRACE --security-opt seccomp=unconfined -v /home/bench/qlbench/incoming/speed_up_join_result_flush-f79d2dde-20261225185802:/qlever:ro -v /home/bench/qlbench/tmp/check-local-speed_up_join_result_flush-f79d2dde-20261225185802-legacy:/build -v qlbench-ccache-sanitize:/ccache -e CCACHE_MAXSIZE=12G -e CTEST_OUTPUT_ON_FAILURE=1 -e ASAN_OPTIONS=external_symbolizer_path=/usr/lib/llvm-16/bin/llvm-symbolizer -e UBSAN_OPTIONS=print_stacktrace=1:external_symbolizer_path=/usr/lib/llvm-16/bin/llvm-symbolizer -w /build qlbench-sanitize:ad439d1327da bash -c "$@"; s=$?; awk '/oom_kill /{print $2}' /sys/fs/cgroup/memory.events > /build/.oom_kills; exit $s _ setarch -R cmake -GNinja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_TOOLCHAIN_FILE=/qlever/toolchains/clang16.cmake -DADDITIONAL_COMPILER_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer -DADDITIONAL_LINKER_FLAGS=-fuse-ld=lld -Wl,--allow-shlib-undefined -DCMAKE_CXX_FLAGS_RELWITHDEBINFO=-O2 -gline-tables-only -DNDEBUG -DCMAKE_C_FLAGS_RELWITHDEBINFO=-O2 -gline-tables-only -DNDEBUG -DRUN_EXPENSIVE_TESTS=false -DENABLE_EXPENSIVE_CHECKS=true -D_NO_TIMING_TESTS=ON -DBUILD_SHARED_LIBS=ON -DQLEVER_ONE_TEST_CASE_PER_FILE=ON -DUSE_PRECOMPILED_HEADERS=ON -DCHEAPER_COMPILATION=OFF -DQLEVER_ALLOCATOR_BACKEND=limit -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DFETCHCONTENT_SOURCE_DIR_ABSEIL=/build/_deps-cache/abseil-src -DFETCHCONTENT_SOURCE_DIR_ANTLR=/build/_deps-cache/antlr-src -DFETCHCONTENT_SOURCE_DIR_CTRE=/build/_deps-cache/ctre-src -DFETCHCONTENT_SOURCE_DIR_FSST=/build/_deps-cache/fsst-src -DFETCHCONTENT_SOURCE_DIR_GOOGLETEST=/build/_deps-cache/googletest-src -DFETCHCONTENT_SOURCE_DIR_NLOHMANN-JSON=/build/_deps-cache/nlohmann-json-src -DFETCHCONTENT_SOURCE_DIR_OPENTELEMETRY-CPP=/build/_deps-cache/opentelemetry-cpp-src -DFETCHCONTENT_SOURCE_DIR_RANGE-V3=/build/_deps-cache/range-v3-src -DFETCHCONTENT_SOURCE_DIR_RE2=/build/_deps-cache/re2-src -DFETCHCONTENT_SOURCE_DIR_S2=/build/_deps-cache/s2-src -DFETCHCONTENT_SOURCE_DIR_SPATIALJOIN=/build/_deps-cache/spatialjoin-src -DFETCHCONTENT_SOURCE_DIR_YAML-CPP=/build/_deps-cache/yaml-cpp-src -DUSE_SPLIT_LAYOUT=OFF -S /qlever -B /build
+CMake Error at /usr/share/cmake-3.28/Modules/CMakeDetermineSystem.cmake:176 (message):
+  Could not find toolchain file: /qlever/toolchains/clang16.cmake
+Call Stack (most recent call first):
+  CMakeLists.txt:5 (project)
+
+
+CMake Error: CMake was unable to find a build program corresponding to "Ninja".  CMAKE_MAKE_PROGRAM is not set.  You probably need to select a different build tool.
+CMake Error: CMAKE_C_COMPILER not set, after EnableLanguage
+CMake Error: CMAKE_CXX_COMPILER not set, after EnableLanguage
+-- Configuring incomplete, errors occurred!
+[2026-12-25 18:58:34] asan-ubsan local-speed_up_join_result_flush-f79d2dde-20261225185802 legacy: failed, cmake failed
+[2026-12-25 18:58:34] asan-ubsan local-speed_up_join_result_flush-f79d2dde-20261225185802 legacy: failed, cmake failed
+[2026-12-25 18:58:34] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-check local-filter_copy_rows_in_chunks-3f1143a6-20261225185804 legacy asan-ubsan --out /home/bench/qlbench/runs/20261225-185811-579572 --tests JoinTest OptionalJoinTest MinusTest AddCombinedRowToTableTest FilterTest IdTableTest --log /home/bench/qlbench/runs/20261225-185811-579572/worker.log
+[2026-12-25 18:58:38] dependencies from /home/bench/qlbench/cache/deps/a9c0b5fc00a6d4f1
+[2026-12-25 18:58:38] dependencies from /home/bench/qlbench/cache/deps/a9c0b5fc00a6d4f1
+[2026-12-25 18:58:38] $ docker run --name qlbench-check-local-filter_copy_rows_in_chunks-3f1143a6-20261225185804-legacy --memory 14410m --memory-swap 14410m --cap-add SYS_PTRACE --security-opt seccomp=unconfined -v /home/bench/qlbench/incoming/filter_copy_rows_in_chunks-3f1143a6-20261225185804:/qlever:ro -v /home/bench/qlbench/tmp/check-local-filter_copy_rows_in_chunks-3f1143a6-20261225185804-legacy:/build -v qlbench-ccache-sanitize:/ccache -e CCACHE_MAXSIZE=12G -e CTEST_OUTPUT_ON_FAILURE=1 -e ASAN_OPTIONS=external_symbolizer_path=/usr/lib/llvm-16/bin/llvm-symbolizer -e UBSAN_OPTIONS=print_stacktrace=1:external_symbolizer_path=/usr/lib/llvm-16/bin/llvm-symbolizer -w /build qlbench-sanitize:ad439d1327da bash -c "$@"; s=$?; awk '/oom_kill /{print $2}' /sys/fs/cgroup/memory.events > /build/.oom_kills; exit $s _ setarch -R cmake -GNinja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_TOOLCHAIN_FILE=/qlever/toolchains/clang16.cmake -DADDITIONAL_COMPILER_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer -DADDITIONAL_LINKER_FLAGS=-fuse-ld=lld -Wl,--allow-shlib-undefined -DCMAKE_CXX_FLAGS_RELWITHDEBINFO=-O2 -gline-tables-only -DNDEBUG -DCMAKE_C_FLAGS_RELWITHDEBINFO=-O2 -gline-tables-only -DNDEBUG -DRUN_EXPENSIVE_TESTS=false -DENABLE_EXPENSIVE_CHECKS=true -D_NO_TIMING_TESTS=ON -DBUILD_SHARED_LIBS=ON -DQLEVER_ONE_TEST_CASE_PER_FILE=ON -DUSE_PRECOMPILED_HEADERS=ON -DCHEAPER_COMPILATION=OFF -DQLEVER_ALLOCATOR_BACKEND=limit -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DFETCHCONTENT_SOURCE_DIR_ABSEIL=/build/_deps-cache/abseil-src -DFETCHCONTENT_SOURCE_DIR_ANTLR=/build/_deps-cache/antlr-src -DFETCHCONTENT_SOURCE_DIR_CTRE=/build/_deps-cache/ctre-src -DFETCHCONTENT_SOURCE_DIR_FSST=/build/_deps-cache/fsst-src -DFETCHCONTENT_SOURCE_DIR_GOOGLETEST=/build/_deps-cache/googletest-src -DFETCHCONTENT_SOURCE_DIR_NLOHMANN-JSON=/build/_deps-cache/nlohmann-json-src -DFETCHCONTENT_SOURCE_DIR_OPENTELEMETRY-CPP=/build/_deps-cache/opentelemetry-cpp-src -DFETCHCONTENT_SOURCE_DIR_RANGE-V3=/build/_deps-cache/range-v3-src -DFETCHCONTENT_SOURCE_DIR_RE2=/build/_deps-cache/re2-src -DFETCHCONTENT_SOURCE_DIR_S2=/build/_deps-cache/s2-src -DFETCHCONTENT_SOURCE_DIR_SPATIALJOIN=/build/_deps-cache/spatialjoin-src -DFETCHCONTENT_SOURCE_DIR_YAML-CPP=/build/_deps-cache/yaml-cpp-src -DUSE_SPLIT_LAYOUT=OFF -S /qlever -B /build
+[2026-12-25 18:58:38] $ docker run --name qlbench-check-local-filter_copy_rows_in_chunks-3f1143a6-20261225185804-legacy --memory 14410m --memory-swap 14410m --cap-add SYS_PTRACE --security-opt seccomp=unconfined -v /home/bench/qlbench/incoming/filter_copy_rows_in_chunks-3f1143a6-20261225185804:/qlever:ro -v /home/bench/qlbench/tmp/check-local-filter_copy_rows_in_chunks-3f1143a6-20261225185804-legacy:/build -v qlbench-ccache-sanitize:/ccache -e CCACHE_MAXSIZE=12G -e CTEST_OUTPUT_ON_FAILURE=1 -e ASAN_OPTIONS=external_symbolizer_path=/usr/lib/llvm-16/bin/llvm-symbolizer -e UBSAN_OPTIONS=print_stacktrace=1:external_symbolizer_path=/usr/lib/llvm-16/bin/llvm-symbolizer -w /build qlbench-sanitize:ad439d1327da bash -c "$@"; s=$?; awk '/oom_kill /{print $2}' /sys/fs/cgroup/memory.events > /build/.oom_kills; exit $s _ setarch -R cmake -GNinja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_TOOLCHAIN_FILE=/qlever/toolchains/clang16.cmake -DADDITIONAL_COMPILER_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer -DADDITIONAL_LINKER_FLAGS=-fuse-ld=lld -Wl,--allow-shlib-undefined -DCMAKE_CXX_FLAGS_RELWITHDEBINFO=-O2 -gline-tables-only -DNDEBUG -DCMAKE_C_FLAGS_RELWITHDEBINFO=-O2 -gline-tables-only -DNDEBUG -DRUN_EXPENSIVE_TESTS=false -DENABLE_EXPENSIVE_CHECKS=true -D_NO_TIMING_TESTS=ON -DBUILD_SHARED_LIBS=ON -DQLEVER_ONE_TEST_CASE_PER_FILE=ON -DUSE_PRECOMPILED_HEADERS=ON -DCHEAPER_COMPILATION=OFF -DQLEVER_ALLOCATOR_BACKEND=limit -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DFETCHCONTENT_SOURCE_DIR_ABSEIL=/build/_deps-cache/abseil-src -DFETCHCONTENT_SOURCE_DIR_ANTLR=/build/_deps-cache/antlr-src -DFETCHCONTENT_SOURCE_DIR_CTRE=/build/_deps-cache/ctre-src -DFETCHCONTENT_SOURCE_DIR_FSST=/build/_deps-cache/fsst-src -DFETCHCONTENT_SOURCE_DIR_GOOGLETEST=/build/_deps-cache/googletest-src -DFETCHCONTENT_SOURCE_DIR_NLOHMANN-JSON=/build/_deps-cache/nlohmann-json-src -DFETCHCONTENT_SOURCE_DIR_OPENTELEMETRY-CPP=/build/_deps-cache/opentelemetry-cpp-src -DFETCHCONTENT_SOURCE_DIR_RANGE-V3=/build/_deps-cache/range-v3-src -DFETCHCONTENT_SOURCE_DIR_RE2=/build/_deps-cache/re2-src -DFETCHCONTENT_SOURCE_DIR_S2=/build/_deps-cache/s2-src -DFETCHCONTENT_SOURCE_DIR_SPATIALJOIN=/build/_deps-cache/spatialjoin-src -DFETCHCONTENT_SOURCE_DIR_YAML-CPP=/build/_deps-cache/yaml-cpp-src -DUSE_SPLIT_LAYOUT=OFF -S /qlever -B /build
+CMake Error at /usr/share/cmake-3.28/Modules/CMakeDetermineSystem.cmake:176 (message):
+  Could not find toolchain file: /qlever/toolchains/clang16.cmake
+Call Stack (most recent call first):
+  CMakeLists.txt:5 (project)
+
+
+CMake Error: CMake was unable to find a build program corresponding to "Ninja".  CMAKE_MAKE_PROGRAM is not set.  You probably need to select a different build tool.
+CMake Error: CMAKE_C_COMPILER not set, after EnableLanguage
+CMake Error: CMAKE_CXX_COMPILER not set, after EnableLanguage
+-- Configuring incomplete, errors occurred!
+[2026-12-25 18:58:40] asan-ubsan local-filter_copy_rows_in_chunks-3f1143a6-20261225185804 legacy: failed, cmake failed
+[2026-12-25 18:58:40] asan-ubsan local-filter_copy_rows_in_chunks-3f1143a6-20261225185804 legacy: failed, cmake failed
+[2026-12-25 18:58:40] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-check report /home/bench/qlbench/runs/20261225-185811-579572
