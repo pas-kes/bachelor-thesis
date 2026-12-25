@@ -82,7 +82,11 @@ RUN wget -q https://github.com/Kitware/CMake/releases/download/v3.27.0/cmake-3.2
     && tar -xzf cmake-*.tar.gz -C /opt && mv /opt/cmake-* /opt/cmake && rm cmake-*.tar.gz
 ENV PATH=/opt/cmake/bin:$PATH
 """
+# Depend mode, because `pch_defines` makes ccache ignore a changed `#define` in
+# a precompiled header: it then compares only the preprocessed output and
+# returns the old header. Depend mode hashes the included files instead.
 CCACHE_ENV = ["-e", "CCACHE_DIR=/ccache", "-e", "CCACHE_MAXSIZE=40G",
+              "-e", "CCACHE_DEPEND=1",
               "-e", "CCACHE_SLOPPINESS=pch_defines,time_macros,include_file_mtime,include_file_ctime"]
 
 
