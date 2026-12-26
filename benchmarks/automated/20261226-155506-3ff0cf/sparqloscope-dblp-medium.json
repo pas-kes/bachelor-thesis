@@ -1,0 +1,2651 @@
+{
+  "dataset": "dblp-medium",
+  "rounds": 5,
+  "timeout": "180s",
+  "accept": "text/tab-separated-values",
+  "server_args": [
+    "-i",
+    "dblp-medium",
+    "-j",
+    "3",
+    "-p",
+    "7099",
+    "-m",
+    "11G",
+    "-c",
+    "1G",
+    "-e",
+    "1G",
+    "-k",
+    "200",
+    "-s",
+    "180s",
+    "--index-description",
+    "DBLP computer science bibliography + citations from OpenCitations, data from https://sparql.dblp.org/download/dblp_KG_with_associated_data.tar, version 24.11.2026 17:19"
+  ],
+  "cpus": "6,8,10",
+  "client_cpus": "0,2,4",
+  "memory": "13g",
+  "cpu_state": {
+    "boost": "0",
+    "smt": "off",
+    "governor": "performance"
+  },
+  "quiet": true,
+  "environment": {
+    "kernel": "6.12.121+deb13-amd64",
+    "qlever_cli": "qlever 0.7.0",
+    "docker": "26.1.5+dfsg1",
+    "cpu": "AMD Ryzen 5 2600 Six-Core Processor"
+  },
+  "entries": {
+    "local-align64-opt-bench-base-fa1f3f84-20261226155455-split": {
+      "key": "local-align64-opt-bench-base-fa1f3f84-20261226155455",
+      "layout": "split",
+      "index_key": "local-align64-opt-bench-base-fa1f3f84-20261226105635",
+      "index": {
+        "dataset": "dblp-medium",
+        "key": "local-align64-opt-bench-base-fa1f3f84-20261226105635",
+        "layout": "split",
+        "date": "2026-12-26 12:19",
+        "seconds": 1921,
+        "wall_seconds": 1921,
+        "peak_rss_mb": 5911,
+        "size_mb": 10628,
+        "cpus": "6,8,10",
+        "memory": "13g",
+        "cpu_state": {
+          "boost": "0",
+          "smt": "off",
+          "governor": "performance"
+        },
+        "quiet": true,
+        "dropped_caches": true,
+        "load_before": 4.14
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "load_before": 2.89,
+          "dropped_caches": true,
+          "peak_rss_mb": 1359,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "optional-join-small-large [OPTIONAL JOIN of a small and a large predicate]",
+              "client_s": 0.02538466453552246,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-small [OPTIONAL JOIN of a large and a small predicate]",
+              "client_s": 0.4548521041870117,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-large [OPTIONAL JOIN of two large predicates]",
+              "client_s": 1.0907104015350342,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-large-result [OPTIONAL JOIN of two large predicates with a reasonably large join result]",
+              "client_s": 1.1866445541381836,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-1 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.05122971534729004,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-2 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.04818248748779297,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-1 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 2.3839735984802246,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-2 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 1.7283225059509277,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-1 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 1.845923900604248,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-2 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 8.713300466537476,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "union-constraint-filter-restrictive [UNION of two large predicates, constraint by restrictive FILTER]",
+              "client_s": 11.062848091125488,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-fifty-fifty [Numeric FILTER that filters out 50 percent of the values]",
+              "client_s": 0.20383930206298828,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-seventy-thirty [Numeric FILTER that filters out 70 percent of the values]",
+              "client_s": 0.15079927444458008,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-ninetyfive-five [Numeric FILTER that filters out 95 percent of the values]",
+              "client_s": 0.032166481018066406,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-few-results [FILTER that filters out most rows and has few results]",
+              "client_s": 8.975759983062744,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-many-results [FILTER that filters out few rows and has many results]",
+              "client_s": 9.678723812103271,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-language-en [FILTER on string predicate for only English literals]",
+              "client_s": 0.011638402938842773,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-literals [Total number of literals]",
+              "client_s": 12.662174940109253,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-blank-nodes [Total number of blank nodes]",
+              "client_s": 6.686944961547852,
+              "size": 1,
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "load_before": 1.75,
+          "dropped_caches": true,
+          "peak_rss_mb": 1372,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "optional-join-small-large [OPTIONAL JOIN of a small and a large predicate]",
+              "client_s": 0.02520155906677246,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-small [OPTIONAL JOIN of a large and a small predicate]",
+              "client_s": 0.45981740951538086,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-large [OPTIONAL JOIN of two large predicates]",
+              "client_s": 1.120760440826416,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-large-result [OPTIONAL JOIN of two large predicates with a reasonably large join result]",
+              "client_s": 1.1867773532867432,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-1 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.05199456214904785,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-2 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.04708409309387207,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-1 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 2.381547212600708,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-2 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 1.7292864322662354,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-1 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 1.8389534950256348,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-2 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 8.716944456100464,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "union-constraint-filter-restrictive [UNION of two large predicates, constraint by restrictive FILTER]",
+              "client_s": 11.064460277557373,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-fifty-fifty [Numeric FILTER that filters out 50 percent of the values]",
+              "client_s": 0.20264363288879395,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-seventy-thirty [Numeric FILTER that filters out 70 percent of the values]",
+              "client_s": 0.152390718460083,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-ninetyfive-five [Numeric FILTER that filters out 95 percent of the values]",
+              "client_s": 0.03187918663024902,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-few-results [FILTER that filters out most rows and has few results]",
+              "client_s": 8.979464769363403,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-many-results [FILTER that filters out few rows and has many results]",
+              "client_s": 9.676402568817139,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-language-en [FILTER on string predicate for only English literals]",
+              "client_s": 0.011724233627319336,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-literals [Total number of literals]",
+              "client_s": 12.658760786056519,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-blank-nodes [Total number of blank nodes]",
+              "client_s": 6.6701600551605225,
+              "size": 1,
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "load_before": 1.38,
+          "dropped_caches": true,
+          "peak_rss_mb": 1368,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "optional-join-small-large [OPTIONAL JOIN of a small and a large predicate]",
+              "client_s": 0.025327682495117188,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-small [OPTIONAL JOIN of a large and a small predicate]",
+              "client_s": 0.4569969177246094,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-large [OPTIONAL JOIN of two large predicates]",
+              "client_s": 1.100653886795044,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-large-result [OPTIONAL JOIN of two large predicates with a reasonably large join result]",
+              "client_s": 1.1736314296722412,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-1 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.051032304763793945,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-2 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.04601907730102539,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-1 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 2.6316864490509033,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-2 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 1.9761145114898682,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-1 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 1.939281940460205,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-2 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 8.733655452728271,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "union-constraint-filter-restrictive [UNION of two large predicates, constraint by restrictive FILTER]",
+              "client_s": 11.062602996826172,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-fifty-fifty [Numeric FILTER that filters out 50 percent of the values]",
+              "client_s": 0.2043769359588623,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-seventy-thirty [Numeric FILTER that filters out 70 percent of the values]",
+              "client_s": 0.15191149711608887,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-ninetyfive-five [Numeric FILTER that filters out 95 percent of the values]",
+              "client_s": 0.031194448471069336,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-few-results [FILTER that filters out most rows and has few results]",
+              "client_s": 8.980043172836304,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-many-results [FILTER that filters out few rows and has many results]",
+              "client_s": 9.677948713302612,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-language-en [FILTER on string predicate for only English literals]",
+              "client_s": 0.011754512786865234,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-literals [Total number of literals]",
+              "client_s": 12.655391454696655,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-blank-nodes [Total number of blank nodes]",
+              "client_s": 6.677975416183472,
+              "size": 1,
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 4,
+          "load_before": 1.49,
+          "dropped_caches": true,
+          "peak_rss_mb": 1364,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "optional-join-small-large [OPTIONAL JOIN of a small and a large predicate]",
+              "client_s": 0.025255203247070312,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-small [OPTIONAL JOIN of a large and a small predicate]",
+              "client_s": 0.4592869281768799,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-large [OPTIONAL JOIN of two large predicates]",
+              "client_s": 1.0847163200378418,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-large-result [OPTIONAL JOIN of two large predicates with a reasonably large join result]",
+              "client_s": 1.1715104579925537,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-1 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.05312228202819824,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-2 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.04772067070007324,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-1 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 2.3624324798583984,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-2 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 1.697936773300171,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-1 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 1.8753461837768555,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-2 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 8.689953088760376,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "union-constraint-filter-restrictive [UNION of two large predicates, constraint by restrictive FILTER]",
+              "client_s": 11.063921689987183,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-fifty-fifty [Numeric FILTER that filters out 50 percent of the values]",
+              "client_s": 0.20539522171020508,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-seventy-thirty [Numeric FILTER that filters out 70 percent of the values]",
+              "client_s": 0.15299654006958008,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-ninetyfive-five [Numeric FILTER that filters out 95 percent of the values]",
+              "client_s": 0.030529499053955078,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-few-results [FILTER that filters out most rows and has few results]",
+              "client_s": 8.97849726676941,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-many-results [FILTER that filters out few rows and has many results]",
+              "client_s": 9.681257486343384,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-language-en [FILTER on string predicate for only English literals]",
+              "client_s": 0.011708974838256836,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-literals [Total number of literals]",
+              "client_s": 12.672699928283691,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-blank-nodes [Total number of blank nodes]",
+              "client_s": 6.676267862319946,
+              "size": 1,
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 5,
+          "load_before": 1.42,
+          "dropped_caches": true,
+          "peak_rss_mb": 1373,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "optional-join-small-large [OPTIONAL JOIN of a small and a large predicate]",
+              "client_s": 0.025403261184692383,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-small [OPTIONAL JOIN of a large and a small predicate]",
+              "client_s": 0.46346402168273926,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-large [OPTIONAL JOIN of two large predicates]",
+              "client_s": 1.084639310836792,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-large-result [OPTIONAL JOIN of two large predicates with a reasonably large join result]",
+              "client_s": 1.1707918643951416,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-1 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.05384063720703125,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-2 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.048793792724609375,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-1 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 2.3559889793395996,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-2 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 1.6977736949920654,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-1 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 1.8540098667144775,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-2 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 8.68897008895874,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "union-constraint-filter-restrictive [UNION of two large predicates, constraint by restrictive FILTER]",
+              "client_s": 11.069197177886963,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-fifty-fifty [Numeric FILTER that filters out 50 percent of the values]",
+              "client_s": 0.2039170265197754,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-seventy-thirty [Numeric FILTER that filters out 70 percent of the values]",
+              "client_s": 0.1519465446472168,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-ninetyfive-five [Numeric FILTER that filters out 95 percent of the values]",
+              "client_s": 0.03313755989074707,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-few-results [FILTER that filters out most rows and has few results]",
+              "client_s": 8.978588819503784,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-many-results [FILTER that filters out few rows and has many results]",
+              "client_s": 9.678469896316528,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-language-en [FILTER on string predicate for only English literals]",
+              "client_s": 0.011750936508178711,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-literals [Total number of literals]",
+              "client_s": 12.658778190612793,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-blank-nodes [Total number of blank nodes]",
+              "client_s": 6.669544696807861,
+              "size": 1,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    "local-align64-opt-bench-base-fa1f3f84-20261226155455-legacy": {
+      "key": "local-align64-opt-bench-base-fa1f3f84-20261226155455",
+      "layout": "legacy",
+      "index_key": "local-align64-opt-bench-base-fa1f3f84-20261226105635",
+      "index": {
+        "dataset": "dblp-medium",
+        "key": "local-align64-opt-bench-base-fa1f3f84-20261226105635",
+        "layout": "legacy",
+        "date": "2026-12-26 12:36",
+        "seconds": 1009,
+        "wall_seconds": 1009,
+        "peak_rss_mb": 5863,
+        "size_mb": 10484,
+        "cpus": "6,8,10",
+        "memory": "13g",
+        "cpu_state": {
+          "boost": "0",
+          "smt": "off",
+          "governor": "performance"
+        },
+        "quiet": true,
+        "dropped_caches": true,
+        "load_before": 4.72
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "load_before": 1.49,
+          "dropped_caches": true,
+          "peak_rss_mb": 1218,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "optional-join-small-large [OPTIONAL JOIN of a small and a large predicate]",
+              "client_s": 0.025223493576049805,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-small [OPTIONAL JOIN of a large and a small predicate]",
+              "client_s": 0.4606494903564453,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-large [OPTIONAL JOIN of two large predicates]",
+              "client_s": 1.0975821018218994,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-large-result [OPTIONAL JOIN of two large predicates with a reasonably large join result]",
+              "client_s": 1.2452366352081299,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-1 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.05089139938354492,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-2 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.04616427421569824,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-1 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 2.078104257583618,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-2 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 1.3674628734588623,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-1 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 1.5508246421813965,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-2 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 8.232243776321411,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "union-constraint-filter-restrictive [UNION of two large predicates, constraint by restrictive FILTER]",
+              "client_s": 1.2700042724609375,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-fifty-fifty [Numeric FILTER that filters out 50 percent of the values]",
+              "client_s": 0.06468844413757324,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-seventy-thirty [Numeric FILTER that filters out 70 percent of the values]",
+              "client_s": 0.04590320587158203,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-ninetyfive-five [Numeric FILTER that filters out 95 percent of the values]",
+              "client_s": 0.01622939109802246,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-few-results [FILTER that filters out most rows and has few results]",
+              "client_s": 1.147118330001831,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-many-results [FILTER that filters out few rows and has many results]",
+              "client_s": 1.3476018905639648,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-language-en [FILTER on string predicate for only English literals]",
+              "client_s": 0.011612653732299805,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-literals [Total number of literals]",
+              "client_s": 2.988182544708252,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-blank-nodes [Total number of blank nodes]",
+              "client_s": 1.252831220626831,
+              "size": 1,
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "load_before": 1.59,
+          "dropped_caches": true,
+          "peak_rss_mb": 1215,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "optional-join-small-large [OPTIONAL JOIN of a small and a large predicate]",
+              "client_s": 0.025554656982421875,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-small [OPTIONAL JOIN of a large and a small predicate]",
+              "client_s": 0.4581418037414551,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-large [OPTIONAL JOIN of two large predicates]",
+              "client_s": 1.1149170398712158,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-large-result [OPTIONAL JOIN of two large predicates with a reasonably large join result]",
+              "client_s": 1.251699447631836,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-1 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.05214571952819824,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-2 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.04857015609741211,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-1 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 2.0861382484436035,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-2 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 1.3576037883758545,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-1 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 1.5348708629608154,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-2 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 8.215148687362671,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "union-constraint-filter-restrictive [UNION of two large predicates, constraint by restrictive FILTER]",
+              "client_s": 1.2875933647155762,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-fifty-fifty [Numeric FILTER that filters out 50 percent of the values]",
+              "client_s": 0.06231403350830078,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-seventy-thirty [Numeric FILTER that filters out 70 percent of the values]",
+              "client_s": 0.04685378074645996,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-ninetyfive-five [Numeric FILTER that filters out 95 percent of the values]",
+              "client_s": 0.01626873016357422,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-few-results [FILTER that filters out most rows and has few results]",
+              "client_s": 1.0274090766906738,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-many-results [FILTER that filters out few rows and has many results]",
+              "client_s": 1.3406050205230713,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-language-en [FILTER on string predicate for only English literals]",
+              "client_s": 0.011671781539916992,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-literals [Total number of literals]",
+              "client_s": 2.984318971633911,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-blank-nodes [Total number of blank nodes]",
+              "client_s": 1.2523219585418701,
+              "size": 1,
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "load_before": 1.27,
+          "dropped_caches": true,
+          "peak_rss_mb": 1219,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "optional-join-small-large [OPTIONAL JOIN of a small and a large predicate]",
+              "client_s": 0.025293827056884766,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-small [OPTIONAL JOIN of a large and a small predicate]",
+              "client_s": 0.4607365131378174,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-large [OPTIONAL JOIN of two large predicates]",
+              "client_s": 1.083857536315918,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-large-result [OPTIONAL JOIN of two large predicates with a reasonably large join result]",
+              "client_s": 1.2437005043029785,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-1 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.05177474021911621,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-2 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.04705023765563965,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-1 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 2.08372163772583,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-2 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 1.3656868934631348,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-1 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 1.5363082885742188,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-2 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 8.200992822647095,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "union-constraint-filter-restrictive [UNION of two large predicates, constraint by restrictive FILTER]",
+              "client_s": 1.2736647129058838,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-fifty-fifty [Numeric FILTER that filters out 50 percent of the values]",
+              "client_s": 0.0650644302368164,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-seventy-thirty [Numeric FILTER that filters out 70 percent of the values]",
+              "client_s": 0.04594898223876953,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-ninetyfive-five [Numeric FILTER that filters out 95 percent of the values]",
+              "client_s": 0.018616437911987305,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-few-results [FILTER that filters out most rows and has few results]",
+              "client_s": 1.034104585647583,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-many-results [FILTER that filters out few rows and has many results]",
+              "client_s": 1.3581900596618652,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-language-en [FILTER on string predicate for only English literals]",
+              "client_s": 0.011542081832885742,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-literals [Total number of literals]",
+              "client_s": 2.9906980991363525,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-blank-nodes [Total number of blank nodes]",
+              "client_s": 1.2462592124938965,
+              "size": 1,
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 4,
+          "load_before": 1.49,
+          "dropped_caches": true,
+          "peak_rss_mb": 1226,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "optional-join-small-large [OPTIONAL JOIN of a small and a large predicate]",
+              "client_s": 0.025426149368286133,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-small [OPTIONAL JOIN of a large and a small predicate]",
+              "client_s": 0.45069098472595215,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-large [OPTIONAL JOIN of two large predicates]",
+              "client_s": 1.0709874629974365,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-large-result [OPTIONAL JOIN of two large predicates with a reasonably large join result]",
+              "client_s": 1.231553077697754,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-1 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.050882577896118164,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-2 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.04664325714111328,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-1 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 2.05979323387146,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-2 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 1.3283569812774658,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-1 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 1.5463557243347168,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-2 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 8.191620588302612,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "union-constraint-filter-restrictive [UNION of two large predicates, constraint by restrictive FILTER]",
+              "client_s": 1.2793588638305664,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-fifty-fifty [Numeric FILTER that filters out 50 percent of the values]",
+              "client_s": 0.06098794937133789,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-seventy-thirty [Numeric FILTER that filters out 70 percent of the values]",
+              "client_s": 0.045841217041015625,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-ninetyfive-five [Numeric FILTER that filters out 95 percent of the values]",
+              "client_s": 0.016840219497680664,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-few-results [FILTER that filters out most rows and has few results]",
+              "client_s": 1.0334899425506592,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-many-results [FILTER that filters out few rows and has many results]",
+              "client_s": 1.3517131805419922,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-language-en [FILTER on string predicate for only English literals]",
+              "client_s": 0.011725187301635742,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-literals [Total number of literals]",
+              "client_s": 2.989757776260376,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-blank-nodes [Total number of blank nodes]",
+              "client_s": 1.2494070529937744,
+              "size": 1,
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 5,
+          "load_before": 1.31,
+          "dropped_caches": true,
+          "peak_rss_mb": 1219,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "optional-join-small-large [OPTIONAL JOIN of a small and a large predicate]",
+              "client_s": 0.02554774284362793,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-small [OPTIONAL JOIN of a large and a small predicate]",
+              "client_s": 0.45881056785583496,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-large [OPTIONAL JOIN of two large predicates]",
+              "client_s": 1.088947057723999,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-large-result [OPTIONAL JOIN of two large predicates with a reasonably large join result]",
+              "client_s": 1.2354028224945068,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-1 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.05281519889831543,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-2 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.0458219051361084,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-1 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 2.0494449138641357,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-2 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 1.32584547996521,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-1 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 1.5543525218963623,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-2 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 8.1991868019104,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "union-constraint-filter-restrictive [UNION of two large predicates, constraint by restrictive FILTER]",
+              "client_s": 1.4134318828582764,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-fifty-fifty [Numeric FILTER that filters out 50 percent of the values]",
+              "client_s": 0.06747961044311523,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-seventy-thirty [Numeric FILTER that filters out 70 percent of the values]",
+              "client_s": 0.048583030700683594,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-ninetyfive-five [Numeric FILTER that filters out 95 percent of the values]",
+              "client_s": 0.017072200775146484,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-few-results [FILTER that filters out most rows and has few results]",
+              "client_s": 1.0494236946105957,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-many-results [FILTER that filters out few rows and has many results]",
+              "client_s": 1.367530107498169,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-language-en [FILTER on string predicate for only English literals]",
+              "client_s": 0.011847734451293945,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-literals [Total number of literals]",
+              "client_s": 2.9903483390808105,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-blank-nodes [Total number of blank nodes]",
+              "client_s": 1.2520012855529785,
+              "size": 1,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    "local-align64-datatype-word-fa1f3f84-20261226155458-split": {
+      "key": "local-align64-datatype-word-fa1f3f84-20261226155458",
+      "layout": "split",
+      "index_key": "local-align64-opt-bench-base-fa1f3f84-20261226105635",
+      "index": {
+        "dataset": "dblp-medium",
+        "key": "local-align64-opt-bench-base-fa1f3f84-20261226105635",
+        "layout": "split",
+        "date": "2026-12-26 12:19",
+        "seconds": 1921,
+        "wall_seconds": 1921,
+        "peak_rss_mb": 5911,
+        "size_mb": 10628,
+        "cpus": "6,8,10",
+        "memory": "13g",
+        "cpu_state": {
+          "boost": "0",
+          "smt": "off",
+          "governor": "performance"
+        },
+        "quiet": true,
+        "dropped_caches": true,
+        "load_before": 4.14
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "load_before": 1.54,
+          "dropped_caches": true,
+          "peak_rss_mb": 1370,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "optional-join-small-large [OPTIONAL JOIN of a small and a large predicate]",
+              "client_s": 0.0248563289642334,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-small [OPTIONAL JOIN of a large and a small predicate]",
+              "client_s": 0.47835445404052734,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-large [OPTIONAL JOIN of two large predicates]",
+              "client_s": 1.2115678787231445,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-large-result [OPTIONAL JOIN of two large predicates with a reasonably large join result]",
+              "client_s": 1.2685260772705078,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-1 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.05424380302429199,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-2 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.04944968223571777,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-1 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 2.684521198272705,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-2 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 1.9304959774017334,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-1 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 1.876136064529419,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-2 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 11.523758888244629,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "union-constraint-filter-restrictive [UNION of two large predicates, constraint by restrictive FILTER]",
+              "client_s": 2.945139169692993,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-fifty-fifty [Numeric FILTER that filters out 50 percent of the values]",
+              "client_s": 0.08681917190551758,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-seventy-thirty [Numeric FILTER that filters out 70 percent of the values]",
+              "client_s": 0.06926274299621582,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-ninetyfive-five [Numeric FILTER that filters out 95 percent of the values]",
+              "client_s": 0.022671222686767578,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-few-results [FILTER that filters out most rows and has few results]",
+              "client_s": 2.3986504077911377,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-many-results [FILTER that filters out few rows and has many results]",
+              "client_s": 2.7108423709869385,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-language-en [FILTER on string predicate for only English literals]",
+              "client_s": 0.011870861053466797,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-literals [Total number of literals]",
+              "client_s": 3.91155743598938,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-blank-nodes [Total number of blank nodes]",
+              "client_s": 2.019395112991333,
+              "size": 1,
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "load_before": 1.68,
+          "dropped_caches": true,
+          "peak_rss_mb": 1370,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "optional-join-small-large [OPTIONAL JOIN of a small and a large predicate]",
+              "client_s": 0.025168657302856445,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-small [OPTIONAL JOIN of a large and a small predicate]",
+              "client_s": 0.4706766605377197,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-large [OPTIONAL JOIN of two large predicates]",
+              "client_s": 1.1907985210418701,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-large-result [OPTIONAL JOIN of two large predicates with a reasonably large join result]",
+              "client_s": 1.2811713218688965,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-1 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.055408477783203125,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-2 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.05128931999206543,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-1 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 2.683666229248047,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-2 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 1.9229905605316162,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-1 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 1.8804194927215576,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-2 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 11.527024745941162,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "union-constraint-filter-restrictive [UNION of two large predicates, constraint by restrictive FILTER]",
+              "client_s": 2.9459614753723145,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-fifty-fifty [Numeric FILTER that filters out 50 percent of the values]",
+              "client_s": 0.10017156600952148,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-seventy-thirty [Numeric FILTER that filters out 70 percent of the values]",
+              "client_s": 0.14788556098937988,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-ninetyfive-five [Numeric FILTER that filters out 95 percent of the values]",
+              "client_s": 0.034853458404541016,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-few-results [FILTER that filters out most rows and has few results]",
+              "client_s": 2.396890163421631,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-many-results [FILTER that filters out few rows and has many results]",
+              "client_s": 2.7103054523468018,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-language-en [FILTER on string predicate for only English literals]",
+              "client_s": 0.011826038360595703,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-literals [Total number of literals]",
+              "client_s": 3.9119434356689453,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-blank-nodes [Total number of blank nodes]",
+              "client_s": 2.0260021686553955,
+              "size": 1,
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "load_before": 1.39,
+          "dropped_caches": true,
+          "peak_rss_mb": 1363,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "optional-join-small-large [OPTIONAL JOIN of a small and a large predicate]",
+              "client_s": 0.025122404098510742,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-small [OPTIONAL JOIN of a large and a small predicate]",
+              "client_s": 0.4722859859466553,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-large [OPTIONAL JOIN of two large predicates]",
+              "client_s": 1.2159161567687988,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-large-result [OPTIONAL JOIN of two large predicates with a reasonably large join result]",
+              "client_s": 1.2751846313476562,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-1 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.05485105514526367,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-2 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.04909062385559082,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-1 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 2.6892778873443604,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-2 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 1.9257144927978516,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-1 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 1.865753412246704,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-2 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 11.638243436813354,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "union-constraint-filter-restrictive [UNION of two large predicates, constraint by restrictive FILTER]",
+              "client_s": 2.9476704597473145,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-fifty-fifty [Numeric FILTER that filters out 50 percent of the values]",
+              "client_s": 0.09546041488647461,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-seventy-thirty [Numeric FILTER that filters out 70 percent of the values]",
+              "client_s": 0.07498764991760254,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-ninetyfive-five [Numeric FILTER that filters out 95 percent of the values]",
+              "client_s": 0.03091287612915039,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-few-results [FILTER that filters out most rows and has few results]",
+              "client_s": 2.3955461978912354,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-many-results [FILTER that filters out few rows and has many results]",
+              "client_s": 2.7077298164367676,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-language-en [FILTER on string predicate for only English literals]",
+              "client_s": 0.011744499206542969,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-literals [Total number of literals]",
+              "client_s": 3.913583755493164,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-blank-nodes [Total number of blank nodes]",
+              "client_s": 2.030653238296509,
+              "size": 1,
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 4,
+          "load_before": 1.64,
+          "dropped_caches": true,
+          "peak_rss_mb": 1362,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "optional-join-small-large [OPTIONAL JOIN of a small and a large predicate]",
+              "client_s": 0.025127410888671875,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-small [OPTIONAL JOIN of a large and a small predicate]",
+              "client_s": 0.4742155075073242,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-large [OPTIONAL JOIN of two large predicates]",
+              "client_s": 1.2010390758514404,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-large-result [OPTIONAL JOIN of two large predicates with a reasonably large join result]",
+              "client_s": 1.2918453216552734,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-1 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.05452132225036621,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-2 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.04980826377868652,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-1 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 2.7137818336486816,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-2 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 2.0256967544555664,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-1 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 1.8582737445831299,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-2 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 11.501698970794678,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "union-constraint-filter-restrictive [UNION of two large predicates, constraint by restrictive FILTER]",
+              "client_s": 2.9456841945648193,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-fifty-fifty [Numeric FILTER that filters out 50 percent of the values]",
+              "client_s": 0.08602571487426758,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-seventy-thirty [Numeric FILTER that filters out 70 percent of the values]",
+              "client_s": 0.06555414199829102,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-ninetyfive-five [Numeric FILTER that filters out 95 percent of the values]",
+              "client_s": 0.022328615188598633,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-few-results [FILTER that filters out most rows and has few results]",
+              "client_s": 2.400303840637207,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-many-results [FILTER that filters out few rows and has many results]",
+              "client_s": 2.70674991607666,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-language-en [FILTER on string predicate for only English literals]",
+              "client_s": 0.011576175689697266,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-literals [Total number of literals]",
+              "client_s": 3.9156150817871094,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-blank-nodes [Total number of blank nodes]",
+              "client_s": 2.021651268005371,
+              "size": 1,
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 5,
+          "load_before": 1.72,
+          "dropped_caches": true,
+          "peak_rss_mb": 1372,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "optional-join-small-large [OPTIONAL JOIN of a small and a large predicate]",
+              "client_s": 0.0248873233795166,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-small [OPTIONAL JOIN of a large and a small predicate]",
+              "client_s": 0.47224855422973633,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-large [OPTIONAL JOIN of two large predicates]",
+              "client_s": 1.1860816478729248,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-large-result [OPTIONAL JOIN of two large predicates with a reasonably large join result]",
+              "client_s": 1.2724535465240479,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-1 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.05528998374938965,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-2 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.04975080490112305,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-1 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 2.692450523376465,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-2 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 1.9346530437469482,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-1 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 1.8566350936889648,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-2 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 11.512285470962524,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "union-constraint-filter-restrictive [UNION of two large predicates, constraint by restrictive FILTER]",
+              "client_s": 2.9459352493286133,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-fifty-fifty [Numeric FILTER that filters out 50 percent of the values]",
+              "client_s": 0.0866851806640625,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-seventy-thirty [Numeric FILTER that filters out 70 percent of the values]",
+              "client_s": 0.06521320343017578,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-ninetyfive-five [Numeric FILTER that filters out 95 percent of the values]",
+              "client_s": 0.021816015243530273,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-few-results [FILTER that filters out most rows and has few results]",
+              "client_s": 2.396536350250244,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-many-results [FILTER that filters out few rows and has many results]",
+              "client_s": 2.7104647159576416,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-language-en [FILTER on string predicate for only English literals]",
+              "client_s": 0.01178288459777832,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-literals [Total number of literals]",
+              "client_s": 3.9105117321014404,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-blank-nodes [Total number of blank nodes]",
+              "client_s": 2.021901845932007,
+              "size": 1,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    "local-align64-word-relexpr-fa1f3f84-20261226155502-split": {
+      "key": "local-align64-word-relexpr-fa1f3f84-20261226155502",
+      "layout": "split",
+      "index_key": "local-align64-opt-bench-base-fa1f3f84-20261226105635",
+      "index": {
+        "dataset": "dblp-medium",
+        "key": "local-align64-opt-bench-base-fa1f3f84-20261226105635",
+        "layout": "split",
+        "date": "2026-12-26 12:19",
+        "seconds": 1921,
+        "wall_seconds": 1921,
+        "peak_rss_mb": 5911,
+        "size_mb": 10628,
+        "cpus": "6,8,10",
+        "memory": "13g",
+        "cpu_state": {
+          "boost": "0",
+          "smt": "off",
+          "governor": "performance"
+        },
+        "quiet": true,
+        "dropped_caches": true,
+        "load_before": 4.14
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "load_before": 1.67,
+          "dropped_caches": true,
+          "peak_rss_mb": 1368,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "optional-join-small-large [OPTIONAL JOIN of a small and a large predicate]",
+              "client_s": 0.025253772735595703,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-small [OPTIONAL JOIN of a large and a small predicate]",
+              "client_s": 0.46790027618408203,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-large [OPTIONAL JOIN of two large predicates]",
+              "client_s": 1.2061512470245361,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-large-result [OPTIONAL JOIN of two large predicates with a reasonably large join result]",
+              "client_s": 1.2776844501495361,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-1 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.056537628173828125,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-2 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.04731249809265137,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-1 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 2.692467212677002,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-2 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 1.9413774013519287,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-1 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 1.8827342987060547,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-2 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 11.398274421691895,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "union-constraint-filter-restrictive [UNION of two large predicates, constraint by restrictive FILTER]",
+              "client_s": 2.1080498695373535,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-fifty-fifty [Numeric FILTER that filters out 50 percent of the values]",
+              "client_s": 0.08568072319030762,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-seventy-thirty [Numeric FILTER that filters out 70 percent of the values]",
+              "client_s": 0.06508517265319824,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-ninetyfive-five [Numeric FILTER that filters out 95 percent of the values]",
+              "client_s": 0.022234201431274414,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-few-results [FILTER that filters out most rows and has few results]",
+              "client_s": 1.7159998416900635,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-many-results [FILTER that filters out few rows and has many results]",
+              "client_s": 2.0272464752197266,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-language-en [FILTER on string predicate for only English literals]",
+              "client_s": 0.011670589447021484,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-literals [Total number of literals]",
+              "client_s": 3.9089674949645996,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-blank-nodes [Total number of blank nodes]",
+              "client_s": 2.032191276550293,
+              "size": 1,
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "load_before": 1.87,
+          "dropped_caches": true,
+          "peak_rss_mb": 1370,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "optional-join-small-large [OPTIONAL JOIN of a small and a large predicate]",
+              "client_s": 0.0250546932220459,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-small [OPTIONAL JOIN of a large and a small predicate]",
+              "client_s": 0.46590423583984375,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-large [OPTIONAL JOIN of two large predicates]",
+              "client_s": 1.199817180633545,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-large-result [OPTIONAL JOIN of two large predicates with a reasonably large join result]",
+              "client_s": 1.282184362411499,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-1 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.053080081939697266,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-2 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.048100948333740234,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-1 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 2.7049431800842285,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-2 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 1.959644079208374,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-1 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 1.8728840351104736,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-2 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 11.399176359176636,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "union-constraint-filter-restrictive [UNION of two large predicates, constraint by restrictive FILTER]",
+              "client_s": 2.1125378608703613,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-fifty-fifty [Numeric FILTER that filters out 50 percent of the values]",
+              "client_s": 0.08687210083007812,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-seventy-thirty [Numeric FILTER that filters out 70 percent of the values]",
+              "client_s": 0.06802248954772949,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-ninetyfive-five [Numeric FILTER that filters out 95 percent of the values]",
+              "client_s": 0.020896434783935547,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-few-results [FILTER that filters out most rows and has few results]",
+              "client_s": 1.7168443202972412,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-many-results [FILTER that filters out few rows and has many results]",
+              "client_s": 2.0281739234924316,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-language-en [FILTER on string predicate for only English literals]",
+              "client_s": 0.011736392974853516,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-literals [Total number of literals]",
+              "client_s": 3.9105935096740723,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-blank-nodes [Total number of blank nodes]",
+              "client_s": 2.0268807411193848,
+              "size": 1,
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "load_before": 1.39,
+          "dropped_caches": true,
+          "peak_rss_mb": 1364,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "optional-join-small-large [OPTIONAL JOIN of a small and a large predicate]",
+              "client_s": 0.025074481964111328,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-small [OPTIONAL JOIN of a large and a small predicate]",
+              "client_s": 0.4623396396636963,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-large [OPTIONAL JOIN of two large predicates]",
+              "client_s": 1.2198281288146973,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-large-result [OPTIONAL JOIN of two large predicates with a reasonably large join result]",
+              "client_s": 1.2708854675292969,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-1 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.054499149322509766,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-2 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.05098152160644531,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-1 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 2.695111036300659,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-2 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 1.9271492958068848,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-1 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 1.8271605968475342,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-2 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 11.390723943710327,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "union-constraint-filter-restrictive [UNION of two large predicates, constraint by restrictive FILTER]",
+              "client_s": 2.108166456222534,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-fifty-fifty [Numeric FILTER that filters out 50 percent of the values]",
+              "client_s": 0.08751440048217773,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-seventy-thirty [Numeric FILTER that filters out 70 percent of the values]",
+              "client_s": 0.06726908683776855,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-ninetyfive-five [Numeric FILTER that filters out 95 percent of the values]",
+              "client_s": 0.021877288818359375,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-few-results [FILTER that filters out most rows and has few results]",
+              "client_s": 1.7175140380859375,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-many-results [FILTER that filters out few rows and has many results]",
+              "client_s": 2.0266799926757812,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-language-en [FILTER on string predicate for only English literals]",
+              "client_s": 0.012020349502563477,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-literals [Total number of literals]",
+              "client_s": 3.921786308288574,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-blank-nodes [Total number of blank nodes]",
+              "client_s": 2.0259389877319336,
+              "size": 1,
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 4,
+          "load_before": 1.48,
+          "dropped_caches": true,
+          "peak_rss_mb": 1371,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "optional-join-small-large [OPTIONAL JOIN of a small and a large predicate]",
+              "client_s": 0.025023698806762695,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-small [OPTIONAL JOIN of a large and a small predicate]",
+              "client_s": 0.4678380489349365,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-large [OPTIONAL JOIN of two large predicates]",
+              "client_s": 1.2157318592071533,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-large-result [OPTIONAL JOIN of two large predicates with a reasonably large join result]",
+              "client_s": 1.268467664718628,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-1 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.05346488952636719,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-2 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.04818367958068848,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-1 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 2.6908481121063232,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-2 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 1.9315013885498047,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-1 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 1.8545291423797607,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-2 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 11.407742977142334,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "union-constraint-filter-restrictive [UNION of two large predicates, constraint by restrictive FILTER]",
+              "client_s": 2.1037425994873047,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-fifty-fifty [Numeric FILTER that filters out 50 percent of the values]",
+              "client_s": 0.08797144889831543,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-seventy-thirty [Numeric FILTER that filters out 70 percent of the values]",
+              "client_s": 0.06466460227966309,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-ninetyfive-five [Numeric FILTER that filters out 95 percent of the values]",
+              "client_s": 0.02103137969970703,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-few-results [FILTER that filters out most rows and has few results]",
+              "client_s": 1.716846227645874,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-many-results [FILTER that filters out few rows and has many results]",
+              "client_s": 2.0302882194519043,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-language-en [FILTER on string predicate for only English literals]",
+              "client_s": 0.011783361434936523,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-literals [Total number of literals]",
+              "client_s": 3.915278434753418,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-blank-nodes [Total number of blank nodes]",
+              "client_s": 2.0254204273223877,
+              "size": 1,
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 5,
+          "load_before": 1.52,
+          "dropped_caches": true,
+          "peak_rss_mb": 1368,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "optional-join-small-large [OPTIONAL JOIN of a small and a large predicate]",
+              "client_s": 0.02502155303955078,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-small [OPTIONAL JOIN of a large and a small predicate]",
+              "client_s": 0.4707064628601074,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-large-large [OPTIONAL JOIN of two large predicates]",
+              "client_s": 1.1850767135620117,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-large-result [OPTIONAL JOIN of two large predicates with a reasonably large join result]",
+              "client_s": 1.272392749786377,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-1 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.054541587829589844,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-2-large-large-with-small-join-result-2 [OPTIONAL JOIN of two large predicates with a small join result]",
+              "client_s": 0.0485835075378418,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-1 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 2.689863443374634,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-star-2 [OPTIONAL JOIN star of three large predicates with the largest sum of join sizes]",
+              "client_s": 1.9317960739135742,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-1 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 1.8573205471038818,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "optional-join-3-chain-2 [OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes]",
+              "client_s": 11.38750696182251,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "union-constraint-filter-restrictive [UNION of two large predicates, constraint by restrictive FILTER]",
+              "client_s": 2.11950421333313,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-fifty-fifty [Numeric FILTER that filters out 50 percent of the values]",
+              "client_s": 0.08640503883361816,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-seventy-thirty [Numeric FILTER that filters out 70 percent of the values]",
+              "client_s": 0.06890082359313965,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "numeric-filter-bin-search-ninetyfive-five [Numeric FILTER that filters out 95 percent of the values]",
+              "client_s": 0.020955324172973633,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-few-results [FILTER that filters out most rows and has few results]",
+              "client_s": 1.714695692062378,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-many-results [FILTER that filters out few rows and has many results]",
+              "client_s": 2.029818296432495,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "filter-language-en [FILTER on string predicate for only English literals]",
+              "client_s": 0.011838197708129883,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-literals [Total number of literals]",
+              "client_s": 3.910935878753662,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "number-of-blank-nodes [Total number of blank nodes]",
+              "client_s": 2.0225181579589844,
+              "size": 1,
+              "error": null
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
