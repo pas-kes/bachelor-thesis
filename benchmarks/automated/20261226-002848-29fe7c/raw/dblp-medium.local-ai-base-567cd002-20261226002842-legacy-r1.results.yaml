@@ -1,0 +1,83 @@
+name: Dblp-medium
+description: Dblp-medium benchmark ran using qlever benchmark-queries
+queries:
+- name: group-by-complex-aggregate [GROUP BY with COUNT and MIN and MAX and SAMPLE]
+  description: ''
+  query: |-
+    SELECT ?o1 (COUNT(?s) AS ?count) (MIN(?s) AS ?min) (MAX(?s) AS ?max) (SAMPLE(?s) AS ?sample)
+    WHERE {
+      ?s dblp:bibtexType ?o1 .
+      ?s dblp:hasSignature ?o2 .
+    }
+    GROUP BY ?o1
+    ORDER BY DESC(?count)
+    LIMIT 10
+  runtime_info:
+    client_time: 1.4699528217315674
+  server_restarted: false
+  result_size: 8
+  headers:
+  - ?o1
+  - ?count
+  - ?min
+  - ?max
+  - ?sample
+  results:
+  - - <http://purl.org/net/nknouf/ns/bibtex#Article>
+    - '16235322'
+    - <https://dblp.org/rec/conf/mobiquitous/AlamPR15>
+    - <https://dblp.org/rec/journals/zmp/Zwier06>
+    - <https://dblp.org/rec/journals/artmed/HarandiSSRMARHRS25>
+  - - <http://purl.org/net/nknouf/ns/bibtex#Inproceedings>
+    - '14003525'
+    - <https://dblp.org/rec/books/daglib/p/0001MWK11>
+    - <https://dblp.org/rec/www/org/mitre/future>
+    - <https://dblp.org/rec/conf/gfkl/BruschB08>
+  - - <http://purl.org/net/nknouf/ns/bibtex#Proceedings>
+    - '165478'
+    - <https://dblp.org/rec/books/daglib/0028528>
+    - <https://dblp.org/rec/series/ssw/49>
+    - <https://dblp.org/rec/conf/inhci/2011>
+  - - <http://purl.org/net/nknouf/ns/bibtex#Incollection>
+    - '142909'
+    - <https://dblp.org/rec/books/acm/17/CohenO17>
+    - <https://dblp.org/rec/series/xmedia/WieserS09>
+    - <https://dblp.org/rec/books/daglib/p/EvangelopoulosRMAP08>
+  - - <http://purl.org/net/nknouf/ns/bibtex#Misc>
+    - '133956'
+    - <https://dblp.org/rec/data/10/90623>
+    - <https://dblp.org/rec/www/org/w3/TR/xquery>
+    - <https://dblp.org/rec/data/10/JarrayaHA23>
+- name: group-by-implicit-string-min [Implicit GROUP BY with MIN on string predicate]
+  description: ''
+  query: |-
+    SELECT (MIN(?o) AS ?min)
+    WHERE {
+      ?s dblp:signatureDblpName ?o .
+    }
+  runtime_info:
+    client_time: 0.3069887161254883
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?min
+  results:
+  - - '!Amace N!aici'
+- name: group-by-implicit-string-max [Implicit GROUP BY with MAX on string predicate]
+  description: ''
+  query: |-
+    SELECT (MAX(?o) AS ?max)
+    WHERE {
+      ?s dblp:signatureDblpName ?o .
+    }
+  runtime_info:
+    client_time: 0.30590057373046875
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?max
+  results:
+  - - Þröstur Pétursson
+timeout: 180
+index_time: null
+index_size: null
