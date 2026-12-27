@@ -1,0 +1,21 @@
+name: Dblp-medium
+description: Dblp-medium benchmark ran using qlever benchmark-queries
+queries:
+- name: date-year [YEAR function]
+  description: ''
+  query: |-
+    SELECT (sum(year(?o)) AS ?sum)
+    WHERE {
+      ?s dblp:yearOfPublication ?o .
+    }
+  runtime_info:
+    client_time: 0.13351893424987793
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?sum
+  results:
+  - - '17721026967'
+timeout: 180
+index_time: null
+index_size: null
