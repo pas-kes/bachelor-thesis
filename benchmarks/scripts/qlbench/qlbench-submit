@@ -5,8 +5,9 @@
 #
 # A target, like the base, is a branch of my fork, `master`,
 # `upstream:<branch>`, or the path of a local checkout. A local checkout is
-# uploaded first (the files that the Dockerfile copies, without .git),
-# together with its HEAD and a hash of its uncommitted changes. The id of the upload ends with a hash of its files, so
+# uploaded first (the files that the Dockerfile copies and the ones that the
+# checks need, without .git), together with its HEAD and a hash of its
+# uncommitted changes. The id of the upload ends with a hash of its files, so
 # a checkout without changes is not uploaded, built and indexed again, and as
 # the base it takes its stored measurement (see qlbench-measure). Then Home
 # Assistant wakes the PC and hands the job to qlbench-enqueue.
@@ -90,7 +91,7 @@ while [[ $# -gt 0 ]]; do
     --queries) queries="$2"; shift 2 ;;
     --skip-queries) skip_queries="$2"; shift 2 ;;
     --update-rounds) update_rounds="$2"; shift 2 ;;
-    -h|--help) sed -n '2,54p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,55p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     -*) echo "unknown option $1" >&2; exit 2 ;;
     *) targets+=("$1"); shift ;;
   esac
@@ -123,7 +124,7 @@ upload() {
   dirty="$(git -C "$dir" status --porcelain --untracked-files=no)"
   diff_sha="$(git -C "$dir" diff HEAD | shasum -a 256 | cut -d' ' -f1)"
   parts=(Dockerfile CMakeLists.txt CompilationInfo.cmake GitVersion.cmake
-    src test e2e benchmark)
+    Dockerfiles toolchains src test e2e benchmark)
   files_sha="$(cd "$dir" && find "${parts[@]}" -type f ! -name .DS_Store -print0 \
     | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256 | cut -c1-12)"
   id="$(basename "$dir" | tr -c 'A-Za-z0-9_.-\n' '_')-${head:0:8}-$files_sha"
