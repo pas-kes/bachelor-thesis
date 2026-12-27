@@ -1,0 +1,143 @@
+{
+  "reps": 11,
+  "warm_s": 0.9709584579977673,
+  "client_times": [
+    1.0279212659952464,
+    1.0446737500024028,
+    1.0170761830086121,
+    1.0114810439990833,
+    1.0113033119996544,
+    1.033997135993559,
+    1.010680883002351,
+    1.0210401649965206,
+    1.0309016579994932,
+    1.0169566960103111,
+    1.0177116790000582
+  ],
+  "stat_client_times": [
+    1.0192928219912574,
+    1.0276830600050744,
+    1.0304800729936687,
+    1.0214257619954878,
+    1.0395783690037206,
+    0.9797760119981831,
+    1.0291278149961727,
+    1.0339585159963463,
+    0.9867001679958776,
+    0.991875808002078,
+    1.0355331650061999
+  ],
+  "time": {
+    "computeResult": "1015ms",
+    "total": "1016ms"
+  },
+  "runtimeInformation": {
+    "meta": {
+      "query_planning": [
+        {
+          "algorithm": "dynamic-programming",
+          "budget": 1500,
+          "num_candidate_plans": 0,
+          "num_connected_subgraphs": 3,
+          "num_nodes": 1
+        }
+      ],
+      "time_query_planning": 0
+    },
+    "query_execution_tree": {
+      "cache_status": "computed",
+      "children": [
+        {
+          "cache_status": "computed",
+          "children": [
+            {
+              "cache_status": "computed",
+              "children": [
+                {
+                  "cache_status": "computed",
+                  "children": [],
+                  "column_names": [
+                    "?s",
+                    "?o"
+                  ],
+                  "description": "IndexScan PSO ?s <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ?o",
+                  "details": null,
+                  "estimated_column_multiplicities": [
+                    1.9826401472091675,
+                    3152649.25
+                  ],
+                  "estimated_operation_cost": 132411268,
+                  "estimated_size": 132411268,
+                  "estimated_total_cost": 132411268,
+                  "operation_time": 58,
+                  "original_operation_time": 58,
+                  "original_total_time": 58,
+                  "result_cols": 2,
+                  "result_rows": 132411268,
+                  "status": "lazily materialized completed",
+                  "total_time": 58
+                }
+              ],
+              "column_names": [
+                "?s",
+                "?o"
+              ],
+              "description": "Filter (?s = ?o)",
+              "details": null,
+              "estimated_column_multiplicities": [
+                1.9826401472091675,
+                3152649.25
+              ],
+              "estimated_operation_cost": 132543679,
+              "estimated_size": 132411,
+              "estimated_total_cost": 264954947,
+              "operation_time": 956,
+              "original_operation_time": 956,
+              "original_total_time": 1015,
+              "result_cols": 2,
+              "result_rows": 0,
+              "status": "lazily materialized completed",
+              "total_time": 1015
+            }
+          ],
+          "column_names": [
+            "?s"
+          ],
+          "description": "Strip Columns",
+          "details": null,
+          "estimated_column_multiplicities": [
+            1.9826401472091675
+          ],
+          "estimated_operation_cost": 0,
+          "estimated_size": 132411,
+          "estimated_total_cost": 264954947,
+          "operation_time": 0,
+          "original_operation_time": 0,
+          "original_total_time": 1015,
+          "result_cols": 1,
+          "result_rows": 0,
+          "status": "lazily materialized completed",
+          "total_time": 1015
+        }
+      ],
+      "column_names": [
+        "?count (U)"
+      ],
+      "description": "GroupBy (implicit)",
+      "details": null,
+      "estimated_column_multiplicities": [
+        1.0
+      ],
+      "estimated_operation_cost": 0,
+      "estimated_size": 1,
+      "estimated_total_cost": 264954947,
+      "operation_time": 0,
+      "original_operation_time": 0,
+      "original_total_time": 1015,
+      "result_cols": 1,
+      "result_rows": 1,
+      "status": "lazily materialized completed",
+      "total_time": 1015
+    }
+  }
+}
