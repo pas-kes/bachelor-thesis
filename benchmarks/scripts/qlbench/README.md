@@ -79,3 +79,7 @@ benchmarks/scripts/qlbench/qlbench-submit --micro IdCompareThreeWayBenchmark ~/d
 `ssh qlbench` and then `~/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-enqueue status` shows the queue, `journalctl --user -u qlbench-worker -f` the worker, `~/qlbench/runs/<job>/worker.log` everything of one job. `touch ~/qlbench/no-poweroff` keeps the PC on.
 
 `qlbench-enqueue cancel <job-id> [reason]` cancels a job. A queued job goes straight to `~/qlbench/cancelled/`. For the running job the worker stops the current step with all its processes and containers within a minute, sets `bench-cpu normal` and removes the lock file. A cancelled job is not published and does not start again after a reboot, its log stays in `~/qlbench/runs/<job-id>/`.
+
+If the PC or the worker stops during a job, the job starts again, after three starts it goes to `~/qlbench/failed/`. When less than 40 GB are free, the worker first deletes the server logs of old jobs (`*.metrics-log.jsonl`, large after update benchmarks and not published), then the builds, sources and indexes that were not used for the longest time.
+
+The card in Home Assistant shows the expected end of the running job, from the times that the same steps took in the last jobs (`~/qlbench/step-times.json`). It is missing until every step of the job ran once before. All finished jobs are in `sensor.qlbench_jobs`.

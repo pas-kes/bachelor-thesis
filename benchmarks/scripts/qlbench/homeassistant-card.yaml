@@ -1,6 +1,7 @@
 # Dashboard card for qlbench, a list like the runs of GitHub Actions: the
-# running job with its step, progress and running time, the queue and the
-# last finished jobs with their ratios and duration, with buttons below. New
+# running job with its step, progress and expected end, the queue, the last
+# finished jobs with their results, and all older jobs behind "All jobs", with
+# buttons below. New
 # job opens a form below the buttons, like "Run workflow" of GitHub Actions:
 # branch and base at the top, toggles for layouts, C++ standard and datasets,
 # the rarely changed options behind "More options", and Run only once the job
@@ -9,8 +10,10 @@
 # in Home Assistant. In a dashboard: Edit, Add card, Manual, paste this. Needs
 # the package homeassistant.yaml.
 #
-# Ratios: green below 0.95 (faster than the base), red above 1.05 (slower),
-# grey in between (noise).
+# Changes of the time against the base: green for more than 5 % faster, red
+# for more than 5 % slower, grey in between (noise). The finished jobs are a
+# card of their own, because the card above changes every minute, which would
+# close "All jobs" again.
 type: vertical-stack
 cards:
   - type: markdown
@@ -37,43 +40,68 @@ cards:
       {%- set secs = (now() - as_datetime(j.started)).total_seconds() | int if j.get('started') else 0 %}
       {%- set elapsed = (secs // 3600) ~ ' h ' ~ '%02d' | format(secs % 3600 // 60) ~ ' min' if secs >= 3600 else (secs // 60) ~ ' min' %}
       {%- set filled = ((j.get('percent') or 0) / 10) | int %}
-      <td><b>{{ j.targets }}</b> <font color="{{ grey }}">vs {{ j.base }}</font><br>
-      <sub>{{ j.get('phase') or a.step }}{{ ' · ' ~ j.detail if j.get('detail') }}</sub><br>
-      <sub><font color="{{ grey }}">{{ j.layouts }} · {{ j.datasets }} {{ j.micro }} · priority {{ j.priority }} · #{{ j.id }}</font></sub></td>
+      <td><b>{{ j.targets }}</b> <font color="{{ grey }}">{{ j.commits }}{{ ' vs ' ~ j.base if not j.check }}</font><br>
+      <sub>{{ j.what }} · {{ j.layouts }}</sub><br>
+      <sub><b>{{ j.get('phase') or a.step }}</b>{{ ' · ' ~ j.detail if j.get('detail') }}</sub><br>
+      <sub><font color="{{ grey }}">priority {{ j.priority }} · #{{ j.id }}</font></sub></td>
       <td align="right"><sub><font color="{{ yellow }}">{{ '█' * filled }}{{ '░' * (10 - filled) }} {{ j.percent if j.get('percent') is not none else '?' }} %</font><br>
-      <font color="{{ grey }}">running for {{ elapsed }}</font><br>
-      <font color="{{ grey }}">submitted {{ j.submitted }}</font></sub></td>
+      {%- if j.get('eta') %}
+      {%- set eta = as_local(as_datetime(j.eta)) %}
+      {%- set left = [(eta - now()).total_seconds() | int, 0] | max %}
+      <b>done about {{ eta.strftime('%H:%M' if eta.date() == now().date() else '%a %H:%M') }}</b><br>
+      <font color="{{ grey }}">{{ (left // 3600) ~ ' h ' ~ '%02d' | format(left % 3600 // 60) if left >= 3600 else left // 60 }} min left</font><br>
+      {%- endif %}
+      <font color="{{ grey }}">running for {{ elapsed }}</font></sub></td>
       </tr>
       {%- endfor %}
       {%- for j in a.queue or [] %}
       <tr>
       <td width="32"><font color="{{ grey }}"><ha-icon icon="mdi:clock-outline"></ha-icon></font></td>
-      <td><b>{{ j.targets }}</b> <font color="{{ grey }}">vs {{ j.base }}</font><br>
-      <sub><font color="{{ grey }}">{{ j.layouts }} · {{ j.datasets }} {{ j.micro }} · priority {{ j.priority }} · #{{ j.id }}</font></sub></td>
-      <td align="right"><sub><font color="{{ grey }}">queued<br>{{ j.submitted }}</font></sub></td>
-      </tr>
-      {%- endfor %}
-      {%- for j in a.recent or [] %}
-      <tr>
-      <td width="32"><font color="{{ green if j.ok else grey if j.get('cancelled') else red }}"><ha-icon icon="{{ 'mdi:check-circle' if j.ok else 'mdi:cancel' if j.get('cancelled') else 'mdi:close-circle' }}"></ha-icon></font></td>
-      <td><b>{{ j.targets }}</b> <font color="{{ grey }}">vs {{ j.base }}</font><br>
-      <sub>
-      {%- if j.get('cancelled') %}<font color="{{ grey }}">cancelled</font>
-      {%- elif not j.ok %}<font color="{{ red }}">failed</font>
-      {%- elif j.get('result') is iterable and j.result is not string and j.result %}
-      {%- for r in j.result %}{{ ' · ' if not loop.first }}{{ r.label }} <b><font color="{{ red if r.ratio | float(1) > 1.05 else green if r.ratio | float(1) < 0.95 else grey }}">{{ r.ratio }}</font></b>{% endfor %}
-      {%- else %}<font color="{{ grey }}">{{ j.layouts }} · {{ j.datasets }} {{ j.micro }}</font>
-      {%- endif %}</sub></td>
-      <td align="right"><sub>{% if j.report %}<a href="{{ j.report }}">report</a>{% endif %}<br><font color="{{ grey }}">{{ j.get('finished', '') }}{{ ' · took ' ~ j.duration if j.get('duration') }}</font></sub></td>
+      <td><b>{{ j.targets }}</b> <font color="{{ grey }}">{{ j.commits }}{{ ' vs ' ~ j.base if not j.check }}</font><br>
+      <sub>{{ j.what }} · {{ j.layouts }}</sub><br>
+      <sub><font color="{{ grey }}">priority {{ j.priority }} · #{{ j.id }}</font></sub></td>
+      <td align="right"><sub><font color="{{ grey }}">{{ loop.index }}. in the queue<br>since {{ j.submitted }}</font></sub></td>
       </tr>
       {%- endfor %}
       </table>
-      {%- if not (a.running or a.queue or a.recent) %}
-      No jobs yet.
-      {%- endif %}
 
       <sub><font color="{{ grey }}">Status of {{ a.updated }}</font>
       {%- if a.get('disk') %} · <font color="{{ red if a.disk.free_gb < 30 else grey }}">disk {{ a.disk.free_gb }} of {{ a.disk.total_gb }} GB free</font>{% endif %}</sub>
+      {%- endif %}
+  - type: markdown
+    content: |
+      {%- set jobs = state_attr('sensor.qlbench_jobs', 'jobs') or [] -%}
+      {%- set green, red, grey = '#1a7f37', '#cf222e', '#59636e' -%}
+      {%- set color = {'ok': green, 'failed': red, 'good': green, 'bad': red} -%}
+      {%- set icon = {'ok': 'mdi:check-circle', 'failed': 'mdi:close-circle'} -%}
+      {%- if not jobs %}
+      No finished jobs yet.
+      {%- else %}
+      <table width="100%">
+      {%- for j in jobs[:8] %}
+      <tr>
+      <td width="32"><font color="{{ color.get(j.status, grey) }}"><ha-icon icon="{{ icon.get(j.status, 'mdi:cancel') }}"></ha-icon></font></td>
+      <td><b>{{ j.targets }}</b> <font color="{{ grey }}">{{ j.commits }}{{ ' vs ' ~ j.base if not j.check }}</font><br>
+      <sub>{{ j.what }} · {{ j.layouts }}</sub>
+      {%- if j.status != 'ok' %}<br><sub><font color="{{ color.get(j.status, grey) }}">{{ j.status }}</font> {{ j.reason | e }}</sub>{% endif %}
+      {%- for w in j.warnings %}<br><sub><font color="{{ red }}">{{ w }}</font></sub>{% endfor %}
+      {%- for l in j.lines[:6] %}<br><sub>{{ l.label }} <b><font color="{{ color.get(l.tone, grey) }}">{{ l.change }}</font></b> <font color="{{ grey }}">{{ l.text | e }}</font></sub>{% endfor %}
+      {%- if j.lines | count > 6 %}<br><sub><font color="{{ grey }}">{{ j.lines | count - 6 }} more in the report</font></sub>{% endif %}</td>
+      <td align="right"><sub>{% if j.report %}<a href="{{ j.report }}">report</a><br>{% endif %}<font color="{{ grey }}">{{ j.finished }}{{ '<br>took ' ~ j.duration if j.duration }}</font></sub></td>
+      </tr>
+      {%- endfor %}
+      </table>
+      {%- if jobs | count > 8 %}
+      <details><summary>All jobs ({{ jobs | count }}, {{ jobs | selectattr('status', 'eq', 'failed') | list | count }} failed)</summary>
+      <table width="100%">
+      {%- for j in jobs[8:400] %}
+      <tr><td><sub><font color="{{ grey }}">{{ j.finished }}</font></sub></td>
+      <td><sub><font color="{{ color.get(j.status, grey) }}">{{ '✓' if j.status == 'ok' else '✗' if j.status == 'failed' else '–' }}</font> <b>{{ j.targets }}</b> {{ j.what }}
+      {%- for l in j.lines[:3] %} <font color="{{ color.get(l.tone, grey) }}">{{ l.change }}</font>{% endfor %}</sub></td>
+      <td align="right"><sub>{% if j.report %}<a href="{{ j.report }}">report</a>{% endif %}</sub></td></tr>
+      {%- endfor %}
+      </table></details>
+      {%- endif %}
       {%- endif %}
   - type: horizontal-stack
     cards:

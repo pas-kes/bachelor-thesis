@@ -43,9 +43,23 @@ template:
           step: "{{ trigger.json.step }}"
           running: "{{ trigger.json.running }}"
           queue: "{{ trigger.json.queue }}"
-          recent: "{{ trigger.json.recent }}"
           disk: "{{ trigger.json.disk }}"
           updated: "{{ trigger.json.updated }}"
+      # All finished jobs, the state is their number. They only come when the
+      # list can have changed, otherwise the sensor keeps the last ones. The
+      # recorder stores no attributes above 16 KB and warns about them,
+      # `recorder: exclude: entities: [sensor.qlbench_jobs]` in
+      # configuration.yaml stops the warning.
+      - name: qlbench jobs
+        unique_id: qlbench_jobs
+        icon: mdi:format-list-checks
+        state: >-
+          {{ trigger.json.jobs | count if trigger.json.jobs is defined
+             else this.state }}
+        attributes:
+          jobs: >-
+            {{ trigger.json.jobs if trigger.json.jobs is defined
+               else this.attributes.get('jobs', []) }}
 
   # The job of the form and whether it can be sent: the state is "ok" or the
   # first problem, the card shows it and offers Run only with "ok".

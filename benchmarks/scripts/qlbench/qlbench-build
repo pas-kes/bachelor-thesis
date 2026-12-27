@@ -264,7 +264,11 @@ def main():
     log = args.log or (c.ROOT / "runs" / f"build-{args.key}-{args.layout}.log")
     out.mkdir(parents=True, exist_ok=True)
     (c.ROOT / "runs").mkdir(exist_ok=True)
-    missing = [t for t in args.targets if not (out / t).exists()]
+    # A binary counts only with its entry in build-info.json, which is written
+    # last. Without it a cancelled job stopped in the middle of the copy.
+    built = (c.build_info(args.key, args.layout) or {}).get("targets", {})
+    missing = [t for t in args.targets
+               if not (out / t).exists() or t not in built]
     if not missing:
         c.say(f"{out.name}: all targets exist", log)
         return
@@ -319,7 +323,9 @@ def main():
         found = [p for p in found if p.is_file()]
         if len(found) != 1:
             sys.exit(f"expected one binary {t} in the build dir, found {found}")
-        shutil.copy2(found[0], out / t)
+        # Renamed, so that nobody ever runs half a binary.
+        shutil.copy2(found[0], out / f"{t}.tmp")
+        (out / f"{t}.tmp").rename(out / t)
     info = c.build_info(args.key, args.layout) or {"targets": {}}
     gcc = c.output(["docker", "run", "--rm", image,
                     "gcc" if cpp == 20 else "gcc-8", "-dumpfullversion"],

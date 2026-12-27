@@ -219,7 +219,7 @@ def same_job(job):
     """The id of a queued or running job with the same content, or None.
     qlbench-submit enqueues a job directly when Home Assistant is too slow, so
     the same job can come twice."""
-    times = ("id", "submitted", "started", "finished")
+    times = ("id", "submitted", "started", "starts", "finished")
 
     def content(j):
         return json.dumps({**{k: v for k, v in j.items() if k not in times},
@@ -227,8 +227,7 @@ def same_job(job):
                            "targets": [t["key"] for t in j["targets"]]},
                           sort_keys=True)
     for folder in ("queue", "running"):
-        for path in (c.ROOT / folder).glob("*.json"):
-            other = c.read_json(path)
+        for _, other in c.read_jobs(folder):
             if content(other) == content(job):
                 return other["id"]
     return None

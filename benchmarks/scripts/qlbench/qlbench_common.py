@@ -12,6 +12,7 @@ Everything lives below ~/qlbench on the benchmark PC:
     data/<dataset>/  Qleverfile, input file and <dataset>.benchmark.tsv
     queue/ running/ done/ failed/ cancelled/   jobs as JSON files
     cancel/<job>     asks the worker to stop the running job <job>
+    dashboard/<job>.json   the finished job in the list of Home Assistant
     runs/<job>/      logs, raw results and report.md of one job
 """
 import csv
@@ -21,12 +22,13 @@ import os
 import re
 import shlex
 import shutil
+import statistics
 import subprocess
 import sys
 import time
 import urllib.error
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 # QLBENCH_ROOT only for tests on another machine.
@@ -89,6 +91,11 @@ QLEVER = shutil.which("qlever") or str(Path.home() / ".local/bin/qlever")
 UPSTREAM = "https://github.com/ad-freiburg/qlever.git"
 FORK = "https://github.com/pas-kes/qlever.git"
 
+# Raise it when finished_job changes, the kept entries are computed again.
+DASHBOARD_VERSION = 1
+# The card shows this many finished jobs with all details.
+FULL_JOBS = 8
+
 # Columns of benchmarks/automated/automated-history.csv.
 HISTORY_COLUMNS = ["date", "job", "kind", "dataset", "measurement", "base",
            "base_commit", "target", "target_commit", "layout", "rounds",
@@ -118,8 +125,12 @@ def say(message, log=None):
     # of `qlbench-source`).
     print(line, file=sys.stderr, flush=True)
     if log:
-        with open(log, "a") as f:
-            f.write(line + "\n")
+        # A full disk must not turn a message into a crash of the worker.
+        try:
+            with open(log, "a") as f:
+                f.write(line + "\n")
+        except OSError as error:
+            print(f"cannot write to {log}: {error}", file=sys.stderr, flush=True)
 
 
 def run(cmd, log=None, check=True, **kwargs):
@@ -396,44 +407,224 @@ def cancel_file(job_id):
     return ROOT / "cancel" / job_id
 
 
+def read_jobs(folder):
+    """The (path, job) of every job in `folder`, sorted by file name. A file
+    that moved just now or is not valid JSON is left out."""
+    jobs = []
+    for path in sorted((ROOT / folder).glob("*.json")):
+        try:
+            jobs.append((path, read_json(path)))
+        except (OSError, ValueError) as error:
+            say(f"cannot read {path}: {error}")
+    return jobs
+
+
+def source_name(source):
+    """The short name of a base or target: the branch, or the directory of an
+    uploaded checkout."""
+    return Path(source["path"]).name if source.get("path") \
+        else source["branch"]
+
+
+def source_commit(source):
+    """The commit of a base or target, with a + for uncommitted changes."""
+    return (source.get("sha") or source.get("head") or "")[:8] \
+        + ("+" if source.get("dirty") else "")
+
+
+def entry_name(job, key, layout):
+    """Like entry_label, but with the short name of the base or target."""
+    for source in [job["base"], *job["targets"]]:
+        if source["key"] == key:
+            return f"{source_name(source)} {layout}"
+    return entry_label(key, layout)
+
+
+def job_parts(job):
+    """What a job runs, like ["Sparqloscope dblp-medium x3", "micro X x9"]."""
+    datasets = " ".join(job.get("datasets", []))
+    if job.get("checks"):
+        return ["checks " + " ".join(job["checks"])]
+    parts = []
+    if datasets and job.get("rounds"):
+        only = ", ".join(job.get("queries") or [])
+        only = only if len(only) <= 60 else f"{len(job['queries'])} patterns"
+        parts.append(f"Sparqloscope {datasets} x{job['rounds']}"
+                     + (f" (only {only})" if only else ""))
+    if job.get("micro"):
+        names = " ".join(m.removesuffix("Benchmark") for m in job["micro"])
+        parts.append(f"micro {names} x{job['reps']}")
+    if job.get("profile"):
+        parts.append(f"profile of {len(job['profile'])} queries on {datasets}")
+    if job.get("update_rounds"):
+        parts.append(f"updates {datasets} x{job['update_rounds']}")
+    return parts
+
+
 def job_summary(job):
-    """The fields of a job that the table in Home Assistant shows."""
+    """The fields of a job that the list in Home Assistant shows."""
     return {"id": job["id"], "priority": job["priority"],
-            "base": job["base"]["branch"],
-            "targets": " ".join(t["branch"] for t in job["targets"]),
+            "base": source_name(job["base"]),
+            "base_commit": source_commit(job["base"]),
+            "targets": ", ".join(map(source_name, job["targets"])),
+            "commits": ", ".join(dict.fromkeys(
+                map(source_commit, job["targets"]))),
             "layouts": " ".join(job["layouts"]) + (
                 "" if job.get("cpp", [20]) == [20]
                 else " C++" + "/".join(map(str, job["cpp"]))),
-            "datasets": " ".join(job["datasets"]),
-            "micro": " ".join(job["micro"]),
+            "what": ", ".join(job_parts(job)),
+            "check": bool(job.get("checks")),
             "submitted": job["submitted"][5:16].replace("T", " ")}
 
 
-def job_result(job_id):
-    """Sparqloscope ratios of a finished job for the dashboard: per target
-    the ratio against the base in the same layout, and for a split build of
-    the base itself the ratio against legacy."""
-    path = ROOT / "runs" / job_id / "history.csv"
-    if not path.exists():
-        return []
-    with open(path, newline="") as f:
-        rows = [r for r in csv.DictReader(f)
-                if r["kind"] == "sparqloscope"]
-    result = []
-    for r in rows:
-        if r["target_commit"] != r["base_commit"] and r["ratio_same_layout"]:
-            result.append({"label": f"{r['dataset']} {r['layout']}",
-                           "ratio": r["ratio_same_layout"]})
-        elif is_split(r["layout"]) and r["ratio_vs_legacy"]:
-            result.append({"label": f"{r['dataset']} {r['layout']} vs legacy",
-                           "ratio": r["ratio_vs_legacy"]})
-    return result
+def percent_text(ratio):
+    return f"{100 * (ratio - 1):+.1f} %"
+
+
+# Below this change a query or a micro benchmark counts as noise.
+NOISE = 0.05
+
+
+def job_result(job):
+    """The results of a finished job for the dashboard, as (lines, warnings).
+    One line per build and dataset or micro benchmark: the change of the time
+    against the base in the same layout (for a split build of the base itself
+    against legacy), how many queries are clearly faster or slower, and the
+    slowest one. For a check one line per check."""
+    run = ROOT / "runs" / job["id"]
+    lines, warnings = [], []
+    for path in sorted(run.glob("check-*.json")):
+        r = read_json(path)
+        lines.append({"label": f"{r['check']} "
+                      f"{entry_name(job, r['key'], r['layout'])}",
+                      "tone": "good" if r["status"] == "ok" else "bad",
+                      "change": r["status"], "text": r["summary"][:120]})
+    if not (run / "history.csv").exists():
+        return lines, warnings
+
+    def rows_of(name):
+        if not (run / name).exists():
+            return []
+        with open(run / name, newline="") as f:
+            return list(csv.DictReader(f))
+
+    def ratio_of(row):
+        """The ratio to show, and what it compares with."""
+        # Two uploads of one commit have the same commit text, so the name
+        # counts too.
+        if (row["target"], row["target_commit"]) != (row["base"],
+                                                     row["base_commit"]):
+            return row["ratio_same_layout"], ""
+        if is_split(row["layout"]):
+            return row["ratio_vs_legacy"], " base vs legacy"
+        return "", ""
+
+    def build_of(row, kind):
+        return kind, row["dataset"], row["target"], row["layout"]
+
+    # The single ratios: of the queries, and of the micro benchmark cases.
+    single, total, failed, mismatch, valid = {}, {}, 0, 0, True
+    for kind, name, rows in (
+            ("sparqloscope", "query", rows_of("queries.csv")),
+            ("micro", "measurement", rows_of("history.csv"))):
+        for row in rows:
+            ratio, _ = ratio_of(row)
+            if ratio and row.get("kind", kind) == kind and float(ratio) > 0:
+                single.setdefault(build_of(row, kind), []).append(
+                    (float(ratio), row[name].rpartition(" / ")[2]))
+    for row in rows_of("history.csv"):
+        ratio, against = ratio_of(row)
+        valid = valid and row["valid"] == "True"
+        failed = max(failed, int(row["failed"] or 0))
+        mismatch = max(mismatch, int(row["size_mismatch"] or 0))
+        if ratio:
+            total.setdefault(build_of(row, row["kind"]),
+                             (float(ratio), against))
+    names = {s["branch"]: source_name(s) for s in job["targets"]}
+    for build, (ratio, against) in total.items():
+        kind, dataset, target, layout = build
+        ratios = sorted(single.get(build, []))
+        if kind == "micro" and ratios:
+            ratio = geomean([r for r, _ in ratios])
+        faster = sum(r < 1 - NOISE for r, _ in ratios)
+        slower = sum(r > 1 + NOISE for r, _ in ratios)
+        text = f"{faster} faster, {slower} slower of {len(ratios)}" \
+            if ratios else ""
+        if slower:
+            text += f", worst {ratios[-1][1][:60]} {percent_text(ratios[-1][0])}"
+        elif faster:
+            text += f", best {ratios[0][1][:60]} {percent_text(ratios[0][0])}"
+        name = names.get(target, "") if len(job["targets"]) > 1 \
+            and not against else ""
+        lines.append({
+            "label": " ".join(filter(None, [
+                name, dataset.removesuffix("Benchmark"), layout])) + against,
+            "tone": "bad" if ratio > 1 + NOISE else
+                    "good" if ratio < 1 - NOISE else "",
+            "change": percent_text(ratio), "text": text,
+            "base": bool(against)})
+    # The targets first, they are what the job is about.
+    lines.sort(key=lambda l: l.get("base", False))
+    if failed:
+        warnings.append(f"{failed} queries failed")
+    if mismatch:
+        warnings.append(f"{mismatch} result sizes differ")
+    if not valid:
+        warnings.append("CPU was not quiet, not valid")
+    return lines, warnings
 
 
 def duration_text(seconds):
     minutes = int(seconds) // 60
     return f"{minutes // 60} h {minutes % 60:02d} min" if minutes >= 60 \
         else f"{minutes} min"
+
+
+# The learned seconds of the steps, for the expected end of a job: per key
+# (kind, dataset, queries) the last LEARN seconds per unit of work.
+LEARN = 5
+
+
+def step_times():
+    try:
+        return read_json(ROOT / "step-times.json")
+    except (OSError, ValueError):
+        return {}
+
+
+def learn_step_time(key, seconds):
+    times = step_times()
+    # The keys used last are at the end, the oldest ones go.
+    times[key] = [*times.pop(key, []), round(seconds, 1)][-LEARN:]
+    write_json(ROOT / "step-times.json", dict(list(times.items())[-200:]))
+
+
+def seconds_left(step, finished, reused):
+    """The expected seconds until the job is done, or None if a step is new.
+    `finished` of the `size` units of the current step are done, `reused` of
+    them took no time."""
+    times = step_times()
+
+    def learned(key):
+        return statistics.median(times[key]) if times.get(key) else None
+
+    size = step.get("size", 0) - reused
+    left = 0
+    if size > 0:
+        elapsed = time.time() - step["since"]
+        measured = finished - reused
+        # The time of this step itself says more as soon as a part is done.
+        per_unit = learned(step["key"])
+        if measured >= 0.2 * size or (per_unit is None and measured >= 1):
+            per_unit = elapsed / measured
+        if per_unit is None:
+            return None
+        left = max(0, per_unit * size - elapsed)
+    for key, later_size in step.get("later", []):
+        if learned(key) is None:
+            return None
+        left += learned(key) * later_size
+    return left
 
 
 def running_progress(job, step):
@@ -448,30 +639,46 @@ def running_progress(job, step):
         with open(log, "rb") as f:
             f.seek(max(0, log.stat().st_size - 4 * 2**20))
             text = f.read().decode(errors="replace")
-    done, detail, kind = step.get("done", 0), "", step.get("kind")
+    # Only this start of the job, it may have run before a reboot already.
+    text = text[max(0, text.rfind(f"] job {job['id']} started")):]
+    finished, reused, detail, kind = 0, 0, "", step.get("kind")
     if kind == "build":
         # The ninja lines after the last start of a build container.
         part = text[text.rfind("--name qlbench-build-"):]
         found = re.findall(r"^\[(\d+)/(\d+)\] ", part, re.M)
         if found:
             n, m = map(int, found[-1])
-            done += n / m
+            finished = n / m
             detail = f"compiling {n}/{m}"
         else:
             detail = "configuring"
     elif kind in ("measure", "micro"):
-        pattern = (rf"^\[[^\]]*\] {re.escape(step.get('dataset', ''))} round "
-                   r"(\d+/\d+): (\S+)(?: \(reused\))?$") if kind == "measure" else \
+        dataset = re.escape(step.get("dataset", ""))
+        pattern = (rf"^\[[^\]]*\] {dataset} round "
+                   r"(\d+/\d+): (\S+)( \(reused\))?$") if kind == "measure" else \
             r"^\[[^\]]*\] (\S+) rep (\d+/\d+): (\S+)$"
         started = list(dict.fromkeys(re.findall(pattern, text, re.M)))
         if started:
-            done += len(started) - 1
+            finished = len(started) - 1
             last = started[-1]
+            if kind == "measure":
+                reused = sum(bool(s[2]) for s in started)
+                # Reused rounds are done at once.
+                finished = max(finished, reused)
             detail = (f"round {last[0]}: {last[1]}" if kind == "measure"
                       else f"{last[0]} rep {last[1]}: {last[2]}")
+    # `local-<directory>-<hash>:<layout>` is too long for the dashboard.
+    for source in [job["base"], *job["targets"]]:
+        if source.get("key"):
+            detail = detail.replace(source["key"], source_name(source))
     total = step.get("total", 0)
+    left = seconds_left(step, finished, reused) if "since" in step else None
     return {"phase": step.get("text", ""), "detail": detail,
-            "percent": int(100 * done / total) if total else None}
+            "percent": int(100 * (step.get("done", 0) + finished) / total)
+            if total else None,
+            "eta": "" if left is None else
+            (datetime.now().astimezone() + timedelta(seconds=left))
+            .isoformat(timespec="seconds")}
 
 
 def disk_usage():
@@ -480,66 +687,108 @@ def disk_usage():
     return {"free_gb": round(usage.free / 1e9), "total_gb": round(usage.total / 1e9)}
 
 
-def report_status(step=None, state=None, **progress):
-    """Send the queue, the running job with its progress and the last
-    finished jobs to Home Assistant. `step` and `progress` (done, total,
-    kind, dataset) describe the current step of the worker. A failure is
-    only logged, it never stops a job."""
+def finished_job(path, job):
+    """The entry of a finished job in the list of Home Assistant. It is
+    computed once and then kept in dashboard/, because the list has every job
+    and qlbench-cleanup deletes old runs."""
+    run = ROOT / "runs" / job["id"]
+    cache = ROOT / "dashboard" / f"{job['id']}.json"
+    if cache.exists():
+        entry = read_json(cache)
+        if entry.get("version") == DASHBOARD_VERSION:
+            return entry
+    # Older jobs have no "finished". The rename to done/ keeps the mtime of
+    # the start, the last line of the worker log is the end.
+    log = run / "worker.log"
+    end = datetime.fromisoformat(job["finished"]) if job.get("finished") else \
+        datetime.fromtimestamp((log if log.exists() else path)
+                               .stat().st_mtime).astimezone()
+    status = {"done": "ok"}.get(path.parent.name, path.parent.name)
+    reason = {"cancelled": job.get("cancel_reason", ""),
+              "failed": job.get("error", "")}.get(status, "")
+    report = run / "report.md"
+    if status == "failed" and not reason and report.exists():
+        # Older jobs have the error only in the report, after the title and
+        # the dates.
+        reason = "".join(report.read_text().split("\n\n")[2:3])
+        reason = re.sub(r"^(qlbench-\w+) .* (failed \(exit code \d+\))$",
+                        r"\1 \2", reason, flags=re.S)
+    try:
+        lines, warnings = job_result(job) if status == "ok" else ([], [])
+    except (OSError, ValueError, KeyError) as error:
+        lines, warnings = [], [f"results not readable: {error!r}"]
+    if job.get("checks") and any(l["tone"] == "bad" for l in lines):
+        status = "failed"
+    entry = {**job_summary(job), "version": DASHBOARD_VERSION,
+             "status": status, "reason": reason[:300],
+             "end": end.isoformat(timespec="seconds"),
+             "finished": end.strftime("%m-%d %H:%M"),
+             "duration": duration_text(
+                 (end - datetime.fromisoformat(job["started"]))
+                 .total_seconds()) if job.get("started") else "",
+             "lines": lines, "warnings": warnings,
+             # A cancelled job is not published.
+             "report": "" if status == "cancelled"
+             else REPORT_URL.format(job["id"])}
+    cache.parent.mkdir(exist_ok=True)
+    write_json(cache, entry)
+    return entry
+
+
+def report_status(step=None, state=None, history=None, **progress):
+    """Send the queue, the running job with its progress and all finished
+    jobs to Home Assistant. `step` and `progress` (see Progress in
+    qlbench-worker) describe the current step of the worker. The finished
+    jobs only go along with `history`, by default when no step starts. A
+    failure is only logged, it never stops a job."""
+    try:
+        send_status(step, state, step is None if history is None else history,
+                    progress)
+    except Exception as error:
+        say(f"status to Home Assistant failed: {error!r}")
+
+
+def send_status(step, state, history, progress):
     step_file = ROOT / "step.json"
     if step is not None:
         write_json(step_file, {"text": step, **progress})
     if not HA_WEBHOOK.exists():
         return
     current = read_json(step_file) if step_file.exists() else {}
-    running = []
-    for path in sorted((ROOT / "running").glob("*.json")):
-        job = read_json(path)
-        running.append({**job_summary(job), **running_progress(job, current),
-                        "started": job.get("started", "")})
-    queue = [read_json(p) for p in sorted((ROOT / "queue").glob("*.json"))]
-    def end_time(path, job):
-        # Older jobs have no "finished". The rename to done/ keeps the mtime
-        # of the start, the last line of the worker log is the end.
-        if job.get("finished"):
-            return datetime.fromisoformat(job["finished"])
-        log = ROOT / "runs" / job["id"] / "worker.log"
-        return datetime.fromtimestamp((log if log.exists() else path)
-                                      .stat().st_mtime).astimezone()
-
-    finished = sorted(((end_time(p, j), p, j) for p in
-                       [*(ROOT / "done").glob("*.json"),
-                        *(ROOT / "failed").glob("*.json"),
-                        *(ROOT / "cancelled").glob("*.json")]
-                       for j in [read_json(p)]),
-                      key=lambda e: e[0], reverse=True)[:5]
-    recent = []
-    for end, path, job in finished:
-        took = (duration_text((end - datetime.fromisoformat(job["started"]))
-                              .total_seconds()) if job.get("started") else "")
-        cancelled = path.parent.name == "cancelled"
-        recent.append({**job_summary(job), "ok": path.parent.name == "done",
-                       "cancelled": cancelled,
-                       "finished": end.strftime("%m-%d %H:%M"),
-                       "duration": took,
-                       "result": job_result(job["id"]),
-                       # A cancelled job is not published.
-                       "report": "" if cancelled
-                       else REPORT_URL.format(job["id"])})
+    running = [{**job_summary(job), **running_progress(job, current),
+                "started": job.get("started", "")}
+               for _, job in read_jobs("running")]
     status = {
         "state": state or ("running" if running else "idle"),
         "step": current.get("text", "") if running else "",
         "running": running,
-        "queue": [job_summary(j) for j in queue],
-        "recent": recent,
+        "queue": [job_summary(job) for _, job in read_jobs("queue")],
         "disk": disk_usage(),
         "updated": datetime.now().strftime("%Y-%m-%d %H:%M")}
+    if history:
+        jobs = []
+        for folder in ("done", "failed", "cancelled"):
+            for path, job in read_jobs(folder):
+                try:
+                    jobs.append(finished_job(path, job))
+                except (OSError, ValueError, KeyError) as error:
+                    say(f"cannot show {path}: {error!r}")
+        jobs.sort(key=lambda j: datetime.fromisoformat(j["end"]), reverse=True)
+        # Home Assistant limits an attribute to 256 KB, so only the first jobs
+        # have every field, and there are at most 500.
+        status["jobs"] = [
+            j if i < FULL_JOBS else
+            {"status": j["status"], "targets": j["targets"][:80],
+             "what": j["what"][:100], "finished": j["finished"],
+             "report": j["report"],
+             "lines": [{"change": l["change"], "tone": l["tone"]}
+                       for l in ([l for l in j["lines"] if not l.get("base")]
+                                 or j["lines"])[:3]]}
+            for i, j in enumerate(jobs[:500])]
     request = urllib.request.Request(
         HA_WEBHOOK.read_text().strip(), data=json.dumps(status).encode(),
         headers={"Content-Type": "application/json"}, method="POST")
-    try:
-        urllib.request.urlopen(request, timeout=5).close()
-    except OSError as error:
-        say(f"status to Home Assistant failed: {error}")
+    urllib.request.urlopen(request, timeout=5).close()
 
 
 # Hardware counters of `perf stat`. Equal instructions with more cycles point

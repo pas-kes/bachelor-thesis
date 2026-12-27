@@ -14,6 +14,7 @@ import argparse
 import shutil
 import subprocess
 import sys
+import time
 
 import qlbench_common as c
 
@@ -54,9 +55,21 @@ def main():
     if args.sha and not c.SHA_RE.match(args.sha):
         sys.exit(f"invalid SHA: {args.sha}")
 
+    # A commit never changes, so the sources of an earlier job need no network.
+    if args.sha and (c.source_dir(args.sha[:12]) / "CMakeLists.txt").exists():
+        print(args.sha[:12])
+        return
+
     mirror = ensure_mirror()
-    c.run(["git", "-C", mirror, "fetch", "-q", remote,
-           f"+refs/heads/{branch}:refs/remotes/{remote}/{branch}"])
+    # Right after the PC wakes up the network may not be there yet.
+    fetch = ["git", "-C", mirror, "fetch", "-q", remote,
+             f"+refs/heads/{branch}:refs/remotes/{remote}/{branch}"]
+    for _ in range(3):
+        if c.run(fetch, check=False) == 0:
+            break
+        time.sleep(10)
+    else:
+        c.run(fetch)
     sha = args.sha or c.output(["git", "-C", mirror, "rev-parse",
                                 f"refs/remotes/{remote}/{branch}"])
     # The branch may have moved on since the job was submitted. The old commit

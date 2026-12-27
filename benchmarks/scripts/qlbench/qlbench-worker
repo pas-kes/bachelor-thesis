@@ -33,6 +33,9 @@ A job with `"checks"` measures nothing: after step 1 it runs qlbench-check for
 every target, layout and check on the normal CPUs, and then publishes the
 report like step 6.
 
+A job whose run took the worker or the PC down starts again, at most
+MAX_STARTS times, then it goes to failed/.
+
 When the queue was empty for 10 minutes, nobody is connected over SSH, no
 tmux runs and ~/qlbench/no-poweroff does not exist, it runs `sudo poweroff`.
 """
@@ -45,6 +48,7 @@ import sys
 import threading
 import time
 import traceback
+from contextlib import contextmanager, suppress
 from datetime import datetime
 from pathlib import Path
 
@@ -53,6 +57,12 @@ import qlbench_common as c
 IDLE_SECONDS = 600
 MIN_FREE_GB = 40
 GZIP_ABOVE = 256 * 1024
+MAX_STARTS = 3
+# The log that the server writes next to its index. After an update benchmark
+# it has the text of every update (up to 360 MB per round), the stream of
+# qlbench-update has the same triples. So it is not published, and it goes
+# first when the disk is full.
+SERVER_LOG = "*.metrics-log.jsonl"
 LOCK = c.ROOT / "measuring.lock"
 
 
@@ -96,6 +106,14 @@ def remove_containers(log):
         c.run(["docker", "rm", "-f", *names], log, check=False)
 
 
+def last_line(log):
+    """The last line of the log, for a failed script the reason."""
+    with open(log, "rb") as f:
+        f.seek(max(0, os.path.getsize(log) - 2000))
+        lines = f.read().decode(errors="replace").split("\n")
+    return next((l.strip() for l in reversed(lines) if l.strip()), "")[:300]
+
+
 def script(name, *args, log, capture=False):
     """Run one of the qlbench scripts. Its output goes to the log of the job."""
     cmd = [sys.executable, str(c.SCRIPTS / name), *map(str, args)]
@@ -125,8 +143,8 @@ def script(name, *args, log, capture=False):
         if reader:
             reader.join()
     if process.returncode != 0:
-        raise JobFailed(f"{name} {' '.join(map(str, args))} failed "
-                        f"(exit code {process.returncode})")
+        raise JobFailed(f"{name} failed (exit code {process.returncode}): "
+                        f"{last_line(log)}")
     return out[0].strip() if capture else None
 
 
@@ -147,13 +165,25 @@ def clean_up(log):
     every dataset and layout with its sources, so that the next base can run
     on it (`c.reusable_index` reads the IndexFormatVersion.h of its sources).
     Uploads younger than an hour stay too, because their job may not be in
-    the queue yet."""
+    the queue yet. What a failed or cancelled job left behind always goes,
+    and the server logs of old jobs go before anything that saves time."""
+    left = [*(c.ROOT / "tmp").glob("*"),
+            *(p for folder in ("index", "src")
+              for p in (c.ROOT / folder).glob("*.tmp"))]
+    for path in left:
+        c.say(f"clean-up: deleting {path}", log)
+        shutil.rmtree(path, ignore_errors=True)
     if free_gb() >= MIN_FREE_GB:
         return
+    logs = [p for p in (c.ROOT / "runs").rglob(SERVER_LOG)
+            if p.stat().st_size > GZIP_ABOVE]
+    for path in sorted(logs, key=lambda p: p.stat().st_mtime):
+        if free_gb() >= MIN_FREE_GB:
+            return
+        c.say(f"clean-up: deleting {path}", log)
+        path.unlink()
     keep = set()
-    for path in [*(c.ROOT / "queue").glob("*.json"),
-                 *(c.ROOT / "running").glob("*.json")]:
-        job = c.read_json(path)
+    for _, job in [*c.read_jobs("queue"), *c.read_jobs("running")]:
         keep |= {s["key"] for s in [job["base"], *job["targets"]]}
     newest = {}
     for info in (c.ROOT / "index").glob("*/index-info.json"):
@@ -178,12 +208,53 @@ def clean_up(log):
         shutil.rmtree(path)
 
 
+def running_uploads():
+    """`qlbench-upload` marks a running upload with incoming/.uploading-<pid>.
+    The mark of a process that is gone (a power cut) is deleted, it would
+    block the queue and keep the PC on."""
+    marks = []
+    for mark in (c.ROOT / "incoming").glob(".uploading-*"):
+        try:
+            os.kill(int(mark.name.rpartition("-")[2]), 0)
+            marks.append(mark)
+        except (ProcessLookupError, ValueError):
+            mark.unlink(missing_ok=True)
+    return marks
+
+
 def wait_for_uploads(log):
-    """`qlbench-upload` marks a running upload with a file in incoming/."""
-    while list((c.ROOT / "incoming").glob(".uploading-*")):
+    while running_uploads():
         check_cancelled()
         c.say("waiting for an upload to finish", log)
         time.sleep(10)
+
+
+class Progress:
+    """The progress of the running job for Home Assistant. `plan` has
+    (key, size) of the steps: `size` units of work, each of which takes about
+    as long as the last ones with this key (see qlbench_common.seconds_left).
+    `total` counts the units of the progress bar."""
+
+    def __init__(self, plan, total):
+        self.plan, self.total, self.done = plan, total, 0
+
+    @contextmanager
+    def step(self, text, kind, units, key, dataset=""):
+        """Tell Home Assistant the step that starts now, then count its units
+        as done and learn how long it took. The body can lower `size` of the
+        yielded dict when a part of the work was not needed."""
+        planned = next((p for p in self.plan if p[0] == key), (key, 0))
+        if planned in self.plan:
+            self.plan.remove(planned)
+        work = {"size": planned[1]}
+        start = time.time()
+        c.report_status(text, kind=kind, dataset=dataset, done=self.done,
+                        total=self.total, key=key, since=start,
+                        later=self.plan, **work)
+        yield work
+        self.done += units
+        if work["size"] > 0:
+            c.learn_step_time(key, (time.time() - start) / work["size"])
 
 
 def run_checks(job, run, log):
@@ -192,20 +263,28 @@ def run_checks(job, run, log):
     checks = [(t["key"], layout, check) for check in job["checks"]
               for layout in job["layouts"] for t in job["targets"]]
     total = len(checks)
+
+    def time_key(check):
+        return " ".join([f"check-{check}", *job["tests"]])
+    progress = Progress([(time_key(check), 1) for _, _, check in checks],
+                        total)
     for i, (key, layout, check) in enumerate(checks, 1):
-        c.report_status(f"check {i}/{total}: {check} "
-                        f"{c.entry_label(key, layout)}", kind="check",
-                        dataset="", done=i - 1, total=total)
         tests = ["--tests", *job["tests"]] if check == "asan-ubsan" else []
-        try:
-            script("qlbench-check", key, layout, check, "--out", run, *tests,
-                   "--log", log, log=log)
-        except JobFailed as error:
-            c.write_json(run / f"check-{check}-{key}-{layout}.json",
-                         {"key": key, "commit": key[-20:], "layout": layout,
-                          "check": check, "status": "error",
-                          "summary": "the check did not run, see worker.log",
-                          "details": [str(error)[:300]], "seconds": 0})
+        with progress.step(f"check {i}/{total}: {check} "
+                           f"{c.entry_name(job, key, layout)}", "check", 1,
+                           time_key(check)) as work:
+            try:
+                script("qlbench-check", key, layout, check, "--out", run,
+                       *tests, "--log", log, log=log)
+            except JobFailed as error:
+                work["size"] = 0
+                c.write_json(run / f"check-{check}-{key}-{layout}.json",
+                             {"key": key, "commit": key[-20:],
+                              "layout": layout, "check": check,
+                              "status": "error",
+                              "summary": "the check did not run, see "
+                              "worker.log",
+                              "details": [str(error)[:300]], "seconds": 0})
     script("qlbench-check", "report", run, log=log)
 
 
@@ -239,28 +318,62 @@ def run_job(job, run, log):
                              if job["datasets"] else []) + micro[key])
               for key, layout in entries]
     builds = [b for b in builds if b[2]]
+    # The base runs on an existing index with the same index format if there
+    # is one (see reusable_index). Without needs_fresh_index the targets run
+    # on the index of the base in the same layout.
+    index_key = {}
+    for dataset in job["datasets"]:
+        for key, layout in entries:
+            if key == base:
+                own = c.reusable_index(dataset, key, layout)
+            elif job.get("needs_fresh_index"):
+                own = key
+            else:
+                own = c.reusable_index(dataset, base, layout)
+            index_key[(dataset, key, layout)] = own
+
     # Units of the progress in Home Assistant, see running_progress.
     per_dataset = job["rounds"] * len(entries)
+    wanted = sorted({b for bs in micro.values() for b in bs})
     micro_units = job["reps"] * sum(len(micro[k]) for k, _ in entries)
     profile = job.get("profile", [])
     profile_units = len(entries) if profile else 0
     update_units = job.get("update_rounds", 0) * len(entries)
-    progress = {"done": 0, "total": len(builds) + len(job["datasets"])
-                * (len(entries) * (1 + job["rounds"]) + profile_units
-                   + update_units)
-                + micro_units + 1}
 
-    def step(text, kind, units, dataset=""):
-        """Tell Home Assistant the step that starts now, then count its
-        units as done when it returns."""
-        c.report_status(text, kind=kind, dataset=dataset, **progress)
-        return units
+    # The keys of the learned times. The queries of a job change the time of
+    # a round, so they are a part of the key.
+    queries = " ".join(["", *job.get("queries", []),
+                        *(f"-{q}" for q in job.get("skip_queries", []))])
+    micro_key = " ".join(["micro", *wanted])
+
+    def build_key(layout):
+        return f"build-cpp{c.cpp_of(layout)}"
+    plan = [(build_key(layout),
+             int(not all((c.bin_dir(key, layout) / t).exists()
+                         for t in targets)))
+            for key, layout, targets in builds]
+    plan += [(f"index-{d}",
+              int(not (c.index_dir(d, key, layout) / "index-info.json")
+                  .exists()))
+             for (d, key, layout), own in index_key.items() if own == key]
+    for d in job["datasets"]:
+        plan += [(f"measure-{d}{queries}", per_dataset),
+                 (f"profile-{d}", profile_units * len(profile)),
+                 (f"update-{d}", update_units)]
+    plan.append((micro_key, micro_units))
+    progress = Progress(
+        [p for p in plan if p[1]],
+        len(builds) + len(job["datasets"])
+        * (len(entries) * (1 + job["rounds"]) + profile_units + update_units)
+        + micro_units + 1)
 
     for i, (key, layout, targets) in enumerate(builds, 1):
-        units = step(f"build {i}/{len(builds)}: {c.entry_label(key, layout)}",
-                     "build", 1)
-        script("qlbench-build", key, layout, *targets, "--log", log, log=log)
-        progress["done"] += units
+        exists = all((c.bin_dir(key, layout) / t).exists() for t in targets)
+        with progress.step(f"build {i}/{len(builds)}: "
+                           f"{c.entry_name(job, key, layout)}",
+                           "build", 1, "" if exists else build_key(layout)):
+            script("qlbench-build", key, layout, *targets, "--log", log,
+                   log=log)
     for key, layout in entries:
         touch(c.bin_dir(key, layout))
 
@@ -270,29 +383,19 @@ def run_job(job, run, log):
         if c.run(["sudo", "/usr/local/sbin/bench-cpu", "quiet"], log,
                  check=False) != 0:
             raise JobFailed("sudo bench-cpu quiet failed")
-        # The base runs on an existing index with the same index format if
-        # there is one (see reusable_index). Without needs_fresh_index the
-        # targets run on the index of the base in the same layout.
-        index_key = {}
-        for dataset in job["datasets"]:
-            for key, layout in entries:
-                if key == base:
-                    own = c.reusable_index(dataset, key, layout)
-                elif job.get("needs_fresh_index"):
-                    own = key
-                else:
-                    own = c.reusable_index(dataset, base, layout)
-                index_key[(dataset, key, layout)] = own
         for dataset in job["datasets"]:
             for key, layout in entries:
                 if index_key[(dataset, key, layout)] != key:
-                    progress["done"] += 1
+                    progress.done += 1
                     continue
-                units = step(f"index {dataset}: {c.entry_label(key, layout)}",
-                             "index", 1)
-                script("qlbench-index", key, layout, dataset, "--log", log,
-                       log=log)
-                progress["done"] += units
+                exists = (c.index_dir(dataset, key, layout)
+                          / "index-info.json").exists()
+                with progress.step(f"index {dataset}: "
+                                   f"{c.entry_name(job, key, layout)}",
+                                   "index", 1,
+                                   "" if exists else f"index-{dataset}"):
+                    script("qlbench-index", key, layout, dataset, "--log",
+                           log, log=log)
                 touch(c.index_dir(dataset, key, layout))
         reuse = [] if job.get("needs_fresh_base") else ["--reuse", base]
         query_filter = [
@@ -305,40 +408,44 @@ def run_job(job, run, log):
             return [f"{key}:{layout}@{index_key[(dataset, key, layout)]}"
                     for key, layout in entries]
         for dataset in job["datasets"] if job["rounds"] else []:
-            units = step(f"Sparqloscope {dataset}, {job['rounds']} rounds",
-                         "measure", per_dataset, dataset)
-            script("qlbench-measure", dataset, *labels(dataset), "--out", run,
-                   "--rounds", job["rounds"], *reuse, *query_filter,
-                   "--log", log, log=log)
-            progress["done"] += units
-        wanted = sorted({b for bs in micro.values() for b in bs})
+            with progress.step(f"Sparqloscope {dataset}, {job['rounds']} "
+                               "rounds", "measure", per_dataset,
+                               f"measure-{dataset}{queries}",
+                               dataset) as work:
+                script("qlbench-measure", dataset, *labels(dataset), "--out",
+                       run, "--rounds", job["rounds"], *reuse, *query_filter,
+                       "--log", log, log=log)
+                measured = c.read_json(run / f"sparqloscope-{dataset}.json")
+                work["size"] -= job["rounds"] * sum(
+                    "reused_from" in e for e in measured["entries"].values())
         if wanted:
-            units = step(f"micro benchmarks, {job['reps']} repetitions",
-                         "micro", micro_units)
-            # Micro benchmarks use no index, so only `<key>:<layout>`.
-            script("qlbench-micro", *(f"{k}:{l}" for k, l in entries),
-                   "--benchmarks", *wanted,
-                   "--out", run, "--reps", job["reps"],
-                   *(["--stat"] if job.get("micro_stat") else []),
-                   "--log", log, log=log)
-            progress["done"] += units
+            with progress.step(f"micro benchmarks, {job['reps']} repetitions",
+                               "micro", micro_units, micro_key):
+                # Micro benchmarks use no index, so only `<key>:<layout>`.
+                script("qlbench-micro", *(f"{k}:{l}" for k, l in entries),
+                       "--benchmarks", *wanted,
+                       "--out", run, "--reps", job["reps"],
+                       *(["--stat"] if job.get("micro_stat") else []),
+                       "--log", log, log=log)
         for dataset in job["datasets"] if profile else []:
-            units = step(f"profiles {dataset}, {len(profile)} queries",
-                         "profile", profile_units, dataset)
             options = ["--event", job.get("profile_event", "cpu-clock")]
             if job.get("profile_reps"):
                 options += ["--reps", str(job["profile_reps"])]
             if job.get("profile_addresses"):
                 options += ["--addresses", *job["profile_addresses"]]
-            script("qlbench-profile", dataset, *labels(dataset), "--queries",
-                   *profile, *options, "--out", run, "--log", log, log=log)
-            progress["done"] += units
+            with progress.step(f"profiles {dataset}, {len(profile)} queries",
+                               "profile", profile_units, f"profile-{dataset}",
+                               dataset):
+                script("qlbench-profile", dataset, *labels(dataset),
+                       "--queries", *profile, *options, "--out", run, "--log",
+                       log, log=log)
         for dataset in job["datasets"] if update_units else []:
-            units = step(f"updates {dataset}, {job['update_rounds']} rounds",
-                         "update", update_units, dataset)
-            script("qlbench-update", dataset, *labels(dataset), "--out", run,
-                   "--rounds", job["update_rounds"], "--log", log, log=log)
-            progress["done"] += units
+            with progress.step(f"updates {dataset}, {job['update_rounds']} "
+                               "rounds", "update", update_units,
+                               f"update-{dataset}", dataset):
+                script("qlbench-update", dataset, *labels(dataset), "--out",
+                       run, "--rounds", job["update_rounds"], "--log", log,
+                       log=log)
     finally:
         c.run(["sudo", "/usr/local/sbin/bench-cpu", "normal"], log, check=False)
         LOCK.unlink(missing_ok=True)
@@ -355,8 +462,8 @@ def run_job(job, run, log):
                 for f in ("index-info.json", f"{d}.index-log.txt")]:
             if src.exists():
                 shutil.copy(src, info / name)
-    step("report", "report", 1)
-    script("qlbench-report", run, log=log, capture=True)
+    with progress.step("report", "report", 1, ""):
+        script("qlbench-report", run, log=log, capture=True)
 
 
 def results_worktree(log):
@@ -386,11 +493,13 @@ def publish(job, run, log, failed):
     # The whole run directory: report, job, every round of every query, the
     # raw output of qlever benchmark-queries, server logs, micro benchmark
     # JSON, build and index info, the log of the worker. Not the links to
-    # the index files. Big files are gzipped.
+    # the index files and not a big SERVER_LOG. Big files are gzipped.
     dest = folder / job["id"]
     shutil.rmtree(dest, ignore_errors=True)
     shutil.copytree(run, dest, ignore=lambda d, names: [
-        n for n in names if (Path(d) / n).is_symlink()])
+        n for n in names if (Path(d) / n).is_symlink()
+        or (Path(n).match(SERVER_LOG)
+            and (Path(d) / n).stat().st_size > GZIP_ABOVE)])
     for path in list(dest.rglob("*")):
         if path.is_file() and path.stat().st_size > GZIP_ABOVE:
             c.run(["gzip", "-9", path], log)
@@ -433,10 +542,57 @@ def heartbeat(stop):
     """Status to Home Assistant every 30 s while a job runs, for the
     progress inside a step."""
     while not stop.wait(30):
-        try:
-            c.report_status()
-        except Exception:  # a job file that moved just now, next time
-            pass
+        c.report_status(history=False)
+
+
+def finish(path, job, result, **fields):
+    """Move a job from running/ to `result`/ with its last fields. The move
+    needs no disk space, so a full disk does not start the job again."""
+    now = datetime.now().astimezone().isoformat(timespec="seconds")
+    job.update(finished=now, **fields)
+    if result == "cancelled":
+        job.update(cancelled=now, cancelled_while="running")
+    try:
+        c.write_json(path, job)
+    except OSError as error:
+        c.say(f"cannot write {path}: {error}")
+    path.rename(c.ROOT / result / path.name)
+
+
+def restore_after_restart():
+    """Put the machine and the queue in order after the worker stopped in the
+    middle of a job: no old container, normal CPUs, no lock. The job starts
+    again, unless it was cancelled or already took the worker down
+    MAX_STARTS times."""
+    interrupted = list((c.ROOT / "running").glob("*.json"))
+    if interrupted or LOCK.exists():
+        remove_containers(None)
+        c.run(["sudo", "/usr/local/sbin/bench-cpu", "normal"], check=False)
+    LOCK.unlink(missing_ok=True)
+    readable = {path: job for path, job in c.read_jobs("running")}
+    for path in interrupted:
+        job = readable.get(path)
+        if job is None:
+            path.rename(c.ROOT / "failed" / path.name)
+            continue
+        marker = c.cancel_file(job["id"])
+        if marker.exists():
+            finish(path, job, "cancelled",
+                   cancel_reason=marker.read_text().strip())
+        elif job.get("starts", 0) >= MAX_STARTS:
+            finish(path, job, "failed", error=f"the worker or the PC stopped "
+                   f"during all {MAX_STARTS} starts of the job")
+        else:
+            path.rename(c.ROOT / "queue" / path.name)
+    for marker in (c.ROOT / "cancel").iterdir():
+        marker.unlink()
+
+
+def current_step():
+    try:
+        return c.read_json(c.ROOT / "step.json").get("text", "")
+    except (OSError, ValueError):
+        return ""
 
 
 def next_job():
@@ -450,7 +606,7 @@ def busy():
                    check=False)
     tmux = subprocess.run(["tmux", "ls"], capture_output=True).returncode == 0
     return bool(ssh) or tmux or (c.ROOT / "no-poweroff").exists() \
-        or bool(list((c.ROOT / "incoming").glob(".uploading-*")))
+        or bool(running_uploads())
 
 
 def main():
@@ -464,22 +620,15 @@ def main():
     for folder in ("queue", "running", "done", "failed", "cancelled", "runs",
                    "incoming", "cancel"):
         (c.ROOT / folder).mkdir(parents=True, exist_ok=True)
-    # A job that was running when the machine went down starts again, unless
-    # it was cancelled.
-    for path in (c.ROOT / "running").glob("*.json"):
-        job = c.read_json(path)
-        marker = c.cancel_file(job["id"])
-        if marker.exists():
-            now = datetime.now().astimezone().isoformat(timespec="seconds")
-            job.update(finished=now, cancelled=now, cancelled_while="running",
-                       cancel_reason=marker.read_text().strip())
-            c.write_json(path, job)
-            path.rename(c.ROOT / "cancelled" / path.name)
-        else:
-            path.rename(c.ROOT / "queue" / path.name)
-    for marker in (c.ROOT / "cancel").iterdir():
-        marker.unlink()
-    LOCK.unlink(missing_ok=True)
+    # Git must fail instead of waiting forever for a password or a dead
+    # connection, else the queue stops.
+    for name, value in {
+            "GIT_TERMINAL_PROMPT": "0", "GIT_HTTP_LOW_SPEED_LIMIT": "1000",
+            "GIT_HTTP_LOW_SPEED_TIME": "60",
+            "GIT_SSH_COMMAND": "ssh -o BatchMode=yes -o ConnectTimeout=20 "
+            "-o ServerAliveInterval=15 -o ServerAliveCountMax=4"}.items():
+        os.environ.setdefault(name, value)
+    restore_after_restart()
     c.report_status()
 
     idle_since = time.time()
@@ -492,24 +641,35 @@ def main():
                     and not busy()):
                 c.say("queue empty, powering off")
                 c.report_status(state="off")
+                if next_job():  # came in just now
+                    continue
                 c.run(["sudo", "/usr/sbin/poweroff"], check=False)
                 return
             time.sleep(30)
             continue
         running = c.ROOT / "running" / path.name
-        path.rename(running)
-        job = c.read_json(running)
+        try:
+            path.rename(running)
+            job = c.read_json(running)
+        except FileNotFoundError:  # cancelled just now
+            continue
+        except ValueError as error:
+            c.say(f"{path.name} is not valid JSON: {error}")
+            running.rename(c.ROOT / "failed" / path.name)
+            continue
         job["started"] = datetime.now().astimezone().isoformat(timespec="seconds")
+        job["starts"] = job.get("starts", 0) + 1
         c.write_json(running, job)
         run = c.ROOT / "runs" / job["id"]
         run.mkdir(parents=True, exist_ok=True)
         log = run / "worker.log"
         c.write_json(run / "job.json", job)
         c.say(f"job {job['id']} started", log)
-        c.report_status("sources")
+        c.report_status("sources", history=True)
         stop = threading.Event()
         threading.Thread(target=heartbeat, args=(stop,), daemon=True).start()
         failed = cancelled = False
+        fields = {}
         cancel_marker = c.cancel_file(job["id"])
         try:
             clean_up(log)
@@ -518,28 +678,28 @@ def main():
             cancelled = True
             c.say(f"job {job['id']} cancelled: {reason}", log)
             remove_containers(log)
-            failure_report(job, run, f"Cancelled: {reason}", "cancelled")
-            job.update(cancelled=datetime.now().astimezone().isoformat(
-                timespec="seconds"), cancel_reason=str(reason),
-                cancelled_while="running")
+            fields["cancel_reason"] = str(reason)
+            with suppress(OSError):
+                failure_report(job, run, f"Cancelled: {reason}", "cancelled")
         # SystemExit too: the helpers of qlbench_common exit on a failed
         # command, and a failed job must not stop the queue.
         except (Exception, SystemExit) as error:
             failed = True
             c.say(f"job {job['id']} failed: {error}", log)
-            with open(log, "a") as f:
-                traceback.print_exc(file=f)
-            failure_report(job, run, error)
+            remove_containers(log)
+            fields["error"] = f"{current_step()}: {error}"
+            with suppress(OSError):
+                with open(log, "a") as f:
+                    traceback.print_exc(file=f)
+                failure_report(job, run, error)
         try:
             if not cancelled:
                 publish(job, run, log, failed)
         except (Exception, SystemExit) as error:
             c.say(f"publishing failed: {error}", log)
         stop.set()
-        job["finished"] = datetime.now().astimezone().isoformat(timespec="seconds")
-        c.write_json(running, job)
         result = "cancelled" if cancelled else "failed" if failed else "done"
-        running.rename(c.ROOT / result / path.name)
+        finish(running, job, result, **fields)
         cancel_marker.unlink(missing_ok=True)
         cancel_marker = None
         c.say(f"job {job['id']} {result}", log)
