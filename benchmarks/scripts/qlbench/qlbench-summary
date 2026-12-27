@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""Short summary of a qlbench report, read from the branch automated-results.
+
+  qlbench-summary <job> [--threshold 1.1] [--rows 12] [--full] [--no-fetch]
+      <job> is the job id or its last part (e.g. a98942). Prints the
+      headings, the summary tables without the commit, index, and memory
+      columns, the representative queries, and per build the queries whose
+      ratio in the same layout is at least the threshold. --full prints the
+      whole report.
+  qlbench-summary --list [N]
+      The last N jobs (default 10), one line per job.
+
+Build names like local-<name>-<sha>-<timestamp> are shortened to <name>*.
+"""
+import csv
+import io
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent
+BRANCH = "origin/automated-results"
+DIR = "benchmarks/automated"
+DROP = ("Commit", "Index", "Server", "Load", "Result size", "Runs", "L1i",
+        "Frontend", "Cycles")
+SKIP_PROSE = ("Machine", "Without an own index", "Representative queries",
+              "Slowest queries", "<details", "</details")
+LIST_ITEMS = 5
+MAX_COLUMNS = 12
+
+
+def git(*args):
+    return subprocess.run(["git", "-C", str(REPO), *args], capture_output=True,
+                          text=True).stdout
+
+
+def show(path):
+    return git("show", f"{BRANCH}:{DIR}/{path}")
+
+
+def shorten(cell):
+    cell = re.sub(r"local-(.+?)-[0-9a-f]{8}-\d{14}", r"\1*", cell)
+    return cell if len(cell) <= 60 else cell[:57] + "..."
+
+
+def collapse(line):
+    """Replace template arguments by <...>, except in operators like < and <=>."""
+    s = re.sub(r"operator(<=>|<<=|>>=|<<|>>|<=|>=|->|<|>)",
+               lambda m: "operator" + m.group(1).replace("<", "\x02").replace(">", "\x03"),
+               line)
+    while True:
+        n = re.sub(r"<[^<>]*>", "\x01", s)
+        if n == s:
+            break
+        s = n
+    # The report cuts long symbols, so an opening < can stay unmatched.
+    if "<" in s:
+        s = s[:s.index("<")] + "\x01"
+    return s.replace("\x01", "<...>").replace("\x02", "<").replace("\x03", ">")
+
+
+def jobs():
+    return sorted(x.rsplit("/", 1)[-1] for x in git(
+        "ls-tree", "--full-tree", "--name-only", f"{BRANCH}:{DIR}").split()
+        if re.match(r"\d{8}-\d{6}-", x))
+
+
+def table(lines, rows):
+    """Print a markdown table without the dropped columns and with at most
+    `rows` rows."""
+    split = [[c.strip() for c in l.strip().strip("|").split("|")] for l in lines]
+    head = split[0]
+    keep = [i for i, h in enumerate(head) if not h.startswith(DROP)]
+    if len(keep) < 2:
+        return
+    if len(keep) > MAX_COLUMNS or "STLF" in head or (
+            head[0] == "Query" and len(split) - 2 > rows):
+        print(f"(table with {len(head)} columns and {len(split) - 2} rows skipped, --full)")
+        return
+    for n, r in enumerate(split):
+        if n == 1:
+            print("|" + "---|" * len(keep))
+            continue
+        if n - 2 >= rows:
+            print(f"... {len(split) - 2 - rows} more rows")
+            break
+        print("| " + " | ".join(shorten(r[i]) if i < len(r) else "" for i in keep) + " |")
+
+
+def report(text, rows):
+    lines, i = text.split("\n"), 0
+    while i < len(lines):
+        l = lines[i]
+        if l.startswith("|"):
+            block = []
+            while i < len(lines) and lines[i].startswith("|"):
+                block.append(lines[i])
+                i += 1
+            table(block, rows)
+            continue
+        if l.startswith("- "):
+            # Lists (operations and symbols of the profiles): the first
+            # LIST_ITEMS items, symbols without template arguments.
+            items = []
+            while i < len(lines) and lines[i].startswith("- "):
+                items.append(collapse(lines[i]))
+                i += 1
+            for x in items[:LIST_ITEMS]:
+                print(x if len(x) <= 120 else x[:117] + "...")
+            if len(items) > LIST_ITEMS:
+                print(f"- ... {len(items) - LIST_ITEMS} more")
+            continue
+        if l.startswith("#"):
+            print(l)
+        elif l.strip() and not l.startswith(SKIP_PROSE):
+            print(l if len(l) <= 160 else l[:157] + "...")
+        i += 1
+
+
+def outliers(text, threshold, rows):
+    if not text:
+        return
+    by = {}
+    for r in csv.DictReader(io.StringIO(text)):
+        if r.get("target") == r.get("base") or not r.get("ratio_same_layout"):
+            continue
+        try:
+            ratio = float(r["ratio_same_layout"])
+        except ValueError:
+            continue
+        by.setdefault((r["dataset"], shorten(r["target"]), r["layout"]), []).append(
+            (ratio, r["query"], r.get("ratio_vs_legacy", "")))
+    print(f"\n## Queries with a ratio of at least {threshold} (same layout)")
+    for (ds, target, layout), qs in by.items():
+        bad = sorted((q for q in qs if q[0] >= threshold), reverse=True)
+        print(f"- {ds} {target} {layout}: {len(bad)} of {len(qs)}" + (":" if bad else ""))
+        for ratio, q, legacy in bad[:rows]:
+            print(f"  {ratio:.2f} {q}" + (f" (vs legacy {legacy})" if legacy else ""))
+        if len(bad) > rows:
+            print(f"  ... {len(bad) - rows} more")
+
+
+def list_jobs(n):
+    text = show("automated-history.csv")
+    rows = {}
+    for r in csv.DictReader(io.StringIO(text)):
+        if r["target"] == r["base"]:
+            continue
+        rows.setdefault(r["job"], []).append(r)
+    for job in sorted(rows)[-n:]:
+        rs = rows[job]
+        parts = [f"{shorten(r['target'])} {r['layout'][:1]} {r['ratio_same_layout']}" for r in rs]
+        line = f"{job} {rs[0]['kind']} {rs[0]['dataset']}: " + ", ".join(parts)
+        print(line if len(line) <= 200 else line[:197] + "...")
+
+
+def main():
+    args = sys.argv[1:]
+    if not args or args[0] in ("-h", "--help"):
+        print(__doc__)
+        sys.exit(0)
+    if "--no-fetch" not in args:
+        git("fetch", "-q", "origin", "automated-results")
+    if args[0] == "--list":
+        list_jobs(int(args[1]) if len(args) > 1 and args[1].isdigit() else 10)
+        return
+    opt = lambda name, default: (type(default)(args[args.index(name) + 1])
+                                 if name in args else default)
+    threshold, rows = opt("--threshold", 1.1), opt("--rows", 12)
+    match = [j for j in jobs() if j.endswith(args[0]) or j == args[0]]
+    if len(match) != 1:
+        sys.exit(f"{len(match)} jobs match {args[0]}: {' '.join(match[-5:])}")
+    job = match[0]
+    text = show(f"{job}/report.md")
+    if "--full" in args:
+        print(text)
+        return
+    report(text, rows)
+    outliers(show(f"{job}/queries.csv"), threshold, rows)
+
+
+if __name__ == "__main__":
+    main()

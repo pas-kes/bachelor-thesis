@@ -28,6 +28,7 @@ Every script can also be run by hand, `--help` shows how.
 | `qlbench-cleanup` | at every start of the worker: deletes `raw/` of uploaded runs, uploaded or cancelled runs after 30 days (7 days below 40 GB free), indexes not used for 3 days (local checkouts) or 14 days (commits), and `tmp/` and `profile-tmp/` older than a day. What a queued or running job needs and the newest index of a commit per dataset and layout stay. `--dry-run` only lists it with sizes |
 | `qlbench-submit` | on the Mac: uploads local checkouts, submits a job through HA, checks over ssh that it is queued and else enqueues it directly |
 | `qlbench-data` | on the Mac: copies a dataset to the PC (once) |
+| `qlbench-summary` | on the Mac: short summary of a report from the branch `automated-results` (summary tables, groups, queries above 1.1), `--list` for the last jobs |
 
 A job looks like this, only `targets` and one of `datasets` and `micro` are required:
 
