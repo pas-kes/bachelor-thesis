@@ -6,7 +6,9 @@
 # A target, like the base, is a branch of my fork, `master`,
 # `upstream:<branch>`, or the path of a local checkout. A local checkout is
 # uploaded first (the files that the Dockerfile copies, without .git),
-# together with its HEAD and a hash of its uncommitted changes. Then Home
+# together with its HEAD and a hash of its uncommitted changes. The id of the upload ends with a hash of its files, so
+# a checkout without changes is not uploaded, built and indexed again, and as
+# the base it takes its stored measurement (see qlbench-measure). Then Home
 # Assistant wakes the PC and hands the job to qlbench-enqueue.
 #
 # Afterwards the script checks over ssh (home network, else Tailscale) that
@@ -24,6 +26,8 @@
 #   --rounds N             Sparqloscope rounds, 0 only with --profile or
 #                          --update-rounds [3]
 #   --reps N               repetitions of a micro benchmark [5]
+#   --fresh-base           measure the base again instead of taking its stored
+#                          Sparqloscope times of the last 14 days
 #   --micro-stat           also run every micro benchmark once under perf stat
 #   --profile a,b          perf profiles of these Sparqloscope queries
 #   --profile-event E      cpu-clock or instructions [cpu-clock]
@@ -40,7 +44,7 @@
 #   --tests A,B            tests for asan-ubsan, e.g. JoinTest,FilterTest
 #
 # The job form of Home Assistant has no field for profiles, query filters,
-# update rounds, checks, and --micro-stat.
+# update rounds, checks, --fresh-base, and --micro-stat.
 # With one of them, HA only wakes the PC and the job goes directly over ssh to
 # qlbench-enqueue.
 #
@@ -63,7 +67,7 @@ HA_WAIT="${QLBENCH_HA_WAIT:-90}"
 ENQUEUE='~/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-enqueue'
 base=master layouts=legacy cpp=20 datasets="" micro="" priority=5 rounds=3 reps=5
 profile="" queries="" skip_queries="" profile_event="" profile_reps="" profile_addresses=""
-update_rounds="" micro_stat="" checks="" tests=""
+update_rounds="" micro_stat="" fresh_base="" checks="" tests=""
 targets=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -76,6 +80,7 @@ while [[ $# -gt 0 ]]; do
     --rounds) rounds="$2"; shift 2 ;;
     --reps) reps="$2"; shift 2 ;;
     --micro-stat) micro_stat=1; shift ;;
+    --fresh-base) fresh_base=1; shift ;;
     --checks) checks="$2"; shift 2 ;;
     --tests) tests="$2"; shift 2 ;;
     --profile) profile="$2"; shift 2 ;;
@@ -85,7 +90,7 @@ while [[ $# -gt 0 ]]; do
     --queries) queries="$2"; shift 2 ;;
     --skip-queries) skip_queries="$2"; shift 2 ;;
     --update-rounds) update_rounds="$2"; shift 2 ;;
-    -h|--help) sed -n '2,50p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,54p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     -*) echo "unknown option $1" >&2; exit 2 ;;
     *) targets+=("$1"); shift ;;
   esac
@@ -117,13 +122,22 @@ upload() {
   head="$(git -C "$dir" rev-parse HEAD)"
   dirty="$(git -C "$dir" status --porcelain --untracked-files=no)"
   diff_sha="$(git -C "$dir" diff HEAD | shasum -a 256 | cut -d' ' -f1)"
-  id="$(basename "$dir" | tr -c 'A-Za-z0-9_.-\n' '_')-${head:0:8}-$(date +%Y%m%d%H%M%S)"
+  parts=(Dockerfile CMakeLists.txt CompilationInfo.cmake GitVersion.cmake
+    src test e2e benchmark)
+  files_sha="$(cd "$dir" && find "${parts[@]}" -type f ! -name .DS_Store -print0 \
+    | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256 | cut -c1-12)"
+  id="$(basename "$dir" | tr -c 'A-Za-z0-9_.-\n' '_')-${head:0:8}-$files_sha"
+  if ssh -n qlbench-upload "check $id" 2>/dev/null; then
+    echo "$dir is on the PC already as $id" >&2
+    echo "local:$id"
+    return
+  fi
   meta="$(mktemp -d)"
   python3 -c 'import json, sys; json.dump({"path": sys.argv[1], "head": sys.argv[2], "dirty": sys.argv[3] == "1", "diff_sha256": sys.argv[4]}, open(sys.argv[5], "w"))' \
     "$dir" "$head" "$([[ -n "$dirty" ]] && echo 1 || echo 0)" "$diff_sha" "$meta/.qlbench-source.json"
   echo "uploading $dir as $id ..." >&2
-  COPYFILE_DISABLE=1 tar -c --no-xattrs -C "$dir" Dockerfile CMakeLists.txt CompilationInfo.cmake \
-      GitVersion.cmake src test e2e benchmark -C "$meta" .qlbench-source.json \
+  COPYFILE_DISABLE=1 tar -c --no-xattrs --exclude .DS_Store -C "$dir" "${parts[@]}" \
+      -C "$meta" .qlbench-source.json \
     | ssh qlbench-upload "$id" >&2  # its "uploaded <id>" must not end up in the job
   rm -rf "$meta"
   echo "local:$id"
@@ -149,7 +163,7 @@ calls="$(python3 -c '
 import json, sys
 (base, targets, layouts, cpp, datasets, micro, priority, rounds, reps, profile,
  queries, skip_queries, profile_event, profile_reps,
- profile_addresses, update_rounds, micro_stat, checks,
+ profile_addresses, update_rounds, micro_stat, fresh_base, checks,
  tests) = sys.argv[1:]
 split = lambda s: [x for x in s.replace(",", " ").split() if x]
 job = {"base": base, "targets": split(targets), "layouts": split(layouts),
@@ -172,8 +186,10 @@ if update_rounds:
     job["update_rounds"] = int(update_rounds)
 if micro_stat:
     job["micro_stat"] = True
+if fresh_base:
+    job["needs_fresh_base"] = True
 print(json.dumps(job))' \
-  "$base" "${job_targets[*]}" "$layouts" "$cpp" "$datasets" "$micro" "$priority" "$rounds" "$reps" "$profile" "$queries" "$skip_queries" "$profile_event" "$profile_reps" "$profile_addresses" "$update_rounds" "$micro_stat" "$checks" "$tests")"
+  "$base" "${job_targets[*]}" "$layouts" "$cpp" "$datasets" "$micro" "$priority" "$rounds" "$reps" "$profile" "$queries" "$skip_queries" "$profile_event" "$profile_reps" "$profile_addresses" "$update_rounds" "$micro_stat" "$fresh_base" "$checks" "$tests")"
 variables="$(sed -n 1p <<< "$calls")"
 job="$(sed -n 2p <<< "$calls")"
 
@@ -182,7 +198,7 @@ want="${base/#local:/local-}"
 for t in "${job_targets[@]}"; do want+=" ${t/#local:/local-}"; done
 since=$(( $(date +%s) - 120 ))  # the clocks of Mac and PC may differ a bit
 
-if [[ -n "$profile$queries$skip_queries$update_rounds$micro_stat$checks" ]]; then
+if [[ -n "$profile$queries$skip_queries$update_rounds$micro_stat$fresh_base$checks" ]]; then
   # HA would queue the job without these fields, so HA only wakes the PC.
   [[ "$woken" == yes ]] || ha button/press "{\"entity_id\": \"$WOL_BUTTON\"}"
   echo "job with fields HA does not know, enqueuing it over ssh when the PC answers ..."
@@ -198,14 +214,25 @@ ssh_pc() {  # ssh_pc <host> <command>...
   ssh -o BatchMode=yes -o ConnectTimeout=5 "$@"
 }
 
-# The jobs on the PC submitted since $since with the sides of this one, as
-# "<folder> <id>".
+# The jobs on the PC submitted since $since that are the same as this one, as
+# "<folder> <id>". Two jobs with the same sides can come right after each
+# other, so every field counts.
 find_job() {
-  ssh_pc "$1" "python3 - $since $(printf %q "$want")" <<'EOF'
+  ssh_pc "$1" "python3 - $since $(printf %q "$want") $(printf %q "$job")" <<'EOF'
 import json, sys
 from datetime import datetime
 from pathlib import Path
-since, want = int(sys.argv[1]), sys.argv[2]
+since, want, mine = int(sys.argv[1]), sys.argv[2], json.loads(sys.argv[3])
+OPTIONAL = ("profile", "queries", "skip_queries", "update_rounds",
+            "micro_stat", "needs_fresh_base", "checks", "tests")
+
+def text(value):
+    return sorted(map(str, value)) if isinstance(value, list) else str(value)
+
+def same(job):
+    return all(text(job.get(k)) == text(v) for k, v in mine.items()
+               if k not in ("base", "targets")) \
+        and not any(job.get(k) for k in OPTIONAL if k not in mine)
 for folder in ("queue", "running", "done", "failed"):
     for path in (Path.home() / "qlbench" / folder).glob("*.json"):
         try:
@@ -214,7 +241,7 @@ for folder in ("queue", "running", "done", "failed"):
             submitted = datetime.fromisoformat(job["submitted"]).timestamp()
         except (OSError, ValueError, KeyError, TypeError):
             continue  # a file that moves just now, or an old format
-        if sides == want and submitted >= since:
+        if sides == want and submitted >= since and same(job):
             print(folder, job["id"])
 EOF
 }

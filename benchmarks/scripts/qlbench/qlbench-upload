@@ -2,6 +2,7 @@
 # Receive a local checkout from the Mac as a tar stream on stdin.
 #
 #   tar -c ... | ssh qlbench-upload <id>
+#   ssh qlbench-upload check <id>    succeeds if the upload is there already
 #
 # The upload key may only run this script (`command="..."` in
 # authorized_keys), the id then comes in SSH_ORIGINAL_COMMAND. The files go
@@ -14,20 +15,32 @@
 set -euo pipefail
 
 root="$HOME/qlbench"
-id="${SSH_ORIGINAL_COMMAND:-${1:-}}"
+id="${SSH_ORIGINAL_COMMAND:-$*}"
+check=no
+if [[ "$id" == "check "* ]]; then
+  check=yes
+  id="${id#check }"
+fi
 if [[ ! "$id" =~ ^[A-Za-z0-9_][A-Za-z0-9_.-]{0,99}$ ]]; then
   echo "invalid upload id: $id" >&2
   exit 2
 fi
 target="$root/incoming/$id"
+if [[ "$check" == yes ]]; then
+  [[ -f "$target/CMakeLists.txt" ]] || exit 1
+  # The clean-up of the worker deletes what was not used for the longest time.
+  touch "$target"
+  exit 0
+fi
 if [[ -e "$target" ]]; then
   echo "upload $id exists already" >&2
   exit 2
 fi
 mkdir -p "$root/incoming"
+tmp="$root/incoming/.tmp-$$-$id"
 
 marker="$root/incoming/.uploading-$$"
-trap 'rm -f "$marker"; rm -rf "$target.tmp"' EXIT
+trap 'rm -f "$marker"; rm -rf "$tmp"' EXIT
 while true; do
   while [[ -e "$root/measuring.lock" ]]; do sleep 10; done
   touch "$marker"
@@ -35,11 +48,14 @@ while true; do
   rm -f "$marker"
 done
 
-mkdir "$target.tmp"
-nice -n 19 ionice -c 3 tar -x --no-same-owner --no-same-permissions -C "$target.tmp"
-if [[ ! -f "$target.tmp/CMakeLists.txt" || ! -f "$target.tmp/.qlbench-source.json" ]]; then
+mkdir "$tmp"
+nice -n 19 ionice -c 3 tar -x --no-same-owner --no-same-permissions -C "$tmp"
+if [[ ! -f "$tmp/CMakeLists.txt" || ! -f "$tmp/.qlbench-source.json" ]]; then
   echo "the upload has no CMakeLists.txt or .qlbench-source.json" >&2
   exit 2
 fi
-mv "$target.tmp" "$target"
+# Two jobs can upload the same checkout at once, the id has a hash of the
+# files, so the first one counts.
+touch "$tmp"
+[[ -e "$target" ]] || mv -T "$tmp" "$target" || [[ -e "$target" ]]
 echo "uploaded $id"

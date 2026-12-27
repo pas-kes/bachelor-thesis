@@ -24,6 +24,7 @@ Pitfalls:
 - The report matches measurements by name. A measurement that only one side has gets no ratio, the report lists it under its table and warns at the top of the micro section. For a new benchmark the base needs it too (old code plus the new benchmark file).
 - Fewer than 9 repetitions are too noisy for differences of 10 to 20 %.
 - Never build, measure or profile on the PC over ssh by hand, only through the queue.
+- The id of an uploaded checkout ends with a hash of its files. The same checkout without changes keeps its builds and indexes, and as the base also its Sparqloscope times of the last 14 days. `--fresh-base` measures the base again.
 - To cancel a queued or running job: `ssh qlbench ~/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-enqueue cancel <job-id> [reason]`. It is not published, Home Assistant shows it as cancelled.
 - An update job on a dataset for the first time generates its update stream with the base in the first layout (dblp-part about 1 min). A test on the Mac: `QLBENCH_ROOT=<dir> qlbench-update dblp-part local-mac:legacy local-mac:split --out <dir>/out --rounds 1 --local`, with native binaries in `<dir>/bin/local-mac-<layout>/`, an index with `index-info.json` in `<dir>/index/dblp-part-local-mac-<layout>/` and the data like on the PC in `<dir>/data/dblp-part/`.
 - For the assembler of the PC (GCC 13, x86_64) on the Mac see `../asm-gcc13/README.md`.
