@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+"""Delete old runs, indexes, and leftovers below ~/qlbench by age.
+
+    qlbench-cleanup [--dry-run] [--log FILE]
+
+The rules, in this order:
+
+1. runs/<job>/raw/ as soon as the job is on origin/automated-results of
+   results/ (`publish` of the worker copies the whole run there).
+2. tmp/* and profile-tmp/* older than a day.
+3. A run older than RUN_DAYS, if it is on automated-results or the job was
+   cancelled (a cancelled job is not published). A run that is neither is
+   only reported.
+4. An index not used for LOCAL_INDEX_DAYS (a build of a local checkout) or
+   MASTER_INDEX_DAYS (a commit of QLever). The worker touches an index when a
+   job uses it, so the mtime is the last use.
+5. With less than MIN_FREE_GB free, uploaded runs older than
+   LOW_SPACE_RUN_DAYS too.
+
+What a job in queue/ or running/ needs always stays, and so does the newest
+index of a commit of QLever for every dataset and layout. Docker volumes
+(ccache), data/, results/, thesis/, and mirror.git/ are never touched. The
+clean-up by free space of indexes, binaries, sources, and uploads stays in
+`clean_up` of the worker.
+
+--dry-run only lists what would go, with sizes. Every line goes to stderr
+(the journal of qlbench-worker) and, with --log, to FILE.
+"""
+import argparse
+import os
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import qlbench_common as c
+
+RUN_DAYS = 30
+LOW_SPACE_RUN_DAYS = 7
+LOCAL_INDEX_DAYS = 3
+MASTER_INDEX_DAYS = 14
+TMP_DAYS = 1
+MIN_FREE_GB = 40
+DAY = 24 * 3600
+
+
+def size(path, skip=()):
+    """Bytes on disk of `path`, without following symbolic links (a run links
+    to the files of its index) and without the folders in `skip`."""
+    if path.is_symlink() or not path.is_dir():
+        return path.lstat().st_blocks * 512
+    total = 0
+    for top, dirs, files in os.walk(path):
+        dirs[:] = [d for d in dirs if Path(top, d) not in skip]
+        for name in dirs + files:
+            try:
+                total += os.lstat(os.path.join(top, name)).st_blocks * 512
+            except OSError:
+                pass
+    return total
+
+
+def gb(bytes_):
+    if bytes_ >= 2**30:
+        return f"{bytes_ / 2**30:.1f} GB"
+    return f"{bytes_ / 2**20:.0f} MB"
+
+
+def age_days(path):
+    return (time.time() - path.lstat().st_mtime) / DAY
+
+
+def run_age_days(run):
+    """Days since the last line of the worker log, the end of the job. The
+    mtime of the folder changes when raw/ goes."""
+    log = run / "worker.log"
+    return age_days(log if log.exists() else run)
+
+
+def uploaded_jobs():
+    """The ids of the jobs on origin/automated-results, as `git push` of the
+    worker left the ref in results/."""
+    out = subprocess.run(
+        ["git", "-C", c.ROOT / "results", "ls-tree", "--name-only",
+         "origin/automated-results", "benchmarks/automated/"],
+        capture_output=True, text=True)
+    if out.returncode != 0:
+        return set()
+    return {line.rpartition("/")[2] for line in out.stdout.split()}
+
+
+def needed():
+    """The ids and source keys of the jobs in queue/ and running/."""
+    ids, keys = set(), set()
+    for _, job in [*c.read_jobs("queue"), *c.read_jobs("running")]:
+        ids.add(job["id"])
+        keys |= {s["key"] for s in [job["base"], *job["targets"]]}
+    return ids, keys
+
+
+def index_info(path):
+    """dataset, layout, key, and date of an index. Without index-info.json
+    (an index that failed to build), the key is guessed from the name."""
+    try:
+        info = c.read_json(path / "index-info.json")
+        return info["dataset"], info["layout"], info["key"], info.get("date", "")
+    except (OSError, ValueError, KeyError):
+        local = "-local-" in path.name
+        return None, None, "local-" if local else "", ""
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--dry-run", action="store_true",
+                        help="only list what would be deleted")
+    parser.add_argument("--log", help="also append the lines to this file")
+    args = parser.parse_args()
+    free = shutil.disk_usage(c.ROOT).free
+    freed = 0
+    # What is deleted already, so that --dry-run counts nothing twice.
+    gone = set()
+
+    def delete(path, reason):
+        nonlocal freed
+        if path in gone:
+            return
+        bytes_ = size(path, gone)
+        freed += bytes_
+        gone.add(path)
+        word = "would delete" if args.dry_run else "deleting"
+        c.say(f"clean-up: {word} {path} ({gb(bytes_)}, {reason})", args.log)
+        if args.dry_run:
+            return
+        if path.is_dir() and not path.is_symlink():
+            shutil.rmtree(path, ignore_errors=True)
+        else:
+            path.unlink(missing_ok=True)
+
+    uploaded = uploaded_jobs()
+    cancelled = {path.stem for path in (c.ROOT / "cancelled").glob("*.json")}
+    ids, keys = needed()
+    runs = [p for p in sorted((c.ROOT / "runs").glob("*"))
+            if p.is_dir() and p.name not in ids]
+
+    # 1. Raw output that is on automated-results.
+    for run in runs:
+        if run.name in uploaded and (run / "raw").is_dir():
+            delete(run / "raw", "uploaded")
+
+    # 2. Leftovers of builds, checks, and profiles. A job that runs now may
+    # still use a folder with its id or one of its keys in the name.
+    for folder in ("tmp", "profile-tmp"):
+        for path in sorted((c.ROOT / folder).glob("*")):
+            if age_days(path) > TMP_DAYS and not any(
+                    word in path.name for word in ids | keys):
+                delete(path, f"older than {TMP_DAYS} day")
+
+    # 3. Old runs.
+    def old_runs(days):
+        for run in runs:
+            if run in gone or run_age_days(run) <= days:
+                continue
+            if run.name in uploaded:
+                delete(run, f"uploaded, older than {days} days")
+            elif run.name in cancelled:
+                delete(run, f"cancelled, older than {days} days")
+            elif days == RUN_DAYS:
+                c.say(f"clean-up: keeping {run}, it is not on "
+                      "automated-results", args.log)
+
+    old_runs(RUN_DAYS)
+
+    # 4. Indexes not used for a while.
+    indexes = [(p, index_info(p)) for p in sorted((c.ROOT / "index").glob("*"))
+               if p.is_dir() and not p.name.startswith(".")
+               and not p.name.endswith(".tmp")]
+    newest = {}
+    for path, (dataset, layout, key, date) in indexes:
+        if dataset and not key.startswith("local-"):
+            newest[(dataset, layout)] = max(
+                newest.get((dataset, layout), ("", "")), (date, path.name))
+    keep = {name for _, name in newest.values()}
+    for path, (_, _, key, _) in indexes:
+        days = LOCAL_INDEX_DAYS if key.startswith("local-") else MASTER_INDEX_DAYS
+        if (path.name not in keep and age_days(path) > days
+                and not any(k in path.name for k in keys)):
+            delete(path, f"not used for {days} days")
+
+    # 5. Little space left.
+    if (free + freed) / 2**30 < MIN_FREE_GB:
+        old_runs(LOW_SPACE_RUN_DAYS)
+
+    word = "would free" if args.dry_run else "freed"
+    c.say(f"clean-up: {word} {gb(freed)}, "
+          f"{(free + freed) / 2**30:.0f} GB free after it", args.log)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

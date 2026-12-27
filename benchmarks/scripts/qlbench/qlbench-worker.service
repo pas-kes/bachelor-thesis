@@ -10,6 +10,8 @@ Wants=docker.service
 
 [Service]
 Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+# The leading - starts the worker even if the clean-up fails.
+ExecStartPre=-/usr/bin/python3 %h/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-cleanup
 ExecStart=/usr/bin/python3 %h/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-worker
 Restart=on-failure
 RestartSec=60
