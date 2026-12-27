@@ -17,6 +17,13 @@ Compile a file of two checkouts (a worktree or an exported copy, they are mounte
 
 This writes `<name>-<layout>-<file>.s`, e.g. `old-legacy-IdRefCompareBenchmark.s`. A checkout at a commit that is not checked out anywhere: `git archive <commit> src benchmark test | tar -x -C <dir>`.
 
+For two commits or the uncommitted changes, `asmdiff` does all of it in one call. It exports the commits with `git archive` (cached per commit), compiles both, and prints the differing functions and the paths of the two `.s` files for `show`:
+
+```bash
+./asmdiff --split src/index/LocatedTriples.cpp HEAD . LocatedTriples   # "." is the checkout with its uncommitted changes
+./asmdiff benchmark/IdRefCompareBenchmark.cpp upstream/master HEAD
+```
+
 Compare the results with `asmcmp.py`:
 
 ```bash

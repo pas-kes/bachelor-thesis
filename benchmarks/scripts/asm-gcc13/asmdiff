@@ -1,0 +1,85 @@
+#!/bin/bash
+# Compare the GCC 13 assembler of one file between two commits in one call.
+#
+#   asmdiff [--split] [--repo <checkout>] [--out <dir>] <file> <a> <b> [<pattern> ...]
+#
+# <a> and <b> are git refs of the repo (exported with git archive) or a
+# directory with a checkout, "." for the repo itself with its uncommitted
+# changes. Compiles <file> of both with asm-gcc13 and prints
+# `asmcmp.py diff a.s b.s [<pattern> ...]`, the functions whose code differs.
+# Then look at one with `asmcmp.py show --loop <function> <a.s> <b.s>`, the
+# paths are printed at the end.
+#
+# Options:
+#   --split          build with the split layout (default: legacy)
+#   --repo <dir>     the QLever checkout [the git toplevel of the current dir]
+#   --out <dir>      where the exports and .s files go [$TMPDIR/asmdiff]
+#
+# The headers of the third-party libraries come from <repo>/build-legacy/_deps
+# (or another build-*/_deps). Results are cached per commit, file and layout,
+# a directory is always compiled again. The output of the compiler and of
+# Docker goes to <out>/asmdiff.log.
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+split=""; layout=legacy; repo=""; out="${TMPDIR:-/tmp}/asmdiff"
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --split) split="--split"; layout=split; shift ;;
+    --repo) repo="$2"; shift 2 ;;
+    --out) out="$2"; shift 2 ;;
+    -h|--help) sed -n '2,23p' "$0"; exit 0 ;;
+    *) break ;;
+  esac
+done
+[ $# -ge 3 ] || { sed -n '2,23p' "$0"; exit 1; }
+file="$1"; a="$2"; b="$3"; shift 3
+repo="${repo:-$(git rev-parse --show-toplevel)}"
+repo="$(cd "$repo" && pwd)"
+mkdir -p "$out"; out="$(cd "$out" && pwd)"
+log="$out/asmdiff.log"; : > "$log"
+deps=""
+for d in "$repo"/build-legacy/_deps "$repo"/build-*/_deps; do
+  [ -d "$d" ] && { deps="$d"; break; }
+done
+[ -n "$deps" ] || { echo "no build-*/_deps in $repo" >&2; exit 1; }
+base="$(basename "${file%.*}")"
+
+# Prints "<name> <dir>" for a ref or a directory, exports a ref once.
+source_of() {
+  local ref="$1" name
+  if [ "$ref" = "." ]; then
+    echo "wt $repo"
+  elif [ -d "$ref" ]; then
+    echo "dir$(cd "$ref" && pwd | cksum | cut -c1-6) $(cd "$ref" && pwd)"
+  else
+    name="$(git -C "$repo" rev-parse --short=10 "$ref")"
+    if [ ! -d "$out/src/$name" ]; then
+      mkdir -p "$out/src/$name"
+      git -C "$repo" archive "$name" src benchmark test | tar -x -C "$out/src/$name"
+    fi
+    echo "$name $out/src/$name"
+  fi
+}
+
+args=(); names=()
+for ref in "$a" "$b"; do
+  read -r name dir < <(source_of "$ref")
+  names+=("$name")
+  s="$out/$name-$layout-$base.s"
+  if [ ! -f "$s" ] || [[ "$name" == wt || "$name" == dir* ]]; then
+    args+=("$name=$dir")
+  fi
+done
+[ "${names[0]}" != "${names[1]}" ] || { echo "both sides are ${names[0]}" >&2; exit 1; }
+if [ ${#args[@]} -gt 0 ]; then
+  if ! "$here/asm-gcc13" $split --deps "$deps" --out "$out" "$file" "${args[@]}" >> "$log" 2>&1; then
+    echo "compilation failed, the errors:" >&2
+    grep -E "error|Error" "$log" | head -15 >&2
+    exit 1
+  fi
+fi
+sa="$out/${names[0]}-$layout-$base.s"; sb="$out/${names[1]}-$layout-$base.s"
+res="$("$here/asmcmp.py" diff "$sa" "$sb" "$@")"
+[ -n "$res" ] && echo "$res" || echo "same code in all functions${1:+ matching $*}"
+echo "a=$sa"
+echo "b=$sb"
