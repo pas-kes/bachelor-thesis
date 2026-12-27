@@ -1,0 +1,451 @@
+=== 0x00000000000778ed
+
+
+=== operator new(unsigned long)
+ Percent |	Source code & Disassembly of libjemalloc.so.2 for cpu-clock (4 samples, percent: local period)
+--------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3     Disassembly of section .text:
+         :
+         : 5     00000000000b5000 <operator new(unsigned long)@@Base>:
+    0.00 :   b5000:  endbr64
+    0.00 :   b5004:  cmp    $0x1000,%rdi
+    0.00 :   b500b:  ja     b5090 <operator new(unsigned long)@@Base+0x90>
+    0.00 :   b5011:  lea    0x7(%rdi),%rax
+    0.00 :   b5015:  lea    0x18364(%rip),%rdx        # cd380 <je_test_hooks_arena_new_hook@@Base+0x48>
+    0.00 :   b501c:  mov    0x14f7d(%rip),%rcx        # c9fa0 <operator delete[](void*, unsigned long, std::align_val_t)@@Base+0x14a10>
+    0.00 :   b5023:  shr    $0x3,%rax
+    0.00 :   b5027:  lea    0x16412(%rip),%rsi        # cb440 <operator delete[](void*, unsigned long, std::align_val_t)@@Base+0x15eb0>
+    0.00 :   b502e:  movzbl (%rdx,%rax,1),%eax
+    0.00 :   b5032:  mov    %fs:0x338(%rcx),%rdx
+    0.00 :   b503a:  add    (%rsi,%rax,8),%rdx
+    0.00 :   b503e:  cmp    %fs:0x340(%rcx),%rdx
+    0.00 :   b5046:  jae    b5090 <operator new(unsigned long)@@Base+0x90>
+    0.00 :   b5048:  lea    (%rax,%rax,2),%rsi
+    0.00 :   b504c:  mov    %fs:0x0,%rax
+    0.00 :   b5055:  lea    (%rax,%rsi,8),%rax
+    0.00 :   b5059:  add    %rcx,%rax
+    0.00 :   b505c:  mov    0x360(%rax),%rsi
+   50.00 :   b5063:  mov    (%rsi),%r9
+   50.00 :   b5066:  lea    0x8(%rsi),%r8
+    0.00 :   b506a:  cmp    0x370(%rax),%si
+    0.00 :   b5071:  je     b5098 <operator new(unsigned long)@@Base+0x98>
+    0.00 :   b5073:  mov    %r8,0x360(%rax)
+    0.00 :   b507a:  mov    %rdx,%fs:0x338(%rcx)
+    0.00 :   b5082:  addq   $0x1,0x368(%rax)
+    0.00 :   b508a:  mov    %r9,%rax
+    0.00 :   b508d:  ret
+    0.00 :   b508e:  xchg   %ax,%ax
+    0.00 :   b5090:  jmp    b4fd0 <operator delete[](void*, unsigned long)@@Base+0xfac0>
+    0.00 :   b5095:  nopl   (%rax)
+    0.00 :   b5098:  cmp    0x374(%rax),%si
+    0.00 :   b509f:  je     b5090 <operator new(unsigned long)@@Base+0x90>
+    0.00 :   b50a1:  mov    %r8,0x360(%rax)
+    0.00 :   b50a8:  mov    %r8w,0x370(%rax)
+    0.00 :   b50b0:  mov    %rdx,%fs:0x338(%rcx)
+    0.00 :   b50b8:  addq   $0x1,0x368(%rax)
+    0.00 :   b50c0:  jmp    b508a <operator new(unsigned long)@@Base+0x8a>
+
+=== CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const
+ Percent |	Source code & Disassembly of qlever-server for cpu-clock (3 samples, percent: local period)
+-----------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3       Disassembly of section .text:
+         :
+         : 5       00000000029a7ac0 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const>:
+    0.00 :   29a7ac0:        endbr64
+    0.00 :   29a7ac4:        push   %rbp
+    0.00 :   29a7ac5:        pxor   %xmm0,%xmm0
+    0.00 :   29a7ac9:        mov    %rsp,%rbp
+    0.00 :   29a7acc:        push   %r15
+    0.00 :   29a7ace:        mov    %rcx,%r15
+    0.00 :   29a7ad1:        push   %r14
+    0.00 :   29a7ad3:        mov    %rdx,%r14
+    0.00 :   29a7ad6:        push   %r13
+    0.00 :   29a7ad8:        push   %r12
+    0.00 :   29a7ada:        push   %rbx
+    0.00 :   29a7adb:        sub    $0xa88,%rsp
+    0.00 :   29a7ae2:        mov    %rdi,-0xa38(%rbp)
+    0.00 :   29a7ae9:        mov    %rsi,-0xa40(%rbp)
+    0.00 :   29a7af0:        mov    %r8,-0xa60(%rbp)
+    0.00 :   29a7af7:        mov    %r9,-0xa68(%rbp)
+    0.00 :   29a7afe:        mov    %fs:0x28,%rax
+    0.00 :   29a7b07:        mov    %rax,-0x38(%rbp)
+    0.00 :   29a7b0b:        xor    %eax,%eax
+    0.00 :   29a7b0d:        cmpb   $0x0,0x90(%rcx)
+    0.00 :   29a7b14:        movaps %xmm0,-0xa10(%rbp)
+    0.00 :   29a7b1b:        movq   $0x0,-0xa00(%rbp)
+    0.00 :   29a7b26:        je     29a9080 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0x15c0>
+    0.00 :   29a7b2c:        mov    0x8(%r15),%r13
+    0.00 :   29a7b30:        mov    (%r15),%rbx
+    0.00 :   29a7b33:        cmp    %r13,%rbx
+    0.00 :   29a7b36:        jne    29a7b49 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0x89>
+    0.00 :   29a7b38:        jmp    29a7b97 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0xd7>
+    0.00 :   29a7b3a:        nopw   0x0(%rax,%rax,1)
+    0.00 :   29a7b40:        add    $0x8,%rbx
+    0.00 :   29a7b44:        cmp    %rbx,%r13
+    0.00 :   29a7b47:        je     29a7b97 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0xd7>
+    0.00 :   29a7b49:        mov    (%rbx),%rax
+    0.00 :   29a7b4c:        mov    %rax,-0xa30(%rbp)
+    0.00 :   29a7b53:        cmp    $0x3,%rax
+    0.00 :   29a7b57:        jbe    29a7b40 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0x80>
+    0.00 :   29a7b59:        mov    -0xa00(%rbp),%rax
+    0.00 :   29a7b60:        mov    -0xa08(%rbp),%r12
+    0.00 :   29a7b67:        mov    %rax,-0xa50(%rbp)
+    0.00 :   29a7b6e:        cmp    %rax,%r12
+    0.00 :   29a7b71:        je     29a8c80 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0x11c0>
+    0.00 :   29a7b77:        mov    -0xa30(%rbp),%rax
+    0.00 :   29a7b7e:        add    $0x8,%r12
+    0.00 :   29a7b82:        add    $0x8,%rbx
+    0.00 :   29a7b86:        mov    %rax,-0x8(%r12)
+    0.00 :   29a7b8b:        mov    %r12,-0xa08(%rbp)
+    0.00 :   29a7b92:        cmp    %rbx,%r13
+    0.00 :   29a7b95:        jne    29a7b49 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0x89>
+    0.00 :   29a7b97:        lea    -0x990(%rbp),%rbx
+    0.00 :   29a7b9e:        lea    0x50(%r15),%rsi
+    0.00 :   29a7ba2:        movb   $0x0,-0x9e0(%rbp)
+    0.00 :   29a7ba9:        mov    %rbx,%rdi
+    0.00 :   29a7bac:        movb   $0x0,-0x9c0(%rbp)
+    0.00 :   29a7bb3:        movb   $0x0,-0x9a0(%rbp)
+    0.00 :   29a7bba:        movb   $0x0,-0x840(%rbp)
+    0.00 :   29a7bc1:        call   29b5f80 <std::__detail::__variant::_Copy_ctor_base<false, qlever::index::GraphFilter<columnBasedIdTable::splitLayout::SplitLayoutId>::AllTag, boost::unordered::unordered_flat_set<columnBasedIdTable::splitLayout::SplitLayoutId, absl::lts_20260107::hash_internal::Hash<columnBasedIdTable::splitLayout::SplitLayoutId>, std::equal_to<columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<columnBasedIdTable::splitLayout::SplitLayoutId> >, columnBasedIdTable::splitLayout::SplitLayoutId>::_Copy_ctor_base(std::__detail::__variant::_Copy_ctor_base<false, qlever::index::GraphFilter<columnBasedIdTable::splitLayout::SplitLayoutId>::AllTag, boost::unordered::unordered_flat_set<columnBasedIdTable::splitLayout::SplitLayoutId, absl::lts_20260107::hash_internal::Hash<columnBasedIdTable::splitLayout::SplitLayoutId>, std::equal_to<columnBasedIdTable::splitLayout::SplitLayoutId>, std::allocator<columnBasedIdTable::splitLayout::SplitLayoutId> >, columnBasedIdTable::splitLayout::SplitLayoutId> const&)>
+    0.00 :   29a7bc6:        movdqa -0x9b0(%rbp),%xmm2
+    0.00 :   29a7bce:        sub    $0x50,%rsp
+    0.00 :   29a7bd2:        mov    %rbx,%rdx
+    0.00 :   29a7bd5:        lea    -0x8c0(%rbp),%rsi
+    0.00 :   29a7bdc:        lea    -0x950(%rbp),%rdi
+    0.00 :   29a7be3:        mov    %rsi,-0xa58(%rbp)
+    0.00 :   29a7bea:        mov    %rdi,-0xaa0(%rbp)
+    0.00 :   29a7bf1:        movups %xmm2,0x30(%rsp)
+    0.00 :   29a7bf6:        mov    -0x9a0(%rbp),%rax
+    0.00 :   29a7bfd:        mov    %rax,0x40(%rsp)
+    0.00 :   29a7c02:        movdqa -0x9d0(%rbp),%xmm3
+    0.00 :   29a7c0a:        movups %xmm3,0x18(%rsp)
+    0.00 :   29a7c0f:        mov    -0x9c0(%rbp),%rax
+    0.00 :   29a7c16:        mov    %rax,0x28(%rsp)
+    0.00 :   29a7c1b:        movdqa -0x9f0(%rbp),%xmm4
+    0.00 :   29a7c23:        movups %xmm4,(%rsp)
+    0.00 :   29a7c27:        mov    -0x9e0(%rbp),%rax
+    0.00 :   29a7c2e:        mov    %rax,0x10(%rsp)
+    0.00 :   29a7c33:        call   2745f80 <ScanSpecification::ScanSpecification(std::optional<columnBasedIdTable::splitLayout::SplitLayoutId>, std::optional<columnBasedIdTable::splitLayout::SplitLayoutId>, std::optional<columnBasedIdTable::splitLayout::SplitLayoutId>, std::optional<LocalVocab>, qlever::index::GraphFilter<columnBasedIdTable::splitLayout::SplitLayoutId>)>
+    0.00 :   29a7c38:        movzbl -0x960(%rbp),%eax
+    0.00 :   29a7c3f:        add    $0x50,%rsp
+    0.00 :   29a7c43:        cmp    $0xff,%al
+    0.00 :   29a7c45:        je     29a7c4f <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0x18f>
+    0.00 :   29a7c47:        cmp    $0x1,%al
+    0.00 :   29a7c49:        je     29a9140 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0x1680>
+    0.00 :   29a7c4f:        cmpb   $0x0,-0x840(%rbp)
+    0.00 :   29a7c56:        jne    29a9100 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0x1640>
+    0.00 :   29a7c5c:        mov    -0xa10(%rbp),%rdx
+    0.00 :   29a7c63:        mov    -0xa08(%rbp),%r12
+    0.00 :   29a7c6a:        mov    %rbx,%r9
+    0.00 :   29a7c6d:        movb   $0x0,-0x978(%rbp)
+    0.00 :   29a7c74:        mov    -0xa68(%rbp),%r8
+    0.00 :   29a7c7b:        mov    -0xaa0(%rbp),%rsi
+    0.00 :   29a7c82:        sub    %rdx,%r12
+    0.00 :   29a7c85:        mov    -0xa58(%rbp),%rdi
+    0.00 :   29a7c8c:        sar    $0x3,%r12
+    0.00 :   29a7c90:        mov    %r12,%rcx
+    0.00 :   29a7c93:        call   29a0480 <CompressedRelationReader::getScanConfig(ScanSpecification const&, std::span<unsigned long const, 18446744073709551615ul>, LocatedTriplesPerBlock const&, std::optional<std::vector<unsigned long, std::allocator<unsigned long> > >)>
+    0.00 :   29a7c98:        cmpb   $0x0,-0x978(%rbp)
+    0.00 :   29a7c9f:        jne    29a90c0 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0x1600>
+    0.00 :   29a7ca5:        lea    -0x430(%rbp),%rax
+    0.00 :   29a7cac:        mov    -0xa58(%rbp),%rcx
+    0.00 :   29a7cb3:        mov    -0xa60(%rbp),%rdx
+    0.00 :   29a7cba:        mov    -0xa40(%rbp),%rsi
+    0.00 :   29a7cc1:        mov    %rax,%rdi
+    0.00 :   29a7cc4:        mov    %rax,-0xa68(%rbp)
+    0.00 :   29a7ccb:        call   29a7740 <CompressedRelationReader::readAndDecompressBlock(CompressedBlockMetadata const&, CompressedRelationReader::ScanImplConfig const&) const>
+    0.00 :   29a7cd0:        lea    -0x820(%rbp),%rax
+    0.00 :   29a7cd7:        lea    -0x9f0(%rbp),%rcx
+    0.00 :   29a7cde:        cmpb   $0x0,0x18(%rbp)
+    0.00 :   29a7ce2:        mov    %rax,%rdx
+    0.00 :   29a7ce5:        mov    %rax,-0xa98(%rbp)
+    0.00 :   29a7cec:        lea    -0xa20(%rbp),%rax
+    0.00 :   29a7cf3:        mov    %rcx,-0xa70(%rbp)
+    0.00 :   29a7cfa:        movq   %rax,%xmm5
+    0.00 :   29a7cff:        movq   %rdx,%xmm6
+    0.00 :   29a7d04:        lea    -0xa18(%rbp),%rax
+    0.00 :   29a7d0b:        movq   %rax,%xmm7
+    0.00 :   29a7d10:        punpcklqdq %xmm5,%xmm6
+    0.00 :   29a7d14:        movzbl -0x40(%rbp),%edx
+    0.00 :   29a7d18:        movaps %xmm6,-0xa30(%rbp)
+    0.00 :   29a7d1f:        movhps -0xa70(%rbp),%xmm7
+    0.00 :   29a7d26:        movaps %xmm7,-0xa50(%rbp)
+    0.00 :   29a7d2d:        jne    29a87c0 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0xd00>
+    0.00 :   29a7d33:        test   %dl,%dl
+    0.00 :   29a7d35:        je     29a8b85 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0x10c5>
+    0.00 :   29a7d3b:        mov    -0xa68(%rbp),%rsi
+    0.00 :   29a7d42:        mov    -0xa98(%rbp),%rdi
+    0.00 :   29a7d49:        call   b5f040 <columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 0, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)1>::IdTable(columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 0, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)1>&&)>
+    0.00 :   29a7d4e:        cmpb   $0x0,-0x40(%rbp)
+    0.00 :   29a7d52:        jne    29a8bf4 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0x1134>
+    0.00 :   29a7d58:        mov    -0x450(%rbp),%rax
+    0.00 :   29a7d5f:        mov    0x8(%r15),%rsi
+    0.00 :   29a7d63:        pxor   %xmm0,%xmm0
+    0.00 :   29a7d67:        movq   $0x0,-0xa20(%rbp)
+    0.00 :   29a7d72:        sub    (%r15),%rsi
+    0.00 :   29a7d75:        mov    -0xa70(%rbp),%rdi
+    0.00 :   29a7d7c:        movq   $0x0,-0x9e0(%rbp)
+    0.00 :   29a7d87:        sar    $0x3,%rsi
+    0.00 :   29a7d8b:        mov    %rax,-0xa18(%rbp)
+    0.00 :   29a7d92:        movaps %xmm0,-0x9f0(%rbp)
+    0.00 :   29a7d99:        call   1033600 <std::vector<unsigned long, std::allocator<unsigned long> >::reserve(unsigned long)>
+    0.00 :   29a7d9e:        movdqu (%r14),%xmm3
+    0.00 :   29a7da3:        sub    $0x20,%rsp
+    0.00 :   29a7da7:        xor    %esi,%esi
+    0.00 :   29a7da9:        mov    %rbx,%rdi
+    0.00 :   29a7dac:        movdqa -0xa30(%rbp),%xmm1
+    0.00 :   29a7db4:        movdqa -0xa50(%rbp),%xmm2
+    0.00 :   29a7dbc:        mov    %r15,-0x970(%rbp)
+    0.00 :   29a7dc3:        movaps %xmm1,-0x990(%rbp)
+    0.00 :   29a7dca:        movaps %xmm2,-0x980(%rbp)
+    0.00 :   29a7dd1:        movups %xmm3,(%rsp)
+    0.00 :   29a7dd5:        mov    0x10(%r14),%rax
+    0.00 :   29a7dd9:        mov    %rax,0x10(%rsp)
+    0.00 :   29a7dde:        call   29a07c0 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const::{lambda(std::optional<columnBasedIdTable::splitLayout::SplitLayoutId>, unsigned long)#1}::operator()(std::optional<columnBasedIdTable::splitLayout::SplitLayoutId>, unsigned long) const>
+    0.00 :   29a7de3:        movdqu 0x18(%r14),%xmm4
+    0.00 :   29a7de9:        mov    $0x1,%esi
+    0.00 :   29a7dee:        mov    %rbx,%rdi
+    0.00 :   29a7df1:        movups %xmm4,(%rsp)
+    0.00 :   29a7df5:        mov    0x28(%r14),%rax
+    0.00 :   29a7df9:        mov    %rax,0x10(%rsp)
+    0.00 :   29a7dfe:        call   29a07c0 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const::{lambda(std::optional<columnBasedIdTable::splitLayout::SplitLayoutId>, unsigned long)#1}::operator()(std::optional<columnBasedIdTable::splitLayout::SplitLayoutId>, unsigned long) const>
+    0.00 :   29a7e03:        movdqu 0x30(%r14),%xmm5
+    0.00 :   29a7e09:        mov    $0x2,%esi
+    0.00 :   29a7e0e:        mov    %rbx,%rdi
+    0.00 :   29a7e11:        movups %xmm5,(%rsp)
+    0.00 :   29a7e15:        mov    0x40(%r14),%rax
+    0.00 :   29a7e19:        mov    %rax,0x10(%rsp)
+    0.00 :   29a7e1e:        call   29a07c0 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const::{lambda(std::optional<columnBasedIdTable::splitLayout::SplitLayoutId>, unsigned long)#1}::operator()(std::optional<columnBasedIdTable::splitLayout::SplitLayoutId>, unsigned long) const>
+    0.00 :   29a7e23:        add    $0x20,%rsp
+    0.00 :   29a7e27:        test   %r12,%r12
+    0.00 :   29a7e2a:        je     29a7f47 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0x487>
+    0.00 :   29a7e30:        mov    -0x9e8(%rbp),%rax
+    0.00 :   29a7e37:        mov    -0x9e0(%rbp),%rcx
+    0.00 :   29a7e3e:        add    $0x3,%r12
+    0.00 :   29a7e42:        mov    $0x3,%ebx
+    0.00 :   29a7e47:        mov    %rax,-0xa30(%rbp)
+    0.00 :   29a7e4e:        jmp    29a7ea2 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0x3e2>
+    0.00 :   29a7e50:        data16 cs nopw 0x0(%rax,%rax,1)
+    0.00 :   29a7e5b:        data16 cs nopw 0x0(%rax,%rax,1)
+    0.00 :   29a7e66:        data16 cs nopw 0x0(%rax,%rax,1)
+    0.00 :   29a7e71:        data16 cs nopw 0x0(%rax,%rax,1)
+    0.00 :   29a7e7c:        nopl   0x0(%rax)
+    0.00 :   29a7e80:        mov    %rbx,(%rax)
+    0.00 :   29a7e83:        add    $0x8,%rax
+    0.00 :   29a7e87:        add    $0x1,%rbx
+    0.00 :   29a7e8b:        mov    %rax,-0xa30(%rbp)
+    0.00 :   29a7e92:        mov    %rax,-0x9e8(%rbp)
+    0.00 :   29a7e99:        cmp    %rbx,%r12
+    0.00 :   29a7e9c:        je     29a7f47 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0x487>
+    0.00 :   29a7ea2:        mov    -0xa30(%rbp),%rax
+    0.00 :   29a7ea9:        cmp    %rax,%rcx
+    0.00 :   29a7eac:        jne    29a7e80 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0x3c0>
+    0.00 :   29a7eae:        mov    -0x9f0(%rbp),%r14
+    0.00 :   29a7eb5:        mov    %rcx,%r13
+    0.00 :   29a7eb8:        movabs $0xfffffffffffffff,%rsi
+    0.00 :   29a7ec2:        sub    %r14,%r13
+    0.00 :   29a7ec5:        mov    %r13,%rax
+    0.00 :   29a7ec8:        sar    $0x3,%rax
+    0.00 :   29a7ecc:        cmp    %rsi,%rax
+    0.00 :   29a7ecf:        je     29a95c4 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0x1b04>
+    0.00 :   29a7ed5:        cmp    %rcx,%r14
+    0.00 :   29a7ed8:        je     29a8b00 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0x1040>
+    0.00 :   29a7ede:        lea    (%rax,%rax,1),%rdx
+    0.00 :   29a7ee2:        cmp    %rax,%rdx
+    0.00 :   29a7ee5:        jb     29a8c40 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0x1180>
+    0.00 :   29a7eeb:        mov    %rcx,%r9
+    0.00 :   29a7eee:        xor    %r8d,%r8d
+    0.00 :   29a7ef1:        xor    %ecx,%ecx
+    0.00 :   29a7ef3:        test   %rdx,%rdx
+    0.00 :   29a7ef6:        jne    29a951a <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0x1a5a>
+    0.00 :   29a7efc:        lea    0x8(%r8,%r13,1),%rax
+    0.00 :   29a7f01:        mov    %rbx,(%r8,%r13,1)
+    0.00 :   29a7f05:        mov    %rax,-0xa30(%rbp)
+    0.00 :   29a7f0c:        test   %r13,%r13
+    0.00 :   29a7f0f:        jg     29a8800 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0xd40>
+    0.00 :   29a7f15:        test   %r14,%r14
+    0.00 :   29a7f18:        jne    29a882d <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0xd6d>
+    0.00 :   29a7f1e:        mov    -0xa30(%rbp),%rax
+    0.00 :   29a7f25:        add    $0x1,%rbx
+    0.00 :   29a7f29:        mov    %r8,-0x9f0(%rbp)
+    0.00 :   29a7f30:        mov    %rcx,-0x9e0(%rbp)
+    0.00 :   29a7f37:        mov    %rax,-0x9e8(%rbp)
+    0.00 :   29a7f3e:        cmp    %rbx,%r12
+    0.00 :   29a7f41:        jne    29a7ea2 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0x3e2>
+    0.00 :   29a7f47:        cmpb   $0x0,0x48(%r15)
+    0.00 :   29a7f4c:        jne    29a8d40 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0x1280>
+    0.00 :   29a7f52:        lea    -0x9b0(%rbp),%rax
+    0.00 :   29a7f59:        mov    %rax,-0xaa8(%rbp)
+    0.00 :   29a7f60:        mov    -0xa40(%rbp),%rsi
+    0.00 :   29a7f67:        mov    -0x9e8(%rbp),%rbx
+    0.00 :   29a7f6e:        lea    -0x9a8(%rbp),%rdi
+    0.00 :   29a7f75:        movq   $0x0,-0x9a8(%rbp)
+    0.00 :   29a7f80:        sub    -0x9f0(%rbp),%rbx
+    0.00 :   29a7f87:        mov    (%rsi),%rax
+    0.00 :   29a7f8a:        mov    0x8(%rsi),%rsi
+    0.00 :   29a7f8e:        sar    $0x3,%rbx
+    0.00 :   29a7f92:        mov    %rax,-0x9b0(%rbp)
+    0.00 :   29a7f99:        call   29957c0 <std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&) [clone .constprop.0] [clone .isra.0]>
+    0.00 :   29a7f9e:        mov    -0xaa8(%rbp),%rdx
+    0.00 :   29a7fa5:        mov    -0xa38(%rbp),%rdi
+    0.00 :   29a7fac:        mov    %rbx,%rsi
+    0.00 :   29a7faf:        call   ba9d00 <columnBasedIdTable::IdTable<columnBasedIdTable::splitLayout::SplitLayoutId, 0, columnBasedIdTable::splitLayout::IdColumnVector<ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> > >, (columnBasedIdTable::IsView)1>::IdTable<void>(unsigned long, ad_utility::default_init_allocator<columnBasedIdTable::splitLayout::SplitLayoutId, ad_utility::allocatorImpl::withoutLifetimeChecks::AllocatorWithLimit<columnBasedIdTable::splitLayout::SplitLayoutId> >)>
+    0.00 :   29a7fb4:        mov    -0x9a8(%rbp),%rdi
+    0.00 :   29a7fbb:        test   %rdi,%rdi
+    0.00 :   29a7fbe:        je     29a7fc5 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0x505>
+    0.00 :   29a7fc0:        call   b0e940 <std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release()>
+    0.00 :   29a7fc5:        mov    -0x9e8(%rbp),%rax
+    0.00 :   29a7fcc:        pxor   %xmm0,%xmm0
+    0.00 :   29a7fd0:        sub    -0x9f0(%rbp),%rax
+    0.00 :   29a7fd7:        movq   $0x0,-0x9a0(%rbp)
+    0.00 :   29a7fe2:        movaps %xmm0,-0x9b0(%rbp)
+    0.00 :   29a7fe9:        mov    %rax,%r15
+    0.00 :   29a7fec:        je     29a8f40 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0x1480>
+    0.00 :   29a7ff2:        mov    %rax,%rbx
+    0.00 :   29a7ff5:        movabs $0x7ffffffffffffff8,%rax
+    0.00 :   29a7fff:        cmp    %r15,%rax
+    0.00 :   29a8002:        jb     29a9553 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0x1a93>
+    0.00 :   29a8008:        mov    %r15,%rdi
+    0.00 :   29a800b:        call   afafd0 <_Znwm$plt>
+    0.00 :   29a8010:        mov    -0x9f0(%rbp),%rsi
+    0.00 :   29a8017:        add    %rax,%rbx
+    0.00 :   29a801a:        mov    -0x9e8(%rbp),%rdx
+    0.00 :   29a8021:        mov    %rax,-0xa50(%rbp)
+    0.00 :   29a8028:        mov    %rax,-0x9b0(%rbp)
+    0.00 :   29a802f:        mov    %rax,%rdi
+    0.00 :   29a8032:        sub    %rsi,%rdx
+    0.00 :   29a8035:        mov    %rbx,-0x9a0(%rbp)
+    0.00 :   29a803c:        mov    %rdx,%r15
+    0.00 :   29a803f:        mov    %rdx,%r12
+    0.00 :   29a8042:        cmp    $0x8,%rdx
+    0.00 :   29a8046:        jle    29a9542 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0x1a82>
+    0.00 :   29a804c:        call   afcf90 <memmove$plt>
+    0.00 :   29a8051:        mov    -0xa50(%rbp),%rax
+    0.00 :   29a8058:        movb   $0x1,-0x998(%rbp)
+    0.00 :   29a805f:        mov    $0x1,%edi
+    0.00 :   29a8064:        mov    -0xa18(%rbp),%rbx
+    0.00 :   29a806b:        add    %r12,%rax
+    0.00 :   29a806e:        mov    %rax,-0x9a8(%rbp)
+    0.00 :   29a8075:        mov    -0xa20(%rbp),%rax
+    0.00 :   29a807c:        mov    %rax,-0xa68(%rbp)
+    0.00 :   29a8083:        mov    -0xa38(%rbp),%rax
+    0.00 :   29a808a:        mov    0x3c8(%rax),%rax
+    0.00 :   29a8091:        cmp    %rax,-0x458(%rbp)
+    0.00 :   29a8098:        je     29a80ac <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0x5ec>
+    0.00 :   29a809a:        mov    %r15,%rdi
+    0.00 :   29a809d:        sar    $0x3,%rdi
+    0.00 :   29a80a1:        cmp    %rax,%rdi
+    0.00 :   29a80a4:        sete   %dil
+    0.00 :   29a80a8:        movzbl %dil,%edi
+    0.00 :   29a80ac:        lea    0xca659d(%rip),%rcx        # 364e650 <DW.ref._ZTIN8nlohmann16json_abi_v3_12_06detail9exceptionE+0x1988>
+    0.00 :   29a80b3:        mov    $0x66,%esi
+    0.00 :   29a80b8:        lea    -0x20fe18f(%rip),%rdx        # 8a9f30 <.LC100>
+    0.00 :   29a80bf:        call   b10380 <void ad_utility::detail::adCorrectnessCheckImpl<>(bool, std::basic_string_view<char, std::char_traits<char> >, std::source_location)>
+    0.00 :   29a80c4:        mov    -0xa68(%rbp),%r15
+    0.00 :   29a80cb:        cmp    %rbx,-0x450(%rbp)
+    0.00 :   29a80d2:        lea    0xca6557(%rip),%rcx        # 364e630 <DW.ref._ZTIN8nlohmann16json_abi_v3_12_06detail9exceptionE+0x1968>
+    0.00 :   29a80d9:        mov    $0x23,%esi
+    0.00 :   29a80de:        setae  %al
+    0.00 :   29a80e1:        xor    %edi,%edi
+    0.00 :   29a80e3:        lea    -0x1fc7402(%rip),%rdx        # 9e0ce8 <.LC101>
+    0.00 :   29a80ea:        cmp    %r15,%rbx
+    0.00 :   29a80ed:        setae  %dil
+    0.00 :   29a80f1:        and    %eax,%edi
+    0.00 :   29a80f3:        call   b10380 <void ad_utility::detail::adCorrectnessCheckImpl<>(bool, std::basic_string_view<char, std::char_traits<char> >, std::source_location)>
+    0.00 :   29a80f8:        mov    -0xa38(%rbp),%rax
+    0.00 :   29a80ff:        mov    %rbx,%rsi
+    0.00 :   29a8102:        sub    %r15,%rsi
+    0.00 :   29a8105:        mov    0x3d0(%rax),%rbx
+    0.00 :   29a810c:        mov    %rsi,-0xa80(%rbp)
+    0.00 :   29a8113:        mov    %rbx,-0xa40(%rbp)
+    0.00 :   29a811a:        add    %rsi,%rbx
+    0.00 :   29a811d:        mov    %rax,%rsi
+    0.00 :   29a8120:        mov    (%rax),%rax
+    0.00 :   29a8123:        mov    %rbx,-0xa30(%rbp)
+    0.00 :   29a812a:        lea    0x8(%rsi),%rbx
+    0.00 :   29a812e:        test   $0x1,%al
+    0.00 :   29a8130:        je     29a8136 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0x676>
+    0.00 :   29a8132:        mov    0x8(%rsi),%rbx
+    0.00 :   29a8136:        mov    %rax,%rdx
+    0.00 :   29a8139:        and    $0xfffffffffffffffe,%rax
+    0.00 :   29a813d:        shr    $1,%rdx
+    0.00 :   29a8140:        add    %rdx,%rax
+    0.00 :   29a8143:        shl    $0x5,%rax
+    0.00 :   29a8147:        lea    (%rbx,%rax,1),%r15
+    0.00 :   29a814b:        mov    -0xa30(%rbp),%rax
+    0.00 :   29a8152:        shl    $0x3,%rax
+    0.00 :   29a8156:        mov    %rax,-0xa60(%rbp)
+    0.00 :   29a815d:        cmp    %r15,%rbx
+    0.00 :   29a8160:        jne    29a81df <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0x71f>
+    0.00 :   29a8162:        jmp    29a82c0 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0x800>
+    0.00 :   29a8167:        data16 cs nopw 0x0(%rax,%rax,1)
+    0.00 :   29a8172:        data16 cs nopw 0x0(%rax,%rax,1)
+    0.00 :   29a817d:        nopl   (%rax)
+    0.00 :   29a8180:        cmp    %rax,-0xa30(%rbp)
+    0.00 :   29a8187:        jae    29a819c <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0x6dc>
+    0.00 :   29a8189:        mov    -0xa60(%rbp),%rax
+    0.00 :   29a8190:        add    %rax,%r12
+    0.00 :   29a8193:        cmp    %r12,%r13
+    0.00 :   29a8196:        je     29a819c <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0x6dc>
+    0.00 :   29a8198:        mov    %r12,0x28(%rbx)
+    0.00 :   29a819c:        mov    0x50(%rbx),%r13
+    0.00 :   29a81a0:        mov    0x48(%rbx),%r12
+    0.00 :   29a81a4:        mov    -0xa30(%rbp),%rsi
+    0.00 :   29a81ab:        mov    %r13,%rax
+    0.00 :   29a81ae:        sub    %r12,%rax
+    0.00 :   29a81b1:        cmp    %rsi,%rax
+    0.00 :   29a81b4:        jb     29a8880 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0xdc0>
+    0.00 :   29a81ba:        mov    -0xa30(%rbp),%rdi
+    0.00 :   29a81c1:        cmp    %rax,%rdi
+    0.00 :   29a81c4:        jae    29a81d2 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0x712>
+    0.00 :   29a81c6:        add    %rdi,%r12
+    0.00 :   29a81c9:        cmp    %r13,%r12
+    0.00 :   29a81cc:        je     29a81d2 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0x712>
+    0.00 :   29a81ce:        mov    %r12,0x50(%rbx)
+    0.00 :   29a81d2:        add    $0x60,%rbx
+    0.00 :   29a81d6:        cmp    %rbx,%r15
+    0.00 :   29a81d9:        je     29a82c0 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0x800>
+    0.00 :   29a81df:        mov    0x28(%rbx),%r13
+    0.00 :   29a81e3:        mov    0x20(%rbx),%r12
+    0.00 :   29a81e7:        mov    -0xa30(%rbp),%rdi
+    0.00 :   29a81ee:        mov    %r13,%rax
+    0.00 :   29a81f1:        sub    %r12,%rax
+    0.00 :   29a81f4:        sar    $0x3,%rax
+    0.00 :   29a81f8:        cmp    %rdi,%rax
+    0.00 :   29a81fb:        jae    29a8180 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0x6c0>
+    0.00 :   29a81fd:        mov    0x30(%rbx),%rdx
+    0.00 :   29a8201:        mov    %rdi,%rcx
+    0.00 :   29a8204:        sub    %rax,%rcx
+    0.00 :   29a8207:        sub    %r13,%rdx
+    0.00 :   29a820a:        sar    $0x3,%rdx
+    0.00 :   29a820e:        cmp    %rcx,%rdx
+    0.00 :   29a8211:        jb     29a8f80 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0x14c0>
+    0.00 :   29a8217:        lea    0x0(%r13,%rcx,8),%rax
+    0.00 :   29a821c:        mov    0x50(%rbx),%r13
+    0.00 :   29a8220:        mov    0x48(%rbx),%r12
+    0.00 :   29a8224:        mov    %rax,0x28(%rbx)
+    0.00 :   29a8228:        mov    %r13,%rax
+    0.00 :   29a822b:        sub    %r12,%rax
+    0.00 :   29a822e:        cmp    %rdi,%rax
+    0.00 :   29a8231:        jae    29a81ba <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0x6fa>
+    0.00 :   29a8233:        mov    0x58(%rbx),%rdx
+    0.00 :   29a8237:        mov    %rdi,%rcx
+    0.00 :   29a823a:        sub    %rax,%rcx
+    0.00 :   29a823d:        sub    %r13,%rdx
+    0.00 :   29a8240:        cmp    %rcx,%rdx
+    0.00 :   29a8243:        jb     29a8896 <CompressedRelationReader::readPossiblyIncompleteBlock(ScanSpecification const&, CompressedRelationReader::ScanImplConfig const&, CompressedBlockMetadata const&, std::optional<std::reference_wrapper<CompressedRelationReader::LazyScanMetadata> >, LocatedTriplesPerBlock const&) const+0xdd6>
+    0.00 :   29a8249:        data16 cs nopw 0x0(%rax,%rax,1)
+    0.00 :   29a8254:        data16 cs nopw 0x0(%rax,%rax,1)
+    0.00 :   29a825f:        data16 cs nopw 0x0(%rax,%rax,1)
+    0.00 :   29a826a:        data16 cs nopw 0x0(%rax,%rax,1)
+    0.00 :   29a8275:        data16 cs nopw 0x0(%rax,%rax,1)
+    0.00 :   29a8280:        add    %r13,%rcx
+    0.00 :   29a8283:        add    $0x60,%rbx
+    0.00 :   29a8287:        mov    %rcx,-0x10(%rbx)
+    0.00 :   29a828b:        cmp    %rbx,%r15
