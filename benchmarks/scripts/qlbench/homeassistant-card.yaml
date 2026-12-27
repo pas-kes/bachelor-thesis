@@ -34,14 +34,15 @@ cards:
       {%- endif %}
 
       <table width="100%">
+      {#- A PC with older scripts sends jobs without commits, what, and check. #}
       {%- for j in a.running or [] %}
       <tr>
       <td width="32"><font color="{{ yellow }}"><ha-icon icon="mdi:progress-clock"></ha-icon></font></td>
       {%- set secs = (now() - as_datetime(j.started)).total_seconds() | int if j.get('started') else 0 %}
       {%- set elapsed = (secs // 3600) ~ ' h ' ~ '%02d' | format(secs % 3600 // 60) ~ ' min' if secs >= 3600 else (secs // 60) ~ ' min' %}
       {%- set filled = ((j.get('percent') or 0) / 10) | int %}
-      <td><b>{{ j.targets }}</b> <font color="{{ grey }}">{{ j.commits }}{{ ' vs ' ~ j.base if not j.check }}</font><br>
-      <sub>{{ j.what }} · {{ j.layouts }}</sub><br>
+      <td><b>{{ j.targets }}</b> <font color="{{ grey }}">{{ j.get('commits', '') }}{{ ' vs ' ~ j.base if not j.get('check') }}</font><br>
+      <sub>{{ j.get('what') or j.get('datasets', '') ~ ' ' ~ j.get('micro', '') }} · {{ j.layouts }}</sub><br>
       <sub><b>{{ j.get('phase') or a.step }}</b>{{ ' · ' ~ j.detail if j.get('detail') }}</sub><br>
       <sub><font color="{{ grey }}">priority {{ j.priority }} · #{{ j.id }}</font></sub></td>
       <td align="right"><sub><font color="{{ yellow }}">{{ '█' * filled }}{{ '░' * (10 - filled) }} {{ j.percent if j.get('percent') is not none else '?' }} %</font><br>
@@ -57,8 +58,8 @@ cards:
       {%- for j in a.queue or [] %}
       <tr>
       <td width="32"><font color="{{ grey }}"><ha-icon icon="mdi:clock-outline"></ha-icon></font></td>
-      <td><b>{{ j.targets }}</b> <font color="{{ grey }}">{{ j.commits }}{{ ' vs ' ~ j.base if not j.check }}</font><br>
-      <sub>{{ j.what }} · {{ j.layouts }}</sub><br>
+      <td><b>{{ j.targets }}</b> <font color="{{ grey }}">{{ j.get('commits', '') }}{{ ' vs ' ~ j.base if not j.get('check') }}</font><br>
+      <sub>{{ j.get('what') or j.get('datasets', '') ~ ' ' ~ j.get('micro', '') }} · {{ j.layouts }}</sub><br>
       <sub><font color="{{ grey }}">priority {{ j.priority }} · #{{ j.id }}</font></sub></td>
       <td align="right"><sub><font color="{{ grey }}">{{ loop.index }}. in the queue<br>since {{ j.submitted }}</font></sub></td>
       </tr>
