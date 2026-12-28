@@ -1,0 +1,293 @@
+name: Dblp-medium
+description: Dblp-medium benchmark ran using qlever benchmark-queries
+queries:
+- name: union-constraint-filter-restrictive [UNION of two large predicates, constraint
+    by restrictive FILTER]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      {
+        ?s rdf:type ?o .
+      }
+      UNION
+      {
+        ?s dblp:hasSignature ?o .
+      }
+      FILTER (?s = ?o)
+    }
+  runtime_info:
+    client_time: 2.95408034324646
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '0'
+- name: group-by-complex-aggregate [GROUP BY with COUNT and MIN and MAX and SAMPLE]
+  description: ''
+  query: |-
+    SELECT ?o1 (COUNT(?s) AS ?count) (MIN(?s) AS ?min) (MAX(?s) AS ?max) (SAMPLE(?s) AS ?sample)
+    WHERE {
+      ?s dblp:bibtexType ?o1 .
+      ?s dblp:hasSignature ?o2 .
+    }
+    GROUP BY ?o1
+    ORDER BY DESC(?count)
+    LIMIT 10
+  runtime_info:
+    client_time: 2.8017423152923584
+  server_restarted: false
+  result_size: 8
+  headers:
+  - ?o1
+  - ?count
+  - ?min
+  - ?max
+  - ?sample
+  results:
+  - - <http://purl.org/net/nknouf/ns/bibtex#Article>
+    - '16235322'
+    - <https://dblp.org/rec/conf/mobiquitous/AlamPR15>
+    - <https://dblp.org/rec/journals/zmp/Zwier06>
+    - <https://dblp.org/rec/journals/artmed/HarandiSSRMARHRS25>
+  - - <http://purl.org/net/nknouf/ns/bibtex#Inproceedings>
+    - '14003525'
+    - <https://dblp.org/rec/books/daglib/p/0001MWK11>
+    - <https://dblp.org/rec/www/org/mitre/future>
+    - <https://dblp.org/rec/conf/gi/KuikkaniemiS09>
+  - - <http://purl.org/net/nknouf/ns/bibtex#Proceedings>
+    - '165478'
+    - <https://dblp.org/rec/books/daglib/0028528>
+    - <https://dblp.org/rec/series/ssw/49>
+    - <https://dblp.org/rec/conf/pods/2020>
+  - - <http://purl.org/net/nknouf/ns/bibtex#Incollection>
+    - '142909'
+    - <https://dblp.org/rec/books/acm/17/CohenO17>
+    - <https://dblp.org/rec/series/xmedia/WieserS09>
+    - <https://dblp.org/rec/books/idea/encyclopedia2005/DeryS05>
+  - - <http://purl.org/net/nknouf/ns/bibtex#Misc>
+    - '133956'
+    - <https://dblp.org/rec/data/10/90623>
+    - <https://dblp.org/rec/www/org/w3/TR/xquery>
+    - <https://dblp.org/rec/data/12/LiuCS26>
+- name: group-by-implicit-numeric-sum [Implicit GROUP BY with SUM on numeric predicate]
+  description: ''
+  query: |-
+    SELECT (sum(?o) AS ?sum)
+    WHERE {
+      ?s dblp:numberOfCreators ?o .
+    }
+  runtime_info:
+    client_time: 0.09591197967529297
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?sum
+  results:
+  - - '30796404'
+- name: group-by-implicit-numeric-min [Implicit GROUP BY with MIN on numeric predicate]
+  description: ''
+  query: |-
+    SELECT (MIN(?o) AS ?min)
+    WHERE {
+      ?s dblp:numberOfCreators ?o .
+    }
+  runtime_info:
+    client_time: 0.10783672332763672
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?min
+  results:
+  - - '0'
+- name: group-by-implicit-numeric-max [Implicit GROUP BY with MAX on numeric predicate]
+  description: ''
+  query: |-
+    SELECT (MAX(?o) AS ?max)
+    WHERE {
+      ?s dblp:numberOfCreators ?o .
+    }
+  runtime_info:
+    client_time: 0.10593700408935547
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?max
+  results:
+  - - '450'
+- name: group-by-implicit-string-min [Implicit GROUP BY with MIN on string predicate]
+  description: ''
+  query: |-
+    SELECT (MIN(?o) AS ?min)
+    WHERE {
+      ?s dblp:signatureDblpName ?o .
+    }
+  runtime_info:
+    client_time: 0.33811211585998535
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?min
+  results:
+  - - '!Amace N!aici'
+- name: group-by-implicit-string-max [Implicit GROUP BY with MAX on string predicate]
+  description: ''
+  query: |-
+    SELECT (MAX(?o) AS ?max)
+    WHERE {
+      ?s dblp:signatureDblpName ?o .
+    }
+  runtime_info:
+    client_time: 0.3351445198059082
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?max
+  results:
+  - - Þröstur Pétursson
+- name: numeric-baseline [Baseline for numeric queries]
+  description: ''
+  query: |-
+    SELECT (sum(?o) AS ?sum)
+    WHERE {
+      ?s dblp:numberOfCreators ?o .
+    }
+  runtime_info:
+    client_time: 0.0941629409790039
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?sum
+  results:
+  - - '30796404'
+- name: numeric-greater [Greater than]
+  description: ''
+  query: |-
+    SELECT (sum(?o > 0) AS ?sum)
+    WHERE {
+      ?s dblp:numberOfCreators ?o .
+    }
+  runtime_info:
+    client_time: 0.19707918167114258
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?sum
+  results:
+  - - '8731226'
+- name: numeric-filter-bin-search-fifty-fifty [Numeric FILTER that filters out 50
+    percent of the values]
+  description: ''
+  query: |-
+    SELECT (COUNT(?s) AS ?count)
+    WHERE {
+      ?s dblp:numberOfCreators ?o .
+      FILTER (?o >= 2)
+    }
+  runtime_info:
+    client_time: 0.08660316467285156
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '7619701'
+- name: filter-few-results [FILTER that filters out most rows and has few results]
+  description: ''
+  query: |-
+    SELECT (COUNT(?s) AS ?count)
+    WHERE {
+      ?s rdf:type ?o .
+      FILTER (?s = ?o)
+    }
+  runtime_info:
+    client_time: 2.4010355472564697
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '0'
+- name: filter-many-results [FILTER that filters out few rows and has many results]
+  description: ''
+  query: |-
+    SELECT (COUNT(?s) AS ?count)
+    WHERE {
+      ?s rdf:type ?o .
+      FILTER (?s != ?o)
+    }
+  runtime_info:
+    client_time: 2.712207555770874
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '26122311'
+- name: filter-language-en [FILTER on string predicate for only English literals]
+  description: ''
+  query: |-
+    SELECT (COUNT(?s) AS ?count)
+    WHERE {
+      ?s dblp:signatureDblpName ?o .
+      FILTER (lang(?o) = "en")
+    }
+  runtime_info:
+    client_time: 0.01181936264038086
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '0'
+- name: date-year [YEAR function]
+  description: ''
+  query: |-
+    SELECT (sum(year(?o)) AS ?sum)
+    WHERE {
+      ?s dblp:yearOfPublication ?o .
+    }
+  runtime_info:
+    client_time: 0.13216423988342285
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?sum
+  results:
+  - - '17721026967'
+- name: number-of-literals [Total number of literals]
+  description: ''
+  query: |-
+    SELECT (COUNT(?o) AS ?count)
+    WHERE {
+      ?s ?p ?o .
+      FILTER isLiteral(?o)
+    }
+  runtime_info:
+    client_time: 4.070873498916626
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '169967004'
+- name: number-of-blank-nodes [Total number of blank nodes]
+  description: ''
+  query: |-
+    SELECT (COUNT(?s) AS ?count)
+    WHERE {
+      ?s ?p ?o .
+      FILTER isBlank(?s)
+    }
+  runtime_info:
+    client_time: 2.008993148803711
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '305274690'
+timeout: 180
+index_time: null
+index_size: null
