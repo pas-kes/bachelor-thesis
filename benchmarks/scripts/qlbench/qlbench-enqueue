@@ -36,6 +36,8 @@ these unresolved addresses to library, symbol and instructions.
 stream of SPARQL updates on the index of every dblp dataset of the job, with
 queries in between and an index rebuild at the end, N rounds per build. With
 `"rounds": 0` the job only measures updates.
+`"update_query_checkpoints": ["0", "5"]` runs the queries in between only at
+these delta sizes (in percent of the index triples) and after the rebuild.
 
 `"queries": ["join-*", ...]` measures only the Sparqloscope queries whose
 names match one of these patterns (`fnmatch`), `"skip_queries"` leaves out
@@ -69,6 +71,7 @@ DEFAULTS = {"priority": 5, "base": "master", "layouts": ["legacy"],
             "cpp": [20], "profile": [], "queries": [], "skip_queries": [],
             "profile_event": "cpu-clock", "profile_reps": 0,
             "profile_addresses": [], "update_rounds": 0,
+            "update_query_checkpoints": [],
             "micro_stat": False, "checks": [], "tests": []}
 ALLOWED = set(DEFAULTS) | {"targets"}
 
@@ -120,7 +123,8 @@ def check(job):
         reject("priority must be between 1 (highest) and 9")
     job["targets"] = as_list(job.get("targets", []), "targets")
     for field in ("layouts", "datasets", "micro", "profile", "queries",
-                  "skip_queries", "profile_addresses", "checks", "tests"):
+                  "skip_queries", "profile_addresses", "checks", "tests",
+                  "update_query_checkpoints"):
         job[field] = as_list(job[field], field)
     for pattern in job["queries"] + job["skip_queries"]:
         if not re.fullmatch(r"[A-Za-z0-9_*?-]{1,100}", pattern):
@@ -177,6 +181,12 @@ def check(job):
     if job["update_rounds"] and (not job["datasets"] or any(
             not d.startswith("dblp-") for d in job["datasets"])):
         reject("update rounds only work on the dblp datasets")
+    if job["update_query_checkpoints"] and not job["update_rounds"]:
+        reject("update_query_checkpoints needs update_rounds")
+    if set(job["update_query_checkpoints"]) - set(
+            c.UPDATE_CHECKPOINTS.split(",")):
+        reject("update_query_checkpoints must be some of "
+               f"{c.UPDATE_CHECKPOINTS}")
     if job["profile"] and not job["datasets"]:
         reject("profiles need a dataset")
     for name in job["profile"]:

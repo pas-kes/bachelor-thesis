@@ -39,6 +39,8 @@
 #                          e.g. 'regex-*,str*,group-by-string-*'
 #   --update-rounds N      rounds of qlbench-update (SPARQL updates on the
 #                          dblp datasets, then queries and a rebuild) [0]
+#   --update-query-checkpoints a,b  run the queries of qlbench-update only at
+#                          these delta sizes and after the rebuild, e.g. 0,5
 #   --checks a,b           measure nothing, only check the targets like the
 #                          CI: cpp17 (GCC 8, LibQLeverExample) and asan-ubsan
 #                          (clang 16, runs --tests), no --base needed
@@ -68,7 +70,7 @@ HA_WAIT="${QLBENCH_HA_WAIT:-90}"
 ENQUEUE='~/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-enqueue'
 base=master layouts=legacy cpp=20 datasets="" micro="" priority=5 rounds=3 reps=5
 profile="" queries="" skip_queries="" profile_event="" profile_reps="" profile_addresses=""
-update_rounds="" micro_stat="" fresh_base="" checks="" tests=""
+update_rounds="" update_query_checkpoints="" micro_stat="" fresh_base="" checks="" tests=""
 targets=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -91,7 +93,8 @@ while [[ $# -gt 0 ]]; do
     --queries) queries="$2"; shift 2 ;;
     --skip-queries) skip_queries="$2"; shift 2 ;;
     --update-rounds) update_rounds="$2"; shift 2 ;;
-    -h|--help) sed -n '2,55p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    --update-query-checkpoints) update_query_checkpoints="$2"; shift 2 ;;
+    -h|--help) sed -n '2,57p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     -*) echo "unknown option $1" >&2; exit 2 ;;
     *) targets+=("$1"); shift ;;
   esac
@@ -164,8 +167,8 @@ calls="$(python3 -c '
 import json, sys
 (base, targets, layouts, cpp, datasets, micro, priority, rounds, reps, profile,
  queries, skip_queries, profile_event, profile_reps,
- profile_addresses, update_rounds, micro_stat, fresh_base, checks,
- tests) = sys.argv[1:]
+ profile_addresses, update_rounds, update_query_checkpoints, micro_stat,
+ fresh_base, checks, tests) = sys.argv[1:]
 split = lambda s: [x for x in s.replace(",", " ").split() if x]
 job = {"base": base, "targets": split(targets), "layouts": split(layouts),
        "cpp": split(cpp), "datasets": split(datasets), "micro": split(micro),
@@ -174,7 +177,8 @@ print(json.dumps({"entity_id": "script.qlbench_submit", "variables": {
     **job, "targets": targets, "micro": micro}}))
 for field, value in (("profile", profile), ("queries", queries),
                      ("skip_queries", skip_queries), ("checks", checks),
-                     ("tests", tests)):
+                     ("tests", tests),
+                     ("update_query_checkpoints", update_query_checkpoints)):
     if split(value):
         job[field] = split(value)
 if profile_event:
@@ -190,7 +194,7 @@ if micro_stat:
 if fresh_base:
     job["needs_fresh_base"] = True
 print(json.dumps(job))' \
-  "$base" "${job_targets[*]}" "$layouts" "$cpp" "$datasets" "$micro" "$priority" "$rounds" "$reps" "$profile" "$queries" "$skip_queries" "$profile_event" "$profile_reps" "$profile_addresses" "$update_rounds" "$micro_stat" "$fresh_base" "$checks" "$tests")"
+  "$base" "${job_targets[*]}" "$layouts" "$cpp" "$datasets" "$micro" "$priority" "$rounds" "$reps" "$profile" "$queries" "$skip_queries" "$profile_event" "$profile_reps" "$profile_addresses" "$update_rounds" "$update_query_checkpoints" "$micro_stat" "$fresh_base" "$checks" "$tests")"
 variables="$(sed -n 1p <<< "$calls")"
 job="$(sed -n 2p <<< "$calls")"
 
@@ -199,7 +203,7 @@ want="${base/#local:/local-}"
 for t in "${job_targets[@]}"; do want+=" ${t/#local:/local-}"; done
 since=$(( $(date +%s) - 120 ))  # the clocks of Mac and PC may differ a bit
 
-if [[ -n "$profile$queries$skip_queries$update_rounds$micro_stat$fresh_base$checks" ]]; then
+if [[ -n "$profile$queries$skip_queries$update_rounds$update_query_checkpoints$micro_stat$fresh_base$checks" ]]; then
   # HA would queue the job without these fields, so HA only wakes the PC.
   [[ "$woken" == yes ]] || ha button/press "{\"entity_id\": \"$WOL_BUTTON\"}"
   echo "job with fields HA does not know, enqueuing it over ssh when the PC answers ..."
@@ -225,7 +229,8 @@ from datetime import datetime
 from pathlib import Path
 since, want, mine = int(sys.argv[1]), sys.argv[2], json.loads(sys.argv[3])
 OPTIONAL = ("profile", "queries", "skip_queries", "update_rounds",
-            "micro_stat", "needs_fresh_base", "checks", "tests")
+            "update_query_checkpoints", "micro_stat", "needs_fresh_base",
+            "checks", "tests")
 
 def text(value):
     return sorted(map(str, value)) if isinstance(value, list) else str(value)

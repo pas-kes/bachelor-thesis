@@ -439,13 +439,15 @@ def run_job(job, run, log):
                 script("qlbench-profile", dataset, *labels(dataset),
                        "--queries", *profile, *options, "--out", run, "--log",
                        log, log=log)
+        only = job.get("update_query_checkpoints")
         for dataset in job["datasets"] if update_units else []:
             with progress.step(f"updates {dataset}, {job['update_rounds']} "
                                "rounds", "update", update_units,
                                f"update-{dataset}", dataset):
                 script("qlbench-update", dataset, *labels(dataset), "--out",
-                       run, "--rounds", job["update_rounds"], "--log", log,
-                       log=log)
+                       run, "--rounds", job["update_rounds"],
+                       *(["--query-checkpoints", ",".join(only)] if only
+                         else []), "--log", log, log=log)
     finally:
         c.run(["sudo", "/usr/local/sbin/bench-cpu", "normal"], log, check=False)
         LOCK.unlink(missing_ok=True)

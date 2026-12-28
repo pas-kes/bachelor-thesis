@@ -49,6 +49,8 @@ CPP_VERSIONS = [20, 17]
 BUILD_LAYOUTS = LAYOUTS + [f"{layout}-cpp17" for layout in LAYOUTS]
 # What a check job can run, see qlbench-check.
 CHECKS = ["cpp17", "asan-ubsan"]
+# Delta sizes of qlbench-update with queries, in percent of the index triples.
+UPDATE_CHECKPOINTS = "0,0.5,1,2,5"
 
 
 def build_layout(layout, cpp):

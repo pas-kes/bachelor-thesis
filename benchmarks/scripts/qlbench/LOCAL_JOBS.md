@@ -12,6 +12,7 @@ How I benchmark a local, possibly uncommitted state on the qlbench PC. Q is this
    # Only perf profiles of some queries: --datasets dblp-medium --rounds 0 --profile optional-join-large-small
    # Only check like the CI, C++17 build and sanitizers: --layouts legacy,split --checks cpp17,asan-ubsan --tests JoinTest,FilterTest
    # Only SPARQL updates (delta triples, rebuild): --datasets dblp-part --rounds 0 --update-rounds 3
+   # The same faster, for a first result: --update-rounds 2 --update-query-checkpoints 0,5
    ```
    Then the script checks over ssh that the job is in the queue. If Home Assistant has not queued it 90 s after the PC answers, the script enqueues the same job directly. The last line has the job id (`queued by Home Assistant: <id>`, `queued <id>` or `already queued <id>`). If the PC does not answer at all, it prints the ssh command to enqueue the job by hand.
 3. The report comes on the branch `automated-results` of this repo (micro benchmarks about 45 to 60 min, `dblp-medium` about 4 h):

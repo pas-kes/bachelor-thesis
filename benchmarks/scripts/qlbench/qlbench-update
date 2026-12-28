@@ -4,6 +4,7 @@ and the queries in between, for several builds.
 
     qlbench-update <dataset> <key>:<layout>[@<index key>]... --out <dir>
                    [--rounds 3] [--checkpoints 0,0.5,1,2,5]
+                   [--query-checkpoints 0,5]
                    [--queries <patterns>] [--force] [--local]
 
 The updates are synthetic and come from the index itself, so the index of
@@ -25,7 +26,9 @@ of all inserted and deleted triples so far:
 The queries are `qlever benchmark-queries` with the Sparqloscope queries that
 match --queries (default DEFAULT_QUERIES), with an empty cache before every
 query, plus one COUNT of all triples that is compared with the expected
-number.
+number. --query-checkpoints runs the queries only at these checkpoints and
+after the rebuild, which saves time. The updates and the COUNT stay the same
+at every checkpoint.
 
 Every round and build starts from the unchanged index: the server runs in a
 directory of the run with hard links to the index files (the rebuild writes
@@ -65,7 +68,6 @@ SEED = 1
 GROW_SIZE = 100_000
 PROBE_SIZES = [1_000, 10_000]
 PROBE_REPS = 3
-CHECKPOINTS = "0,0.5,1,2,5"
 # Publications per query when the generator reads them.
 FETCH_CHUNK = 2_000
 DEFAULT_QUERIES = ",".join([
@@ -247,7 +249,8 @@ def sample_publications(n_needed, log):
 
 def stream_params(dataset, checkpoints):
     data = c.ROOT / "data" / dataset
-    inputs = sorted((f.name, f.stat().st_size) for f in data.iterdir()
+    # Lists and not tuples, to be equal to the parameters read from JSON.
+    inputs = sorted([f.name, f.stat().st_size] for f in data.iterdir()
                     if f.suffix in (".ttl", ".nt", ".gz", ".bz2"))
     return {"version": GENERATOR_VERSION, "seed": SEED, "grow": GROW_SIZE,
             "probe_sizes": PROBE_SIZES, "probe_reps": PROBE_REPS,
@@ -259,6 +262,8 @@ def generate(dataset, checkpoints, log):
     the dataset must be running."""
     folder = c.ROOT / "data" / dataset / "updates"
     folder.mkdir(exist_ok=True)
+    # First the manifest, so that it never describes half a stream.
+    (folder / "manifest.json").unlink(missing_ok=True)
     for f in folder.glob("*.ru.gz"):
         f.unlink()
     n = count_triples()
@@ -458,10 +463,14 @@ def apply_update(path):
 
 
 def run_queries(dataset, label, rnd, step, data, args, out, log):
-    """The COUNT of all triples and the Sparqloscope queries."""
+    """The COUNT of all triples and, unless --query-checkpoints leaves this
+    checkpoint out, the Sparqloscope queries."""
     start = time.perf_counter()
     count = count_triples()
-    result = {"count": count, "count_s": round(time.perf_counter() - start, 4)}
+    result = {"count": count, "count_s": round(time.perf_counter() - start, 4),
+              "queries": []}
+    if step["percent"] not in args.query_checkpoints:
+        return result
     stem = f"{dataset}.{label}-r{rnd}-c{step['checkpoint']}"
     client = [] if args.local else ["taskset", "-c", c.CLIENT_CPUS]
     c.run([*client, c.QLEVER, "benchmark-queries",
@@ -661,8 +670,9 @@ def summarize(result):
                 continue
             lines += ["", f"{other_label} / {label}: "
                       + ", ".join(ratio_at(legacy, other, i)
-                                  for i in range(len(
-                                      legacy["rounds"][0]["checkpoints"])))
+                                  for i, cp in enumerate(
+                                      legacy["rounds"][0]["checkpoints"])
+                                  if cp["queries"])
                       + " (geomean of the query ratios per checkpoint)."]
     return lines
 
@@ -689,9 +699,12 @@ def main():
     parser.add_argument("entries", nargs="+", metavar="key:layout[@key]")
     parser.add_argument("--out", required=True)
     parser.add_argument("--rounds", type=int, default=3)
-    parser.add_argument("--checkpoints", default=CHECKPOINTS,
+    parser.add_argument("--checkpoints", default=c.UPDATE_CHECKPOINTS,
                         help="delta in percent of the index triples at which "
                         f"the queries run (default {CHECKPOINTS})")
+    parser.add_argument("--query-checkpoints", metavar="PERCENT,...",
+                        help="run the queries only at these checkpoints and "
+                        "after the rebuild (default: at all)")
     parser.add_argument("--queries", metavar="PATTERNS",
                         default=DEFAULT_QUERIES,
                         help="the Sparqloscope queries at every checkpoint, "
@@ -714,6 +727,11 @@ def main():
 
     entries = [c.parse_measure_entry(e) for e in args.entries]
     checkpoints = sorted({float(p) for p in args.checkpoints.split(",")})
+    with_queries = {float(p) for p in args.query_checkpoints.split(",")} \
+        if args.query_checkpoints else set(checkpoints)
+    if with_queries - set(checkpoints):
+        sys.exit(f"--query-checkpoints must be some of {checkpoints}")
+    args.query_checkpoints = with_queries | {"rebuilt"}
     out = c.Path(args.out)
     (out / "raw").mkdir(parents=True, exist_ok=True)
     log = args.log or out / "update.log"
@@ -760,7 +778,8 @@ def main():
 
     result = {"dataset": args.dataset, "rounds": args.rounds,
               "timeout": args.timeout, "server_args": args.server,
-              "queries_tsv": args.tsv.name, "local": args.local,
+              "queries_tsv": args.tsv.name,
+              "query_checkpoints": sorted(with_queries), "local": args.local,
               "cpus": c.MEASURE_CPUS, "client_cpus": c.CLIENT_CPUS,
               "memory": c.MEMORY, "cpu_state": state,
               "quiet": None if args.local else c.is_quiet(state),
