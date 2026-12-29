@@ -57,6 +57,8 @@ import qlbench_common as c
 IDLE_SECONDS = 600
 MIN_FREE_GB = 40
 GZIP_ABOVE = 256 * 1024
+# Files that are still bigger after gzip stay on the PC in runs/<job>/.
+PUBLISH_MAX = 5 * 1024 * 1024
 MAX_STARTS = 3
 # The log that the server writes next to its index. After an update benchmark
 # it has the text of every update (up to 360 MB per round), the stream of
@@ -505,6 +507,15 @@ def publish(job, run, log, failed):
     for path in list(dest.rglob("*")):
         if path.is_file() and path.stat().st_size > GZIP_ABOVE:
             c.run(["gzip", "-9", path], log)
+    # NOTE: Without this, the metrics log of an update benchmark (25 MB per
+    # round after gzip) made the thesis repo grow by up to 450 MB per job.
+    too_big = [p for p in sorted(dest.rglob("*"))
+               if p.is_file() and p.stat().st_size > PUBLISH_MAX]
+    if too_big:
+        (dest / "not-published.tsv").write_text("".join(
+            f"{p.relative_to(dest)}\t{p.stat().st_size}\n" for p in too_big))
+        for p in too_big:
+            p.unlink()
     if not failed:
         for name, columns in (("history.csv", c.HISTORY_COLUMNS),
                               ("queries.csv", c.QUERY_COLUMNS)):

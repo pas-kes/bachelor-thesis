@@ -4,7 +4,7 @@ With these scripts I submit a benchmark job from my phone or the Mac. Home Assis
 
 What a job leaves there:
 
-- `<job>/report.md`, the report with all queries in a folded table, and next to it everything else of the run: `job.json`, `queries.csv` (every query of every round), `sparqloscope-<dataset>.json`, `micro.json`, the raw output of `qlever benchmark-queries` with the first result rows, the server logs, the metrics and resource logs of the server, the build and index info of every build and the log of the worker. Files above 256 KB are gzipped.
+- `<job>/report.md`, the report with all queries in a folded table, and next to it everything else of the run: `job.json`, `queries.csv` (every query of every round), `sparqloscope-<dataset>.json`, `micro.json`, the raw output of `qlever benchmark-queries` with the first result rows, the server logs, the metrics and resource logs of the server, the build and index info of every build and the log of the worker. Files above 256 KB are gzipped. Files that are still above 5 MB after that stay on the PC in `~/qlbench/runs/<job>/`, `<job>/not-published.tsv` lists them with their size.
 - `automated-history.csv`, one row per build and dataset (and per micro benchmark measurement) of all jobs.
 - `automated-queries.csv`, one row per query and build of all jobs, with the times of all rounds.
 
