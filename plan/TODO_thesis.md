@@ -42,14 +42,16 @@ Every point has the same structure as in the TODO list: the problem it started f
 - Todos:
   - The datatype as a full 64-bit word without `padding_`.
     - Open. The 16 bytes in memory stay the same on little endian, so the disk format does not change, but every direct use of `datatype_` needs an accessor.
+    - Done on the local branch `split_layout_datatype_word` (replaces `38d68f49c` of `create_64bit_id_datatype_word`), with the adapted `SplitLayoutIdBitRepresentationTest`, no PR yet. See STATE.md.
   - Or the 16 bytes from two `uint64_t` with `bit_cast`.
-    - Open.
+    - Tried, not taken. It saves only about 5 % of the stores to the stack, the full word about 45 %.
   - An uninitialized padding.
     - Not planned, because the bytes are written to disk.
   - Check with the assembler of `computeAggregate` for GCC and Clang, the `CountExpression` probe and Sparqloscope (`distinct-count-object-*`, `filter-*`, `union-constraint-filter-restrictive`, `number-of-blank-nodes`).
     - Open.
-- Status: not started. The `AD_ALWAYS_INLINE` on `IdRef::operator Id()` that I tried in #4142 only moved these stack copies around and is removed again.
+- Status: experiment, measured on the PC, no PR yet. The `AD_ALWAYS_INLINE` on `IdRef::operator Id()` that I tried in #4142 only moved these stack copies around and is removed again.
 - Measurements before: COUNT DISTINCT 2 times as slow in split as in legacy.
+- Measurements after: in split `SparqlExpressionBenchmark` takes 0.16 and `SparqlExpressionIdBenchmark` 0.28 of the time before (job `20261217-130104-a31b2f`). In the update benchmark split/legacy of the 18 queries goes from 1.42 to 1.20 (job `20261224-011048-c7dce3`, details in section 3.9 of `PLAN_thesis.md`).
 - Details: `../protocols/PROTOCOL_count_distinct_inline_2026-12-09.md`.
 
 ### 1a.2 `COUNT(DISTINCT ?x)` directly on the split column

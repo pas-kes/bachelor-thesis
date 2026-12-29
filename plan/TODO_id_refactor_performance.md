@@ -219,6 +219,30 @@ Moved to my thesis: [OPT_06_ids_outside_columns.md](../performance/OPT_06_ids_ou
 - Status: not started, ideas only.
 - Measurements from September (my Mac, 5 runs each, not under lab conditions): sort of 3M rows by 4 columns master 266 ms, wide `Id` without the kernel 369 ms, with the kernel 168 ms. Zipper join of two sorted 1M-row `Int` columns, about half matching, 22.2 ms before and 16.1 ms after. GROUP BY over 3M rows and 100k groups with `AVG` 33.1 ms before and 31.4 ms after, within the noise, because the aggregate dominates. End to end on `scientists` (51 queries) none of the three changed the latency, the dataset is too small.
 
+### 1.16 Optimizations from Johannes' branch `64-bit-payloads` (#3073)
+
+- Problem: Johannes' branch has fast paths for the split layout that we have not taken over. On 2026-12-22 I merged master into it (worktree `jk-64-bit-payloads`) and went through the remaining diff (16 files, +1574/-17).
+- Ideas:
+  - Copy whole columns on the two arrays in the range constructor of `IdColumnVector`, in `insertAtEnd`, and in `insertSubsetAtEnd`. This solves part of 1.1.
+    - Partly done. The direct copy of the two arrays on `insert` is on the local branch `split_layout_insert_arrays_directly`.
+  - `Filter` collects the indices of the matching rows in chunks and copies them with `insertSubsetAtEnd` instead of one `push_back` per row.
+    - Local commit `3f1143a6e` on `filter_copy_rows_in_chunks`. On the qlbench PC it gives the gains of the branch in legacy (`exists` and `filter`, because EXISTS ends in a `Filter` on the bool column). Take it over together with the `flush` below.
+  - Sort by one column through a permutation (counting sort by the datatype, then the payloads), `Distinct` through the indices of the kept rows, and `flush` of `AddCombinedRowToIdTable` directly on the arrays.
+    - `flush` is the local commit `f79d2dde5` on `speed_up_join_result_flush`, the sort is deferred (uncommitted in `split_layout_sort_single_column`). `flush` alone gives 0.988 in split on the qlbench PC, and 0.97 on the 26 queries with joins that take longer than 0.5 s (the same in two runs, one of them with aligned code). Eleven queries (nine of them with OPTIONAL, MINUS, or EXISTS) are 3 to 8 % faster in both runs. In legacy it is at most 1 %. Writing the result alone takes 0.80 to 0.90 of the time in split and 0.89 to 0.97 in legacy. The sort was slower than master on the PC (610 ms against 466 ms in `group-by-count-object-wrong-sort-order`), although it is faster on my Mac. The cause was the counting sort: with keys of one datatype every `++counts[type]` increments the same counter, so every row waits for the store of the row before. With a fast path for one datatype (count once, fill the pairs directly) the sort is as fast as master on the PC (463 ms against 465 ms) and 0.84 to 0.91 of Johannes' version on my Mac. A tie break on the row index in the comparison of the pairs made it up to three times slower with few distinct keys, so I took it out again. Both changes are uncommitted in the worktree `jk-plus-4142`. My branch with this fix, on its own on the PC (split, against master with #4142): the 92 queries do not change (0.998 with aligned code, job `20261224-071911-3458f3`), the only one I know to have a large sort has just 8 different keys. The sort alone takes with three threads 0.56 to 0.67 of the time with many different keys, 0.80 with 100000 and 0.97 with 8 different keys (job `20261224-050541-b06095`). So the 610 ms are only for his version without the fix. With the datatype word most of this is left (job `20261228-204124-6c328b`, the code needs no change, because the columns still store the datatype as one byte). With three threads and many different keys the sort takes 0.60, 0.67, and 0.78 of the time for one, two, and five columns, 0.76 with three datatypes, 0.81 with 100000 different keys, 0.95 with 8, and 1.00 with `LocalVocabIndex` keys, which it does not handle. With one thread it is 0.48 to 0.63 (without the `LocalVocabIndex` keys and the sorted input). The datatype word alone makes the generic sort 5 to 13 % faster with many different keys and 31 % faster with `LocalVocabIndex` keys (three threads). Against legacy the sort then takes 0.68 (one column) and 0.81 (two columns), but still 1.15 with five columns. So I keep the branch. No query of the 92 shows the gain, for the PR I need one that sorts many different keys.
+  - A join kernel on the datatype bytes and payloads for `Join`, the block zipper join, and `ExistsJoin`. This is the idea of my kernel in 1.15, but it overlaps with #4142.
+    - The block zipper join part is the local commit `40bceaa9d` on `split_layout_block_zipper_join`. On the qlbench PC the kernel in the block zipper join alone gives 0.922 in split, almost all of the 0.909 of the whole branch. The kernels in `Join` and `ExistsJoin` together only give 0.994. So I take over the block zipper join part first, as a small PR on top of #4142.
+  - Group boundaries of `GROUP BY` compared bitwise, and `transformTriples` directly on the arrays.
+    - The group boundaries are the local commit `fa662aaec` on `split_layout_group_by_boundaries`. `transformTriples` belongs to 1.12. In the GROUP BY of `group-by-count-object-wrong-sort-order` the branch was slower than master on the qlbench PC (784 ms against 632 ms), and `searchBlockBoundaries` took 12 % of the time. The bitwise loop itself is cheap, but the loop before it, which skips the rest of the current group, used the semantic `Id` comparison. In the GCC 13 assembler it builds the `Id` on the stack from smaller stores for every row and reads it back as a whole, so every row waits for these stores, and then it calls `operator==`. That loop often runs over the whole first group. If the current value is not a `LocalVocabIndex`, I now compare this prefix bitwise too (7 instead of 23 instructions, no call). With that, GROUP BY takes 542 ms against 632 ms on master. Uncommitted in `jk-plus-4142`, `GroupByTest` and `SortTest` pass in split.
+- Status (2026-12-27): analyzed and measured. Four parts are on local branches on top of master with #4142, one commit each, not pushed. On top of them I measured the datatype as a full 64-bit word (commit `38d68f49c`, for the PR replaced by `split_layout_datatype_word`), the relational expressions by index (`speed_up_relational_expressions`), the direct copy, and five small fixes: `matchLeft` not inlined (`optional_join_no_inline_match_left`), `Bool` and `UNDEF` handled in the header for `EffectiveBooleanValueGetter` (`speed_up_effective_boolean_value`), `IsValidValueGetter` in the header and no search for group boundaries without group columns (`speed_up_count_without_group_by`), and `makeEqualityFromLessThan` always inlined (`speed_up_zipper_join_equality`). The last one alone made short OPTIONAL and MINUS queries slower in split, so the branch also adds the rows without a match as ranges now and tracks the covered rows only with UNDEF values. With that, the small fixes without `matchLeft` give 0.918 in legacy and 0.887 in split on the 46 join queries (2026-12-28, job `20261228-143912-fac43c`), and these queries are faster than before in both layouts. The sum of everything is in `worktrees/datatype_word_all.patch` (against `fa1f3f848`). The branch hardly touches D, E, F, and `mergeTriples`. Order I plan: the datatype word together with the `matchLeft` fix, then `EffectiveBooleanValueGetter`, the other small fixes, and the four branches one by one. The sort and `COUNT(DISTINCT)` come later. The join kernels in `Join` and `ExistsJoin` bring too little. In split the number of loads that wait for an older store is still higher than on master (102 against 59 per 1000 loads), I have not looked where they come from.
+- Measurements (my Mac, 2026-12-22, Release, 10M rows with 3 datatypes, `filter` 1M rows, 15 runs per binary, median, load 1.8 to 2.5): split, Johannes' branch with #4142 against master with #4142, `sort` 0.61, `distinct` 0.76, `exists` 0.77, `groupby` 0.85, `filter` 0.86, `filter-lazy` 0.85, `join-blocks` 0.90, `join` 0.96, the lazy `distinct`, `exists`, and `groupby` 0.91 to 0.98. Without #4142 on his branch the ratios are within 0.05 of these, because his kernels skip the comparisons. In legacy only `filter` changes (0.88). With his sort, split sorts faster than legacy (594 ms against 732 ms). The checksums are the same on all branches.
+- Measurements on the qlbench PC (Ryzen 5 2600, dblp-medium, Sparqloscope, 3 rounds, ratios against master with #4142 in the same layout, geomean): job `d87de8` (all queries) Johannes' branch with #4142 split 0.906 and legacy 0.986, joins, OPTIONAL, MINUS, and UNION in split 0.44 to 0.89. Job `6c7c98` with the parts on their own, split and legacy: block zipper join kernel 0.922 and 1.002, `flush` 0.988 and 1.000, join kernels in `Join` and `ExistsJoin` 0.994 and 0.999, whole branch 0.909 and 0.989. Jobs `281fe3` and `bf257b` (only `group-by-*` and `distinct-*`, split): with the sort fix 0.991, with the sort fix and the group boundary fix 0.977, `group-by-count-object-wrong-sort-order` 0.84 (was 1.08 without the fixes), `group-by-complex-aggregate` 0.93, `distinct-count-object-wrong-sort-order` 0.89. Later jobs with 64-byte aligned code, all 105 queries, split against legacy master with #4142: job `c094a0` split master 1.507, datatype word 1.161, with the four branches 1.067. Job `98222f` with all fixes too 0.967, or 1.016 against legacy with the same changes (legacy itself gets 0.952). No query failed. Slowest against legacy with the same changes: `distinct-count-object-high-multiplicity` 1.30, `group-by-implicit-numeric-min` 1.30, `group-by-count-object-low-multiplicity` 1.24. The fixes on their own are in the jobs `966aa4`, `9eae37`, `8c5656`, and `17b515`. The reports are in `benchmarks/automated/<job>/` on the branch `automated-results`.
+- Update 2026-12-23 (I checked it on 2026-12-28): Johannes rebuilt the branch on master `df378a8e5` (tip `4f60cfb67`). The nine commits I analyzed are unchanged, #4142 is merged in, and there are ten new commits. The comparison per commit is in `side-session-notes/.../jk3073_update_2026-12-23.md`.
+  - The same as our branches: the datatype word (`f1354c82e`, his hash covers the whole word, ours only the byte) is `split_layout_datatype_word`. The direct insert of the two arrays is `split_layout_insert_arrays_directly`, and the relational result written by index is `8b5767df5`. `IsValidValueGetter` in the header and no search for group boundaries without group columns are both commits of `speed_up_count_without_group_by`. The `Bool` and `UNDEF` cases in `Filter` are the idea of `speed_up_effective_boolean_value`, mine sits in the getter and so also helps `&&` and `||`.
+  - Different from our branches: `matchLeft` searches the payloads if a column has only one datatype (against `optional_join_no_inline_match_left`, it is open whether his version has the same inlining regression). MIN, MAX, and COUNT are only in the lazy GROUP BY, and ORDER BY only for one int column, so `speed_up_min_max` and `speed_up_order_by_comparator` stay more general, and his MIN and MAX go through `OrderByComparator::compare`, which my comparator branch makes faster. In the updates he splits the whole `IdTriple` into payloads and datatypes (`LocatedTriple` 56 bytes), `split_layout_compact_located_triple` only changes `LocatedTriple` (48 bytes with the 32-bit block index).
+  - New: the comparators and the row-major sort of the index build (`b4c3c39bc`, `add7467d3`, `d9d7fda77`, the open todos of 1.12), `?a op ?b` as a constant or a `SetOfIntervals` (`5a3a12d7e`, the first todo of 1.5), DISTINCT aggregates only on the payloads of the main datatype (1.14), the graph search of transitive paths, the join on several columns without UNDEF, `NumericValueGetter` in the header, and a lock-free cached position in `LocalVocabEntry`.
+  - He removed the sort by one column, because the generic sort is faster now. The 610 ms against 466 ms on the PC were only his version without my fix. With the fix, the sort is still clearly faster than the generic one with the datatype word (see the sort in the list above), so I keep `split_layout_sort_single_column`. `f1354c82e` also resets `IdTableUtils.cpp` to master, which drops the `compareThreeWay` per column of #4142 (`ed6aefc22`, `5af2ea8cd`). I have to ask him whether he meant that.
+  - Not touched: the block zipper join, `flush`, the chunks in `Filter`, the group boundaries, and my prefix fix in `searchBlockBoundaries` (his branch still has the slow loop).
+
 ## 2. Memory outside of `IdTable` columns
 
 ### 2.1 Parser batches of the index build (P5)
@@ -283,21 +307,33 @@ Moved to my thesis: [OPT_06_ids_outside_columns.md](../performance/OPT_06_ids_ou
 - Status: not started.
 - Source: Sparqloscope runs of 2026-12-03.
 
+### 2.7 Padding of the delta triples (`IdTriple`)
+
+- Problem: the delta triples of the updates are stored row by row as `IdTriple` (`src/global/IdTriple.h`, `std::array<Id, 4>` plus payload). With the split layout an `Id` takes 16 bytes (see 1.13), so an `IdTriple<0>` takes 64 instead of 32 bytes, 28 of them padding. This costs memory and cache in `LocatedTriples`.
+- Todos:
+  - Measure it with the update benchmark (section 4) before changing anything.
+    - Open.
+  - Store the delta triples without padding, for example the 4 datatype bytes and the 4 payloads apart, or split by column like the `IdTable`.
+    - Open, only if the measurement shows a cost.
+- Status: not started.
+- Source: [meeting with Johannes on 2026-12-21](PROTOCOL_johannes_2026-12-21.md).
+
 ## 3. Index format and correctness
 
 ### 3.1 The layout of the index and the converter (E1, E3)
 
-- Problem: an index does not say which layout it has, and there is no way to convert an existing folded index to the split layout. The layout check #4069 (layout as a flag in the index format version) was closed on 2026-12-11 without a merge. Johannes plans a PR that changes how the index is loaded, with feature flags in `meta-data.json`. E3 is postponed until the split layout is less experimental (decision of Johannes on 2026-11-26).
+- Problem: on master an index does not say which layout it has, and there is no way to convert an existing folded index to the split layout. The layout check #4069 (layout as a flag in the index format version) was closed on 2026-12-11 without a merge. Since #4200 (Hannah, 2026-12-18) the configuration of an index has `critical-settings`, which are meant for exactly this. E3 is postponed until the split layout is less experimental (decision of Johannes on 2026-11-26).
 - Todos:
-  - The layout check as one of the feature flags of the new index loading.
-    - Waits for the PR of Johannes.
+  - The layout check as a critical setting.
+    - In #4242 (open): the setting `id-layout` with the values `folded` (legacy value) and `split`. Each build only loads an index with its own layout. An index without the setting counts as `folded`, so a folded index needs no rebuild, and a version from before #4200 refuses a split index because of its index format version.
+    - The setting does not cover changes of the bits within the split layout. A split index from before #4241 (64-bit `GeoPoint`) has to be built again after its merge.
   - The converter: a first version is in the main checkout (branch `create_64bit_id_legacy_to_split_converter`, not committed and not built). `SplitLayoutIdConverter` converts an index with the folded layout in a current format to the split layout, the shared steps are in `IndexConverterBase`, and `qlever-upgrade-index` picks the converter by the layout.
     - An index whose vocabulary contains an IRI with 14 digits cannot be converted, because the split layout would encode it as an `Id` (`throwIfVocabularyHasEncodableIris` in `FoldedIndexReader.cpp`). Such an index has to be rebuilt. Re-encoding these IRIs and sorting again would be possible, but is a lot of code for a rare case.
     - Open: the test data `test/data/foldedIndexWithLongIris/` was emptied by accident and has to be created again (`generate.sh`, `input.ttl`, `README.md`, the index).
     - Open: build both layouts and run the tests.
   - Before that, the decisions of `DECISIONS_index_format.md`, because every change of the bits in the split layout adds a case to the converter (3.9).
     - Open.
-- Status: postponed, the converter is a first version.
+- Status: the layout check is in #4242, the converter is postponed (first version). Remove the layout check here when #4242 is merged.
 
 ### 3.2 The `isExternal` flag of `PartialVocabIndexWithExternalFlag`
 
@@ -331,11 +367,12 @@ Moved to my thesis: [OPT_06_ids_outside_columns.md](../performance/OPT_06_ids_ou
 
 ### 3.4 A 64-bit `GeoPoint`
 
-- Problem: `GeometryInfo` stores the WKT type in the upper 4 bits of the centroid (`GeometryInfo.cpp:63`, `GeometryInfo.h:343`), so `GeoPoint::numDataBits` stays 60 (`GeoPoint.h:94`).
+- Problem: On master, `GeometryInfo` stores the WKT type in the upper 4 bits of the centroid, so `GeoPoint::numDataBits` stays 60.
 - Todos:
-  - The WKT type gets its own byte of `GeometryInfo`, the record stays 48 bytes, format version 7 for both layouts.
-    - Draft [#3894](https://github.com/ad-freiburg/qlever/pull/3894) was closed on 2026-12-09 without a merge. Open until the new index loading of 3.1 exists, then maybe as a feature flag.
-- Status: postponed.
+  - The WKT type gets its own byte of `GeometryInfo`, the record stays 56 bytes, geoinfo version 8 for both layouts, the versions 5 to 7 are converted when they are read. A `GeoPoint` has 64 bits with the split layout and 60 bits with the legacy layout. Done in [#4241](https://github.com/ad-freiburg/qlever/pull/4241), which replaces the draft [#3894](https://github.com/ad-freiburg/qlever/pull/3894) (closed on 2026-12-09 without a merge).
+  - The geoinfo version does not tell the layout, so 60-bit points are read wrongly with the split layout, and the other way round. This needs the layout in the index (3.1) and a conversion of the points together with the `Id`s.
+  - Own PR: the prefilter of the spatial join drops a point at the edge of its box by mistake because of rounding errors, also on master (TODO in `MaterializedViewsTest`, `BoundingBoxBindRewrite`).
+- Status: #4241 is open, no review yet. All tests pass with the split layout on a5e86a652.
 - Source: `protocols/PROTOCOL_geopoint_64bit_2026-11-01.md`.
 
 ### 3.5 12 instead of 8 tag bits for the encoded IRIs (idea)
@@ -405,6 +442,18 @@ Moved to my thesis: [OPT_06_ids_outside_columns.md](../performance/OPT_06_ids_ou
   - Adapt the test for the export of a large double from #3798.
     - Open.
 - Status: not started. An own small PR, not part of the split layout PRs.
+
+### 3.11 Bitwise comparable entries of the `LocalVocab` (`SecondaryVocabIndex`)
+
+- Problem: the `LocalVocab` is slow, above all the one of the updates that every query carries along. Comparing its entries needs the strings, while a `VocabIndex` can be compared on the bits.
+- Todos:
+  - Make the entries written into a `LocalVocab` bitwise comparable. This is enough for sorting and equality, not for the semantic `<`.
+    - Open. To decide: do these entries get their own datatype?
+  - Johannes' suggestion is a `SecondaryVocabIndex`: no primary `VocabIndex`, uniform indices, the bitwise order equals the semantic order, and `<` works on the bits with a total order. A `LocalVocab` entry that equals an entry of the secondary vocabulary gets its index.
+    - Open. Ask Johannes how exactly the last part is meant.
+  - Fits together with 3.6 (`LocalVocabEntry` templated on the `Id`).
+- Status: not started.
+- Source: [meeting with Johannes on 2026-12-21](PROTOCOL_johannes_2026-12-21.md).
 
 ## 4. Benchmarks and measurements
 
