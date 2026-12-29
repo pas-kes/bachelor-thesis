@@ -29,6 +29,7 @@ Every script can also be run by hand, `--help` shows how.
 | `qlbench-submit` | on the Mac: uploads local checkouts, submits a job through HA, checks over ssh that it is queued and else enqueues it directly |
 | `qlbench-data` | on the Mac: copies a dataset to the PC (once) |
 | `qlbench-summary` | on the Mac: short summary of a report from the branch `automated-results` (summary tables, groups, queries above 1.1), `--list` for the last jobs |
+| `qlbench-wait` | on the Mac: waits until a job is published (or failed, cancelled), prints only state changes and then the summary, for `run_in_background` |
 
 A job looks like this, only `targets` and one of `datasets` and `micro` are required:
 
