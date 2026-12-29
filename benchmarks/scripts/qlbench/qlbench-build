@@ -46,6 +46,9 @@ from datetime import datetime
 import qlbench_common as c
 
 JOBS = [10, 8, 6]  # from `ci-local/remote/calibrate`, 12 was killed
+# Swap of a build, for the short time in which several large files compile at
+# once. Nothing measures during a build.
+SWAP_MB = 6 * 1024
 
 # The cmake line of the Dockerfile, and what this script passes instead.
 DOCKERFILE_CMAKE = (
@@ -91,7 +94,7 @@ CCACHE_ENV = ["-e", "CCACHE_DIR=/ccache", "-e", "CCACHE_MAXSIZE=40G",
 
 
 def memory_limit_mb():
-    """Memory of the machine minus 1.5 GB, no swap (like `calibrate`)."""
+    """Memory of the machine minus 1.5 GB (like `calibrate`)."""
     for line in open("/proc/meminfo"):
         if line.startswith("MemTotal:"):
             return int(line.split()[1]) // 1024 - 1536
@@ -227,12 +230,13 @@ def in_container(name, image, src, build, args, log):
     volume. Returns (exit code, number of processes the kernel killed for lack
     of memory)."""
     c.docker_rm(name)
-    limit = f"{memory_limit_mb()}m"
+    limit = memory_limit_mb()
     # The script runs the command and then reads the counter of OOM kills of
     # its own cgroup, which is gone after the container ends.
     script = '"$@"; s=$?; awk \'/oom_kill /{print $2}\' /sys/fs/cgroup/memory.events > /build/.oom_kills; exit $s'
-    code = c.run(["docker", "run", "--name", name, "--memory", limit,
-                  "--memory-swap", limit, "-v", f"{src}:/qlever:ro",
+    code = c.run(["docker", "run", "--name", name, "--memory", f"{limit}m",
+                  "--memory-swap", f"{limit + SWAP_MB}m",
+                  "-v", f"{src}:/qlever:ro",
                   "-v", f"{build}:/build", "-v", "qlbench-ccache:/ccache",
                   *CCACHE_ENV, "-w", "/build", image, "bash", "-c", script, "_",
                   *args], log, check=False)
