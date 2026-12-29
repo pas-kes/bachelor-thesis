@@ -1,0 +1,747 @@
+[2026-12-29 22:07:25] job 20261229-125008-965dad started
+[2026-12-29 22:07:25] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-source local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6
+[2026-12-29 22:07:25] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-source local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6
+[2026-12-29 22:07:26] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-build local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6 legacy qlever-index qlever-server --log /home/bench/qlbench/runs/20261229-125008-965dad/worker.log
+[2026-12-29 22:07:26] local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-legacy: all targets exist
+[2026-12-29 22:07:26] local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-legacy: all targets exist
+[2026-12-29 22:07:26] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-build local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6 split qlever-index qlever-server --log /home/bench/qlbench/runs/20261229-125008-965dad/worker.log
+[2026-12-29 22:07:26] local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-split: all targets exist
+[2026-12-29 22:07:26] local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-split: all targets exist
+[2026-12-29 22:07:26] $ sudo /usr/local/sbin/bench-cpu quiet
+[2026-12-29 22:07:26] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-measure dblp-part local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6:legacy@fa1f3f84864d local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6:split@fa1f3f84864d --out /home/bench/qlbench/runs/20261229-125008-965dad --rounds 3 --fixed-rounds --skip-queries regex-*,str*,group-by-string-*,result-size-xlarge --log /home/bench/qlbench/runs/20261229-125008-965dad/worker.log
+[2026-12-29 22:07:27] dblp-part round 1/3: local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6:legacy
+[2026-12-29 22:07:27] dblp-part round 1/3: local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6:legacy
+[2026-12-29 22:07:27] $ sudo /usr/local/sbin/bench-cpu drop-caches
+[2026-12-29 22:07:27] $ sudo /usr/local/sbin/bench-cpu drop-caches
+[2026-12-29 22:07:27] $ docker run -d --name qlbench-server --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g --security-opt seccomp=unconfined -p 127.0.0.1:7099:7099 -v /home/bench/qlbench/bin/local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-legacy:/qlever/bin:ro -v /home/bench/qlbench/index/dblp-part-fa1f3f84864d-legacy:/index:ro -v /home/bench/qlbench/runs/20261229-125008-965dad/raw/dblp-part.local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-legacy-r1.server:/work -w /work --entrypoint /qlever/bin/qlever-server qlbench-builder:23d183c83ffd -i dblp-part -j 3 -p 7099 -m 11G -c 1G -e 1G -k 200 -s 180s --index-description part of DBLP (116 M triples): first 100 million lines of dblp.ttl.gz, a hard link to ../dblp/dblp-100M.ttl
+[2026-12-29 22:07:27] $ docker run -d --name qlbench-server --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g --security-opt seccomp=unconfined -p 127.0.0.1:7099:7099 -v /home/bench/qlbench/bin/local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-legacy:/qlever/bin:ro -v /home/bench/qlbench/index/dblp-part-fa1f3f84864d-legacy:/index:ro -v /home/bench/qlbench/runs/20261229-125008-965dad/raw/dblp-part.local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-legacy-r1.server:/work -w /work --entrypoint /qlever/bin/qlever-server qlbench-builder:23d183c83ffd -i dblp-part -j 3 -p 7099 -m 11G -c 1G -e 1G -k 200 -s 180s --index-description part of DBLP (116 M triples): first 100 million lines of dblp.ttl.gz, a hard link to ../dblp/dblp-100M.ttl
+4b023e0fa8c7a245eda19f6754c841f4f6d767deea0998899c8958d66da38229
+[2026-12-29 22:07:29] $ taskset -c 0,2,4 /home/bench/.local/bin/qlever benchmark-queries --queries-tsv /home/bench/qlbench/runs/20261229-125008-965dad/dblp-part.benchmark.tsv --clear-cache yes --host-name localhost --port 7099 --timeout 180s --accept text/tab-separated-values --results-dir /home/bench/qlbench/runs/20261229-125008-965dad/raw --result-file dblp-part.local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-legacy-r1
+[2026-12-29 22:07:29] $ taskset -c 0,2,4 /home/bench/.local/bin/qlever benchmark-queries --queries-tsv /home/bench/qlbench/runs/20261229-125008-965dad/dblp-part.benchmark.tsv --clear-cache yes --host-name localhost --port 7099 --timeout 180s --accept text/tab-separated-values --results-dir /home/bench/qlbench/runs/20261229-125008-965dad/raw --result-file dblp-part.local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-legacy-r1
+
+[33mTo enable autocompletion, run the following command, and consider adding it to your `.bashrc` or `.zshrc`:
+
+eval "$(register-python-argcomplete qlever)" && export QLEVER_ARGCOMPLETE_ENABLED=1[0m
+
+
+[1mCommand: benchmark-queries[0m
+
+[33mClearing the cache before each query (only works for QLever)[0m
+[34mObtain queries via: /home/bench/qlbench/runs/20261229-125008-965dad/dblp-part.benchmark.tsv
+SPARQL endpoint: localhost:7099/
+Accept header: text/tab-separated-values
+Download result for each query or just count: DOWNLOAD[0m
+
+join-2-small-large [JOIN of a small and a large predicate]                 0.02 s               1
+join-2-large-small [JOIN of a large and a small predicate]                 0.01 s               1
+join-2-large-large [JOIN of two large predicates]                          0.06 s               1
+join-2-largest-result [JOIN of tw ... with the largest possible result]    0.06 s               1
+join-2-large-large-with-large-res ... s with a reasonably large result]    0.06 s               1
+join-2-large-large-with-small-res ... e predicates with a small result]    0.02 s               1
+join-3-star-largest-sum-of-join-s ... th the largest sum of join sizes]    0.27 s               1
+join-3-chain-largest-sum-of-join- ... th the largest sum of join sizes]    0.01 s               1
+join-xlarge-star-on-small-predica ... IN star of many small predicates]    0.03 s               1
+join-xlarge-chain-on-small-predic ... N chain of many small predicates]    1.01 s               1
+optional-join-small-large [OPTION ... of a small and a large predicate]    0.01 s               1
+optional-join-large-small [OPTION ... of a large and a small predicate]    0.07 s               1
+optional-join-large-large [OPTIONAL JOIN of two large predicates]          0.21 s               1
+optional-join-2-large-large-with- ... h a reasonably large join result]    0.24 s               1
+optional-join-2-large-large-with- ... dicates with a small join result]    0.03 s               1
+optional-join-2-large-large-with- ... dicates with a small join result]    0.01 s               1
+optional-join-3-star-1 [OPTIONAL  ... th the largest sum of join sizes]    0.44 s               1
+optional-join-3-star-2 [OPTIONAL  ... th the largest sum of join sizes]    0.31 s               1
+optional-join-3-chain-1 [OPTIONAL ... th the largest sum of join sizes]    0.27 s               1
+optional-join-3-chain-2 [OPTIONAL ... th the largest sum of join sizes]    0.03 s               1
+minus-join-small-large [MINUS JOIN of a small and a large predicate]       0.01 s               1
+minus-join-large-small [MINUS JOIN of a large and a small predicate]       0.09 s               1
+minus-join-large-large [MINUS JOIN of two large predicates]                0.14 s               1
+minus-join-2-large-large-with-lar ... h a reasonably large join result]    0.10 s               1
+minus-join-2-large-large-with-sma ... dicates with a small join result]    0.03 s               1
+minus-join-2-large-large-with-sma ... dicates with a small join result]    0.02 s               1
+minus-join-3-star-1 [MINUS JOIN s ... th the largest sum of join sizes]    0.32 s               1
+minus-join-3-star-2 [MINUS JOIN s ... th the largest sum of join sizes]    0.30 s               1
+minus-join-3-chain-1 [MINUS JOIN  ... th the largest sum of join sizes]    0.20 s               1
+minus-join-3-chain-2 [MINUS JOIN  ... th the largest sum of join sizes]    0.03 s               1
+exists-join-small-large [EXISTS JOIN of a small and a large predicate]     0.01 s               1
+exists-join-large-small [EXISTS JOIN of a large and a small predicate]     0.14 s               1
+exists-join-large-large [EXISTS JOIN of two large predicates]              0.23 s               1
+exists-join-2-large-large-with-la ... h a reasonably large join result]    0.15 s               1
+exists-join-2-large-large-with-sm ... dicates with a small join result]    0.03 s               1
+exists-join-2-large-large-with-sm ... dicates with a small join result]    0.03 s               1
+exists-join-3-star-1 [EXISTS JOIN ... th the largest sum of join sizes]    0.49 s               1
+exists-join-3-star-2 [EXISTS JOIN ... th the largest sum of join sizes]    0.42 s               1
+exists-join-3-chain-1 [EXISTS JOI ... th the largest sum of join sizes]    0.26 s               1
+exists-join-3-chain-2 [EXISTS JOI ... th the largest sum of join sizes]    0.06 s               1
+union-no-constraint [UNION of two large predicates, no constraint]         0.01 s               1
+union-constraint-from-star [UNION ... cate known to have join partners]    0.22 s               1
+union-constraint-small-join [UNIO ... ed by a join with a small result]    0.02 s               1
+union-constraint-large-join [UNIO ... ed by a join with a large result]    0.11 s               1
+union-constraint-filter-restricti ... constraint by restrictive FILTER]    0.26 s               1
+multicolumn-join-small [Multicolumn JOIN small]                            0.01 s               1
+multicolumn-join-large [Multicolumn JOIN large]                            0.42 s               1
+group-by-count-object-high-multip ... or object with high multiplicity]    0.01 s              10
+group-by-count-object-low-multipl ... for object with low multiplicity]    0.13 s              10
+group-by-count-object-wrong-sort- ...  object but not sorted by object]    0.22 s               8
+group-by-complex-aggregate [GROUP ... COUNT and MIN and MAX and SAMPLE]    0.32 s               8
+group-by-implicit-numeric-baselin ... on numeric predicate as baseline]    0.01 s               1
+group-by-implicit-numeric-sum [Im ... BY with SUM on numeric predicate]    0.03 s               1
+group-by-implicit-numeric-min [Im ... BY with MIN on numeric predicate]    0.03 s               1
+group-by-implicit-numeric-max [Im ... BY with MAX on numeric predicate]    0.03 s               1
+group-by-implicit-numeric-avg [Im ... BY with AVG on numeric predicate]    0.03 s               1
+group-by-implicit-string-baseline ...  on string predicate as baseline]    0.01 s               1
+group-by-implicit-string-min [Imp ...  BY with MIN on string predicate]    0.07 s               1
+group-by-implicit-string-max [Imp ...  BY with MAX on string predicate]    0.07 s               1
+distinct-count-object-high-multip ... or object with high multiplicity]    0.18 s               1
+distinct-count-object-low-multipl ... for object with low multiplicity]    0.47 s               1
+distinct-count-object-wrong-sort- ...  object but not sorted by object]    0.13 s               1
+transitive-path-plus [Transitive path with plus]                           0.01 s               1
+transitive-path-plus-fixed-subjec ... th with plus and a fixed subject]    0.01 s               1
+transitive-path-large-join-and-pl ...  path with a large join and plus]    0.01 s               1
+transitive-path-small-join-and-pl ...  path with a small join and plus]    0.01 s               1
+result-size-tiny [Export 10 tuples]                                        0.01 s              10
+result-size-small [Export 1000 tuples]                                     0.01 s           1,000
+result-size-medium [Export 100K tuples]                                    0.37 s         100,000
+result-size-large [Export 1M tuples]                                       3.54 s       1,000,000
+numeric-baseline [Baseline for numeric queries]                            0.03 s               1
+numeric-abs [ABS function]                                                 0.03 s               1
+numeric-ceil [CEIL function]                                               0.03 s               1
+numeric-floor [FLOOR function]                                             0.03 s               1
+numeric-round [ROUND function]                                             0.03 s               1
+numeric-add [Addition]                                                     0.03 s               1
+numeric-greater [Greater than]                                             0.04 s               1
+numeric-filter-bin-search-fifty-f ... ers out 50 percent of the values]    0.03 s               1
+numeric-filter-bin-search-seventy ... ers out 70 percent of the values]    0.03 s               1
+numeric-filter-bin-search-ninetyf ... ers out 95 percent of the values]    0.01 s               1
+filter-few-results [FILTER that f ... ut most rows and has few results]    0.19 s               1
+filter-many-results [FILTER that  ... ut few rows and has many results]    0.24 s               1
+filter-language-en [FILTER on str ... dicate for only English literals]    0.01 s               1
+date-year [YEAR function]                                                  0.04 s               1
+date-month [MONTH function]                                                0.04 s               1
+date-day [DAY function]                                                    0.04 s               1
+number-of-triples [Total number of triples]                                0.01 s               1
+number-of-subjects [Total number of distinct subjects]                     0.01 s               1
+number-of-predicates [Total number of distinct predicates]                 0.01 s               1
+number-of-objects [Total number of distinct objects]                       0.01 s               1
+number-of-literals [Total number of literals]                              0.59 s               1
+number-of-blank-nodes [Total number of blank nodes]                        0.28 s               1
+
+Generated result yaml file: dblp-part.local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-legacy-r1.results.yaml in the directory /home/bench/qlbench/runs/20261229-125008-965dad/raw
+
+TOTAL   for 92 queries                                                    14.73 s       1,101,130
+AVERAGE for 92 queries                                                     0.16 s          11,969
+MEDIAN  for 92 queries                                                     0.04 s               1
+
+[2026-12-29 22:08:35] dblp-part round 1/3: local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6:split
+[2026-12-29 22:08:35] dblp-part round 1/3: local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6:split
+[2026-12-29 22:08:35] $ sudo /usr/local/sbin/bench-cpu drop-caches
+[2026-12-29 22:08:35] $ sudo /usr/local/sbin/bench-cpu drop-caches
+[2026-12-29 22:08:35] $ docker run -d --name qlbench-server --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g --security-opt seccomp=unconfined -p 127.0.0.1:7099:7099 -v /home/bench/qlbench/bin/local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-split:/qlever/bin:ro -v /home/bench/qlbench/index/dblp-part-fa1f3f84864d-split:/index:ro -v /home/bench/qlbench/runs/20261229-125008-965dad/raw/dblp-part.local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-split-r1.server:/work -w /work --entrypoint /qlever/bin/qlever-server qlbench-builder:23d183c83ffd -i dblp-part -j 3 -p 7099 -m 11G -c 1G -e 1G -k 200 -s 180s --index-description part of DBLP (116 M triples): first 100 million lines of dblp.ttl.gz, a hard link to ../dblp/dblp-100M.ttl
+[2026-12-29 22:08:35] $ docker run -d --name qlbench-server --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g --security-opt seccomp=unconfined -p 127.0.0.1:7099:7099 -v /home/bench/qlbench/bin/local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-split:/qlever/bin:ro -v /home/bench/qlbench/index/dblp-part-fa1f3f84864d-split:/index:ro -v /home/bench/qlbench/runs/20261229-125008-965dad/raw/dblp-part.local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-split-r1.server:/work -w /work --entrypoint /qlever/bin/qlever-server qlbench-builder:23d183c83ffd -i dblp-part -j 3 -p 7099 -m 11G -c 1G -e 1G -k 200 -s 180s --index-description part of DBLP (116 M triples): first 100 million lines of dblp.ttl.gz, a hard link to ../dblp/dblp-100M.ttl
+ef725f220c19f03fa7805dde994f8a92a3155ca724f92887416c7e7048688b8e
+[2026-12-29 22:08:36] $ taskset -c 0,2,4 /home/bench/.local/bin/qlever benchmark-queries --queries-tsv /home/bench/qlbench/runs/20261229-125008-965dad/dblp-part.benchmark.tsv --clear-cache yes --host-name localhost --port 7099 --timeout 180s --accept text/tab-separated-values --results-dir /home/bench/qlbench/runs/20261229-125008-965dad/raw --result-file dblp-part.local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-split-r1
+[2026-12-29 22:08:36] $ taskset -c 0,2,4 /home/bench/.local/bin/qlever benchmark-queries --queries-tsv /home/bench/qlbench/runs/20261229-125008-965dad/dblp-part.benchmark.tsv --clear-cache yes --host-name localhost --port 7099 --timeout 180s --accept text/tab-separated-values --results-dir /home/bench/qlbench/runs/20261229-125008-965dad/raw --result-file dblp-part.local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-split-r1
+
+[33mTo enable autocompletion, run the following command, and consider adding it to your `.bashrc` or `.zshrc`:
+
+eval "$(register-python-argcomplete qlever)" && export QLEVER_ARGCOMPLETE_ENABLED=1[0m
+
+
+[1mCommand: benchmark-queries[0m
+
+[33mClearing the cache before each query (only works for QLever)[0m
+[34mObtain queries via: /home/bench/qlbench/runs/20261229-125008-965dad/dblp-part.benchmark.tsv
+SPARQL endpoint: localhost:7099/
+Accept header: text/tab-separated-values
+Download result for each query or just count: DOWNLOAD[0m
+
+join-2-small-large [JOIN of a small and a large predicate]                 0.02 s               1
+join-2-large-small [JOIN of a large and a small predicate]                 0.01 s               1
+join-2-large-large [JOIN of two large predicates]                          0.07 s               1
+join-2-largest-result [JOIN of tw ... with the largest possible result]    0.09 s               1
+join-2-large-large-with-large-res ... s with a reasonably large result]    0.09 s               1
+join-2-large-large-with-small-res ... e predicates with a small result]    0.02 s               1
+join-3-star-largest-sum-of-join-s ... th the largest sum of join sizes]    0.37 s               1
+join-3-chain-largest-sum-of-join- ... th the largest sum of join sizes]    0.01 s               1
+join-xlarge-star-on-small-predica ... IN star of many small predicates]    0.03 s               1
+join-xlarge-chain-on-small-predic ... N chain of many small predicates]    1.02 s               1
+optional-join-small-large [OPTION ... of a small and a large predicate]    0.01 s               1
+optional-join-large-small [OPTION ... of a large and a small predicate]    0.08 s               1
+optional-join-large-large [OPTIONAL JOIN of two large predicates]          0.23 s               1
+optional-join-2-large-large-with- ... h a reasonably large join result]    0.25 s               1
+optional-join-2-large-large-with- ... dicates with a small join result]    0.03 s               1
+optional-join-2-large-large-with- ... dicates with a small join result]    0.01 s               1
+optional-join-3-star-1 [OPTIONAL  ... th the largest sum of join sizes]    0.51 s               1
+optional-join-3-star-2 [OPTIONAL  ... th the largest sum of join sizes]    0.38 s               1
+optional-join-3-chain-1 [OPTIONAL ... th the largest sum of join sizes]    0.33 s               1
+optional-join-3-chain-2 [OPTIONAL ... th the largest sum of join sizes]    0.03 s               1
+minus-join-small-large [MINUS JOIN of a small and a large predicate]       0.01 s               1
+minus-join-large-small [MINUS JOIN of a large and a small predicate]       0.09 s               1
+minus-join-large-large [MINUS JOIN of two large predicates]                0.15 s               1
+minus-join-2-large-large-with-lar ... h a reasonably large join result]    0.10 s               1
+minus-join-2-large-large-with-sma ... dicates with a small join result]    0.03 s               1
+minus-join-2-large-large-with-sma ... dicates with a small join result]    0.02 s               1
+minus-join-3-star-1 [MINUS JOIN s ... th the largest sum of join sizes]    0.39 s               1
+minus-join-3-star-2 [MINUS JOIN s ... th the largest sum of join sizes]    0.36 s               1
+minus-join-3-chain-1 [MINUS JOIN  ... th the largest sum of join sizes]    0.25 s               1
+minus-join-3-chain-2 [MINUS JOIN  ... th the largest sum of join sizes]    0.04 s               1
+exists-join-small-large [EXISTS JOIN of a small and a large predicate]     0.01 s               1
+exists-join-large-small [EXISTS JOIN of a large and a small predicate]     0.48 s               1
+exists-join-large-large [EXISTS JOIN of two large predicates]              0.56 s               1
+exists-join-2-large-large-with-la ... h a reasonably large join result]    0.26 s               1
+exists-join-2-large-large-with-sm ... dicates with a small join result]    0.06 s               1
+exists-join-2-large-large-with-sm ... dicates with a small join result]    0.02 s               1
+exists-join-3-star-1 [EXISTS JOIN ... th the largest sum of join sizes]    0.80 s               1
+exists-join-3-star-2 [EXISTS JOIN ... th the largest sum of join sizes]    0.62 s               1
+exists-join-3-chain-1 [EXISTS JOI ... th the largest sum of join sizes]    0.56 s               1
+exists-join-3-chain-2 [EXISTS JOI ... th the largest sum of join sizes]    0.14 s               1
+union-no-constraint [UNION of two large predicates, no constraint]         0.01 s               1
+union-constraint-from-star [UNION ... cate known to have join partners]    0.28 s               1
+union-constraint-small-join [UNIO ... ed by a join with a small result]    0.02 s               1
+union-constraint-large-join [UNIO ... ed by a join with a large result]    0.15 s               1
+union-constraint-filter-restricti ... constraint by restrictive FILTER]    2.04 s               1
+multicolumn-join-small [Multicolumn JOIN small]                            0.01 s               1
+multicolumn-join-large [Multicolumn JOIN large]                            0.95 s               1
+group-by-count-object-high-multip ... or object with high multiplicity]    0.01 s              10
+group-by-count-object-low-multipl ... for object with low multiplicity]    0.38 s              10
+group-by-count-object-wrong-sort- ...  object but not sorted by object]    0.39 s               8
+group-by-complex-aggregate [GROUP ... COUNT and MIN and MAX and SAMPLE]    0.70 s               8
+group-by-implicit-numeric-baselin ... on numeric predicate as baseline]    0.01 s               1
+group-by-implicit-numeric-sum [Im ... BY with SUM on numeric predicate]    0.06 s               1
+group-by-implicit-numeric-min [Im ... BY with MIN on numeric predicate]    0.06 s               1
+group-by-implicit-numeric-max [Im ... BY with MAX on numeric predicate]    0.06 s               1
+group-by-implicit-numeric-avg [Im ... BY with AVG on numeric predicate]    0.06 s               1
+group-by-implicit-string-baseline ...  on string predicate as baseline]    0.01 s               1
+group-by-implicit-string-min [Imp ...  BY with MIN on string predicate]    0.18 s               1
+group-by-implicit-string-max [Imp ...  BY with MAX on string predicate]    0.20 s               1
+distinct-count-object-high-multip ... or object with high multiplicity]    0.50 s               1
+distinct-count-object-low-multipl ... for object with low multiplicity]    0.92 s               1
+distinct-count-object-wrong-sort- ...  object but not sorted by object]    0.23 s               1
+transitive-path-plus [Transitive path with plus]                           0.01 s               1
+transitive-path-plus-fixed-subjec ... th with plus and a fixed subject]    0.01 s               1
+transitive-path-large-join-and-pl ...  path with a large join and plus]    0.01 s               1
+transitive-path-small-join-and-pl ...  path with a small join and plus]    0.01 s               1
+result-size-tiny [Export 10 tuples]                                        0.01 s              10
+result-size-small [Export 1000 tuples]                                     0.02 s           1,000
+result-size-medium [Export 100K tuples]                                    0.36 s         100,000
+result-size-large [Export 1M tuples]                                       3.49 s       1,000,000
+numeric-baseline [Baseline for numeric queries]                            0.06 s               1
+numeric-abs [ABS function]                                                 0.06 s               1
+numeric-ceil [CEIL function]                                               0.05 s               1
+numeric-floor [FLOOR function]                                             0.05 s               1
+numeric-round [ROUND function]                                             0.05 s               1
+numeric-add [Addition]                                                     0.06 s               1
+numeric-greater [Greater than]                                             0.11 s               1
+numeric-filter-bin-search-fifty-f ... ers out 50 percent of the values]    0.06 s               1
+numeric-filter-bin-search-seventy ... ers out 70 percent of the values]    0.04 s               1
+numeric-filter-bin-search-ninetyf ... ers out 95 percent of the values]    0.02 s               1
+filter-few-results [FILTER that f ... ut most rows and has few results]    1.60 s               1
+filter-many-results [FILTER that  ... ut few rows and has many results]    1.72 s               1
+filter-language-en [FILTER on str ... dicate for only English literals]    0.01 s               1
+date-year [YEAR function]                                                  0.08 s               1
+date-month [MONTH function]                                                0.06 s               1
+date-day [DAY function]                                                    0.06 s               1
+number-of-triples [Total number of triples]                                0.01 s               1
+number-of-subjects [Total number of distinct subjects]                     0.01 s               1
+number-of-predicates [Total number of distinct predicates]                 0.01 s               1
+number-of-objects [Total number of distinct objects]                       0.01 s               1
+number-of-literals [Total number of literals]                              2.32 s               1
+number-of-blank-nodes [Total number of blank nodes]                        1.32 s               1
+
+Generated result yaml file: dblp-part.local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-split-r1.results.yaml in the directory /home/bench/qlbench/runs/20261229-125008-965dad/raw
+
+TOTAL   for 92 queries                                                    27.47 s       1,101,130
+AVERAGE for 92 queries                                                     0.30 s          11,969
+MEDIAN  for 92 queries                                                     0.06 s               1
+
+[2026-12-29 22:09:55] dblp-part round 2/3: local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6:split
+[2026-12-29 22:09:55] dblp-part round 2/3: local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6:split
+[2026-12-29 22:09:55] $ sudo /usr/local/sbin/bench-cpu drop-caches
+[2026-12-29 22:09:55] $ sudo /usr/local/sbin/bench-cpu drop-caches
+[2026-12-29 22:09:56] $ docker run -d --name qlbench-server --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g --security-opt seccomp=unconfined -p 127.0.0.1:7099:7099 -v /home/bench/qlbench/bin/local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-split:/qlever/bin:ro -v /home/bench/qlbench/index/dblp-part-fa1f3f84864d-split:/index:ro -v /home/bench/qlbench/runs/20261229-125008-965dad/raw/dblp-part.local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-split-r2.server:/work -w /work --entrypoint /qlever/bin/qlever-server qlbench-builder:23d183c83ffd -i dblp-part -j 3 -p 7099 -m 11G -c 1G -e 1G -k 200 -s 180s --index-description part of DBLP (116 M triples): first 100 million lines of dblp.ttl.gz, a hard link to ../dblp/dblp-100M.ttl
+[2026-12-29 22:09:56] $ docker run -d --name qlbench-server --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g --security-opt seccomp=unconfined -p 127.0.0.1:7099:7099 -v /home/bench/qlbench/bin/local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-split:/qlever/bin:ro -v /home/bench/qlbench/index/dblp-part-fa1f3f84864d-split:/index:ro -v /home/bench/qlbench/runs/20261229-125008-965dad/raw/dblp-part.local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-split-r2.server:/work -w /work --entrypoint /qlever/bin/qlever-server qlbench-builder:23d183c83ffd -i dblp-part -j 3 -p 7099 -m 11G -c 1G -e 1G -k 200 -s 180s --index-description part of DBLP (116 M triples): first 100 million lines of dblp.ttl.gz, a hard link to ../dblp/dblp-100M.ttl
+e1b6bec3d715e93138d9ef41e931b13945bb83c5b4b03269da567cd3dc1af452
+[2026-12-29 22:09:57] $ taskset -c 0,2,4 /home/bench/.local/bin/qlever benchmark-queries --queries-tsv /home/bench/qlbench/runs/20261229-125008-965dad/dblp-part.benchmark.tsv --clear-cache yes --host-name localhost --port 7099 --timeout 180s --accept text/tab-separated-values --results-dir /home/bench/qlbench/runs/20261229-125008-965dad/raw --result-file dblp-part.local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-split-r2
+[2026-12-29 22:09:57] $ taskset -c 0,2,4 /home/bench/.local/bin/qlever benchmark-queries --queries-tsv /home/bench/qlbench/runs/20261229-125008-965dad/dblp-part.benchmark.tsv --clear-cache yes --host-name localhost --port 7099 --timeout 180s --accept text/tab-separated-values --results-dir /home/bench/qlbench/runs/20261229-125008-965dad/raw --result-file dblp-part.local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-split-r2
+
+[33mTo enable autocompletion, run the following command, and consider adding it to your `.bashrc` or `.zshrc`:
+
+eval "$(register-python-argcomplete qlever)" && export QLEVER_ARGCOMPLETE_ENABLED=1[0m
+
+
+[1mCommand: benchmark-queries[0m
+
+[33mClearing the cache before each query (only works for QLever)[0m
+[34mObtain queries via: /home/bench/qlbench/runs/20261229-125008-965dad/dblp-part.benchmark.tsv
+SPARQL endpoint: localhost:7099/
+Accept header: text/tab-separated-values
+Download result for each query or just count: DOWNLOAD[0m
+
+join-2-small-large [JOIN of a small and a large predicate]                 0.02 s               1
+join-2-large-small [JOIN of a large and a small predicate]                 0.01 s               1
+join-2-large-large [JOIN of two large predicates]                          0.08 s               1
+join-2-largest-result [JOIN of tw ... with the largest possible result]    0.09 s               1
+join-2-large-large-with-large-res ... s with a reasonably large result]    0.09 s               1
+join-2-large-large-with-small-res ... e predicates with a small result]    0.02 s               1
+join-3-star-largest-sum-of-join-s ... th the largest sum of join sizes]    0.37 s               1
+join-3-chain-largest-sum-of-join- ... th the largest sum of join sizes]    0.01 s               1
+join-xlarge-star-on-small-predica ... IN star of many small predicates]    0.04 s               1
+join-xlarge-chain-on-small-predic ... N chain of many small predicates]    1.02 s               1
+optional-join-small-large [OPTION ... of a small and a large predicate]    0.01 s               1
+optional-join-large-small [OPTION ... of a large and a small predicate]    0.08 s               1
+optional-join-large-large [OPTIONAL JOIN of two large predicates]          0.22 s               1
+optional-join-2-large-large-with- ... h a reasonably large join result]    0.25 s               1
+optional-join-2-large-large-with- ... dicates with a small join result]    0.03 s               1
+optional-join-2-large-large-with- ... dicates with a small join result]    0.01 s               1
+optional-join-3-star-1 [OPTIONAL  ... th the largest sum of join sizes]    0.53 s               1
+optional-join-3-star-2 [OPTIONAL  ... th the largest sum of join sizes]    0.38 s               1
+optional-join-3-chain-1 [OPTIONAL ... th the largest sum of join sizes]    0.33 s               1
+optional-join-3-chain-2 [OPTIONAL ... th the largest sum of join sizes]    0.03 s               1
+minus-join-small-large [MINUS JOIN of a small and a large predicate]       0.01 s               1
+minus-join-large-small [MINUS JOIN of a large and a small predicate]       0.09 s               1
+minus-join-large-large [MINUS JOIN of two large predicates]                0.15 s               1
+minus-join-2-large-large-with-lar ... h a reasonably large join result]    0.10 s               1
+minus-join-2-large-large-with-sma ... dicates with a small join result]    0.03 s               1
+minus-join-2-large-large-with-sma ... dicates with a small join result]    0.02 s               1
+minus-join-3-star-1 [MINUS JOIN s ... th the largest sum of join sizes]    0.38 s               1
+minus-join-3-star-2 [MINUS JOIN s ... th the largest sum of join sizes]    0.36 s               1
+minus-join-3-chain-1 [MINUS JOIN  ... th the largest sum of join sizes]    0.25 s               1
+minus-join-3-chain-2 [MINUS JOIN  ... th the largest sum of join sizes]    0.04 s               1
+exists-join-small-large [EXISTS JOIN of a small and a large predicate]     0.01 s               1
+exists-join-large-small [EXISTS JOIN of a large and a small predicate]     0.48 s               1
+exists-join-large-large [EXISTS JOIN of two large predicates]              0.56 s               1
+exists-join-2-large-large-with-la ... h a reasonably large join result]    0.26 s               1
+exists-join-2-large-large-with-sm ... dicates with a small join result]    0.06 s               1
+exists-join-2-large-large-with-sm ... dicates with a small join result]    0.03 s               1
+exists-join-3-star-1 [EXISTS JOIN ... th the largest sum of join sizes]    0.79 s               1
+exists-join-3-star-2 [EXISTS JOIN ... th the largest sum of join sizes]    0.62 s               1
+exists-join-3-chain-1 [EXISTS JOI ... th the largest sum of join sizes]    0.56 s               1
+exists-join-3-chain-2 [EXISTS JOI ... th the largest sum of join sizes]    0.14 s               1
+union-no-constraint [UNION of two large predicates, no constraint]         0.01 s               1
+union-constraint-from-star [UNION ... cate known to have join partners]    0.27 s               1
+union-constraint-small-join [UNIO ... ed by a join with a small result]    0.02 s               1
+union-constraint-large-join [UNIO ... ed by a join with a large result]    0.15 s               1
+union-constraint-filter-restricti ... constraint by restrictive FILTER]    2.04 s               1
+multicolumn-join-small [Multicolumn JOIN small]                            0.01 s               1
+multicolumn-join-large [Multicolumn JOIN large]                            0.95 s               1
+group-by-count-object-high-multip ... or object with high multiplicity]    0.01 s              10
+group-by-count-object-low-multipl ... for object with low multiplicity]    0.37 s              10
+group-by-count-object-wrong-sort- ...  object but not sorted by object]    0.39 s               8
+group-by-complex-aggregate [GROUP ... COUNT and MIN and MAX and SAMPLE]    0.70 s               8
+group-by-implicit-numeric-baselin ... on numeric predicate as baseline]    0.01 s               1
+group-by-implicit-numeric-sum [Im ... BY with SUM on numeric predicate]    0.06 s               1
+group-by-implicit-numeric-min [Im ... BY with MIN on numeric predicate]    0.06 s               1
+group-by-implicit-numeric-max [Im ... BY with MAX on numeric predicate]    0.06 s               1
+group-by-implicit-numeric-avg [Im ... BY with AVG on numeric predicate]    0.06 s               1
+group-by-implicit-string-baseline ...  on string predicate as baseline]    0.01 s               1
+group-by-implicit-string-min [Imp ...  BY with MIN on string predicate]    0.18 s               1
+group-by-implicit-string-max [Imp ...  BY with MAX on string predicate]    0.18 s               1
+distinct-count-object-high-multip ... or object with high multiplicity]    0.50 s               1
+distinct-count-object-low-multipl ... for object with low multiplicity]    0.92 s               1
+distinct-count-object-wrong-sort- ...  object but not sorted by object]    0.24 s               1
+transitive-path-plus [Transitive path with plus]                           0.01 s               1
+transitive-path-plus-fixed-subjec ... th with plus and a fixed subject]    0.01 s               1
+transitive-path-large-join-and-pl ...  path with a large join and plus]    0.01 s               1
+transitive-path-small-join-and-pl ...  path with a small join and plus]    0.01 s               1
+result-size-tiny [Export 10 tuples]                                        0.01 s              10
+result-size-small [Export 1000 tuples]                                     0.02 s           1,000
+result-size-medium [Export 100K tuples]                                    0.36 s         100,000
+result-size-large [Export 1M tuples]                                       3.49 s       1,000,000
+numeric-baseline [Baseline for numeric queries]                            0.06 s               1
+numeric-abs [ABS function]                                                 0.06 s               1
+numeric-ceil [CEIL function]                                               0.05 s               1
+numeric-floor [FLOOR function]                                             0.05 s               1
+numeric-round [ROUND function]                                             0.05 s               1
+numeric-add [Addition]                                                     0.06 s               1
+numeric-greater [Greater than]                                             0.11 s               1
+numeric-filter-bin-search-fifty-f ... ers out 50 percent of the values]    0.06 s               1
+numeric-filter-bin-search-seventy ... ers out 70 percent of the values]    0.05 s               1
+numeric-filter-bin-search-ninetyf ... ers out 95 percent of the values]    0.01 s               1
+filter-few-results [FILTER that f ... ut most rows and has few results]    1.60 s               1
+filter-many-results [FILTER that  ... ut few rows and has many results]    1.72 s               1
+filter-language-en [FILTER on str ... dicate for only English literals]    0.01 s               1
+date-year [YEAR function]                                                  0.08 s               1
+date-month [MONTH function]                                                0.06 s               1
+date-day [DAY function]                                                    0.06 s               1
+number-of-triples [Total number of triples]                                0.01 s               1
+number-of-subjects [Total number of distinct subjects]                     0.01 s               1
+number-of-predicates [Total number of distinct predicates]                 0.01 s               1
+number-of-objects [Total number of distinct objects]                       0.01 s               1
+number-of-literals [Total number of literals]                              2.32 s               1
+number-of-blank-nodes [Total number of blank nodes]                        1.30 s               1
+
+Generated result yaml file: dblp-part.local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-split-r2.results.yaml in the directory /home/bench/qlbench/runs/20261229-125008-965dad/raw
+
+TOTAL   for 92 queries                                                    27.42 s       1,101,130
+AVERAGE for 92 queries                                                     0.30 s          11,969
+MEDIAN  for 92 queries                                                     0.06 s               1
+
+[2026-12-29 22:11:16] dblp-part round 2/3: local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6:legacy
+[2026-12-29 22:11:16] dblp-part round 2/3: local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6:legacy
+[2026-12-29 22:11:16] $ sudo /usr/local/sbin/bench-cpu drop-caches
+[2026-12-29 22:11:16] $ sudo /usr/local/sbin/bench-cpu drop-caches
+[2026-12-29 22:11:16] $ docker run -d --name qlbench-server --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g --security-opt seccomp=unconfined -p 127.0.0.1:7099:7099 -v /home/bench/qlbench/bin/local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-legacy:/qlever/bin:ro -v /home/bench/qlbench/index/dblp-part-fa1f3f84864d-legacy:/index:ro -v /home/bench/qlbench/runs/20261229-125008-965dad/raw/dblp-part.local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-legacy-r2.server:/work -w /work --entrypoint /qlever/bin/qlever-server qlbench-builder:23d183c83ffd -i dblp-part -j 3 -p 7099 -m 11G -c 1G -e 1G -k 200 -s 180s --index-description part of DBLP (116 M triples): first 100 million lines of dblp.ttl.gz, a hard link to ../dblp/dblp-100M.ttl
+[2026-12-29 22:11:16] $ docker run -d --name qlbench-server --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g --security-opt seccomp=unconfined -p 127.0.0.1:7099:7099 -v /home/bench/qlbench/bin/local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-legacy:/qlever/bin:ro -v /home/bench/qlbench/index/dblp-part-fa1f3f84864d-legacy:/index:ro -v /home/bench/qlbench/runs/20261229-125008-965dad/raw/dblp-part.local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-legacy-r2.server:/work -w /work --entrypoint /qlever/bin/qlever-server qlbench-builder:23d183c83ffd -i dblp-part -j 3 -p 7099 -m 11G -c 1G -e 1G -k 200 -s 180s --index-description part of DBLP (116 M triples): first 100 million lines of dblp.ttl.gz, a hard link to ../dblp/dblp-100M.ttl
+c1c460fafc5a933fec851babb888d18eca59a95a094edc85d2b5fc912a2e197f
+[2026-12-29 22:11:18] $ taskset -c 0,2,4 /home/bench/.local/bin/qlever benchmark-queries --queries-tsv /home/bench/qlbench/runs/20261229-125008-965dad/dblp-part.benchmark.tsv --clear-cache yes --host-name localhost --port 7099 --timeout 180s --accept text/tab-separated-values --results-dir /home/bench/qlbench/runs/20261229-125008-965dad/raw --result-file dblp-part.local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-legacy-r2
+[2026-12-29 22:11:18] $ taskset -c 0,2,4 /home/bench/.local/bin/qlever benchmark-queries --queries-tsv /home/bench/qlbench/runs/20261229-125008-965dad/dblp-part.benchmark.tsv --clear-cache yes --host-name localhost --port 7099 --timeout 180s --accept text/tab-separated-values --results-dir /home/bench/qlbench/runs/20261229-125008-965dad/raw --result-file dblp-part.local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-legacy-r2
+
+[33mTo enable autocompletion, run the following command, and consider adding it to your `.bashrc` or `.zshrc`:
+
+eval "$(register-python-argcomplete qlever)" && export QLEVER_ARGCOMPLETE_ENABLED=1[0m
+
+
+[1mCommand: benchmark-queries[0m
+
+[33mClearing the cache before each query (only works for QLever)[0m
+[34mObtain queries via: /home/bench/qlbench/runs/20261229-125008-965dad/dblp-part.benchmark.tsv
+SPARQL endpoint: localhost:7099/
+Accept header: text/tab-separated-values
+Download result for each query or just count: DOWNLOAD[0m
+
+join-2-small-large [JOIN of a small and a large predicate]                 0.02 s               1
+join-2-large-small [JOIN of a large and a small predicate]                 0.01 s               1
+join-2-large-large [JOIN of two large predicates]                          0.06 s               1
+join-2-largest-result [JOIN of tw ... with the largest possible result]    0.07 s               1
+join-2-large-large-with-large-res ... s with a reasonably large result]    0.06 s               1
+join-2-large-large-with-small-res ... e predicates with a small result]    0.02 s               1
+join-3-star-largest-sum-of-join-s ... th the largest sum of join sizes]    0.27 s               1
+join-3-chain-largest-sum-of-join- ... th the largest sum of join sizes]    0.01 s               1
+join-xlarge-star-on-small-predica ... IN star of many small predicates]    0.03 s               1
+join-xlarge-chain-on-small-predic ... N chain of many small predicates]    1.01 s               1
+optional-join-small-large [OPTION ... of a small and a large predicate]    0.01 s               1
+optional-join-large-small [OPTION ... of a large and a small predicate]    0.07 s               1
+optional-join-large-large [OPTIONAL JOIN of two large predicates]          0.20 s               1
+optional-join-2-large-large-with- ... h a reasonably large join result]    0.24 s               1
+optional-join-2-large-large-with- ... dicates with a small join result]    0.03 s               1
+optional-join-2-large-large-with- ... dicates with a small join result]    0.01 s               1
+optional-join-3-star-1 [OPTIONAL  ... th the largest sum of join sizes]    0.44 s               1
+optional-join-3-star-2 [OPTIONAL  ... th the largest sum of join sizes]    0.31 s               1
+optional-join-3-chain-1 [OPTIONAL ... th the largest sum of join sizes]    0.27 s               1
+optional-join-3-chain-2 [OPTIONAL ... th the largest sum of join sizes]    0.03 s               1
+minus-join-small-large [MINUS JOIN of a small and a large predicate]       0.01 s               1
+minus-join-large-small [MINUS JOIN of a large and a small predicate]       0.09 s               1
+minus-join-large-large [MINUS JOIN of two large predicates]                0.14 s               1
+minus-join-2-large-large-with-lar ... h a reasonably large join result]    0.09 s               1
+minus-join-2-large-large-with-sma ... dicates with a small join result]    0.03 s               1
+minus-join-2-large-large-with-sma ... dicates with a small join result]    0.02 s               1
+minus-join-3-star-1 [MINUS JOIN s ... th the largest sum of join sizes]    0.31 s               1
+minus-join-3-star-2 [MINUS JOIN s ... th the largest sum of join sizes]    0.29 s               1
+minus-join-3-chain-1 [MINUS JOIN  ... th the largest sum of join sizes]    0.20 s               1
+minus-join-3-chain-2 [MINUS JOIN  ... th the largest sum of join sizes]    0.03 s               1
+exists-join-small-large [EXISTS JOIN of a small and a large predicate]     0.01 s               1
+exists-join-large-small [EXISTS JOIN of a large and a small predicate]     0.14 s               1
+exists-join-large-large [EXISTS JOIN of two large predicates]              0.23 s               1
+exists-join-2-large-large-with-la ... h a reasonably large join result]    0.16 s               1
+exists-join-2-large-large-with-sm ... dicates with a small join result]    0.03 s               1
+exists-join-2-large-large-with-sm ... dicates with a small join result]    0.02 s               1
+exists-join-3-star-1 [EXISTS JOIN ... th the largest sum of join sizes]    0.49 s               1
+exists-join-3-star-2 [EXISTS JOIN ... th the largest sum of join sizes]    0.43 s               1
+exists-join-3-chain-1 [EXISTS JOI ... th the largest sum of join sizes]    0.26 s               1
+exists-join-3-chain-2 [EXISTS JOI ... th the largest sum of join sizes]    0.06 s               1
+union-no-constraint [UNION of two large predicates, no constraint]         0.01 s               1
+union-constraint-from-star [UNION ... cate known to have join partners]    0.21 s               1
+union-constraint-small-join [UNIO ... ed by a join with a small result]    0.02 s               1
+union-constraint-large-join [UNIO ... ed by a join with a large result]    0.11 s               1
+union-constraint-filter-restricti ... constraint by restrictive FILTER]    0.25 s               1
+multicolumn-join-small [Multicolumn JOIN small]                            0.01 s               1
+multicolumn-join-large [Multicolumn JOIN large]                            0.42 s               1
+group-by-count-object-high-multip ... or object with high multiplicity]    0.01 s              10
+group-by-count-object-low-multipl ... for object with low multiplicity]    0.13 s              10
+group-by-count-object-wrong-sort- ...  object but not sorted by object]    0.22 s               8
+group-by-complex-aggregate [GROUP ... COUNT and MIN and MAX and SAMPLE]    0.32 s               8
+group-by-implicit-numeric-baselin ... on numeric predicate as baseline]    0.01 s               1
+group-by-implicit-numeric-sum [Im ... BY with SUM on numeric predicate]    0.03 s               1
+group-by-implicit-numeric-min [Im ... BY with MIN on numeric predicate]    0.03 s               1
+group-by-implicit-numeric-max [Im ... BY with MAX on numeric predicate]    0.03 s               1
+group-by-implicit-numeric-avg [Im ... BY with AVG on numeric predicate]    0.03 s               1
+group-by-implicit-string-baseline ...  on string predicate as baseline]    0.01 s               1
+group-by-implicit-string-min [Imp ...  BY with MIN on string predicate]    0.07 s               1
+group-by-implicit-string-max [Imp ...  BY with MAX on string predicate]    0.07 s               1
+distinct-count-object-high-multip ... or object with high multiplicity]    0.19 s               1
+distinct-count-object-low-multipl ... for object with low multiplicity]    0.46 s               1
+distinct-count-object-wrong-sort- ...  object but not sorted by object]    0.13 s               1
+transitive-path-plus [Transitive path with plus]                           0.01 s               1
+transitive-path-plus-fixed-subjec ... th with plus and a fixed subject]    0.01 s               1
+transitive-path-large-join-and-pl ...  path with a large join and plus]    0.01 s               1
+transitive-path-small-join-and-pl ...  path with a small join and plus]    0.01 s               1
+result-size-tiny [Export 10 tuples]                                        0.01 s              10
+result-size-small [Export 1000 tuples]                                     0.01 s           1,000
+result-size-medium [Export 100K tuples]                                    0.36 s         100,000
+result-size-large [Export 1M tuples]                                       3.48 s       1,000,000
+numeric-baseline [Baseline for numeric queries]                            0.03 s               1
+numeric-abs [ABS function]                                                 0.03 s               1
+numeric-ceil [CEIL function]                                               0.03 s               1
+numeric-floor [FLOOR function]                                             0.03 s               1
+numeric-round [ROUND function]                                             0.03 s               1
+numeric-add [Addition]                                                     0.03 s               1
+numeric-greater [Greater than]                                             0.04 s               1
+numeric-filter-bin-search-fifty-f ... ers out 50 percent of the values]    0.03 s               1
+numeric-filter-bin-search-seventy ... ers out 70 percent of the values]    0.03 s               1
+numeric-filter-bin-search-ninetyf ... ers out 95 percent of the values]    0.01 s               1
+filter-few-results [FILTER that f ... ut most rows and has few results]    0.19 s               1
+filter-many-results [FILTER that  ... ut few rows and has many results]    0.25 s               1
+filter-language-en [FILTER on str ... dicate for only English literals]    0.01 s               1
+date-year [YEAR function]                                                  0.04 s               1
+date-month [MONTH function]                                                0.04 s               1
+date-day [DAY function]                                                    0.04 s               1
+number-of-triples [Total number of triples]                                0.01 s               1
+number-of-subjects [Total number of distinct subjects]                     0.01 s               1
+number-of-predicates [Total number of distinct predicates]                 0.01 s               1
+number-of-objects [Total number of distinct objects]                       0.01 s               1
+number-of-literals [Total number of literals]                              0.60 s               1
+number-of-blank-nodes [Total number of blank nodes]                        0.28 s               1
+
+Generated result yaml file: dblp-part.local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-legacy-r2.results.yaml in the directory /home/bench/qlbench/runs/20261229-125008-965dad/raw
+
+TOTAL   for 92 queries                                                    14.63 s       1,101,130
+AVERAGE for 92 queries                                                     0.16 s          11,969
+MEDIAN  for 92 queries                                                     0.04 s               1
+
+[2026-12-29 22:12:24] dblp-part round 3/3: local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6:legacy
+[2026-12-29 22:12:24] dblp-part round 3/3: local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6:legacy
+[2026-12-29 22:12:24] $ sudo /usr/local/sbin/bench-cpu drop-caches
+[2026-12-29 22:12:24] $ sudo /usr/local/sbin/bench-cpu drop-caches
+[2026-12-29 22:12:24] $ docker run -d --name qlbench-server --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g --security-opt seccomp=unconfined -p 127.0.0.1:7099:7099 -v /home/bench/qlbench/bin/local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-legacy:/qlever/bin:ro -v /home/bench/qlbench/index/dblp-part-fa1f3f84864d-legacy:/index:ro -v /home/bench/qlbench/runs/20261229-125008-965dad/raw/dblp-part.local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-legacy-r3.server:/work -w /work --entrypoint /qlever/bin/qlever-server qlbench-builder:23d183c83ffd -i dblp-part -j 3 -p 7099 -m 11G -c 1G -e 1G -k 200 -s 180s --index-description part of DBLP (116 M triples): first 100 million lines of dblp.ttl.gz, a hard link to ../dblp/dblp-100M.ttl
+[2026-12-29 22:12:24] $ docker run -d --name qlbench-server --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g --security-opt seccomp=unconfined -p 127.0.0.1:7099:7099 -v /home/bench/qlbench/bin/local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-legacy:/qlever/bin:ro -v /home/bench/qlbench/index/dblp-part-fa1f3f84864d-legacy:/index:ro -v /home/bench/qlbench/runs/20261229-125008-965dad/raw/dblp-part.local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-legacy-r3.server:/work -w /work --entrypoint /qlever/bin/qlever-server qlbench-builder:23d183c83ffd -i dblp-part -j 3 -p 7099 -m 11G -c 1G -e 1G -k 200 -s 180s --index-description part of DBLP (116 M triples): first 100 million lines of dblp.ttl.gz, a hard link to ../dblp/dblp-100M.ttl
+d2a231e43db6eee0cf71242f7f6259bf42fff70570caecaab86e6a221d76f7f0
+[2026-12-29 22:12:26] $ taskset -c 0,2,4 /home/bench/.local/bin/qlever benchmark-queries --queries-tsv /home/bench/qlbench/runs/20261229-125008-965dad/dblp-part.benchmark.tsv --clear-cache yes --host-name localhost --port 7099 --timeout 180s --accept text/tab-separated-values --results-dir /home/bench/qlbench/runs/20261229-125008-965dad/raw --result-file dblp-part.local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-legacy-r3
+[2026-12-29 22:12:26] $ taskset -c 0,2,4 /home/bench/.local/bin/qlever benchmark-queries --queries-tsv /home/bench/qlbench/runs/20261229-125008-965dad/dblp-part.benchmark.tsv --clear-cache yes --host-name localhost --port 7099 --timeout 180s --accept text/tab-separated-values --results-dir /home/bench/qlbench/runs/20261229-125008-965dad/raw --result-file dblp-part.local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-legacy-r3
+
+[33mTo enable autocompletion, run the following command, and consider adding it to your `.bashrc` or `.zshrc`:
+
+eval "$(register-python-argcomplete qlever)" && export QLEVER_ARGCOMPLETE_ENABLED=1[0m
+
+
+[1mCommand: benchmark-queries[0m
+
+[33mClearing the cache before each query (only works for QLever)[0m
+[34mObtain queries via: /home/bench/qlbench/runs/20261229-125008-965dad/dblp-part.benchmark.tsv
+SPARQL endpoint: localhost:7099/
+Accept header: text/tab-separated-values
+Download result for each query or just count: DOWNLOAD[0m
+
+join-2-small-large [JOIN of a small and a large predicate]                 0.02 s               1
+join-2-large-small [JOIN of a large and a small predicate]                 0.01 s               1
+join-2-large-large [JOIN of two large predicates]                          0.06 s               1
+join-2-largest-result [JOIN of tw ... with the largest possible result]    0.07 s               1
+join-2-large-large-with-large-res ... s with a reasonably large result]    0.06 s               1
+join-2-large-large-with-small-res ... e predicates with a small result]    0.02 s               1
+join-3-star-largest-sum-of-join-s ... th the largest sum of join sizes]    0.28 s               1
+join-3-chain-largest-sum-of-join- ... th the largest sum of join sizes]    0.01 s               1
+join-xlarge-star-on-small-predica ... IN star of many small predicates]    0.03 s               1
+join-xlarge-chain-on-small-predic ... N chain of many small predicates]    1.01 s               1
+optional-join-small-large [OPTION ... of a small and a large predicate]    0.01 s               1
+optional-join-large-small [OPTION ... of a large and a small predicate]    0.08 s               1
+optional-join-large-large [OPTIONAL JOIN of two large predicates]          0.21 s               1
+optional-join-2-large-large-with- ... h a reasonably large join result]    0.24 s               1
+optional-join-2-large-large-with- ... dicates with a small join result]    0.03 s               1
+optional-join-2-large-large-with- ... dicates with a small join result]    0.01 s               1
+optional-join-3-star-1 [OPTIONAL  ... th the largest sum of join sizes]    0.44 s               1
+optional-join-3-star-2 [OPTIONAL  ... th the largest sum of join sizes]    0.31 s               1
+optional-join-3-chain-1 [OPTIONAL ... th the largest sum of join sizes]    0.27 s               1
+optional-join-3-chain-2 [OPTIONAL ... th the largest sum of join sizes]    0.02 s               1
+minus-join-small-large [MINUS JOIN of a small and a large predicate]       0.01 s               1
+minus-join-large-small [MINUS JOIN of a large and a small predicate]       0.08 s               1
+minus-join-large-large [MINUS JOIN of two large predicates]                0.14 s               1
+minus-join-2-large-large-with-lar ... h a reasonably large join result]    0.09 s               1
+minus-join-2-large-large-with-sma ... dicates with a small join result]    0.03 s               1
+minus-join-2-large-large-with-sma ... dicates with a small join result]    0.02 s               1
+minus-join-3-star-1 [MINUS JOIN s ... th the largest sum of join sizes]    0.31 s               1
+minus-join-3-star-2 [MINUS JOIN s ... th the largest sum of join sizes]    0.29 s               1
+minus-join-3-chain-1 [MINUS JOIN  ... th the largest sum of join sizes]    0.20 s               1
+minus-join-3-chain-2 [MINUS JOIN  ... th the largest sum of join sizes]    0.03 s               1
+exists-join-small-large [EXISTS JOIN of a small and a large predicate]     0.01 s               1
+exists-join-large-small [EXISTS JOIN of a large and a small predicate]     0.14 s               1
+exists-join-large-large [EXISTS JOIN of two large predicates]              0.21 s               1
+exists-join-2-large-large-with-la ... h a reasonably large join result]    0.15 s               1
+exists-join-2-large-large-with-sm ... dicates with a small join result]    0.03 s               1
+exists-join-2-large-large-with-sm ... dicates with a small join result]    0.02 s               1
+exists-join-3-star-1 [EXISTS JOIN ... th the largest sum of join sizes]    0.49 s               1
+exists-join-3-star-2 [EXISTS JOIN ... th the largest sum of join sizes]    0.44 s               1
+exists-join-3-chain-1 [EXISTS JOI ... th the largest sum of join sizes]    0.26 s               1
+exists-join-3-chain-2 [EXISTS JOI ... th the largest sum of join sizes]    0.05 s               1
+union-no-constraint [UNION of two large predicates, no constraint]         0.01 s               1
+union-constraint-from-star [UNION ... cate known to have join partners]    0.21 s               1
+union-constraint-small-join [UNIO ... ed by a join with a small result]    0.02 s               1
+union-constraint-large-join [UNIO ... ed by a join with a large result]    0.11 s               1
+union-constraint-filter-restricti ... constraint by restrictive FILTER]    0.25 s               1
+multicolumn-join-small [Multicolumn JOIN small]                            0.01 s               1
+multicolumn-join-large [Multicolumn JOIN large]                            0.42 s               1
+group-by-count-object-high-multip ... or object with high multiplicity]    0.01 s              10
+group-by-count-object-low-multipl ... for object with low multiplicity]    0.13 s              10
+group-by-count-object-wrong-sort- ...  object but not sorted by object]    0.22 s               8
+group-by-complex-aggregate [GROUP ... COUNT and MIN and MAX and SAMPLE]    0.32 s               8
+group-by-implicit-numeric-baselin ... on numeric predicate as baseline]    0.01 s               1
+group-by-implicit-numeric-sum [Im ... BY with SUM on numeric predicate]    0.03 s               1
+group-by-implicit-numeric-min [Im ... BY with MIN on numeric predicate]    0.03 s               1
+group-by-implicit-numeric-max [Im ... BY with MAX on numeric predicate]    0.03 s               1
+group-by-implicit-numeric-avg [Im ... BY with AVG on numeric predicate]    0.03 s               1
+group-by-implicit-string-baseline ...  on string predicate as baseline]    0.01 s               1
+group-by-implicit-string-min [Imp ...  BY with MIN on string predicate]    0.07 s               1
+group-by-implicit-string-max [Imp ...  BY with MAX on string predicate]    0.07 s               1
+distinct-count-object-high-multip ... or object with high multiplicity]    0.18 s               1
+distinct-count-object-low-multipl ... for object with low multiplicity]    0.46 s               1
+distinct-count-object-wrong-sort- ...  object but not sorted by object]    0.13 s               1
+transitive-path-plus [Transitive path with plus]                           0.01 s               1
+transitive-path-plus-fixed-subjec ... th with plus and a fixed subject]    0.01 s               1
+transitive-path-large-join-and-pl ...  path with a large join and plus]    0.01 s               1
+transitive-path-small-join-and-pl ...  path with a small join and plus]    0.01 s               1
+result-size-tiny [Export 10 tuples]                                        0.01 s              10
+result-size-small [Export 1000 tuples]                                     0.01 s           1,000
+result-size-medium [Export 100K tuples]                                    0.36 s         100,000
+result-size-large [Export 1M tuples]                                       3.52 s       1,000,000
+numeric-baseline [Baseline for numeric queries]                            0.03 s               1
+numeric-abs [ABS function]                                                 0.03 s               1
+numeric-ceil [CEIL function]                                               0.03 s               1
+numeric-floor [FLOOR function]                                             0.03 s               1
+numeric-round [ROUND function]                                             0.03 s               1
+numeric-add [Addition]                                                     0.03 s               1
+numeric-greater [Greater than]                                             0.04 s               1
+numeric-filter-bin-search-fifty-f ... ers out 50 percent of the values]    0.03 s               1
+numeric-filter-bin-search-seventy ... ers out 70 percent of the values]    0.02 s               1
+numeric-filter-bin-search-ninetyf ... ers out 95 percent of the values]    0.01 s               1
+filter-few-results [FILTER that f ... ut most rows and has few results]    0.20 s               1
+filter-many-results [FILTER that  ... ut few rows and has many results]    0.24 s               1
+filter-language-en [FILTER on str ... dicate for only English literals]    0.01 s               1
+date-year [YEAR function]                                                  0.04 s               1
+date-month [MONTH function]                                                0.04 s               1
+date-day [DAY function]                                                    0.04 s               1
+number-of-triples [Total number of triples]                                0.01 s               1
+number-of-subjects [Total number of distinct subjects]                     0.01 s               1
+number-of-predicates [Total number of distinct predicates]                 0.01 s               1
+number-of-objects [Total number of distinct objects]                       0.01 s               1
+number-of-literals [Total number of literals]                              0.59 s               1
+number-of-blank-nodes [Total number of blank nodes]                        0.29 s               1
+
+Generated result yaml file: dblp-part.local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-legacy-r3.results.yaml in the directory /home/bench/qlbench/runs/20261229-125008-965dad/raw
+
+TOTAL   for 92 queries                                                    14.70 s       1,101,130
+AVERAGE for 92 queries                                                     0.16 s          11,969
+MEDIAN  for 92 queries                                                     0.04 s               1
+
+[2026-12-29 22:13:31] dblp-part round 3/3: local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6:split
+[2026-12-29 22:13:31] dblp-part round 3/3: local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6:split
+[2026-12-29 22:13:31] $ sudo /usr/local/sbin/bench-cpu drop-caches
+[2026-12-29 22:13:31] $ sudo /usr/local/sbin/bench-cpu drop-caches
+[2026-12-29 22:13:31] $ docker run -d --name qlbench-server --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g --security-opt seccomp=unconfined -p 127.0.0.1:7099:7099 -v /home/bench/qlbench/bin/local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-split:/qlever/bin:ro -v /home/bench/qlbench/index/dblp-part-fa1f3f84864d-split:/index:ro -v /home/bench/qlbench/runs/20261229-125008-965dad/raw/dblp-part.local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-split-r3.server:/work -w /work --entrypoint /qlever/bin/qlever-server qlbench-builder:23d183c83ffd -i dblp-part -j 3 -p 7099 -m 11G -c 1G -e 1G -k 200 -s 180s --index-description part of DBLP (116 M triples): first 100 million lines of dblp.ttl.gz, a hard link to ../dblp/dblp-100M.ttl
+[2026-12-29 22:13:31] $ docker run -d --name qlbench-server --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g --security-opt seccomp=unconfined -p 127.0.0.1:7099:7099 -v /home/bench/qlbench/bin/local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-split:/qlever/bin:ro -v /home/bench/qlbench/index/dblp-part-fa1f3f84864d-split:/index:ro -v /home/bench/qlbench/runs/20261229-125008-965dad/raw/dblp-part.local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-split-r3.server:/work -w /work --entrypoint /qlever/bin/qlever-server qlbench-builder:23d183c83ffd -i dblp-part -j 3 -p 7099 -m 11G -c 1G -e 1G -k 200 -s 180s --index-description part of DBLP (116 M triples): first 100 million lines of dblp.ttl.gz, a hard link to ../dblp/dblp-100M.ttl
+67b9c7ca38058aa81252bdfc9ce1a5e9ae2d796327393d1be559ac3a0a7bcc18
+[2026-12-29 22:13:33] $ taskset -c 0,2,4 /home/bench/.local/bin/qlever benchmark-queries --queries-tsv /home/bench/qlbench/runs/20261229-125008-965dad/dblp-part.benchmark.tsv --clear-cache yes --host-name localhost --port 7099 --timeout 180s --accept text/tab-separated-values --results-dir /home/bench/qlbench/runs/20261229-125008-965dad/raw --result-file dblp-part.local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-split-r3
+[2026-12-29 22:13:33] $ taskset -c 0,2,4 /home/bench/.local/bin/qlever benchmark-queries --queries-tsv /home/bench/qlbench/runs/20261229-125008-965dad/dblp-part.benchmark.tsv --clear-cache yes --host-name localhost --port 7099 --timeout 180s --accept text/tab-separated-values --results-dir /home/bench/qlbench/runs/20261229-125008-965dad/raw --result-file dblp-part.local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-split-r3
+
+[33mTo enable autocompletion, run the following command, and consider adding it to your `.bashrc` or `.zshrc`:
+
+eval "$(register-python-argcomplete qlever)" && export QLEVER_ARGCOMPLETE_ENABLED=1[0m
+
+
+[1mCommand: benchmark-queries[0m
+
+[33mClearing the cache before each query (only works for QLever)[0m
+[34mObtain queries via: /home/bench/qlbench/runs/20261229-125008-965dad/dblp-part.benchmark.tsv
+SPARQL endpoint: localhost:7099/
+Accept header: text/tab-separated-values
+Download result for each query or just count: DOWNLOAD[0m
+
+join-2-small-large [JOIN of a small and a large predicate]                 0.02 s               1
+join-2-large-small [JOIN of a large and a small predicate]                 0.01 s               1
+join-2-large-large [JOIN of two large predicates]                          0.07 s               1
+join-2-largest-result [JOIN of tw ... with the largest possible result]    0.09 s               1
+join-2-large-large-with-large-res ... s with a reasonably large result]    0.09 s               1
+join-2-large-large-with-small-res ... e predicates with a small result]    0.02 s               1
+join-3-star-largest-sum-of-join-s ... th the largest sum of join sizes]    0.37 s               1
+join-3-chain-largest-sum-of-join- ... th the largest sum of join sizes]    0.01 s               1
+join-xlarge-star-on-small-predica ... IN star of many small predicates]    0.03 s               1
+join-xlarge-chain-on-small-predic ... N chain of many small predicates]    1.02 s               1
+optional-join-small-large [OPTION ... of a small and a large predicate]    0.01 s               1
+optional-join-large-small [OPTION ... of a large and a small predicate]    0.08 s               1
+optional-join-large-large [OPTIONAL JOIN of two large predicates]          0.23 s               1
+optional-join-2-large-large-with- ... h a reasonably large join result]    0.25 s               1
+optional-join-2-large-large-with- ... dicates with a small join result]    0.03 s               1
+optional-join-2-large-large-with- ... dicates with a small join result]    0.01 s               1
+optional-join-3-star-1 [OPTIONAL  ... th the largest sum of join sizes]    0.53 s               1
+optional-join-3-star-2 [OPTIONAL  ... th the largest sum of join sizes]    0.39 s               1
+optional-join-3-chain-1 [OPTIONAL ... th the largest sum of join sizes]    0.33 s               1
+optional-join-3-chain-2 [OPTIONAL ... th the largest sum of join sizes]    0.03 s               1
+minus-join-small-large [MINUS JOIN of a small and a large predicate]       0.01 s               1
+minus-join-large-small [MINUS JOIN of a large and a small predicate]       0.09 s               1
+minus-join-large-large [MINUS JOIN of two large predicates]                0.16 s               1
+minus-join-2-large-large-with-lar ... h a reasonably large join result]    0.10 s               1
+minus-join-2-large-large-with-sma ... dicates with a small join result]    0.03 s               1
+minus-join-2-large-large-with-sma ... dicates with a small join result]    0.02 s               1
+minus-join-3-star-1 [MINUS JOIN s ... th the largest sum of join sizes]    0.39 s               1
+minus-join-3-star-2 [MINUS JOIN s ... th the largest sum of join sizes]    0.36 s               1
+minus-join-3-chain-1 [MINUS JOIN  ... th the largest sum of join sizes]    0.25 s               1
+minus-join-3-chain-2 [MINUS JOIN  ... th the largest sum of join sizes]    0.03 s               1
+exists-join-small-large [EXISTS JOIN of a small and a large predicate]     0.01 s               1
+exists-join-large-small [EXISTS JOIN of a large and a small predicate]     0.48 s               1
+exists-join-large-large [EXISTS JOIN of two large predicates]              0.56 s               1
+exists-join-2-large-large-with-la ... h a reasonably large join result]    0.26 s               1
+exists-join-2-large-large-with-sm ... dicates with a small join result]    0.06 s               1
+exists-join-2-large-large-with-sm ... dicates with a small join result]    0.03 s               1
+exists-join-3-star-1 [EXISTS JOIN ... th the largest sum of join sizes]    0.80 s               1
+exists-join-3-star-2 [EXISTS JOIN ... th the largest sum of join sizes]    0.62 s               1
+exists-join-3-chain-1 [EXISTS JOI ... th the largest sum of join sizes]    0.55 s               1
+exists-join-3-chain-2 [EXISTS JOI ... th the largest sum of join sizes]    0.14 s               1
+union-no-constraint [UNION of two large predicates, no constraint]         0.01 s               1
+union-constraint-from-star [UNION ... cate known to have join partners]    0.27 s               1
+union-constraint-small-join [UNIO ... ed by a join with a small result]    0.02 s               1
+union-constraint-large-join [UNIO ... ed by a join with a large result]    0.15 s               1
+union-constraint-filter-restricti ... constraint by restrictive FILTER]    2.04 s               1
+multicolumn-join-small [Multicolumn JOIN small]                            0.01 s               1
+multicolumn-join-large [Multicolumn JOIN large]                            0.95 s               1
+group-by-count-object-high-multip ... or object with high multiplicity]    0.01 s              10
+group-by-count-object-low-multipl ... for object with low multiplicity]    0.38 s              10
+group-by-count-object-wrong-sort- ...  object but not sorted by object]    0.38 s               8
+group-by-complex-aggregate [GROUP ... COUNT and MIN and MAX and SAMPLE]    0.70 s               8
+group-by-implicit-numeric-baselin ... on numeric predicate as baseline]    0.01 s               1
+group-by-implicit-numeric-sum [Im ... BY with SUM on numeric predicate]    0.06 s               1
+group-by-implicit-numeric-min [Im ... BY with MIN on numeric predicate]    0.06 s               1
+group-by-implicit-numeric-max [Im ... BY with MAX on numeric predicate]    0.06 s               1
+group-by-implicit-numeric-avg [Im ... BY with AVG on numeric predicate]    0.06 s               1
+group-by-implicit-string-baseline ...  on string predicate as baseline]    0.01 s               1
+group-by-implicit-string-min [Imp ...  BY with MIN on string predicate]    0.18 s               1
+group-by-implicit-string-max [Imp ...  BY with MAX on string predicate]    0.18 s               1
+distinct-count-object-high-multip ... or object with high multiplicity]    0.50 s               1
+distinct-count-object-low-multipl ... for object with low multiplicity]    0.91 s               1
+distinct-count-object-wrong-sort- ...  object but not sorted by object]    0.23 s               1
+transitive-path-plus [Transitive path with plus]                           0.01 s               1
+transitive-path-plus-fixed-subjec ... th with plus and a fixed subject]    0.01 s               1
+transitive-path-large-join-and-pl ...  path with a large join and plus]    0.01 s               1
+transitive-path-small-join-and-pl ...  path with a small join and plus]    0.01 s               1
+result-size-tiny [Export 10 tuples]                                        0.01 s              10
+result-size-small [Export 1000 tuples]                                     0.02 s           1,000
+result-size-medium [Export 100K tuples]                                    0.36 s         100,000
+result-size-large [Export 1M tuples]                                       3.49 s       1,000,000
+numeric-baseline [Baseline for numeric queries]                            0.06 s               1
+numeric-abs [ABS function]                                                 0.06 s               1
+numeric-ceil [CEIL function]                                               0.05 s               1
+numeric-floor [FLOOR function]                                             0.05 s               1
+numeric-round [ROUND function]                                             0.05 s               1
+numeric-add [Addition]                                                     0.06 s               1
+numeric-greater [Greater than]                                             0.11 s               1
+numeric-filter-bin-search-fifty-f ... ers out 50 percent of the values]    0.06 s               1
+numeric-filter-bin-search-seventy ... ers out 70 percent of the values]    0.05 s               1
+numeric-filter-bin-search-ninetyf ... ers out 95 percent of the values]    0.02 s               1
+filter-few-results [FILTER that f ... ut most rows and has few results]    1.60 s               1
+filter-many-results [FILTER that  ... ut few rows and has many results]    1.72 s               1
+filter-language-en [FILTER on str ... dicate for only English literals]    0.01 s               1
+date-year [YEAR function]                                                  0.08 s               1
+date-month [MONTH function]                                                0.06 s               1
+date-day [DAY function]                                                    0.06 s               1
+number-of-triples [Total number of triples]                                0.01 s               1
+number-of-subjects [Total number of distinct subjects]                     0.01 s               1
+number-of-predicates [Total number of distinct predicates]                 0.01 s               1
+number-of-objects [Total number of distinct objects]                       0.01 s               1
+number-of-literals [Total number of literals]                              2.32 s               1
+number-of-blank-nodes [Total number of blank nodes]                        1.31 s               1
+
+Generated result yaml file: dblp-part.local-split_layout_located_triple_without_padding-18539a7e-ef2ed33e21f6-split-r3.results.yaml in the directory /home/bench/qlbench/runs/20261229-125008-965dad/raw
+
+TOTAL   for 92 queries                                                    27.43 s       1,101,130
+AVERAGE for 92 queries                                                     0.30 s          11,969
+MEDIAN  for 92 queries                                                     0.06 s               1
+
+[2026-12-29 22:14:52] results in /home/bench/qlbench/runs/20261229-125008-965dad/sparqloscope-dblp-part.json
+[2026-12-29 22:14:52] results in /home/bench/qlbench/runs/20261229-125008-965dad/sparqloscope-dblp-part.json
+[2026-12-29 22:14:52] $ sudo /usr/local/sbin/bench-cpu normal
+[2026-12-29 22:14:52] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-report /home/bench/qlbench/runs/20261229-125008-965dad
