@@ -659,12 +659,46 @@ def seconds_left(step, finished, reused):
     return left
 
 
+def round_progress(step, text):
+    """The started rounds in the log `text` of the current step, as (finished,
+    reused, detail). `detail` is like "round 1/3, build 2/4: <build>". Reused
+    and stable builds count as builds of a round too, they just take no time."""
+    name = step.get("dataset", "") \
+        + (" update" if step["kind"] == "update" else "")
+    if step["kind"] == "micro":
+        started = [(rnd, build, "", b) for b, rnd, build in re.findall(
+            r"^\[[^\]]*\] (\S+) rep (\d+/\d+): (\S+)$", text, re.M)]
+    else:
+        started = [(*found, "") for found in re.findall(
+            rf"^\[[^\]]*\] {re.escape(name)} round (\d+/\d+): (\S+)( \(reused\))?$",
+            text, re.M)]
+    # The worker log has some lines twice.
+    started = list(dict.fromkeys(started))
+    if not started:
+        return 0, 0, ""
+    reused = sum(bool(s[2]) for s in started)
+    # Reused rounds are done at once. The plan has no optional rounds.
+    finished = min(max(len(started) - 1, reused),
+                   step.get("size", len(started)))
+    rnd, build, _, benchmark = started[-1]
+    builds = {s[1] for s in started if s[0] == rnd or s[2]}
+    if step["kind"] != "micro":
+        # The builds of this step that were skipped before the last start.
+        part = text[text.find(f"{name} round "):text.rfind(f"{name} round ")]
+        builds |= set(re.findall(
+            rf"^\[[^\]]*\] (\S+) is stable, no round {rnd.split('/')[0]}$",
+            part, re.M))
+    of = f"/{step['builds']}" if step.get("builds") else ""
+    return finished, reused, (f"round {rnd}, build {len(builds)}{of}: {build}"
+                              + (f", {benchmark}" if benchmark else ""))
+
+
 def running_progress(job, step):
     """Progress of the running job. The worker counts the finished units
     (one per build, index build, Sparqloscope round of a build, micro
     benchmark repetition of a build) and gives the kind of the current step.
-    Inside a step the log tells how far it is: the last [n/m] of ninja, the
-    rounds and repetitions that qlbench-measure and qlbench-micro started."""
+    Inside a step the log tells how far it is: the last [n/m] of ninja, or the
+    rounds that qlbench-measure, qlbench-update, and qlbench-micro started."""
     log = ROOT / "runs" / job["id"] / "worker.log"
     text = ""
     if log.exists():
@@ -684,21 +718,8 @@ def running_progress(job, step):
             detail = f"compiling {n}/{m}"
         else:
             detail = "configuring"
-    elif kind in ("measure", "micro"):
-        dataset = re.escape(step.get("dataset", ""))
-        pattern = (rf"^\[[^\]]*\] {dataset} round "
-                   r"(\d+/\d+): (\S+)( \(reused\))?$") if kind == "measure" else \
-            r"^\[[^\]]*\] (\S+) rep (\d+/\d+): (\S+)$"
-        started = list(dict.fromkeys(re.findall(pattern, text, re.M)))
-        if started:
-            finished = len(started) - 1
-            last = started[-1]
-            if kind == "measure":
-                reused = sum(bool(s[2]) for s in started)
-                # Reused rounds are done at once.
-                finished = max(finished, reused)
-            detail = (f"round {last[0]}: {last[1]}" if kind == "measure"
-                      else f"{last[0]} rep {last[1]}: {last[2]}")
+    elif kind in ("measure", "update", "micro"):
+        finished, reused, detail = round_progress(step, text)
     # `local-<directory>-<hash>:<layout>` is too long for the dashboard.
     for source in [job["base"], *job["targets"]]:
         if source.get("key"):

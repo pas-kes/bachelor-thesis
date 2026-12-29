@@ -239,10 +239,11 @@ class Progress:
         self.plan, self.total, self.done = plan, total, 0
 
     @contextmanager
-    def step(self, text, kind, units, key, dataset=""):
+    def step(self, text, kind, units, key, dataset="", builds=0):
         """Tell Home Assistant the step that starts now, then count its units
-        as done and learn how long it took. The body can lower `size` of the
-        yielded dict when a part of the work was not needed."""
+        as done and learn how long it took. `builds` is the number of builds
+        in a round. The body can lower `size` of the yielded dict when a part
+        of the work was not needed."""
         planned = next((p for p in self.plan if p[0] == key), (key, 0))
         if planned in self.plan:
             self.plan.remove(planned)
@@ -250,7 +251,7 @@ class Progress:
         start = time.time()
         c.report_status(text, kind=kind, dataset=dataset, done=self.done,
                         total=self.total, key=key, since=start,
-                        later=self.plan, **work)
+                        later=self.plan, builds=builds, **work)
         yield work
         self.done += units
         if work["size"] > 0:
@@ -417,7 +418,7 @@ def run_job(job, run, log):
             with progress.step(f"Sparqloscope {dataset}, {job['rounds']} "
                                "rounds", "measure", per_dataset,
                                f"measure-{dataset}{queries}",
-                               dataset) as work:
+                               dataset, len(entries)) as work:
                 script("qlbench-measure", dataset, *labels(dataset), "--out",
                        run, "--rounds", job["rounds"], *fixed_rounds, *reuse,
                        *query_filter,
@@ -428,7 +429,9 @@ def run_job(job, run, log):
                                    if "reused_from" not in e)
         if wanted:
             with progress.step(f"micro benchmarks, {job['reps']} repetitions",
-                               "micro", micro_units, micro_key):
+                               "micro", micro_units, micro_key,
+                               builds=sum(bool(micro[k])
+                                          for k, _ in entries)):
                 # Micro benchmarks use no index, so only `<key>:<layout>`.
                 script("qlbench-micro", *(f"{k}:{l}" for k, l in entries),
                        "--benchmarks", *wanted,
@@ -451,7 +454,8 @@ def run_job(job, run, log):
         for dataset in job["datasets"] if update_units else []:
             with progress.step(f"updates {dataset}, {job['update_rounds']} "
                                "rounds", "update", update_units,
-                               f"update-{dataset}", dataset) as work:
+                               f"update-{dataset}", dataset,
+                               len(entries)) as work:
                 script("qlbench-update", dataset, *labels(dataset), "--out",
                        run, "--rounds", job["update_rounds"], *fixed_rounds,
                        *(["--query-checkpoints", ",".join(only)] if only
