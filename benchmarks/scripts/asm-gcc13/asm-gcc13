@@ -19,6 +19,11 @@
 # works. The image is built from the Dockerfile next to this script if it does
 # not exist yet. Docker Desktop must be running.
 set -euo pipefail
+# Only one build at a time on the Mac, see ci-local/buildlock, if it exists.
+lock=/Users/pascalkessler/dev-builds/qlever/ci-local/buildlock
+case " $* " in *" -h "*|*" --help "*) ;; *)
+  [ -n "${QL_BUILD_LOCKED:-}" ] || [ ! -x "$lock" ] || exec "$lock" "$(cd "$(dirname "$0")" && pwd)/$(basename "$0")" "$@" ;;
+esac
 here="$(cd "$(dirname "$0")" && pwd)"
 image=qlgcc13-amd64-asm
 layout=legacy; def=""; deps=""; out="$PWD"
