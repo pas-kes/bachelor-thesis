@@ -10,6 +10,9 @@ Wants=docker.service
 
 [Service]
 Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+# Next to a measurement only on the first core cluster. The containers belong to
+# the Docker daemon, so builds still use all CPUs.
+AllowedCPUs=0-5
 # The leading - starts the worker even if the clean-up fails.
 ExecStartPre=-/usr/bin/python3 %h/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-cleanup
 ExecStart=/usr/bin/python3 %h/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-worker

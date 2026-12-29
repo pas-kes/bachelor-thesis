@@ -8,12 +8,14 @@ How I benchmark a local, possibly uncommitted state on the qlbench PC. Q is this
    "$Q/qlbench-submit" --base <path or branch> --layouts legacy,split \
      --micro IdRefCompareBenchmark,IdCompareThreeWayBenchmark --reps 9 <path>
    # Sparqloscope instead: --datasets dblp-medium --rounds 3
+   # All rounds for every build, for final numbers: --fixed-rounds
    # Without the slow string queries (about 80 % of the query time): --skip-queries 'regex-*,str*,group-by-string-*,result-size-xlarge'
    # Only perf profiles of some queries: --datasets dblp-medium --rounds 0 --profile optional-join-large-small
    # Only check like the CI, C++17 build and sanitizers: --layouts legacy,split --checks cpp17,asan-ubsan --tests JoinTest,FilterTest
    # Only SPARQL updates (delta triples, rebuild): --datasets dblp-part --rounds 0 --update-rounds 3
    # The same faster, for a first result: --update-rounds 2 --update-query-checkpoints 0,5
    ```
+   I can submit while another job measures, the upload (about 105 MB) then takes about 10 s.
    Then the script checks over ssh that the job is in the queue. If Home Assistant has not queued it 90 s after the PC answers, the script enqueues the same job directly. The last line has the job id (`queued by Home Assistant: <id>`, `queued <id>` or `already queued <id>`). If the PC does not answer at all, it prints the ssh command to enqueue the job by hand.
 3. The report comes on the branch `automated-results` of this repo (micro benchmarks about 45 to 60 min, `dblp-medium` about 4 h):
    ```bash
@@ -22,6 +24,7 @@ How I benchmark a local, possibly uncommitted state on the qlbench PC. Q is this
    ```
 
 Pitfalls:
+- Without `--fixed-rounds` a build only gets a third round if its first two differ too much (see `README.md`). For differences below 1 % and for numbers in the thesis I add `--fixed-rounds`.
 - The report matches measurements by name. A measurement that only one side has gets no ratio, the report lists it under its table and warns at the top of the micro section. For a new benchmark the base needs it too (old code plus the new benchmark file).
 - Fewer than 9 repetitions are too noisy for differences of 10 to 20 %.
 - Never build, measure or profile on the PC over ssh by hand, only through the queue.

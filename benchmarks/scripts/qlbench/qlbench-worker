@@ -11,12 +11,12 @@ SIGTERM to the process group of the running step (SIGKILL after 60 s),
 removes the qlbench-* containers, sets `bench-cpu normal`, removes the lock
 file and moves the job to cancelled/, without publishing it. Per job:
 
-1. qlbench-source for the base and every target.
+1. qlbench-source for the base and every target (unpacks the uploads).
 2. qlbench-build for every build (normal CPUs, all threads). The builds are
    every layout of the job for the base and the targets, and the base in the
    legacy layout for the second ratio. Sparqloscope needs qlever-index and
    qlever-server, micro benchmarks only those that the commit defines.
-3. Lock file, wait for running uploads, `sudo bench-cpu quiet`.
+3. Lock file (uploads are slow from now on), `sudo bench-cpu quiet`.
 4. qlbench-index for every dataset and build, qlbench-measure per dataset
    (not with `"rounds": 0`), qlbench-micro, qlbench-profile per dataset for
    the queries of `"profile"`, qlbench-update per dataset with
@@ -170,7 +170,7 @@ def clean_up(log):
     the queue yet. What a failed or cancelled job left behind always goes,
     and the server logs of old jobs go before anything that saves time."""
     left = [*(c.ROOT / "tmp").glob("*"),
-            *(p for folder in ("index", "src")
+            *(p for folder in ("index", "src", "incoming")
               for p in (c.ROOT / folder).glob("*.tmp"))]
     for path in left:
         c.say(f"clean-up: deleting {path}", log)
@@ -196,9 +196,11 @@ def clean_up(log):
     keep |= {key for _, key in newest.values()}
     candidates = [p for folder in ("index", "bin", "src", "incoming")
                   for p in (c.ROOT / folder).glob("*")
-                  if p.is_dir() and not p.name.startswith(".")]
+                  if (p.is_dir() or p.suffix == ".tar")
+                  and not p.name.startswith(".")]
     candidates = [p for p in candidates
-                  if not any(key in p.name or p == c.source_dir(key)
+                  if not any(key in p.name or p in (c.source_dir(key),
+                                                    c.upload_tar(key))
                              for key in keep)
                   and not (p.parent.name == "incoming"
                            and time.time() - p.stat().st_mtime < 3600)]
@@ -207,13 +209,16 @@ def clean_up(log):
         if free_gb() >= MIN_FREE_GB:
             break
         c.say(f"clean-up: deleting {path}", log)
-        shutil.rmtree(path)
+        if path.is_dir():
+            shutil.rmtree(path)
+        else:
+            path.unlink()
 
 
 def running_uploads():
     """`qlbench-upload` marks a running upload with incoming/.uploading-<pid>.
     The mark of a process that is gone (a power cut) is deleted, it would
-    block the queue and keep the PC on."""
+    keep the PC on."""
     marks = []
     for mark in (c.ROOT / "incoming").glob(".uploading-*"):
         try:
@@ -222,13 +227,6 @@ def running_uploads():
         except (ProcessLookupError, ValueError):
             mark.unlink(missing_ok=True)
     return marks
-
-
-def wait_for_uploads(log):
-    while running_uploads():
-        check_cancelled()
-        c.say("waiting for an upload to finish", log)
-        time.sleep(10)
 
 
 class Progress:
@@ -335,12 +333,18 @@ def run_job(job, run, log):
             index_key[(dataset, key, layout)] = own
 
     # Units of the progress in Home Assistant, see running_progress.
-    per_dataset = job["rounds"] * len(entries)
+    # Without fixed rounds only the first FULL_ROUNDS are certain. Jobs from
+    # before this field were submitted with fixed rounds.
+    fixed = job.get("fixed_rounds", True)
+
+    def planned(rounds):
+        return rounds if fixed else min(rounds, c.FULL_ROUNDS)
+    per_dataset = planned(job["rounds"]) * len(entries)
     wanted = sorted({b for bs in micro.values() for b in bs})
     micro_units = job["reps"] * sum(len(micro[k]) for k, _ in entries)
     profile = job.get("profile", [])
     profile_units = len(entries) if profile else 0
-    update_units = job.get("update_rounds", 0) * len(entries)
+    update_units = planned(job.get("update_rounds", 0)) * len(entries)
 
     # The keys of the learned times. The queries of a job change the time of
     # a round, so they are a part of the key.
@@ -381,7 +385,6 @@ def run_job(job, run, log):
 
     LOCK.touch()
     try:
-        wait_for_uploads(log)
         if c.run(["sudo", "/usr/local/sbin/bench-cpu", "quiet"], log,
                  check=False) != 0:
             raise JobFailed("sudo bench-cpu quiet failed")
@@ -400,6 +403,7 @@ def run_job(job, run, log):
                            log, log=log)
                 touch(c.index_dir(dataset, key, layout))
         reuse = [] if job.get("needs_fresh_base") else ["--reuse", base]
+        fixed_rounds = ["--fixed-rounds"] if fixed else []
         query_filter = [
             *(["--queries", ",".join(job["queries"])]
               if job.get("queries") else []),
@@ -415,11 +419,13 @@ def run_job(job, run, log):
                                f"measure-{dataset}{queries}",
                                dataset) as work:
                 script("qlbench-measure", dataset, *labels(dataset), "--out",
-                       run, "--rounds", job["rounds"], *reuse, *query_filter,
+                       run, "--rounds", job["rounds"], *fixed_rounds, *reuse,
+                       *query_filter,
                        "--log", log, log=log)
                 measured = c.read_json(run / f"sparqloscope-{dataset}.json")
-                work["size"] -= job["rounds"] * sum(
-                    "reused_from" in e for e in measured["entries"].values())
+                work["size"] = sum(len(e["rounds"])
+                                   for e in measured["entries"].values()
+                                   if "reused_from" not in e)
         if wanted:
             with progress.step(f"micro benchmarks, {job['reps']} repetitions",
                                "micro", micro_units, micro_key):
@@ -445,11 +451,14 @@ def run_job(job, run, log):
         for dataset in job["datasets"] if update_units else []:
             with progress.step(f"updates {dataset}, {job['update_rounds']} "
                                "rounds", "update", update_units,
-                               f"update-{dataset}", dataset):
+                               f"update-{dataset}", dataset) as work:
                 script("qlbench-update", dataset, *labels(dataset), "--out",
-                       run, "--rounds", job["update_rounds"],
+                       run, "--rounds", job["update_rounds"], *fixed_rounds,
                        *(["--query-checkpoints", ",".join(only)] if only
                          else []), "--log", log, log=log)
+                measured = c.read_json(run / f"update-{dataset}.json")
+                work["size"] = sum(len(e["rounds"])
+                                   for e in measured["entries"].values())
     finally:
         c.run(["sudo", "/usr/local/sbin/bench-cpu", "normal"], log, check=False)
         LOCK.unlink(missing_ok=True)

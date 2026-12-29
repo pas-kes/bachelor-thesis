@@ -94,7 +94,7 @@ def evaluate_dataset(data):
         out[label] = {
             "names": names, "times": dict(zip(names, times)), "failed": failed,
             "raw": raw, "size": size,
-            "geomean": c.geomean(times),
+            "geomean": c.geomean(times), "rounds": len(rounds),
             "valid": all(r["dropped_caches"] and not r.get("server_died")
                          and not r.get("oom") and r.get("io_uring")
                          for r in rounds),
@@ -117,10 +117,15 @@ def query_ratios(a, b):
             if n in b["times"] and n not in a["failed"] and n not in b["failed"]}
 
 
+def rounds_text(data):
+    counts = sorted({len(e["rounds"]) for e in data["entries"].values()})
+    return " or ".join(map(str, counts)) + " rounds per build"
+
+
 def sparqloscope_section(dataset, data, builds, quiet):
     res, mismatch = evaluate_dataset(data)
     lines = [f"## Sparqloscope {dataset}", "",
-             f"{data['rounds']} rounds, timeout {data['timeout']}, "
+             f"{rounds_text(data)}, timeout {data['timeout']}, "
              f"{len(next(iter(res.values()))['names'])} queries. Ratio = time "
              "of the build / time of the base, below 1 is faster.", "",
              "| Build | Layout | Commit | Failed | Geomean (s) | Ratio same "
@@ -139,7 +144,7 @@ def sparqloscope_section(dataset, data, builds, quiet):
             "kind": "sparqloscope", "dataset": dataset, "measurement": "",
             "target": builds.branch(r["key"]),
             "target_commit": builds.commit(r["key"]), "layout": r["layout"],
-            "rounds": data["rounds"], "queries": len(r["names"]),
+            "rounds": r["rounds"], "queries": len(r["names"]),
             "failed": len(r["failed"]), "time_s": fmt(r["geomean"]),
             "ratio_same_layout": fmt(r["geomean"] / same["geomean"]) if same else "",
             "ratio_vs_legacy": fmt(r["geomean"] / legacy["geomean"]) if legacy else "",

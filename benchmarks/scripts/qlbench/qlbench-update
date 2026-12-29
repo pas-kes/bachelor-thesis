@@ -3,7 +3,7 @@
 and the queries in between, for several builds.
 
     qlbench-update <dataset> <key>:<layout>[@<index key>]... --out <dir>
-                   [--rounds 3] [--checkpoints 0,0.5,1,2,5]
+                   [--rounds 3] [--fixed-rounds] [--checkpoints 0,0.5,1,2,5]
                    [--query-checkpoints 0,5]
                    [--queries <patterns>] [--force] [--local]
 
@@ -39,6 +39,10 @@ insertTriples, ...), the delta-triples counts and the located triples per
 permutation are stored. The resource-usage log of the server gives the peak
 memory, also during the rebuild.
 
+Every build runs two rounds. The rounds after them only run for the builds
+whose total update time, total query time, or rebuild time differs by more than
+MAX_SPREAD between the rounds. With --fixed-rounds every build runs all rounds.
+
 Everything goes to <dir>/update-<dataset>.json, logs and raw results to
 <dir>/raw/. Without quiet CPUs the script stops, unless --force is given.
 --local runs the binaries natively on this machine (for tests on the Mac,
@@ -68,6 +72,7 @@ SEED = 1
 GROW_SIZE = 100_000
 PROBE_SIZES = [1_000, 10_000]
 PROBE_REPS = 3
+MAX_SPREAD = 0.01
 # Publications per query when the generator reads them.
 FETCH_CHUNK = 2_000
 DEFAULT_QUERIES = ",".join([
@@ -555,6 +560,16 @@ def one_round(dataset, key, layout, index_key, rnd, manifest, data, args,
     return result
 
 
+def stable(rounds):
+    """Whether the total times of the rounds are at most MAX_SPREAD apart."""
+    updates = [sum(u["client_s"] for u in r["updates"]) for r in rounds]
+    queries = [sum(q["client_s"] or 0 for cp in r["checkpoints"]
+                   for q in cp["queries"]) for r in rounds]
+    rebuilds = [r["rebuild"]["s"] for r in rounds]
+    return all(c.spread(times) <= MAX_SPREAD
+               for times in (updates, queries, rebuilds))
+
+
 # The summary
 
 def phase_ms(time_json, name):
@@ -575,6 +590,11 @@ def fmt(value, digits=3):
     return "-" if value is None else f"{value:.{digits}g}"
 
 
+def rounds_text(result):
+    counts = sorted({len(e["rounds"]) for e in result["entries"].values()})
+    return " or ".join(map(str, counts)) + " rounds per build"
+
+
 def summarize(result):
     """The Markdown summary of update-<dataset>.json: update times at every
     checkpoint, query times relative to the start, and the rebuild."""
@@ -583,7 +603,7 @@ def summarize(result):
     lines = [f"## Updates {dataset}", "",
              f"{stream_['index_triples']:,} index triples, stream of "
              f"{stream_['date']} (seed {stream_['params']['seed']}), "
-             f"{result['rounds']} rounds. Update times are the client time "
+             f"{rounds_text(result)}. Update times are the client time "
              "per 1000 triples (median over rounds and batches), the delta "
              "is in percent of the index triples."]
     sizes = stream_["params"]["probe_sizes"] + [stream_["params"]["grow"]]
@@ -699,6 +719,8 @@ def main():
     parser.add_argument("entries", nargs="+", metavar="key:layout[@key]")
     parser.add_argument("--out", required=True)
     parser.add_argument("--rounds", type=int, default=3)
+    parser.add_argument("--fixed-rounds", action="store_true",
+                        help="all rounds for every build")
     parser.add_argument("--checkpoints", default=c.UPDATE_CHECKPOINTS,
                         help="delta in percent of the index triples at which "
                         f"the queries run (default {c.UPDATE_CHECKPOINTS})")
@@ -777,6 +799,7 @@ def main():
             server.stop()
 
     result = {"dataset": args.dataset, "rounds": args.rounds,
+              "fixed_rounds": args.fixed_rounds,
               "timeout": args.timeout, "server_args": args.server,
               "queries_tsv": args.tsv.name,
               "query_checkpoints": sorted(with_queries), "local": args.local,
@@ -798,11 +821,15 @@ def main():
     for rnd in range(1, args.rounds + 1):
         shift = (rnd - 1) % len(entries)
         for key, layout, index_key in entries[shift:] + entries[:shift]:
+            done = result["entries"][c.entry_label(key, layout)]["rounds"]
+            if rnd > c.FULL_ROUNDS and not args.fixed_rounds and stable(done):
+                c.say(f"{key}:{layout} is stable, no round {rnd}", log)
+                continue
             c.say(f"{args.dataset} update round {rnd}/{args.rounds}: "
                   f"{key}:{layout}", log)
             r = one_round(args.dataset, key, layout, index_key, rnd, manifest,
                           data, args, out, log)
-            result["entries"][c.entry_label(key, layout)]["rounds"].append(r)
+            done.append(r)
             # Saved after every round, a crash later keeps what is done.
             c.write_json(path, result)
     path.with_suffix(".md").write_text("\n".join(summarize(result)) + "\n")

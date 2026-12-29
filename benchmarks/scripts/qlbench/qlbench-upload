@@ -6,12 +6,13 @@
 #
 # The upload key may only run this script (`command="..."` in
 # authorized_keys), the id then comes in SSH_ORIGINAL_COMMAND. The files go
-# to ~/qlbench/incoming/<id>/, which must not exist yet. GNU tar strips a
-# leading / and skips members with `..`, so nothing lands outside.
+# stay packed in ~/qlbench/incoming/<id>.tar, `qlbench-source` unpacks them
+# when the job starts.
 #
-# An upload never runs during a measurement: it waits while the worker holds
-# ~/qlbench/measuring.lock, and it marks itself with incoming/.uploading-<pid>,
-# so the worker waits for it before it takes the lock.
+# An upload also runs during a measurement (while the worker holds
+# ~/qlbench/measuring.lock), so that a job can be queued at any time. It then
+# only writes one file with RATE bytes per second and drops it from the page
+# cache. The mark incoming/.uploading-<pid> keeps the PC on.
 set -euo pipefail
 
 root="$HOME/qlbench"
@@ -27,35 +28,48 @@ if [[ ! "$id" =~ ^[A-Za-z0-9_][A-Za-z0-9_.-]{0,99}$ ]]; then
 fi
 target="$root/incoming/$id"
 if [[ "$check" == yes ]]; then
-  [[ -f "$target/CMakeLists.txt" ]] || exit 1
   # The clean-up of the worker deletes what was not used for the longest time.
-  touch "$target"
+  if [[ -f "$target/CMakeLists.txt" ]]; then
+    touch "$target"
+  elif [[ -f "$target.tar" ]]; then
+    touch "$target.tar"
+  else
+    exit 1
+  fi
   exit 0
 fi
-if [[ -e "$target" ]]; then
+if [[ -e "$target" || -e "$target.tar" ]]; then
   echo "upload $id exists already" >&2
   exit 2
 fi
 mkdir -p "$root/incoming"
-tmp="$root/incoming/.tmp-$$-$id"
+tmp="$root/incoming/.part-$$-$id"
 
 marker="$root/incoming/.uploading-$$"
-trap 'rm -f "$marker"; rm -rf "$tmp"' EXIT
-while true; do
-  while [[ -e "$root/measuring.lock" ]]; do sleep 10; done
-  touch "$marker"
-  [[ -e "$root/measuring.lock" ]] || break
-  rm -f "$marker"
-done
+trap 'rm -f "$marker" "$tmp"' EXIT
+touch "$marker"
 
-mkdir "$tmp"
-nice -n 19 ionice -c 3 tar -x --no-same-owner --no-same-permissions -C "$tmp"
-if [[ ! -f "$tmp/CMakeLists.txt" || ! -f "$tmp/.qlbench-source.json" ]]; then
-  echo "the upload has no CMakeLists.txt or .qlbench-source.json" >&2
+nice -n 19 ionice -c 3 python3 -c '
+import os, sys, time
+RATE = 10 * 2**20
+path, lock = sys.argv[1:]
+with open(path, "wb") as f:
+    while block := sys.stdin.buffer.read(4 * 2**20):
+        start = time.monotonic()
+        f.write(block)
+        f.flush()
+        os.fdatasync(f.fileno())
+        os.posix_fadvise(f.fileno(), 0, 0, os.POSIX_FADV_DONTNEED)
+        if os.path.exists(lock):
+            time.sleep(max(0, len(block) / RATE - (time.monotonic() - start)))
+' "$tmp" "$root/measuring.lock"
+# The Mac packs .qlbench-end last, so without it the connection broke off.
+if ! tail -c 65536 "$tmp" | grep -aqF .qlbench-end; then
+  echo "the upload is not complete" >&2
   exit 2
 fi
 # Two jobs can upload the same checkout at once, the id has a hash of the
 # files, so the first one counts.
 touch "$tmp"
-[[ -e "$target" ]] || mv -T "$tmp" "$target" || [[ -e "$target" ]]
+[[ -e "$target" || -e "$target.tar" ]] || mv -T "$tmp" "$target.tar"
 echo "uploaded $id"

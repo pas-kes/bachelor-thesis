@@ -6,7 +6,7 @@ Everything lives below ~/qlbench on the benchmark PC:
     results/         worktree of the thesis repo on the branch automated-results
     mirror.git/      bare git repo with the commits of QLever
     src/<key>/       sources of one commit (from `git archive`), read only
-    incoming/<id>/   uploaded local checkouts
+    incoming/<id>/   uploaded local checkouts, <id>.tar until a job needs them
     bin/<key>-<layout>/   binaries and build-info.json
     index/<dataset>-<key>-<layout>/   index and index-info.json
     data/<dataset>/  Qleverfile, input file and <dataset>.benchmark.tsv
@@ -25,6 +25,7 @@ import shutil
 import statistics
 import subprocess
 import sys
+import tarfile
 import time
 import urllib.error
 import urllib.request
@@ -80,6 +81,9 @@ CLIENT_CPUS = "0,2,4"
 MEMORY = "13g"
 MEMORY_FOR_QUERIES = "11G"
 PORT = 7099
+# Without --fixed-rounds, qlbench-measure and qlbench-update run this many
+# rounds for every build, and more only for the builds whose times differed.
+FULL_ROUNDS = 2
 # The seccomp profile of Docker blocks io_uring, then QLever reads the
 # vocabulary with plain pread. The index and server containers run without
 # it, so QLever uses io_uring like outside of Docker. Rootless Docker still
@@ -253,6 +257,27 @@ def source_dir(key):
     return ROOT / "src" / key
 
 
+def upload_tar(key):
+    """The packed upload of `local-<id>`, see qlbench-upload."""
+    return ROOT / "incoming" / f"{key.removeprefix('local-')}.tar"
+
+
+def upload_info(key):
+    """The .qlbench-source.json of the upload `local-<id>`, or None. In a
+    packed upload it is the first file, so nothing else is read."""
+    path = source_dir(key) / ".qlbench-source.json"
+    if path.exists():
+        return read_json(path)
+    try:
+        with tarfile.open(upload_tar(key), "r:") as tar:
+            first = tar.next()
+            if first and first.name == path.name:
+                return json.load(tar.extractfile(first))
+    except (OSError, tarfile.TarError):
+        pass
+    return None
+
+
 def index_format(key):
     """The index format of the sources of `key`: the bytes of
     src/index/IndexFormatVersion.h, or None."""
@@ -359,6 +384,11 @@ def median(values):
     values = sorted(values)
     n = len(values)
     return values[n // 2] if n % 2 else (values[n // 2 - 1] + values[n // 2]) / 2
+
+
+def spread(values):
+    """How far the values are apart, relative to their median."""
+    return (max(values) - min(values)) / max(median(values), 1e-6)
 
 
 def geomean(values):

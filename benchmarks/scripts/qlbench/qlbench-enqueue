@@ -39,6 +39,10 @@ queries in between and an index rebuild at the end, N rounds per build. With
 `"update_query_checkpoints": ["0", "5"]` runs the queries in between only at
 these delta sizes (in percent of the index triples) and after the rebuild.
 
+`"fixed_rounds": true` runs all rounds for every build. Without it the third and
+later rounds of qlbench-measure and qlbench-update only run for the builds
+whose times differed too much between the rounds before.
+
 `"queries": ["join-*", ...]` measures only the Sparqloscope queries whose
 names match one of these patterns (`fnmatch`), `"skip_queries"` leaves out
 the matching ones. Both apply to all builds of the job.
@@ -68,6 +72,7 @@ import qlbench_common as c
 DEFAULTS = {"priority": 5, "base": "master", "layouts": ["legacy"],
             "datasets": [], "micro": [], "rounds": 3, "reps": 5,
             "needs_fresh_index": False, "needs_fresh_base": False,
+            "fixed_rounds": False,
             "cpp": [20], "profile": [], "queries": [], "skip_queries": [],
             "profile_event": "cpu-clock", "profile_reps": 0,
             "profile_addresses": [], "update_rounds": 0,
@@ -192,7 +197,7 @@ def check(job):
     for name in job["profile"]:
         if not c.NAME_RE.match(name):
             reject(f"invalid query name {name}")
-    for field in ("needs_fresh_index", "needs_fresh_base"):
+    for field in ("needs_fresh_index", "needs_fresh_base", "fixed_rounds"):
         if not isinstance(job[field], bool):
             reject(f"{field} must be true or false")
     if not isinstance(job["base"], str):
@@ -206,10 +211,10 @@ def resolve(name):
         upload = name[len("local:"):]
         if not c.NAME_RE.match(upload.replace(".", "_")):
             reject(f"invalid upload id {upload}")
-        info = c.source_dir("local-" + upload) / ".qlbench-source.json"
-        if not info.exists():
+        info = c.upload_info(f"local-{upload}")
+        if info is None:
             reject(f"no upload {upload} in ~/qlbench/incoming")
-        return {**c.read_json(info), "branch": f"local-{upload}",
+        return {**info, "branch": f"local-{upload}",
                 "key": f"local-{upload}"}
     if name == "master" or name.startswith("upstream:"):
         url, branch = c.UPSTREAM, name.removeprefix("upstream:")

@@ -25,10 +25,13 @@ echo "bench ALL=(root) NOPASSWD: /usr/sbin/poweroff, /usr/local/sbin/bench-cpu q
 sudo chmod 440 /etc/sudoers.d/bench && sudo visudo -cf /etc/sudoers.d/bench
 ```
 
-The system services only on the first core cluster (CPUs 0 to 5), so that they do not run next to the measurements on CPUs 6, 8 and 10. `pipx` is for the `qlever` tool, `qlever benchmark-queries` needs `jq` to count the results:
+The system services and the SSH sessions only on the first core cluster (CPUs 0 to 5), so that they do not run next to the measurements on CPUs 6, 8 and 10. The session limit counts for new logins, `ssh qlbench grep Cpus_allowed_list /proc/self/status` then shows no CPU above 5. I do not limit `user.slice`, because the containers of the rootless Docker are in it. `pipx` is for the `qlever` tool, `qlever benchmark-queries` needs `jq` to count the results:
 
 ```bash
 sudo systemctl set-property system.slice AllowedCPUs=0-5
+sudo mkdir -p /etc/systemd/system/session-.scope.d
+printf '[Scope]\nAllowedCPUs=0-5\n' | sudo tee /etc/systemd/system/session-.scope.d/cpus.conf
+sudo systemctl daemon-reload
 sudo apt install -y pipx jq
 ```
 

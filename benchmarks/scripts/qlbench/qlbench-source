@@ -8,7 +8,7 @@ branch from my fork. With <sha> exactly this commit is taken (the job stores
 the SHA when it is submitted), otherwise the tip of the branch. The key (the
 first 12 characters of the SHA) is printed at the end. Sources that exist
 already are not touched. `local-<id>` (an upload in ~/qlbench/incoming) is
-only checked and printed.
+unpacked if it is still packed, and printed.
 """
 import argparse
 import shutil
@@ -36,6 +36,21 @@ def ensure_mirror():
     return mirror
 
 
+def unpack(key):
+    """Unpack the upload `key`. GNU tar strips a leading / and skips members
+    with `..`, so nothing lands outside."""
+    target, packed = c.source_dir(key), c.upload_tar(key)
+    if target.exists() or not packed.exists():
+        return
+    tmp = target.with_name(target.name + ".tmp")
+    shutil.rmtree(tmp, ignore_errors=True)
+    tmp.mkdir()
+    c.run(["tar", "-x", "--no-same-owner", "--no-same-permissions",
+           "-C", tmp, "-f", packed])
+    tmp.rename(target)
+    packed.unlink()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -44,6 +59,7 @@ def main():
     args = parser.parse_args()
 
     if args.branch.startswith("local-"):
+        unpack(args.branch)
         if not (c.source_dir(args.branch) / "CMakeLists.txt").exists():
             sys.exit(f"no upload {c.source_dir(args.branch)}")
         print(args.branch)

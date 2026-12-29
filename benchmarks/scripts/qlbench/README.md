@@ -61,7 +61,9 @@ Two more fields, both false by default:
 - Index build and server run without the seccomp profile of Docker, which blocks io_uring, so QLever reads the vocabulary like outside of Docker. A round in which the server reports that io_uring is unavailable makes the run invalid.
 - Every split result has two ratios, against the base in the split layout and against the base in the legacy layout.
 - If a query gives a different number of results in two builds, the report says so at the top.
-- An upload never runs during a measurement.
+- A job can be queued at any time. During a measurement an upload only writes one packed file with 10 MB/s and drops it from the page cache, the worker unpacks it when the job starts. Builds, git, and publishing never run next to a measurement.
+- SSH sessions and the worker run on the first core cluster too (see `SETUP.md`).
+- Every build runs at least two rounds, and every round is complete, so the rounds are comparable. A third round only runs for a build whose rounds differ too much. For Sparqloscope this means more than 1 % in the geomean or the total time, or more than 5 % of the queries by more than 5 %. For the updates it means more than 1 % in the update, query, or rebuild time. In my old measurements 42 % of the Sparqloscope builds would have needed it, and the geomean ratios were at most 0.41 % away from the ones with three rounds (117 pairs, median 0.06 %). `--fixed-rounds` runs all rounds, I use it for the final numbers.
 - Images, binaries and indexes are named after the commit. A target only runs on the index of the base if the job does not ask for a fresh index, and the report says so.
 
 The load average before every round is in the history, it does not make a run invalid.
