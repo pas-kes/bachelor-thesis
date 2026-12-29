@@ -1,0 +1,32 @@
+{"ts-ms":1798569003234,"event":"start","qid":"1869910835895107183","type":"query","client-ip":"","query":"PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT (COUNT(*) AS ?count) WHERE { ?s rdf:type ?o1 OPTIONAL { ?s dblp:hasSignature ?o2 } }"}
+{"ts-ms":1798569004414,"event":"end","qid":"1869910835895107183","status":"ok"}
+{"ts-ms":1798569005047,"event":"start","qid":"13120363923404612802","type":"query","client-ip":"","query":"PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT (COUNT(*) AS ?count) WHERE { ?s dblp:hasSignature ?o1 . OPTIONAL { ?s dblp:createdBy ?o2 } }"}
+{"ts-ms":1798569006354,"event":"end","qid":"13120363923404612802","status":"ok"}
+{"ts-ms":1798569006863,"event":"start","qid":"7668447196206366164","type":"query","client-ip":"","query":"PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT (COUNT(*) AS ?count) WHERE { ?s dblp:signatureOrdinal ?o1 . ?s rdf:type ?o2 . OPTIONAL { ?s dblp:signatureDblpName ?o3 } }"}
+{"ts-ms":1798569009525,"event":"end","qid":"7668447196206366164","status":"ok"}
+{"ts-ms":1798569010017,"event":"start","qid":"8931433127454513546","type":"query","client-ip":"","query":"PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT (COUNT(*) AS ?count) WHERE { ?s dblp:signatureOrdinal ?o1 . OPTIONAL { ?s rdf:type ?o2 . ?s dblp:signatureDblpName ?o3 } }"}
+{"ts-ms":1798569012018,"event":"end","qid":"8931433127454513546","status":"ok"}
+{"ts-ms":1798569012542,"event":"start","qid":"4611387353044969786","type":"query","client-ip":"","query":"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT (COUNT(*) AS ?count) WHERE { ?a dblp:signaturePublication ?b . ?b rdf:type ?c . OPTIONAL { ?c rdfs:subClassOf ?d } }"}
+{"ts-ms":1798569014384,"event":"end","qid":"4611387353044969786","status":"ok"}
+{"ts-ms":1798569014892,"event":"start","qid":"15955966447598080078","type":"query","client-ip":"","query":"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT (COUNT(*) AS ?count) WHERE { ?a dblp:signaturePublication ?b . OPTIONAL { ?b rdf:type ?c . ?c rdfs:subClassOf ?d } }"}
+{"ts-ms":1798569026393,"event":"end","qid":"15955966447598080078","status":"ok"}
+{"ts-ms":1798569026939,"event":"start","qid":"14179970905836559420","type":"query","client-ip":"","query":"PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT (COUNT(*) AS ?count) WHERE { ?s dblp:hasSignature ?o1 . MINUS { ?s dblp:createdBy ?o2 } }"}
+{"ts-ms":1798569027366,"event":"end","qid":"14179970905836559420","status":"ok"}
+{"ts-ms":1798569027931,"event":"start","qid":"15960842437074606517","type":"query","client-ip":"","query":"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT (COUNT(*) AS ?count) WHERE { ?a dblp:signaturePublication ?b . MINUS { ?b rdf:type ?c . ?c rdfs:subClassOf ?d } }"}
+{"ts-ms":1798569037648,"event":"end","qid":"15960842437074606517","status":"ok"}
+{"ts-ms":1798569038232,"event":"start","qid":"3005865961338802659","type":"query","client-ip":"","query":"PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT (COUNT(*) AS ?count) WHERE { ?a dblp:signaturePublication ?b . FILTER EXISTS { ?b rdf:type ?c . ?c rdfs:subClassOf ?d } }"}
+{"ts-ms":1798569050259,"event":"end","qid":"3005865961338802659","status":"ok"}
+{"ts-ms":1798569050766,"event":"start","qid":"13660424124382020270","type":"query","client-ip":"","query":"PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT (COUNT(*) AS ?count) WHERE { { ?s rdf:type ?o } UNION { ?s dblp:hasSignature ?o } FILTER (?s = ?o) }"}
+{"ts-ms":1798569053707,"event":"end","qid":"13660424124382020270","status":"ok"}
+{"ts-ms":1798569054261,"event":"start","qid":"3433590162336642863","type":"query","client-ip":"","query":"PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT (COUNT(*) AS ?count) WHERE { ?s dblp:createdBy ?o . ?s dblp:authoredBy ?o }"}
+{"ts-ms":1798569056738,"event":"end","qid":"3433590162336642863","status":"ok"}
+{"ts-ms":1798569057257,"event":"start","qid":"6503129271247214755","type":"query","client-ip":"","query":"PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT ?object (COUNT(?subject) AS ?count) { ?subject dblp:hasSignature ?object } GROUP BY ?object ORDER BY DESC(?count) LIMIT 10"}
+{"ts-ms":1798569058015,"event":"end","qid":"6503129271247214755","status":"ok"}
+{"ts-ms":1798569058588,"event":"start","qid":"5044735551308840835","type":"query","client-ip":"","query":"PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT (COUNT(DISTINCT ?object) AS ?count) { ?subject dblp:hasSignature ?object }"}
+{"ts-ms":1798569061993,"event":"end","qid":"5044735551308840835","status":"ok"}
+{"ts-ms":1798569062506,"event":"start","qid":"11489163250384553980","type":"query","client-ip":"","query":"PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT (SUM(?o > 0) AS ?sum) WHERE { ?s dblp:numberOfCreators ?o }"}
+{"ts-ms":1798569062697,"event":"end","qid":"11489163250384553980","status":"ok"}
+{"ts-ms":1798569063250,"event":"start","qid":"6580418507136651453","type":"query","client-ip":"","query":"PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT (COUNT(?s) AS ?count) { ?s rdf:type ?o . FILTER (?s = ?o) }"}
+{"ts-ms":1798569065644,"event":"end","qid":"6580418507136651453","status":"ok"}
+{"ts-ms":1798569066183,"event":"start","qid":"18205782532014508843","type":"query","client-ip":"","query":"SELECT (COUNT(?s) AS ?count) WHERE { ?s ?p ?o FILTER ISBLANK(?s) }"}
+{"ts-ms":1798569068272,"event":"end","qid":"18205782532014508843","status":"ok"}
