@@ -458,11 +458,13 @@ def run_job(job, run, log):
                                len(entries)) as work:
                 script("qlbench-update", dataset, *labels(dataset), "--out",
                        run, "--rounds", job["update_rounds"], *fixed_rounds,
+                       *reuse,
                        *(["--query-checkpoints", ",".join(only)] if only
                          else []), "--log", log, log=log)
                 measured = c.read_json(run / f"update-{dataset}.json")
                 work["size"] = sum(len(e["rounds"])
-                                   for e in measured["entries"].values())
+                                   for e in measured["entries"].values()
+                                   if "reused_from" not in e)
     finally:
         c.run(["sudo", "/usr/local/sbin/bench-cpu", "normal"], log, check=False)
         LOCK.unlink(missing_ok=True)

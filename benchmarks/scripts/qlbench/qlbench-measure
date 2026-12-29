@@ -106,7 +106,8 @@ def query_file(dataset, data, out, args):
 
 
 def fingerprint(dataset, key, layout, index_key, tsv, result):
-    """Everything that could change the measured times of a build."""
+    """Everything that could change the measured times of a build. `result` of
+    qlbench-update has no "accept", but the stream and the checkpoints."""
     build = c.build_info(key, layout)
     index = c.read_json(c.index_dir(dataset, index_key, layout)
                         / "index-info.json")
@@ -116,7 +117,8 @@ def fingerprint(dataset, key, layout, index_key, tsv, result):
             "index": [index["key"], index["date"]],
             **{k: result[k] for k in ("timeout", "accept", "server_args",
                                       "cpus", "client_cpus", "memory",
-                                      "cpu_state", "environment")}}
+                                      "cpu_state", "environment", "stream",
+                                      "query_checkpoints") if k in result}}
 
 
 def stored(dataset, key, layout, suffix=""):
@@ -142,6 +144,15 @@ def reusable(dataset, key, layout, print_, rounds, suffix, fixed):
     entry = dict(old["entry"], rounds=old["entry"]["rounds"][:rounds])
     entry["reused_from"] = {"job": old["job"], "date": old["date"]}
     return entry
+
+
+def store(dataset, key, layout, suffix, job, print_, entry):
+    """Store a measurement for `reusable`."""
+    path = stored(dataset, key, layout, suffix)
+    path.parent.mkdir(exist_ok=True)
+    c.write_json(path, {
+        "job": job, "date": datetime.now().isoformat(timespec="seconds"),
+        "fingerprint": print_, "entry": entry})
 
 
 def stable(rounds):
@@ -302,12 +313,10 @@ def main():
             c.write_json(path, result)
     c.write_json(path, result)
     # Store every measured build for later jobs.
-    (c.ROOT / "measurements").mkdir(exist_ok=True)
     for key, layout, _ in todo:
         label = c.entry_label(key, layout)
-        c.write_json(stored(args.dataset, key, layout, suffix), {
-            "job": out.name, "date": datetime.now().isoformat(timespec="seconds"),
-            "fingerprint": prints[label], "entry": result["entries"][label]})
+        store(args.dataset, key, layout, suffix, out.name, prints[label],
+              result["entries"][label])
     c.say(f"results in {path}", log)
 
 

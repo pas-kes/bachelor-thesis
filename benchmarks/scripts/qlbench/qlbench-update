@@ -4,7 +4,7 @@ and the queries in between, for several builds.
 
     qlbench-update <dataset> <key>:<layout>[@<index key>]... --out <dir>
                    [--rounds 3] [--fixed-rounds] [--checkpoints 0,0.5,1,2,5]
-                   [--query-checkpoints 0,5]
+                   [--query-checkpoints 0,5] [--reuse <key>]
                    [--queries <patterns>] [--force] [--local]
 
 The updates are synthetic and come from the index itself, so the index of
@@ -42,6 +42,12 @@ memory, also during the rebuild.
 Every build runs two rounds. The rounds after them only run for the builds
 whose total update time, total query time, or rebuild time differs by more than
 MAX_SPREAD between the rounds. With --fixed-rounds every build runs all rounds.
+
+Every measured build is stored in ~/qlbench/measurements/. With --reuse <key>
+the builds of this commit (the base of the job) are taken from there like in
+qlbench-measure, if the update stream and the checkpoints with queries are the
+same too. The same build had the same update, query, and rebuild times within
+about 1 % across jobs.
 
 Everything goes to <dir>/update-<dataset>.json, logs and raw results to
 <dir>/raw/. Without quiet CPUs the script stops, unless --force is given.
@@ -606,6 +612,11 @@ def summarize(result):
              f"{rounds_text(result)}. Update times are the client time "
              "per 1000 triples (median over rounds and batches), the delta "
              "is in percent of the index triples."]
+    for label, entry in entries.items():
+        if "reused_from" in entry:
+            old = entry["reused_from"]
+            lines += ["", f"The times of {label} are from job {old['job']} "
+                      f"({old['date'][:16]})."]
     sizes = stream_["params"]["probe_sizes"] + [stream_["params"]["grow"]]
     for label, entry in entries.items():
         rounds = entry["rounds"]
@@ -721,6 +732,8 @@ def main():
     parser.add_argument("--rounds", type=int, default=3)
     parser.add_argument("--fixed-rounds", action="store_true",
                         help="all rounds for every build")
+    parser.add_argument("--reuse", metavar="KEY",
+                        help="take stored measurements of this commit")
     parser.add_argument("--checkpoints", default=c.UPDATE_CHECKPOINTS,
                         help="delta in percent of the index triples at which "
                         f"the queries run (default {c.UPDATE_CHECKPOINTS})")
@@ -811,18 +824,36 @@ def main():
               "entries": {}}
     if not args.local:
         result["environment"] = c.environment()
+    prints, todo = {}, []
+    stored_name = f"update-{args.dataset}"
     for key, layout, index_key in entries:
-        result["entries"][c.entry_label(key, layout)] = {
+        label = c.entry_label(key, layout)
+        if not args.local:
+            prints[label] = measure.fingerprint(
+                args.dataset, key, layout, index_key, args.tsv, result)
+        old = measure.reusable(stored_name, key, layout, prints[label],
+                               args.rounds, "", args.fixed_rounds) \
+            if key == args.reuse and not args.local else None
+        if old:
+            result["entries"][label] = old
+            for rnd in range(1, len(old["rounds"]) + 1):
+                c.say(f"{args.dataset} update round {rnd}/{args.rounds}: "
+                      f"{key}:{layout} (reused)", log)
+            continue
+        todo.append((key, layout, index_key))
+        result["entries"][label] = {
             "key": key, "layout": layout, "index_key": index_key,
             "index": c.read_json(c.index_dir(args.dataset, index_key, layout)
                                  / "index-info.json"),
             "rounds": []}
     path = out / f"update-{args.dataset}.json"
     for rnd in range(1, args.rounds + 1):
-        shift = (rnd - 1) % len(entries)
-        for key, layout, index_key in entries[shift:] + entries[:shift]:
-            done = result["entries"][c.entry_label(key, layout)]["rounds"]
+        shift = (rnd - 1) % max(len(todo), 1)
+        for key, layout, index_key in todo[shift:] + todo[:shift]:
+            entry = result["entries"][c.entry_label(key, layout)]
+            done = entry["rounds"]
             if rnd > c.FULL_ROUNDS and not args.fixed_rounds and stable(done):
+                entry["stable"] = True
                 c.say(f"{key}:{layout} is stable, no round {rnd}", log)
                 continue
             c.say(f"{args.dataset} update round {rnd}/{args.rounds}: "
@@ -832,7 +863,14 @@ def main():
             done.append(r)
             # Saved after every round, a crash later keeps what is done.
             c.write_json(path, result)
+    c.write_json(path, result)
     path.with_suffix(".md").write_text("\n".join(summarize(result)) + "\n")
+    for key, layout, _ in [] if args.local else todo:
+        label = c.entry_label(key, layout)
+        entry = result["entries"][label]
+        if not any(r["server_died"] for r in entry["rounds"]):
+            measure.store(stored_name, key, layout, "", out.name,
+                          prints[label], entry)
     c.say(f"results in {path}", log)
 
 
