@@ -18,7 +18,7 @@ Every script can also be run by hand, `--help` shows how.
 | `qlbench-build` | binaries of one commit and layout, `-j` 10, 8, 6 if the kernel kills a compiler |
 | `qlbench-index` | index of a dataset with one build, if it does not exist |
 | `qlbench-measure` | Sparqloscope rounds of a dataset over several builds |
-| `qlbench-micro` | micro benchmarks of several builds, 5 repetitions, with `--stat` once more under `perf stat` |
+| `qlbench-micro` | micro benchmarks of several builds, 3 repetitions, with `--stat` once more under `perf stat` |
 | `qlbench-profile` | perf profiles of single Sparqloscope queries, per build |
 | `qlbench-update` | a stream of SPARQL updates on a dblp index, with queries in between and a rebuild, per build |
 | `qlbench-report` | report.md, history rows and query rows of a run |
@@ -36,7 +36,7 @@ A job looks like this, only `targets` and one of `datasets` and `micro` are requ
 ```json
 {"priority": 5, "base": "master", "targets": ["master"],
  "layouts": ["legacy", "split"], "datasets": ["scientists"],
- "micro": ["SparqlExpressionBenchmark"], "rounds": 3, "reps": 5}
+ "micro": ["SparqlExpressionBenchmark"], "rounds": 3, "reps": 3}
 ```
 
 `"cpp": [20, 17]` builds every layout also like the C++17 CI job (GCC 8, Boost 1.71, `using enum` rewritten, the C++17 options of the CI) as `legacy-cpp17` and `split-cpp17`, the default is `[20]`. A C++17 build has no `qlever-server` (the reduced feature set has no http library), so it only works for micro benchmarks.

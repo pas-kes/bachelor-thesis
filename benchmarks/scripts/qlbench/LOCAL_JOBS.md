@@ -6,7 +6,7 @@ How I benchmark a local, possibly uncommitted state on the qlbench PC. Q is this
 2. Submit. Base and target can each be a branch of my fork, `master` or a local path. A path is uploaded with its HEAD and a hash of the uncommitted changes.
    ```bash
    "$Q/qlbench-submit" --base <path or branch> --layouts legacy,split \
-     --micro IdRefCompareBenchmark,IdCompareThreeWayBenchmark --reps 9 <path>
+     --micro IdRefCompareBenchmark,IdCompareThreeWayBenchmark <path>
    # Sparqloscope instead: --datasets dblp-medium --rounds 3
    # All rounds for every build, for final numbers: --fixed-rounds
    # Without the slow string queries (about 80 % of the query time): --skip-queries 'regex-*,str*,group-by-string-*,result-size-xlarge'
@@ -26,7 +26,7 @@ How I benchmark a local, possibly uncommitted state on the qlbench PC. Q is this
 Pitfalls:
 - Without `--fixed-rounds` a build only gets a third round if its first two differ too much (see `README.md`). For differences below 1 % and for numbers in the thesis I add `--fixed-rounds`.
 - The report matches measurements by name. A measurement that only one side has gets no ratio, the report lists it under its table and warns at the top of the micro section. For a new benchmark the base needs it too (old code plus the new benchmark file).
-- Fewer than 9 repetitions are too noisy for differences of 10 to 20 %.
+- A micro benchmark runs 3 times per build. In six jobs with 9 repetitions, the ratio of 3 of them was within 1.4 % of the ratio of all 9 for 95 % of the measurements. Single measurements of `BlockZipperJoinBenchmark` and `SparqlExpressionIdBenchmark` were up to 23 % and 11 % off, so I check a surprising one with `--reps 9`.
 - Never build, measure or profile on the PC over ssh by hand, only through the queue.
 - The id of an uploaded checkout ends with a hash of its files. The same checkout without changes keeps its builds and indexes, and as the base also its Sparqloscope times of the last 14 days. `--fresh-base` measures the base again.
 - To cancel a queued or running job: `ssh qlbench ~/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-enqueue cancel <job-id> [reason]`. It is not published, Home Assistant shows it as cancelled.

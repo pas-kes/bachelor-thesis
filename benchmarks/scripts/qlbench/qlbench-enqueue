@@ -17,7 +17,7 @@ SSH_ORIGINAL_COMMAND. A job looks like this, only `targets` and one of
 
     {"priority": 5, "base": "master", "targets": ["my-branch", "local:<id>"],
      "layouts": ["legacy", "split"], "datasets": ["scientists"],
-     "micro": ["IdCompareThreeWayBenchmark"], "rounds": 3, "reps": 5}
+     "micro": ["IdCompareThreeWayBenchmark"], "rounds": 3, "reps": 3}
 
 `"cpp": [20, 17]` also builds like the C++17 CI job (GCC 8), only for micro
 benchmarks.
@@ -70,7 +70,7 @@ from datetime import datetime
 import qlbench_common as c
 
 DEFAULTS = {"priority": 5, "base": "master", "layouts": ["legacy"],
-            "datasets": [], "micro": [], "rounds": 3, "reps": 5,
+            "datasets": [], "micro": [], "rounds": 3, "reps": 3,
             "needs_fresh_index": False, "needs_fresh_base": False,
             "fixed_rounds": False,
             "cpp": [20], "profile": [], "queries": [], "skip_queries": [],

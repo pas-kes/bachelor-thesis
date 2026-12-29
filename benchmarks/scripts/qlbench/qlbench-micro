@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run micro benchmarks (QLever's `benchmark/`) of several builds.
 
-    qlbench-micro <key>:<layout>... --benchmarks <name>... --out <dir> [--reps 5] [--stat] [--force]
+    qlbench-micro <key>:<layout>... --benchmarks <name>... --out <dir> [--reps 3] [--stat] [--force]
 
 Every benchmark runs --reps times per build, on CPUs 6, 8 and 10, in an
 order that is rotated in every repetition. A build that has no binary of a
@@ -86,7 +86,7 @@ def main():
     parser.add_argument("entries", nargs="+", metavar="key:layout")
     parser.add_argument("--benchmarks", nargs="+", required=True)
     parser.add_argument("--out", required=True)
-    parser.add_argument("--reps", type=int, default=5)
+    parser.add_argument("--reps", type=int, default=3)
     parser.add_argument("--force", action="store_true",
                         help="measure even if the CPU is not quiet")
     parser.add_argument("--stat", action="store_true",
