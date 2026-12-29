@@ -52,6 +52,9 @@ MIN_QUERY_S = 0.02
 # takes 3.5 minutes per round for the 10 million rows of result-size-xlarge.
 # For TSV it counts the lines.
 ACCEPT = "text/tab-separated-values"
+# My own queries for the dblp datasets, in the format of Sparqloscope. See
+# `query_file`.
+EXTRA_QUERIES = c.Path(__file__).resolve().parent / "extra_queries_dblp.tsv"
 
 # The result file of `qlever benchmark-queries` is YAML. PyYAML is not in the
 # standard library, but the Python of the `qlever` tool has it.
@@ -75,14 +78,19 @@ def read_results(path):
 def query_file(dataset, data, out, args):
     """The query file to measure: the one of the dataset, or, with
     `--queries` or `--skip-queries`, a copy in `out` with only the queries
-    whose names (without the description in brackets) match."""
+    whose names (without the description in brackets) match. The queries in
+    EXTRA_QUERIES only run if a pattern of `--queries` matches them, so the
+    jobs without such a pattern still run the same queries."""
     tsv = data / f"{dataset}.benchmark.tsv"
     if not args.queries and not args.skip_queries:
         return tsv
     only = [p for p in (args.queries or "").split(",") if p]
     skip = [p for p in (args.skip_queries or "").split(",") if p]
+    all_lines = tsv.read_text().splitlines()
+    if only and dataset.startswith("dblp-"):
+        all_lines += EXTRA_QUERIES.read_text().splitlines()
     lines, used = [], set()
-    for line in tsv.read_text().splitlines():
+    for line in all_lines:
         name = line.partition("\t")[0].split(" [")[0].strip()
         hits = {p for p in only + skip if fnmatch.fnmatchcase(name, p)}
         used |= hits
