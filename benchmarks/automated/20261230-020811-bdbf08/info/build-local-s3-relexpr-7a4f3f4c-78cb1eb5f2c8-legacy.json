@@ -1,0 +1,36 @@
+{
+  "targets": {
+    "qlever-index": {
+      "date": "2026-12-30 05:43",
+      "jobs": 10,
+      "seconds": 687
+    },
+    "qlever-server": {
+      "date": "2026-12-30 05:43",
+      "jobs": 10,
+      "seconds": 687
+    },
+    "SparqlExpressionIdBenchmark": {
+      "date": "2026-12-30 05:43",
+      "jobs": 10,
+      "seconds": 687
+    }
+  },
+  "key": "local-s3-relexpr-7a4f3f4c-78cb1eb5f2c8",
+  "layout": "legacy",
+  "image": "qlbench-builder:23d183c83ffd",
+  "gcc": "13.3.0",
+  "cpp": 20,
+  "cmake": [
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DLOGLEVEL=INFO",
+    "-D_NO_TIMING_TESTS=ON",
+    "-DCOMPILER_SUPPORTS_MARCH_NATIVE=FALSE",
+    "-DQLEVER_ENABLE_LTO=false",
+    "-DCMAKE_EXE_LINKER_FLAGS=-fuse-ld=mold",
+    "-DCMAKE_SHARED_LINKER_FLAGS=-fuse-ld=mold",
+    "-DCMAKE_GTEST_DISCOVER_TESTS_DISCOVERY_MODE=PRE_TEST",
+    "-DCMAKE_CXX_FLAGS=-Wno-psabi",
+    "-GNinja"
+  ]
+}

@@ -1,0 +1,292 @@
+2026-12-30 04:57:18.700 - INFO: [1mQLever server 0.0.0-unknown, compiled on Wed Dec 30 04:30:23 UTC 2026 using git hash QLever [22m
+2026-12-30 04:57:18.700 - INFO: Cleanup of previous index directories after each rebuild enabled (--rebuild-keep-previous-index-dirs original-and-most-recent)
+2026-12-30 04:57:18.708 - INFO: The git hash used to build this index was "QLever "
+2026-12-30 04:57:18.709 - INFO: Reading vocabulary from file dblp-medium.vocabulary.words ...
+2026-12-30 04:57:18.713 - INFO: Done, number of words: 79,342,383
+2026-12-30 04:57:18.713 - INFO: Number of words in internal vocabulary (these are also part of the external vocabulary): 79,355
+2026-12-30 04:57:18.719 - INFO: Registered PSO permutation: #relations = 6, #blocks = 2,139, #triples = 66,785,847
+2026-12-30 04:57:18.728 - INFO: Registered PSO permutation: #relations = 116, #blocks = 19,541, #triples = 608,894,429
+2026-12-30 04:57:18.729 - INFO: Registered POS permutation: #relations = 6, #blocks = 2,143, #triples = 66,785,847
+2026-12-30 04:57:18.738 - INFO: Registered POS permutation: #relations = 116, #blocks = 19,916, #triples = 608,894,429
+2026-12-30 04:57:18.743 - INFO: Registered SPO permutation: #relations = 66,785,324, #blocks = 12,993, #triples = 608,894,429
+2026-12-30 04:57:18.747 - INFO: Registered SOP permutation: #relations = 66,785,324, #blocks = 12,993, #triples = 608,894,429
+2026-12-30 04:57:18.754 - INFO: Registered OPS permutation: #relations = 133,006,281, #blocks = 15,954, #triples = 608,894,429
+2026-12-30 04:57:18.761 - INFO: Registered OSP permutation: #relations = 133,006,281, #blocks = 15,954, #triples = 608,894,429
+2026-12-30 04:57:18.761 - INFO: Reading patterns from file dblp-medium.index.patterns ...
+2026-12-30 04:57:18.762 - INFO: Initializing server ...
+2026-12-30 04:57:18.762 - INFO: Access token for restricted API calls is ""
+2026-12-30 04:57:18.762 - INFO: The server is ready, listening for requests on port 7099 ...
+2026-12-30 04:57:19.663 - INFO: 
+2026-12-30 04:57:19.663 - INFO: Request received via GET, no content type specified
+2026-12-30 04:57:20.156 - INFO: 
+2026-12-30 04:57:20.156 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:20.156 - INFO: Processing command "clear-cache": clear the cache (unpinned elements only)
+2026-12-30 04:57:20.165 - INFO: 
+2026-12-30 04:57:20.165 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:20.165 - INFO: Processing command "cache-stats": get cache statistics
+2026-12-30 04:57:20.173 - INFO: 
+2026-12-30 04:57:20.173 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:20.173 - INFO: Processing command "get-settings": get server settings
+2026-12-30 04:57:20.181 - INFO: 
+2026-12-30 04:57:20.181 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:20.186 - INFO: Processing the following SPARQL query:
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT (COUNT(*) AS ?count) WHERE { { ?s rdf:type ?o } UNION { ?s dblp:hasSignature ?o } FILTER (?s = ?o) }
+2026-12-30 04:57:20.187 - INFO: Requested media types of the result are: "text/tab-separated-values"
+2026-12-30 04:57:20.189 - INFO: Query planning done in 8 ms
+2026-12-30 04:57:23.133 - INFO: Result has size 1 x 1
+2026-12-30 04:57:23.133 - INFO: Done processing query and sending result, total time was 2,951 ms
+2026-12-30 04:57:23.688 - INFO: 
+2026-12-30 04:57:23.688 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:23.688 - INFO: Processing command "clear-cache": clear the cache (unpinned elements only)
+2026-12-30 04:57:23.696 - INFO: 
+2026-12-30 04:57:23.696 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:23.696 - INFO: Processing command "cache-stats": get cache statistics
+2026-12-30 04:57:23.704 - INFO: 
+2026-12-30 04:57:23.704 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:23.704 - INFO: Processing command "get-settings": get server settings
+2026-12-30 04:57:23.713 - INFO: 
+2026-12-30 04:57:23.713 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:23.714 - INFO: Processing the following SPARQL query:
+PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT ?o1 (COUNT(?s) AS ?count) (MIN(?s) AS ?min) (MAX(?s) AS ?max) (SAMPLE(?s) AS ?sample) { ?s dblp:bibtexType ?o1 . ?s dblp:hasSignature ?o2 } GROUP BY ?o1 ORDER BY DESC(?count) LIMIT 10
+2026-12-30 04:57:23.714 - INFO: Requested media types of the result are: "text/tab-separated-values"
+2026-12-30 04:57:23.716 - INFO: Query planning done in 2 ms
+2026-12-30 04:57:25.077 - INFO: Result has size 8 x 5
+2026-12-30 04:57:25.081 - INFO: Done processing query and sending result, total time was 1,368 ms
+2026-12-30 04:57:25.578 - INFO: 
+2026-12-30 04:57:25.578 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:25.578 - INFO: Processing command "clear-cache": clear the cache (unpinned elements only)
+2026-12-30 04:57:25.589 - INFO: 
+2026-12-30 04:57:25.589 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:25.589 - INFO: Processing command "cache-stats": get cache statistics
+2026-12-30 04:57:25.597 - INFO: 
+2026-12-30 04:57:25.597 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:25.597 - INFO: Processing command "get-settings": get server settings
+2026-12-30 04:57:25.605 - INFO: 
+2026-12-30 04:57:25.605 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:25.606 - INFO: Processing the following SPARQL query:
+PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT (SUM(?o) AS ?sum) { ?s dblp:numberOfCreators ?o }
+2026-12-30 04:57:25.606 - INFO: Requested media types of the result are: "text/tab-separated-values"
+2026-12-30 04:57:25.606 - INFO: Query planning done in 0 ms
+2026-12-30 04:57:25.606 - INFO: Result has unknown size (not computed yet)
+2026-12-30 04:57:25.694 - INFO: Done processing query and sending result, total time was 88 ms
+2026-12-30 04:57:26.195 - INFO: 
+2026-12-30 04:57:26.195 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:26.195 - INFO: Processing command "clear-cache": clear the cache (unpinned elements only)
+2026-12-30 04:57:26.204 - INFO: 
+2026-12-30 04:57:26.204 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:26.204 - INFO: Processing command "cache-stats": get cache statistics
+2026-12-30 04:57:26.212 - INFO: 
+2026-12-30 04:57:26.212 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:26.212 - INFO: Processing command "get-settings": get server settings
+2026-12-30 04:57:26.220 - INFO: 
+2026-12-30 04:57:26.220 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:26.220 - INFO: Processing the following SPARQL query:
+PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT (MIN(?o) AS ?min) { ?s dblp:numberOfCreators ?o }
+2026-12-30 04:57:26.220 - INFO: Requested media types of the result are: "text/tab-separated-values"
+2026-12-30 04:57:26.221 - INFO: Query planning done in 0 ms
+2026-12-30 04:57:26.221 - INFO: Result has unknown size (not computed yet)
+2026-12-30 04:57:26.264 - INFO: Done processing query and sending result, total time was 43 ms
+2026-12-30 04:57:26.745 - INFO: 
+2026-12-30 04:57:26.745 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:26.745 - INFO: Processing command "clear-cache": clear the cache (unpinned elements only)
+2026-12-30 04:57:26.753 - INFO: 
+2026-12-30 04:57:26.753 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:26.753 - INFO: Processing command "cache-stats": get cache statistics
+2026-12-30 04:57:26.761 - INFO: 
+2026-12-30 04:57:26.761 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:26.761 - INFO: Processing command "get-settings": get server settings
+2026-12-30 04:57:26.770 - INFO: 
+2026-12-30 04:57:26.770 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:26.770 - INFO: Processing the following SPARQL query:
+PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT (MAX(?o) AS ?max) { ?s dblp:numberOfCreators ?o }
+2026-12-30 04:57:26.770 - INFO: Requested media types of the result are: "text/tab-separated-values"
+2026-12-30 04:57:26.770 - INFO: Query planning done in 0 ms
+2026-12-30 04:57:26.770 - INFO: Result has unknown size (not computed yet)
+2026-12-30 04:57:26.813 - INFO: Done processing query and sending result, total time was 43 ms
+2026-12-30 04:57:27.340 - INFO: 
+2026-12-30 04:57:27.340 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:27.340 - INFO: Processing command "clear-cache": clear the cache (unpinned elements only)
+2026-12-30 04:57:27.348 - INFO: 
+2026-12-30 04:57:27.348 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:27.348 - INFO: Processing command "cache-stats": get cache statistics
+2026-12-30 04:57:27.356 - INFO: 
+2026-12-30 04:57:27.356 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:27.356 - INFO: Processing command "get-settings": get server settings
+2026-12-30 04:57:27.365 - INFO: 
+2026-12-30 04:57:27.365 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:27.365 - INFO: Processing the following SPARQL query:
+PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT (MIN(?o) AS ?min) { ?s dblp:signatureDblpName ?o }
+2026-12-30 04:57:27.365 - INFO: Requested media types of the result are: "text/tab-separated-values"
+2026-12-30 04:57:27.365 - INFO: Query planning done in 0 ms
+2026-12-30 04:57:27.365 - INFO: Result has unknown size (not computed yet)
+2026-12-30 04:57:27.572 - INFO: Done processing query and sending result, total time was 206 ms
+2026-12-30 04:57:28.079 - INFO: 
+2026-12-30 04:57:28.079 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:28.079 - INFO: Processing command "clear-cache": clear the cache (unpinned elements only)
+2026-12-30 04:57:28.087 - INFO: 
+2026-12-30 04:57:28.087 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:28.087 - INFO: Processing command "cache-stats": get cache statistics
+2026-12-30 04:57:28.095 - INFO: 
+2026-12-30 04:57:28.095 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:28.095 - INFO: Processing command "get-settings": get server settings
+2026-12-30 04:57:28.104 - INFO: 
+2026-12-30 04:57:28.104 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:28.104 - INFO: Processing the following SPARQL query:
+PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT (MAX(?o) AS ?max) { ?s dblp:signatureDblpName ?o }
+2026-12-30 04:57:28.104 - INFO: Requested media types of the result are: "text/tab-separated-values"
+2026-12-30 04:57:28.104 - INFO: Query planning done in 0 ms
+2026-12-30 04:57:28.104 - INFO: Result has unknown size (not computed yet)
+2026-12-30 04:57:28.290 - INFO: Done processing query and sending result, total time was 186 ms
+2026-12-30 04:57:28.825 - INFO: 
+2026-12-30 04:57:28.825 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:28.825 - INFO: Processing command "clear-cache": clear the cache (unpinned elements only)
+2026-12-30 04:57:28.833 - INFO: 
+2026-12-30 04:57:28.833 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:28.833 - INFO: Processing command "cache-stats": get cache statistics
+2026-12-30 04:57:28.841 - INFO: 
+2026-12-30 04:57:28.841 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:28.841 - INFO: Processing command "get-settings": get server settings
+2026-12-30 04:57:28.850 - INFO: 
+2026-12-30 04:57:28.850 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:28.850 - INFO: Processing the following SPARQL query:
+PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT (SUM(?o) AS ?sum) WHERE { ?s dblp:numberOfCreators ?o }
+2026-12-30 04:57:28.850 - INFO: Requested media types of the result are: "text/tab-separated-values"
+2026-12-30 04:57:28.850 - INFO: Query planning done in 0 ms
+2026-12-30 04:57:28.850 - INFO: Result has unknown size (not computed yet)
+2026-12-30 04:57:28.935 - INFO: Done processing query and sending result, total time was 85 ms
+2026-12-30 04:57:29.487 - INFO: 
+2026-12-30 04:57:29.487 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:29.487 - INFO: Processing command "clear-cache": clear the cache (unpinned elements only)
+2026-12-30 04:57:29.495 - INFO: 
+2026-12-30 04:57:29.495 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:29.495 - INFO: Processing command "cache-stats": get cache statistics
+2026-12-30 04:57:29.503 - INFO: 
+2026-12-30 04:57:29.503 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:29.503 - INFO: Processing command "get-settings": get server settings
+2026-12-30 04:57:29.512 - INFO: 
+2026-12-30 04:57:29.512 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:29.512 - INFO: Processing the following SPARQL query:
+PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT (SUM(?o > 0) AS ?sum) WHERE { ?s dblp:numberOfCreators ?o }
+2026-12-30 04:57:29.512 - INFO: Requested media types of the result are: "text/tab-separated-values"
+2026-12-30 04:57:29.512 - INFO: Query planning done in 0 ms
+2026-12-30 04:57:29.512 - INFO: Result has unknown size (not computed yet)
+2026-12-30 04:57:29.700 - INFO: Done processing query and sending result, total time was 188 ms
+2026-12-30 04:57:30.222 - INFO: 
+2026-12-30 04:57:30.222 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:30.222 - INFO: Processing command "clear-cache": clear the cache (unpinned elements only)
+2026-12-30 04:57:30.230 - INFO: 
+2026-12-30 04:57:30.230 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:30.230 - INFO: Processing command "cache-stats": get cache statistics
+2026-12-30 04:57:30.238 - INFO: 
+2026-12-30 04:57:30.238 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:30.238 - INFO: Processing command "get-settings": get server settings
+2026-12-30 04:57:30.247 - INFO: 
+2026-12-30 04:57:30.247 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:30.247 - INFO: Processing the following SPARQL query:
+PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT (COUNT(?s) AS ?count) { ?s dblp:numberOfCreators ?o . FILTER (?o >= 2) }
+2026-12-30 04:57:30.247 - INFO: Requested media types of the result are: "text/tab-separated-values"
+2026-12-30 04:57:30.247 - INFO: Query planning done in 0 ms
+2026-12-30 04:57:30.248 - INFO: Result has unknown size (not computed yet)
+2026-12-30 04:57:30.332 - INFO: Done processing query and sending result, total time was 84 ms
+2026-12-30 04:57:30.822 - INFO: 
+2026-12-30 04:57:30.822 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:30.822 - INFO: Processing command "clear-cache": clear the cache (unpinned elements only)
+2026-12-30 04:57:30.830 - INFO: 
+2026-12-30 04:57:30.830 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:30.830 - INFO: Processing command "cache-stats": get cache statistics
+2026-12-30 04:57:30.838 - INFO: 
+2026-12-30 04:57:30.838 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:30.838 - INFO: Processing command "get-settings": get server settings
+2026-12-30 04:57:30.846 - INFO: 
+2026-12-30 04:57:30.846 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:30.846 - INFO: Processing the following SPARQL query:
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT (COUNT(?s) AS ?count) { ?s rdf:type ?o . FILTER (?s = ?o) }
+2026-12-30 04:57:30.846 - INFO: Requested media types of the result are: "text/tab-separated-values"
+2026-12-30 04:57:30.847 - INFO: Query planning done in 0 ms
+2026-12-30 04:57:30.847 - INFO: Result has unknown size (not computed yet)
+2026-12-30 04:57:33.239 - INFO: Done processing query and sending result, total time was 2,392 ms
+2026-12-30 04:57:33.755 - INFO: 
+2026-12-30 04:57:33.755 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:33.755 - INFO: Processing command "clear-cache": clear the cache (unpinned elements only)
+2026-12-30 04:57:33.763 - INFO: 
+2026-12-30 04:57:33.763 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:33.763 - INFO: Processing command "cache-stats": get cache statistics
+2026-12-30 04:57:33.771 - INFO: 
+2026-12-30 04:57:33.771 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:33.771 - INFO: Processing command "get-settings": get server settings
+2026-12-30 04:57:33.779 - INFO: 
+2026-12-30 04:57:33.779 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:33.779 - INFO: Processing the following SPARQL query:
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT (COUNT(?s) AS ?count) { ?s rdf:type ?o . FILTER (?s != ?o) }
+2026-12-30 04:57:33.779 - INFO: Requested media types of the result are: "text/tab-separated-values"
+2026-12-30 04:57:33.780 - INFO: Query planning done in 0 ms
+2026-12-30 04:57:33.780 - INFO: Result has unknown size (not computed yet)
+2026-12-30 04:57:36.488 - INFO: Done processing query and sending result, total time was 2,708 ms
+2026-12-30 04:57:37.015 - INFO: 
+2026-12-30 04:57:37.015 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:37.015 - INFO: Processing command "clear-cache": clear the cache (unpinned elements only)
+2026-12-30 04:57:37.023 - INFO: 
+2026-12-30 04:57:37.023 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:37.023 - INFO: Processing command "cache-stats": get cache statistics
+2026-12-30 04:57:37.031 - INFO: 
+2026-12-30 04:57:37.031 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:37.031 - INFO: Processing command "get-settings": get server settings
+2026-12-30 04:57:37.039 - INFO: 
+2026-12-30 04:57:37.039 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:37.040 - INFO: Processing the following SPARQL query:
+PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT (COUNT(?s) AS ?count) { ?s dblp:signatureDblpName ?o . FILTER(LANG(?o) = "en") }
+2026-12-30 04:57:37.040 - INFO: Requested media types of the result are: "text/tab-separated-values"
+2026-12-30 04:57:37.043 - INFO: Query planning done in 3 ms
+2026-12-30 04:57:37.043 - INFO: Result has size 1 x 1
+2026-12-30 04:57:37.043 - INFO: Done processing query and sending result, total time was 3 ms
+2026-12-30 04:57:37.590 - INFO: 
+2026-12-30 04:57:37.590 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:37.590 - INFO: Processing command "clear-cache": clear the cache (unpinned elements only)
+2026-12-30 04:57:37.598 - INFO: 
+2026-12-30 04:57:37.598 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:37.598 - INFO: Processing command "cache-stats": get cache statistics
+2026-12-30 04:57:37.606 - INFO: 
+2026-12-30 04:57:37.606 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:37.606 - INFO: Processing command "get-settings": get server settings
+2026-12-30 04:57:37.614 - INFO: 
+2026-12-30 04:57:37.614 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:37.615 - INFO: Processing the following SPARQL query:
+PREFIX dblp: <https://dblp.org/rdf/schema#> SELECT (SUM(YEAR(?o)) AS ?sum) WHERE { ?s dblp:yearOfPublication ?o }
+2026-12-30 04:57:37.615 - INFO: Requested media types of the result are: "text/tab-separated-values"
+2026-12-30 04:57:37.615 - INFO: Query planning done in 0 ms
+2026-12-30 04:57:37.615 - INFO: Result has unknown size (not computed yet)
+2026-12-30 04:57:37.741 - INFO: Done processing query and sending result, total time was 126 ms
+2026-12-30 04:57:38.309 - INFO: 
+2026-12-30 04:57:38.309 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:38.309 - INFO: Processing command "clear-cache": clear the cache (unpinned elements only)
+2026-12-30 04:57:38.317 - INFO: 
+2026-12-30 04:57:38.317 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:38.317 - INFO: Processing command "cache-stats": get cache statistics
+2026-12-30 04:57:38.325 - INFO: 
+2026-12-30 04:57:38.325 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:38.325 - INFO: Processing command "get-settings": get server settings
+2026-12-30 04:57:38.333 - INFO: 
+2026-12-30 04:57:38.333 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:38.334 - INFO: Processing the following SPARQL query:
+SELECT (COUNT(?o) AS ?count) WHERE { ?s ?p ?o FILTER ISLITERAL(?o) }
+2026-12-30 04:57:38.334 - INFO: Requested media types of the result are: "text/tab-separated-values"
+2026-12-30 04:57:38.335 - INFO: Query planning done in 1 ms
+2026-12-30 04:57:38.335 - INFO: Result has unknown size (not computed yet)
+2026-12-30 04:57:42.315 - INFO: Done processing query and sending result, total time was 3,981 ms
+2026-12-30 04:57:42.837 - INFO: 
+2026-12-30 04:57:42.837 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:42.837 - INFO: Processing command "clear-cache": clear the cache (unpinned elements only)
+2026-12-30 04:57:42.845 - INFO: 
+2026-12-30 04:57:42.845 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:42.845 - INFO: Processing command "cache-stats": get cache statistics
+2026-12-30 04:57:42.854 - INFO: 
+2026-12-30 04:57:42.854 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:42.854 - INFO: Processing command "get-settings": get server settings
+2026-12-30 04:57:42.862 - INFO: 
+2026-12-30 04:57:42.862 - INFO: Request received via POST, content type "application/x-www-form-urlencoded"
+2026-12-30 04:57:42.863 - INFO: Processing the following SPARQL query:
+SELECT (COUNT(?s) AS ?count) WHERE { ?s ?p ?o FILTER ISBLANK(?s) }
+2026-12-30 04:57:42.863 - INFO: Requested media types of the result are: "text/tab-separated-values"
+2026-12-30 04:57:42.863 - INFO: Query planning done in 0 ms
+2026-12-30 04:57:42.864 - INFO: Result has unknown size (not computed yet)
+2026-12-30 04:57:44.911 - INFO: Done processing query and sending result, total time was 2,048 ms
