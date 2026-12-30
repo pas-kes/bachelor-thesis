@@ -3,8 +3,8 @@
 
     qlbench-build <key> <layout> <target>...
 
-<key> is printed by `qlbench-source`, <layout> is legacy, split,
-legacy-cpp17 or split-cpp17, a target
+<key> is printed by `qlbench-source`, <layout> is legacy or split, also with
+the suffix -cpp17 or -align64, a target
 is qlever-index, qlever-server or a micro benchmark. Only the targets that are
 not yet in ~/qlbench/bin/<key>-<layout>/ are built, ninja then only compiles
 what they need.
@@ -33,6 +33,9 @@ benchmarks (and qlever-index) can be built. The other
 flags are the ones above, so only the standard, the compiler and the reduced
 feature set differ from the C++20 build (in particular no
 ENABLE_EXPENSIVE_CHECKS, which the CI sets for its tests).
+
+An -align64 layout has the same flags as the normal build and
+-falign-functions=64 in addition, so every function starts at a cache line.
 """
 import argparse
 import hashlib
@@ -294,6 +297,9 @@ def main():
     flags = CMAKE_ARGS if cpp == 20 else \
         [a for a in CMAKE_ARGS if "mold" not in a] + CPP17_ARGS
     cache = deps_cache(src)
+    if c.is_aligned(args.layout):
+        flags = [f"{a} -falign-functions=64" if "CMAKE_CXX_FLAGS" in a else a
+                 for a in flags]
     cached = restore_deps(cache, build, log)
     code, _ = in_container(name, image, src, build,
                            ["cmake", *flags, *split, *cached,

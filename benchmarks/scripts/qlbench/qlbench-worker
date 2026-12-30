@@ -303,8 +303,8 @@ def run_job(job, run, log):
         return
 
     base = job["base"]["key"]
-    layouts = [c.build_layout(layout, cpp) for cpp in job.get("cpp", [20])
-               for layout in job["layouts"]]
+    layouts = [c.build_layout(layout, cpp, job.get("align", False))
+               for cpp in job.get("cpp", [20]) for layout in job["layouts"]]
     entries = [(base, layout) for layout in layouts]
     # Every split build gets a ratio against legacy with the same standard.
     entries += [(base, c.legacy_of(layout)) for layout in layouts

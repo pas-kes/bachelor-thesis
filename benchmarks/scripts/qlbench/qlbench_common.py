@@ -43,19 +43,24 @@ REPORT_URL = ("https://github.com/pas-kes/bachelor-thesis/blob/"
 
 # The datasets, layouts and C++ standards a job may ask for. A C++17 build
 # (like the CI job `CPP17 libQLever`, see qlbench-build) is a layout of its
-# own with the suffix -cpp17, so binaries, indexes and labels keep apart.
+# own with the suffix -cpp17, so binaries, indexes and labels keep apart. The
+# same holds for a build with aligned functions (suffix -align64), but it runs
+# on the index of the normal build, see `index_layout`.
 DATASETS = ["dblp-medium", "dblp-part", "olympics", "scientists"]
 LAYOUTS = ["legacy", "split"]
 CPP_VERSIONS = [20, 17]
-BUILD_LAYOUTS = LAYOUTS + [f"{layout}-cpp17" for layout in LAYOUTS]
+ALIGN = "-align64"
+BUILD_LAYOUTS = [layout + suffix for suffix in ("", "-cpp17", ALIGN)
+                 for layout in LAYOUTS]
 # What a check job can run, see qlbench-check.
 CHECKS = ["cpp17", "asan-ubsan"]
 # Delta sizes of qlbench-update with queries, in percent of the index triples.
 UPDATE_CHECKPOINTS = "0,0.5,1,2,5"
 
 
-def build_layout(layout, cpp):
-    return layout if cpp == 20 else f"{layout}-cpp{cpp}"
+def build_layout(layout, cpp, align=False):
+    return (layout if cpp == 20 else f"{layout}-cpp{cpp}") \
+        + (ALIGN if align else "")
 
 
 def cpp_of(layout):
@@ -67,8 +72,19 @@ def is_split(layout):
 
 
 def legacy_of(layout):
-    """The legacy build with the same C++ standard."""
-    return build_layout("legacy", cpp_of(layout))
+    """The legacy build with the same C++ standard and alignment."""
+    return build_layout("legacy", cpp_of(layout), is_aligned(layout))
+
+
+def is_aligned(layout):
+    return layout.endswith(ALIGN)
+
+
+def index_layout(layout):
+    """The layout of the index that a build in `layout` runs on. The alignment
+    of the functions does not change the index."""
+    return layout.removesuffix(ALIGN)
+
 
 # CPUs of the second core cluster of the Ryzen 5 2600 (own 8 MB L3). With SMT
 # off only the even CPU numbers are online. Server, index build and micro
@@ -247,7 +263,7 @@ def bin_dir(key, layout):
 
 
 def index_dir(dataset, key, layout):
-    return ROOT / "index" / f"{dataset}-{key}-{layout}"
+    return ROOT / "index" / f"{dataset}-{key}-{index_layout(layout)}"
 
 
 def source_dir(key):
@@ -294,7 +310,7 @@ def reusable_index(dataset, key, layout):
         return key
     own_format = index_format(key)
     candidates = []
-    prefix, suffix = f"{dataset}-", f"-{layout}"
+    prefix, suffix = f"{dataset}-", f"-{index_layout(layout)}"
     for path in (ROOT / "index").glob(f"{prefix}*{suffix}"):
         other = path.name[len(prefix):-len(suffix)]
         info = path / "index-info.json"
@@ -503,7 +519,8 @@ def job_summary(job):
                 map(source_commit, job["targets"]))),
             "layouts": " ".join(job["layouts"]) + (
                 "" if job.get("cpp", [20]) == [20]
-                else " C++" + "/".join(map(str, job["cpp"]))),
+                else " C++" + "/".join(map(str, job["cpp"])))
+            + (" aligned" if job.get("align") else ""),
             "what": ", ".join(job_parts(job)),
             "check": bool(job.get("checks")),
             "submitted": job["submitted"][5:16].replace("T", " ")}

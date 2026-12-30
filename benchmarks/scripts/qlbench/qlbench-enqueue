@@ -43,6 +43,9 @@ these delta sizes (in percent of the index triples) and after the rebuild.
 later rounds of qlbench-measure and qlbench-update only run for the builds
 whose times differed too much between the rounds before.
 
+`"align": true` builds the base and the targets with `-falign-functions=64`,
+as the layouts legacy-align64 and split-align64 (see README.md).
+
 `"queries": ["join-*", ...]` measures only the Sparqloscope queries whose
 names match one of these patterns (`fnmatch`), `"skip_queries"` leaves out
 the matching ones. Both apply to all builds of the job.
@@ -72,7 +75,7 @@ import qlbench_common as c
 DEFAULTS = {"priority": 5, "base": "master", "layouts": ["legacy"],
             "datasets": [], "micro": [], "rounds": 3, "reps": 3,
             "needs_fresh_index": False, "needs_fresh_base": False,
-            "fixed_rounds": False,
+            "fixed_rounds": False, "align": False,
             "cpp": [20], "profile": [], "queries": [], "skip_queries": [],
             "profile_event": "cpu-clock", "profile_reps": 0,
             "profile_addresses": [], "update_rounds": 0,
@@ -197,9 +200,12 @@ def check(job):
     for name in job["profile"]:
         if not c.NAME_RE.match(name):
             reject(f"invalid query name {name}")
-    for field in ("needs_fresh_index", "needs_fresh_base", "fixed_rounds"):
+    for field in ("needs_fresh_index", "needs_fresh_base", "fixed_rounds",
+                  "align"):
         if not isinstance(job[field], bool):
             reject(f"{field} must be true or false")
+    if job["align"] and (17 in cpp or job["checks"]):
+        reject("align only works with C++20 builds that measure something")
     if not isinstance(job["base"], str):
         reject("base must be a branch")
     return job

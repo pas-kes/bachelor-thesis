@@ -105,7 +105,8 @@ def main():
         (tmp / f).unlink(missing_ok=True)
     peak_kb, elapsed = (tmp / "qlbench-time.txt").read_text().split()[-2:]
     c.write_json(tmp / "index-info.json", {
-        "dataset": args.dataset, "key": args.key, "layout": args.layout,
+        "dataset": args.dataset, "key": args.key,
+        "layout": c.index_layout(args.layout), "built_with": args.layout,
         "date": f"{datetime.now():%Y-%m-%d %H:%M}",
         "seconds": round(float(elapsed)), "wall_seconds": round(seconds),
         "peak_rss_mb": round(int(peak_kb) / 1024),

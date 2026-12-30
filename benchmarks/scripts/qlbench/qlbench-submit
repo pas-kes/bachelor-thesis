@@ -31,6 +31,9 @@
 #                          differed too much between the rounds before (see
 #                          qlbench-measure and qlbench-update). For the final
 #                          numbers of the thesis
+#   --align                build the base and the targets with
+#                          -falign-functions=64, to check whether a surprising
+#                          difference only comes from the position of the code
 #   --reps N               repetitions of a micro benchmark [3]
 #   --fresh-base           measure the base again instead of taking its stored
 #                          Sparqloscope and update times of the last 14 days
@@ -52,7 +55,7 @@
 #   --tests A,B            tests for asan-ubsan, e.g. JoinTest,FilterTest
 #
 # The job form of Home Assistant has no field for profiles, query filters,
-# update rounds, checks, --fresh-base, --fixed-rounds, and --micro-stat.
+# update rounds, checks, --fresh-base, --fixed-rounds, --align, and --micro-stat.
 # With one of them, HA only wakes the PC and the job goes directly over ssh to
 # qlbench-enqueue.
 #
@@ -75,7 +78,7 @@ HA_WAIT="${QLBENCH_HA_WAIT:-90}"
 ENQUEUE='~/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-enqueue'
 base=master layouts=legacy cpp=20 datasets="" micro="" priority=5 rounds=3 reps=3
 profile="" queries="" skip_queries="" profile_event="" profile_reps="" profile_addresses=""
-update_rounds="" update_query_checkpoints="" micro_stat="" fresh_base="" fixed_rounds="" checks="" tests=""
+update_rounds="" update_query_checkpoints="" micro_stat="" fresh_base="" fixed_rounds="" align="" checks="" tests=""
 targets=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -90,6 +93,7 @@ while [[ $# -gt 0 ]]; do
     --micro-stat) micro_stat=1; shift ;;
     --fresh-base) fresh_base=1; shift ;;
     --fixed-rounds) fixed_rounds=1; shift ;;
+    --align) align=1; shift ;;
     --checks) checks="$2"; shift 2 ;;
     --tests) tests="$2"; shift 2 ;;
     --profile) profile="$2"; shift 2 ;;
@@ -100,7 +104,7 @@ while [[ $# -gt 0 ]]; do
     --skip-queries) skip_queries="$2"; shift 2 ;;
     --update-rounds) update_rounds="$2"; shift 2 ;;
     --update-query-checkpoints) update_query_checkpoints="$2"; shift 2 ;;
-    -h|--help) sed -n '2,57p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,60p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     -*) echo "unknown option $1" >&2; exit 2 ;;
     *) targets+=("$1"); shift ;;
   esac
@@ -178,7 +182,7 @@ import json, sys
 (base, targets, layouts, cpp, datasets, micro, priority, rounds, reps, profile,
  queries, skip_queries, profile_event, profile_reps,
  profile_addresses, update_rounds, update_query_checkpoints, micro_stat,
- fresh_base, fixed_rounds, checks, tests) = sys.argv[1:]
+ fresh_base, fixed_rounds, align, checks, tests) = sys.argv[1:]
 split = lambda s: [x for x in s.replace(",", " ").split() if x]
 job = {"base": base, "targets": split(targets), "layouts": split(layouts),
        "cpp": split(cpp), "datasets": split(datasets), "micro": split(micro),
@@ -205,8 +209,10 @@ if fresh_base:
     job["needs_fresh_base"] = True
 if fixed_rounds:
     job["fixed_rounds"] = True
+if align:
+    job["align"] = True
 print(json.dumps(job))' \
-  "$base" "${job_targets[*]}" "$layouts" "$cpp" "$datasets" "$micro" "$priority" "$rounds" "$reps" "$profile" "$queries" "$skip_queries" "$profile_event" "$profile_reps" "$profile_addresses" "$update_rounds" "$update_query_checkpoints" "$micro_stat" "$fresh_base" "$fixed_rounds" "$checks" "$tests")"
+  "$base" "${job_targets[*]}" "$layouts" "$cpp" "$datasets" "$micro" "$priority" "$rounds" "$reps" "$profile" "$queries" "$skip_queries" "$profile_event" "$profile_reps" "$profile_addresses" "$update_rounds" "$update_query_checkpoints" "$micro_stat" "$fresh_base" "$fixed_rounds" "$align" "$checks" "$tests")"
 variables="$(sed -n 1p <<< "$calls")"
 job="$(sed -n 2p <<< "$calls")"
 
@@ -215,7 +221,7 @@ want="${base/#local:/local-}"
 for t in "${job_targets[@]}"; do want+=" ${t/#local:/local-}"; done
 since=$(( $(date +%s) - 120 ))  # the clocks of Mac and PC may differ a bit
 
-if [[ -n "$profile$queries$skip_queries$update_rounds$update_query_checkpoints$micro_stat$fresh_base$fixed_rounds$checks" ]]; then
+if [[ -n "$profile$queries$skip_queries$update_rounds$update_query_checkpoints$micro_stat$fresh_base$fixed_rounds$align$checks" ]]; then
   # HA would queue the job without these fields, so HA only wakes the PC.
   [[ "$woken" == yes ]] || ha button/press "{\"entity_id\": \"$WOL_BUTTON\"}"
   echo "job with fields HA does not know, enqueuing it over ssh when the PC answers ..."
@@ -242,7 +248,7 @@ from pathlib import Path
 since, want, mine = int(sys.argv[1]), sys.argv[2], json.loads(sys.argv[3])
 OPTIONAL = ("profile", "queries", "skip_queries", "update_rounds",
             "update_query_checkpoints", "micro_stat", "needs_fresh_base",
-            "fixed_rounds", "checks", "tests")
+            "fixed_rounds", "align", "checks", "tests")
 
 def text(value):
     return sorted(map(str, value)) if isinstance(value, list) else str(value)

@@ -9,6 +9,7 @@ How I benchmark a local, possibly uncommitted state on the qlbench PC. Q is this
      --micro IdRefCompareBenchmark,IdCompareThreeWayBenchmark <path>
    # Sparqloscope instead: --datasets dblp-medium --rounds 3
    # All rounds for every build, for final numbers: --fixed-rounds
+   # Check a surprising difference again with aligned functions: --align
    # Without the slow string queries (about 80 % of the query time): --skip-queries 'regex-*,str*,group-by-string-*,result-size-xlarge'
    # Only perf profiles of some queries: --datasets dblp-medium --rounds 0 --profile optional-join-large-small
    # Only check like the CI, C++17 build and sanitizers: --layouts legacy,split --checks cpp17,asan-ubsan --tests JoinTest,FilterTest
