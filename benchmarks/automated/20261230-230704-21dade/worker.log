@@ -1,0 +1,326 @@
+[2026-12-31 00:19:35] job 20261230-230704-21dade started
+[2026-12-31 00:19:36] clean-up: deleting /home/bench/qlbench/bin/local-stack-3-orderby-77ec00fb-7a4c211c71a1-legacy
+[2026-12-31 00:19:36] clean-up: deleting /home/bench/qlbench/bin/local-stack-1-word-130a33d5-bcf5e2c33666-legacy
+[2026-12-31 00:19:36] clean-up: deleting /home/bench/qlbench/incoming/align64-small-fixes-fa1f3f84-ea2a4ee94cbd
+[2026-12-31 00:19:36] clean-up: deleting /home/bench/qlbench/bin/local-align64-small-fixes-fa1f3f84-ea2a4ee94cbd-split
+[2026-12-31 00:19:36] clean-up: deleting /home/bench/qlbench/src/3555d43ff6c9
+[2026-12-31 00:19:36] clean-up: deleting /home/bench/qlbench/incoming/located_triple_32_bit_block_index-816d52ae-14aa61819759
+[2026-12-31 00:19:36] clean-up: deleting /home/bench/qlbench/bin/local-located_triple_32_bit_block_index-816d52ae-14aa61819759-split
+[2026-12-31 00:19:36] clean-up: deleting /home/bench/qlbench/bin/3555d43ff6c9-legacy
+[2026-12-31 00:19:36] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-source local-lit-old-64-fec52733-b6532c41c8b0
+[2026-12-31 00:19:36] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-source local-lit-new-64-58e0c029-d03d538a81a3
+[2026-12-31 00:19:36] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-build local-lit-old-64-fec52733-b6532c41c8b0 split qlever-index qlever-server --log /home/bench/qlbench/runs/20261230-230704-21dade/worker.log
+[2026-12-31 00:19:36] local-lit-old-64-fec52733-b6532c41c8b0-split: all targets exist
+[2026-12-31 00:19:36] local-lit-old-64-fec52733-b6532c41c8b0-split: all targets exist
+[2026-12-31 00:19:36] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-build local-lit-old-64-fec52733-b6532c41c8b0 legacy qlever-index qlever-server --log /home/bench/qlbench/runs/20261230-230704-21dade/worker.log
+[2026-12-31 00:19:36] local-lit-old-64-fec52733-b6532c41c8b0-legacy: all targets exist
+[2026-12-31 00:19:36] local-lit-old-64-fec52733-b6532c41c8b0-legacy: all targets exist
+[2026-12-31 00:19:36] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-build local-lit-new-64-58e0c029-d03d538a81a3 split qlever-index qlever-server --log /home/bench/qlbench/runs/20261230-230704-21dade/worker.log
+[2026-12-31 00:19:36] local-lit-new-64-58e0c029-d03d538a81a3-split: all targets exist
+[2026-12-31 00:19:36] local-lit-new-64-58e0c029-d03d538a81a3-split: all targets exist
+[2026-12-31 00:19:36] $ sudo /usr/local/sbin/bench-cpu quiet
+[2026-12-31 00:19:37] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-measure dblp-medium local-lit-old-64-fec52733-b6532c41c8b0:split@local-align64-word-fixes2-fa1f3f84-20261227104514 local-lit-old-64-fec52733-b6532c41c8b0:legacy@local-align64-word-fixes2-fa1f3f84-20261227104514 local-lit-new-64-58e0c029-d03d538a81a3:split@local-align64-word-fixes2-fa1f3f84-20261227104514 --out /home/bench/qlbench/runs/20261230-230704-21dade --rounds 2 --reuse local-lit-old-64-fec52733-b6532c41c8b0 --queries optional-join-*,minus-join-* --log /home/bench/qlbench/runs/20261230-230704-21dade/worker.log
+[2026-12-31 00:19:37] dblp-medium round 1/2: local-lit-old-64-fec52733-b6532c41c8b0:split
+[2026-12-31 00:19:37] dblp-medium round 1/2: local-lit-old-64-fec52733-b6532c41c8b0:split
+[2026-12-31 00:19:37] $ sudo /usr/local/sbin/bench-cpu drop-caches
+[2026-12-31 00:19:37] $ sudo /usr/local/sbin/bench-cpu drop-caches
+[2026-12-31 00:19:38] $ docker run -d --name qlbench-server --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g --security-opt seccomp=unconfined -p 127.0.0.1:7099:7099 -v /home/bench/qlbench/bin/local-lit-old-64-fec52733-b6532c41c8b0-split:/qlever/bin:ro -v /home/bench/qlbench/index/dblp-medium-local-align64-word-fixes2-fa1f3f84-20261227104514-split:/index:ro -v /home/bench/qlbench/runs/20261230-230704-21dade/raw/dblp-medium.local-lit-old-64-fec52733-b6532c41c8b0-split-r1.server:/work -w /work --entrypoint /qlever/bin/qlever-server qlbench-builder:23d183c83ffd -i dblp-medium -j 3 -p 7099 -m 11G -c 1G -e 1G -k 200 -s 180s --index-description DBLP computer science bibliography + citations from OpenCitations, data from https://sparql.dblp.org/download/dblp_KG_with_associated_data.tar, version 24.11.2026 17:19
+[2026-12-31 00:19:38] $ docker run -d --name qlbench-server --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g --security-opt seccomp=unconfined -p 127.0.0.1:7099:7099 -v /home/bench/qlbench/bin/local-lit-old-64-fec52733-b6532c41c8b0-split:/qlever/bin:ro -v /home/bench/qlbench/index/dblp-medium-local-align64-word-fixes2-fa1f3f84-20261227104514-split:/index:ro -v /home/bench/qlbench/runs/20261230-230704-21dade/raw/dblp-medium.local-lit-old-64-fec52733-b6532c41c8b0-split-r1.server:/work -w /work --entrypoint /qlever/bin/qlever-server qlbench-builder:23d183c83ffd -i dblp-medium -j 3 -p 7099 -m 11G -c 1G -e 1G -k 200 -s 180s --index-description DBLP computer science bibliography + citations from OpenCitations, data from https://sparql.dblp.org/download/dblp_KG_with_associated_data.tar, version 24.11.2026 17:19
+84a990f82a295679e275bb592c073516e84abc11288881650922b3b5db429215
+[2026-12-31 00:19:39] $ taskset -c 0,2,4 /home/bench/.local/bin/qlever benchmark-queries --queries-tsv /home/bench/qlbench/runs/20261230-230704-21dade/dblp-medium.benchmark.tsv --clear-cache yes --host-name localhost --port 7099 --timeout 180s --accept text/tab-separated-values --results-dir /home/bench/qlbench/runs/20261230-230704-21dade/raw --result-file dblp-medium.local-lit-old-64-fec52733-b6532c41c8b0-split-r1
+[2026-12-31 00:19:39] $ taskset -c 0,2,4 /home/bench/.local/bin/qlever benchmark-queries --queries-tsv /home/bench/qlbench/runs/20261230-230704-21dade/dblp-medium.benchmark.tsv --clear-cache yes --host-name localhost --port 7099 --timeout 180s --accept text/tab-separated-values --results-dir /home/bench/qlbench/runs/20261230-230704-21dade/raw --result-file dblp-medium.local-lit-old-64-fec52733-b6532c41c8b0-split-r1
+
+[33mTo enable autocompletion, run the following command, and consider adding it to your `.bashrc` or `.zshrc`:
+
+eval "$(register-python-argcomplete qlever)" && export QLEVER_ARGCOMPLETE_ENABLED=1[0m
+
+
+[1mCommand: benchmark-queries[0m
+
+[33mClearing the cache before each query (only works for QLever)[0m
+[34mObtain queries via: /home/bench/qlbench/runs/20261230-230704-21dade/dblp-medium.benchmark.tsv
+SPARQL endpoint: localhost:7099/
+Accept header: text/tab-separated-values
+Download result for each query or just count: DOWNLOAD[0m
+
+optional-join-small-large [OPTION ... of a small and a large predicate]    0.02 s               1
+optional-join-large-small [OPTION ... of a large and a small predicate]    0.50 s               1
+optional-join-large-large [OPTIONAL JOIN of two large predicates]          1.11 s               1
+optional-join-2-large-large-with- ... h a reasonably large join result]    1.27 s               1
+optional-join-2-large-large-with- ... dicates with a small join result]    0.05 s               1
+optional-join-2-large-large-with- ... dicates with a small join result]    0.05 s               1
+optional-join-3-star-1 [OPTIONAL  ... th the largest sum of join sizes]    2.38 s               1
+optional-join-3-star-2 [OPTIONAL  ... th the largest sum of join sizes]    1.71 s               1
+optional-join-3-chain-1 [OPTIONAL ... th the largest sum of join sizes]    1.85 s               1
+optional-join-3-chain-2 [OPTIONAL ... th the largest sum of join sizes]    7.59 s               1
+minus-join-small-large [MINUS JOIN of a small and a large predicate]       0.08 s               1
+minus-join-large-small [MINUS JOIN of a large and a small predicate]       0.61 s               1
+minus-join-large-large [MINUS JOIN of two large predicates]                0.77 s               1
+minus-join-2-large-large-with-lar ... h a reasonably large join result]    0.42 s               1
+minus-join-2-large-large-with-sma ... dicates with a small join result]    0.07 s               1
+minus-join-2-large-large-with-sma ... dicates with a small join result]    0.07 s               1
+minus-join-3-star-1 [MINUS JOIN s ... th the largest sum of join sizes]    1.69 s               1
+minus-join-3-star-2 [MINUS JOIN s ... th the largest sum of join sizes]    1.58 s               1
+minus-join-3-chain-1 [MINUS JOIN  ... th the largest sum of join sizes]    1.66 s               1
+minus-join-3-chain-2 [MINUS JOIN  ... th the largest sum of join sizes]    7.16 s               1
+
+Generated result yaml file: dblp-medium.local-lit-old-64-fec52733-b6532c41c8b0-split-r1.results.yaml in the directory /home/bench/qlbench/runs/20261230-230704-21dade/raw
+
+TOTAL   for 20 queries                                                    30.66 s              20
+AVERAGE for 20 queries                                                     1.53 s               1
+MEDIAN  for 20 queries                                                     1.11 s               1
+
+[2026-12-31 00:20:21] dblp-medium round 1/2: local-lit-old-64-fec52733-b6532c41c8b0:legacy
+[2026-12-31 00:20:21] dblp-medium round 1/2: local-lit-old-64-fec52733-b6532c41c8b0:legacy
+[2026-12-31 00:20:21] $ sudo /usr/local/sbin/bench-cpu drop-caches
+[2026-12-31 00:20:21] $ sudo /usr/local/sbin/bench-cpu drop-caches
+[2026-12-31 00:20:22] $ docker run -d --name qlbench-server --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g --security-opt seccomp=unconfined -p 127.0.0.1:7099:7099 -v /home/bench/qlbench/bin/local-lit-old-64-fec52733-b6532c41c8b0-legacy:/qlever/bin:ro -v /home/bench/qlbench/index/dblp-medium-local-align64-word-fixes2-fa1f3f84-20261227104514-legacy:/index:ro -v /home/bench/qlbench/runs/20261230-230704-21dade/raw/dblp-medium.local-lit-old-64-fec52733-b6532c41c8b0-legacy-r1.server:/work -w /work --entrypoint /qlever/bin/qlever-server qlbench-builder:23d183c83ffd -i dblp-medium -j 3 -p 7099 -m 11G -c 1G -e 1G -k 200 -s 180s --index-description DBLP computer science bibliography + citations from OpenCitations, data from https://sparql.dblp.org/download/dblp_KG_with_associated_data.tar, version 24.11.2026 17:19
+[2026-12-31 00:20:22] $ docker run -d --name qlbench-server --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g --security-opt seccomp=unconfined -p 127.0.0.1:7099:7099 -v /home/bench/qlbench/bin/local-lit-old-64-fec52733-b6532c41c8b0-legacy:/qlever/bin:ro -v /home/bench/qlbench/index/dblp-medium-local-align64-word-fixes2-fa1f3f84-20261227104514-legacy:/index:ro -v /home/bench/qlbench/runs/20261230-230704-21dade/raw/dblp-medium.local-lit-old-64-fec52733-b6532c41c8b0-legacy-r1.server:/work -w /work --entrypoint /qlever/bin/qlever-server qlbench-builder:23d183c83ffd -i dblp-medium -j 3 -p 7099 -m 11G -c 1G -e 1G -k 200 -s 180s --index-description DBLP computer science bibliography + citations from OpenCitations, data from https://sparql.dblp.org/download/dblp_KG_with_associated_data.tar, version 24.11.2026 17:19
+5e0c95a4f58ec83e5d7edbe91cdd35e84a1380d9a76a3e0fe394189eb5e2b665
+[2026-12-31 00:20:23] $ taskset -c 0,2,4 /home/bench/.local/bin/qlever benchmark-queries --queries-tsv /home/bench/qlbench/runs/20261230-230704-21dade/dblp-medium.benchmark.tsv --clear-cache yes --host-name localhost --port 7099 --timeout 180s --accept text/tab-separated-values --results-dir /home/bench/qlbench/runs/20261230-230704-21dade/raw --result-file dblp-medium.local-lit-old-64-fec52733-b6532c41c8b0-legacy-r1
+[2026-12-31 00:20:23] $ taskset -c 0,2,4 /home/bench/.local/bin/qlever benchmark-queries --queries-tsv /home/bench/qlbench/runs/20261230-230704-21dade/dblp-medium.benchmark.tsv --clear-cache yes --host-name localhost --port 7099 --timeout 180s --accept text/tab-separated-values --results-dir /home/bench/qlbench/runs/20261230-230704-21dade/raw --result-file dblp-medium.local-lit-old-64-fec52733-b6532c41c8b0-legacy-r1
+
+[33mTo enable autocompletion, run the following command, and consider adding it to your `.bashrc` or `.zshrc`:
+
+eval "$(register-python-argcomplete qlever)" && export QLEVER_ARGCOMPLETE_ENABLED=1[0m
+
+
+[1mCommand: benchmark-queries[0m
+
+[33mClearing the cache before each query (only works for QLever)[0m
+[34mObtain queries via: /home/bench/qlbench/runs/20261230-230704-21dade/dblp-medium.benchmark.tsv
+SPARQL endpoint: localhost:7099/
+Accept header: text/tab-separated-values
+Download result for each query or just count: DOWNLOAD[0m
+
+optional-join-small-large [OPTION ... of a small and a large predicate]    0.03 s               1
+optional-join-large-small [OPTION ... of a large and a small predicate]    0.45 s               1
+optional-join-large-large [OPTIONAL JOIN of two large predicates]          1.11 s               1
+optional-join-2-large-large-with- ... h a reasonably large join result]    1.22 s               1
+optional-join-2-large-large-with- ... dicates with a small join result]    0.05 s               1
+optional-join-2-large-large-with- ... dicates with a small join result]    0.05 s               1
+optional-join-3-star-1 [OPTIONAL  ... th the largest sum of join sizes]    2.07 s               1
+optional-join-3-star-2 [OPTIONAL  ... th the largest sum of join sizes]    1.39 s               1
+optional-join-3-chain-1 [OPTIONAL ... th the largest sum of join sizes]    1.60 s               1
+optional-join-3-chain-2 [OPTIONAL ... th the largest sum of join sizes]    7.80 s               1
+minus-join-small-large [MINUS JOIN of a small and a large predicate]       0.08 s               1
+minus-join-large-small [MINUS JOIN of a large and a small predicate]       0.56 s               1
+minus-join-large-large [MINUS JOIN of two large predicates]                0.72 s               1
+minus-join-2-large-large-with-lar ... h a reasonably large join result]    0.44 s               1
+minus-join-2-large-large-with-sma ... dicates with a small join result]    0.07 s               1
+minus-join-2-large-large-with-sma ... dicates with a small join result]    0.07 s               1
+minus-join-3-star-1 [MINUS JOIN s ... th the largest sum of join sizes]    1.45 s               1
+minus-join-3-star-2 [MINUS JOIN s ... th the largest sum of join sizes]    1.33 s               1
+minus-join-3-chain-1 [MINUS JOIN  ... th the largest sum of join sizes]    1.37 s               1
+minus-join-3-chain-2 [MINUS JOIN  ... th the largest sum of join sizes]    7.20 s               1
+
+Generated result yaml file: dblp-medium.local-lit-old-64-fec52733-b6532c41c8b0-legacy-r1.results.yaml in the directory /home/bench/qlbench/runs/20261230-230704-21dade/raw
+
+TOTAL   for 20 queries                                                    29.06 s              20
+AVERAGE for 20 queries                                                     1.45 s               1
+MEDIAN  for 20 queries                                                     1.11 s               1
+
+[2026-12-31 00:21:04] dblp-medium round 1/2: local-lit-new-64-58e0c029-d03d538a81a3:split
+[2026-12-31 00:21:04] dblp-medium round 1/2: local-lit-new-64-58e0c029-d03d538a81a3:split
+[2026-12-31 00:21:04] $ sudo /usr/local/sbin/bench-cpu drop-caches
+[2026-12-31 00:21:04] $ sudo /usr/local/sbin/bench-cpu drop-caches
+[2026-12-31 00:21:04] $ docker run -d --name qlbench-server --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g --security-opt seccomp=unconfined -p 127.0.0.1:7099:7099 -v /home/bench/qlbench/bin/local-lit-new-64-58e0c029-d03d538a81a3-split:/qlever/bin:ro -v /home/bench/qlbench/index/dblp-medium-local-align64-word-fixes2-fa1f3f84-20261227104514-split:/index:ro -v /home/bench/qlbench/runs/20261230-230704-21dade/raw/dblp-medium.local-lit-new-64-58e0c029-d03d538a81a3-split-r1.server:/work -w /work --entrypoint /qlever/bin/qlever-server qlbench-builder:23d183c83ffd -i dblp-medium -j 3 -p 7099 -m 11G -c 1G -e 1G -k 200 -s 180s --index-description DBLP computer science bibliography + citations from OpenCitations, data from https://sparql.dblp.org/download/dblp_KG_with_associated_data.tar, version 24.11.2026 17:19
+[2026-12-31 00:21:04] $ docker run -d --name qlbench-server --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g --security-opt seccomp=unconfined -p 127.0.0.1:7099:7099 -v /home/bench/qlbench/bin/local-lit-new-64-58e0c029-d03d538a81a3-split:/qlever/bin:ro -v /home/bench/qlbench/index/dblp-medium-local-align64-word-fixes2-fa1f3f84-20261227104514-split:/index:ro -v /home/bench/qlbench/runs/20261230-230704-21dade/raw/dblp-medium.local-lit-new-64-58e0c029-d03d538a81a3-split-r1.server:/work -w /work --entrypoint /qlever/bin/qlever-server qlbench-builder:23d183c83ffd -i dblp-medium -j 3 -p 7099 -m 11G -c 1G -e 1G -k 200 -s 180s --index-description DBLP computer science bibliography + citations from OpenCitations, data from https://sparql.dblp.org/download/dblp_KG_with_associated_data.tar, version 24.11.2026 17:19
+d500a59bde76780bc30f6663b55baf0b19bf1b1cf50367ec7d4c7d502849884f
+[2026-12-31 00:21:05] $ taskset -c 0,2,4 /home/bench/.local/bin/qlever benchmark-queries --queries-tsv /home/bench/qlbench/runs/20261230-230704-21dade/dblp-medium.benchmark.tsv --clear-cache yes --host-name localhost --port 7099 --timeout 180s --accept text/tab-separated-values --results-dir /home/bench/qlbench/runs/20261230-230704-21dade/raw --result-file dblp-medium.local-lit-new-64-58e0c029-d03d538a81a3-split-r1
+[2026-12-31 00:21:05] $ taskset -c 0,2,4 /home/bench/.local/bin/qlever benchmark-queries --queries-tsv /home/bench/qlbench/runs/20261230-230704-21dade/dblp-medium.benchmark.tsv --clear-cache yes --host-name localhost --port 7099 --timeout 180s --accept text/tab-separated-values --results-dir /home/bench/qlbench/runs/20261230-230704-21dade/raw --result-file dblp-medium.local-lit-new-64-58e0c029-d03d538a81a3-split-r1
+
+[33mTo enable autocompletion, run the following command, and consider adding it to your `.bashrc` or `.zshrc`:
+
+eval "$(register-python-argcomplete qlever)" && export QLEVER_ARGCOMPLETE_ENABLED=1[0m
+
+
+[1mCommand: benchmark-queries[0m
+
+[33mClearing the cache before each query (only works for QLever)[0m
+[34mObtain queries via: /home/bench/qlbench/runs/20261230-230704-21dade/dblp-medium.benchmark.tsv
+SPARQL endpoint: localhost:7099/
+Accept header: text/tab-separated-values
+Download result for each query or just count: DOWNLOAD[0m
+
+optional-join-small-large [OPTION ... of a small and a large predicate]    0.02 s               1
+optional-join-large-small [OPTION ... of a large and a small predicate]    0.51 s               1
+optional-join-large-large [OPTIONAL JOIN of two large predicates]          1.12 s               1
+optional-join-2-large-large-with- ... h a reasonably large join result]    1.22 s               1
+optional-join-2-large-large-with- ... dicates with a small join result]    0.06 s               1
+optional-join-2-large-large-with- ... dicates with a small join result]    0.06 s               1
+optional-join-3-star-1 [OPTIONAL  ... th the largest sum of join sizes]    2.40 s               1
+optional-join-3-star-2 [OPTIONAL  ... th the largest sum of join sizes]    1.71 s               1
+optional-join-3-chain-1 [OPTIONAL ... th the largest sum of join sizes]    2.04 s               1
+optional-join-3-chain-2 [OPTIONAL ... th the largest sum of join sizes]    7.65 s               1
+minus-join-small-large [MINUS JOIN of a small and a large predicate]       0.08 s               1
+minus-join-large-small [MINUS JOIN of a large and a small predicate]       0.69 s               1
+minus-join-large-large [MINUS JOIN of two large predicates]                0.76 s               1
+minus-join-2-large-large-with-lar ... h a reasonably large join result]    0.37 s               1
+minus-join-2-large-large-with-sma ... dicates with a small join result]    0.07 s               1
+minus-join-2-large-large-with-sma ... dicates with a small join result]    0.09 s               1
+minus-join-3-star-1 [MINUS JOIN s ... th the largest sum of join sizes]    1.66 s               1
+minus-join-3-star-2 [MINUS JOIN s ... th the largest sum of join sizes]    1.58 s               1
+minus-join-3-chain-1 [MINUS JOIN  ... th the largest sum of join sizes]    1.68 s               1
+minus-join-3-chain-2 [MINUS JOIN  ... th the largest sum of join sizes]    7.06 s               1
+
+Generated result yaml file: dblp-medium.local-lit-new-64-58e0c029-d03d538a81a3-split-r1.results.yaml in the directory /home/bench/qlbench/runs/20261230-230704-21dade/raw
+
+TOTAL   for 20 queries                                                    30.85 s              20
+AVERAGE for 20 queries                                                     1.54 s               1
+MEDIAN  for 20 queries                                                     1.12 s               1
+
+[2026-12-31 00:21:48] dblp-medium round 2/2: local-lit-old-64-fec52733-b6532c41c8b0:legacy
+[2026-12-31 00:21:48] dblp-medium round 2/2: local-lit-old-64-fec52733-b6532c41c8b0:legacy
+[2026-12-31 00:21:48] $ sudo /usr/local/sbin/bench-cpu drop-caches
+[2026-12-31 00:21:48] $ sudo /usr/local/sbin/bench-cpu drop-caches
+[2026-12-31 00:21:48] $ docker run -d --name qlbench-server --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g --security-opt seccomp=unconfined -p 127.0.0.1:7099:7099 -v /home/bench/qlbench/bin/local-lit-old-64-fec52733-b6532c41c8b0-legacy:/qlever/bin:ro -v /home/bench/qlbench/index/dblp-medium-local-align64-word-fixes2-fa1f3f84-20261227104514-legacy:/index:ro -v /home/bench/qlbench/runs/20261230-230704-21dade/raw/dblp-medium.local-lit-old-64-fec52733-b6532c41c8b0-legacy-r2.server:/work -w /work --entrypoint /qlever/bin/qlever-server qlbench-builder:23d183c83ffd -i dblp-medium -j 3 -p 7099 -m 11G -c 1G -e 1G -k 200 -s 180s --index-description DBLP computer science bibliography + citations from OpenCitations, data from https://sparql.dblp.org/download/dblp_KG_with_associated_data.tar, version 24.11.2026 17:19
+[2026-12-31 00:21:48] $ docker run -d --name qlbench-server --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g --security-opt seccomp=unconfined -p 127.0.0.1:7099:7099 -v /home/bench/qlbench/bin/local-lit-old-64-fec52733-b6532c41c8b0-legacy:/qlever/bin:ro -v /home/bench/qlbench/index/dblp-medium-local-align64-word-fixes2-fa1f3f84-20261227104514-legacy:/index:ro -v /home/bench/qlbench/runs/20261230-230704-21dade/raw/dblp-medium.local-lit-old-64-fec52733-b6532c41c8b0-legacy-r2.server:/work -w /work --entrypoint /qlever/bin/qlever-server qlbench-builder:23d183c83ffd -i dblp-medium -j 3 -p 7099 -m 11G -c 1G -e 1G -k 200 -s 180s --index-description DBLP computer science bibliography + citations from OpenCitations, data from https://sparql.dblp.org/download/dblp_KG_with_associated_data.tar, version 24.11.2026 17:19
+d35e9404213a269aa1d6aa435cc6d1709c34dd847d057324783d822cdd077712
+[2026-12-31 00:21:49] $ taskset -c 0,2,4 /home/bench/.local/bin/qlever benchmark-queries --queries-tsv /home/bench/qlbench/runs/20261230-230704-21dade/dblp-medium.benchmark.tsv --clear-cache yes --host-name localhost --port 7099 --timeout 180s --accept text/tab-separated-values --results-dir /home/bench/qlbench/runs/20261230-230704-21dade/raw --result-file dblp-medium.local-lit-old-64-fec52733-b6532c41c8b0-legacy-r2
+[2026-12-31 00:21:49] $ taskset -c 0,2,4 /home/bench/.local/bin/qlever benchmark-queries --queries-tsv /home/bench/qlbench/runs/20261230-230704-21dade/dblp-medium.benchmark.tsv --clear-cache yes --host-name localhost --port 7099 --timeout 180s --accept text/tab-separated-values --results-dir /home/bench/qlbench/runs/20261230-230704-21dade/raw --result-file dblp-medium.local-lit-old-64-fec52733-b6532c41c8b0-legacy-r2
+
+[33mTo enable autocompletion, run the following command, and consider adding it to your `.bashrc` or `.zshrc`:
+
+eval "$(register-python-argcomplete qlever)" && export QLEVER_ARGCOMPLETE_ENABLED=1[0m
+
+
+[1mCommand: benchmark-queries[0m
+
+[33mClearing the cache before each query (only works for QLever)[0m
+[34mObtain queries via: /home/bench/qlbench/runs/20261230-230704-21dade/dblp-medium.benchmark.tsv
+SPARQL endpoint: localhost:7099/
+Accept header: text/tab-separated-values
+Download result for each query or just count: DOWNLOAD[0m
+
+optional-join-small-large [OPTION ... of a small and a large predicate]    0.03 s               1
+optional-join-large-small [OPTION ... of a large and a small predicate]    0.46 s               1
+optional-join-large-large [OPTIONAL JOIN of two large predicates]          1.10 s               1
+optional-join-2-large-large-with- ... h a reasonably large join result]    1.21 s               1
+optional-join-2-large-large-with- ... dicates with a small join result]    0.05 s               1
+optional-join-2-large-large-with- ... dicates with a small join result]    0.05 s               1
+optional-join-3-star-1 [OPTIONAL  ... th the largest sum of join sizes]    2.06 s               1
+optional-join-3-star-2 [OPTIONAL  ... th the largest sum of join sizes]    1.38 s               1
+optional-join-3-chain-1 [OPTIONAL ... th the largest sum of join sizes]    1.61 s               1
+optional-join-3-chain-2 [OPTIONAL ... th the largest sum of join sizes]    7.80 s               1
+minus-join-small-large [MINUS JOIN of a small and a large predicate]       0.07 s               1
+minus-join-large-small [MINUS JOIN of a large and a small predicate]       0.56 s               1
+minus-join-large-large [MINUS JOIN of two large predicates]                0.70 s               1
+minus-join-2-large-large-with-lar ... h a reasonably large join result]    0.43 s               1
+minus-join-2-large-large-with-sma ... dicates with a small join result]    0.06 s               1
+minus-join-2-large-large-with-sma ... dicates with a small join result]    0.07 s               1
+minus-join-3-star-1 [MINUS JOIN s ... th the largest sum of join sizes]    1.41 s               1
+minus-join-3-star-2 [MINUS JOIN s ... th the largest sum of join sizes]    1.30 s               1
+minus-join-3-chain-1 [MINUS JOIN  ... th the largest sum of join sizes]    1.37 s               1
+minus-join-3-chain-2 [MINUS JOIN  ... th the largest sum of join sizes]    7.20 s               1
+
+Generated result yaml file: dblp-medium.local-lit-old-64-fec52733-b6532c41c8b0-legacy-r2.results.yaml in the directory /home/bench/qlbench/runs/20261230-230704-21dade/raw
+
+TOTAL   for 20 queries                                                    28.91 s              20
+AVERAGE for 20 queries                                                     1.45 s               1
+MEDIAN  for 20 queries                                                     1.10 s               1
+
+[2026-12-31 00:22:30] dblp-medium round 2/2: local-lit-new-64-58e0c029-d03d538a81a3:split
+[2026-12-31 00:22:30] dblp-medium round 2/2: local-lit-new-64-58e0c029-d03d538a81a3:split
+[2026-12-31 00:22:30] $ sudo /usr/local/sbin/bench-cpu drop-caches
+[2026-12-31 00:22:30] $ sudo /usr/local/sbin/bench-cpu drop-caches
+[2026-12-31 00:22:30] $ docker run -d --name qlbench-server --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g --security-opt seccomp=unconfined -p 127.0.0.1:7099:7099 -v /home/bench/qlbench/bin/local-lit-new-64-58e0c029-d03d538a81a3-split:/qlever/bin:ro -v /home/bench/qlbench/index/dblp-medium-local-align64-word-fixes2-fa1f3f84-20261227104514-split:/index:ro -v /home/bench/qlbench/runs/20261230-230704-21dade/raw/dblp-medium.local-lit-new-64-58e0c029-d03d538a81a3-split-r2.server:/work -w /work --entrypoint /qlever/bin/qlever-server qlbench-builder:23d183c83ffd -i dblp-medium -j 3 -p 7099 -m 11G -c 1G -e 1G -k 200 -s 180s --index-description DBLP computer science bibliography + citations from OpenCitations, data from https://sparql.dblp.org/download/dblp_KG_with_associated_data.tar, version 24.11.2026 17:19
+[2026-12-31 00:22:30] $ docker run -d --name qlbench-server --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g --security-opt seccomp=unconfined -p 127.0.0.1:7099:7099 -v /home/bench/qlbench/bin/local-lit-new-64-58e0c029-d03d538a81a3-split:/qlever/bin:ro -v /home/bench/qlbench/index/dblp-medium-local-align64-word-fixes2-fa1f3f84-20261227104514-split:/index:ro -v /home/bench/qlbench/runs/20261230-230704-21dade/raw/dblp-medium.local-lit-new-64-58e0c029-d03d538a81a3-split-r2.server:/work -w /work --entrypoint /qlever/bin/qlever-server qlbench-builder:23d183c83ffd -i dblp-medium -j 3 -p 7099 -m 11G -c 1G -e 1G -k 200 -s 180s --index-description DBLP computer science bibliography + citations from OpenCitations, data from https://sparql.dblp.org/download/dblp_KG_with_associated_data.tar, version 24.11.2026 17:19
+8805edeccb2d9ea4f9d48f6500608137362b684b2bb46db4d21a5a3dedcc1137
+[2026-12-31 00:22:31] $ taskset -c 0,2,4 /home/bench/.local/bin/qlever benchmark-queries --queries-tsv /home/bench/qlbench/runs/20261230-230704-21dade/dblp-medium.benchmark.tsv --clear-cache yes --host-name localhost --port 7099 --timeout 180s --accept text/tab-separated-values --results-dir /home/bench/qlbench/runs/20261230-230704-21dade/raw --result-file dblp-medium.local-lit-new-64-58e0c029-d03d538a81a3-split-r2
+[2026-12-31 00:22:31] $ taskset -c 0,2,4 /home/bench/.local/bin/qlever benchmark-queries --queries-tsv /home/bench/qlbench/runs/20261230-230704-21dade/dblp-medium.benchmark.tsv --clear-cache yes --host-name localhost --port 7099 --timeout 180s --accept text/tab-separated-values --results-dir /home/bench/qlbench/runs/20261230-230704-21dade/raw --result-file dblp-medium.local-lit-new-64-58e0c029-d03d538a81a3-split-r2
+
+[33mTo enable autocompletion, run the following command, and consider adding it to your `.bashrc` or `.zshrc`:
+
+eval "$(register-python-argcomplete qlever)" && export QLEVER_ARGCOMPLETE_ENABLED=1[0m
+
+
+[1mCommand: benchmark-queries[0m
+
+[33mClearing the cache before each query (only works for QLever)[0m
+[34mObtain queries via: /home/bench/qlbench/runs/20261230-230704-21dade/dblp-medium.benchmark.tsv
+SPARQL endpoint: localhost:7099/
+Accept header: text/tab-separated-values
+Download result for each query or just count: DOWNLOAD[0m
+
+optional-join-small-large [OPTION ... of a small and a large predicate]    0.02 s               1
+optional-join-large-small [OPTION ... of a large and a small predicate]    0.51 s               1
+optional-join-large-large [OPTIONAL JOIN of two large predicates]          1.21 s               1
+optional-join-2-large-large-with- ... h a reasonably large join result]    1.23 s               1
+optional-join-2-large-large-with- ... dicates with a small join result]    0.06 s               1
+optional-join-2-large-large-with- ... dicates with a small join result]    0.06 s               1
+optional-join-3-star-1 [OPTIONAL  ... th the largest sum of join sizes]    2.72 s               1
+optional-join-3-star-2 [OPTIONAL  ... th the largest sum of join sizes]    2.07 s               1
+optional-join-3-chain-1 [OPTIONAL ... th the largest sum of join sizes]    2.02 s               1
+optional-join-3-chain-2 [OPTIONAL ... th the largest sum of join sizes]    7.65 s               1
+minus-join-small-large [MINUS JOIN of a small and a large predicate]       0.08 s               1
+minus-join-large-small [MINUS JOIN of a large and a small predicate]       0.67 s               1
+minus-join-large-large [MINUS JOIN of two large predicates]                0.77 s               1
+minus-join-2-large-large-with-lar ... h a reasonably large join result]    0.38 s               1
+minus-join-2-large-large-with-sma ... dicates with a small join result]    0.08 s               1
+minus-join-2-large-large-with-sma ... dicates with a small join result]    0.09 s               1
+minus-join-3-star-1 [MINUS JOIN s ... th the largest sum of join sizes]    1.68 s               1
+minus-join-3-star-2 [MINUS JOIN s ... th the largest sum of join sizes]    1.61 s               1
+minus-join-3-chain-1 [MINUS JOIN  ... th the largest sum of join sizes]    1.69 s               1
+minus-join-3-chain-2 [MINUS JOIN  ... th the largest sum of join sizes]    7.06 s               1
+
+Generated result yaml file: dblp-medium.local-lit-new-64-58e0c029-d03d538a81a3-split-r2.results.yaml in the directory /home/bench/qlbench/runs/20261230-230704-21dade/raw
+
+TOTAL   for 20 queries                                                    31.64 s              20
+AVERAGE for 20 queries                                                     1.58 s               1
+MEDIAN  for 20 queries                                                     1.21 s               1
+
+[2026-12-31 00:23:15] dblp-medium round 2/2: local-lit-old-64-fec52733-b6532c41c8b0:split
+[2026-12-31 00:23:15] dblp-medium round 2/2: local-lit-old-64-fec52733-b6532c41c8b0:split
+[2026-12-31 00:23:15] $ sudo /usr/local/sbin/bench-cpu drop-caches
+[2026-12-31 00:23:15] $ sudo /usr/local/sbin/bench-cpu drop-caches
+[2026-12-31 00:23:15] $ docker run -d --name qlbench-server --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g --security-opt seccomp=unconfined -p 127.0.0.1:7099:7099 -v /home/bench/qlbench/bin/local-lit-old-64-fec52733-b6532c41c8b0-split:/qlever/bin:ro -v /home/bench/qlbench/index/dblp-medium-local-align64-word-fixes2-fa1f3f84-20261227104514-split:/index:ro -v /home/bench/qlbench/runs/20261230-230704-21dade/raw/dblp-medium.local-lit-old-64-fec52733-b6532c41c8b0-split-r2.server:/work -w /work --entrypoint /qlever/bin/qlever-server qlbench-builder:23d183c83ffd -i dblp-medium -j 3 -p 7099 -m 11G -c 1G -e 1G -k 200 -s 180s --index-description DBLP computer science bibliography + citations from OpenCitations, data from https://sparql.dblp.org/download/dblp_KG_with_associated_data.tar, version 24.11.2026 17:19
+[2026-12-31 00:23:15] $ docker run -d --name qlbench-server --cpuset-cpus 6,8,10 --memory 13g --memory-swap 13g --security-opt seccomp=unconfined -p 127.0.0.1:7099:7099 -v /home/bench/qlbench/bin/local-lit-old-64-fec52733-b6532c41c8b0-split:/qlever/bin:ro -v /home/bench/qlbench/index/dblp-medium-local-align64-word-fixes2-fa1f3f84-20261227104514-split:/index:ro -v /home/bench/qlbench/runs/20261230-230704-21dade/raw/dblp-medium.local-lit-old-64-fec52733-b6532c41c8b0-split-r2.server:/work -w /work --entrypoint /qlever/bin/qlever-server qlbench-builder:23d183c83ffd -i dblp-medium -j 3 -p 7099 -m 11G -c 1G -e 1G -k 200 -s 180s --index-description DBLP computer science bibliography + citations from OpenCitations, data from https://sparql.dblp.org/download/dblp_KG_with_associated_data.tar, version 24.11.2026 17:19
+892f8aab0a0c6546cc2a84147aef9cc6fe635192d98d043eb9b10d2b8eb3f09b
+[2026-12-31 00:23:16] $ taskset -c 0,2,4 /home/bench/.local/bin/qlever benchmark-queries --queries-tsv /home/bench/qlbench/runs/20261230-230704-21dade/dblp-medium.benchmark.tsv --clear-cache yes --host-name localhost --port 7099 --timeout 180s --accept text/tab-separated-values --results-dir /home/bench/qlbench/runs/20261230-230704-21dade/raw --result-file dblp-medium.local-lit-old-64-fec52733-b6532c41c8b0-split-r2
+[2026-12-31 00:23:16] $ taskset -c 0,2,4 /home/bench/.local/bin/qlever benchmark-queries --queries-tsv /home/bench/qlbench/runs/20261230-230704-21dade/dblp-medium.benchmark.tsv --clear-cache yes --host-name localhost --port 7099 --timeout 180s --accept text/tab-separated-values --results-dir /home/bench/qlbench/runs/20261230-230704-21dade/raw --result-file dblp-medium.local-lit-old-64-fec52733-b6532c41c8b0-split-r2
+
+[33mTo enable autocompletion, run the following command, and consider adding it to your `.bashrc` or `.zshrc`:
+
+eval "$(register-python-argcomplete qlever)" && export QLEVER_ARGCOMPLETE_ENABLED=1[0m
+
+
+[1mCommand: benchmark-queries[0m
+
+[33mClearing the cache before each query (only works for QLever)[0m
+[34mObtain queries via: /home/bench/qlbench/runs/20261230-230704-21dade/dblp-medium.benchmark.tsv
+SPARQL endpoint: localhost:7099/
+Accept header: text/tab-separated-values
+Download result for each query or just count: DOWNLOAD[0m
+
+optional-join-small-large [OPTION ... of a small and a large predicate]    0.02 s               1
+optional-join-large-small [OPTION ... of a large and a small predicate]    0.46 s               1
+optional-join-large-large [OPTIONAL JOIN of two large predicates]          1.14 s               1
+optional-join-2-large-large-with- ... h a reasonably large join result]    1.26 s               1
+optional-join-2-large-large-with- ... dicates with a small join result]    0.05 s               1
+optional-join-2-large-large-with- ... dicates with a small join result]    0.05 s               1
+optional-join-3-star-1 [OPTIONAL  ... th the largest sum of join sizes]    2.40 s               1
+optional-join-3-star-2 [OPTIONAL  ... th the largest sum of join sizes]    1.74 s               1
+optional-join-3-chain-1 [OPTIONAL ... th the largest sum of join sizes]    1.86 s               1
+optional-join-3-chain-2 [OPTIONAL ... th the largest sum of join sizes]    7.61 s               1
+minus-join-small-large [MINUS JOIN of a small and a large predicate]       0.08 s               1
+minus-join-large-small [MINUS JOIN of a large and a small predicate]       0.61 s               1
+minus-join-large-large [MINUS JOIN of two large predicates]                0.78 s               1
+minus-join-2-large-large-with-lar ... h a reasonably large join result]    0.42 s               1
+minus-join-2-large-large-with-sma ... dicates with a small join result]    0.07 s               1
+minus-join-2-large-large-with-sma ... dicates with a small join result]    0.07 s               1
+minus-join-3-star-1 [MINUS JOIN s ... th the largest sum of join sizes]    1.69 s               1
+minus-join-3-star-2 [MINUS JOIN s ... th the largest sum of join sizes]    1.59 s               1
+minus-join-3-chain-1 [MINUS JOIN  ... th the largest sum of join sizes]    1.65 s               1
+minus-join-3-chain-2 [MINUS JOIN  ... th the largest sum of join sizes]    7.17 s               1
+
+Generated result yaml file: dblp-medium.local-lit-old-64-fec52733-b6532c41c8b0-split-r2.results.yaml in the directory /home/bench/qlbench/runs/20261230-230704-21dade/raw
+
+TOTAL   for 20 queries                                                    30.73 s              20
+AVERAGE for 20 queries                                                     1.54 s               1
+MEDIAN  for 20 queries                                                     1.14 s               1
+
+[2026-12-31 00:23:58] results in /home/bench/qlbench/runs/20261230-230704-21dade/sparqloscope-dblp-medium.json
+[2026-12-31 00:23:58] results in /home/bench/qlbench/runs/20261230-230704-21dade/sparqloscope-dblp-medium.json
+[2026-12-31 00:23:59] $ sudo /usr/local/sbin/bench-cpu normal
+[2026-12-31 00:23:59] $ /home/bench/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-report /home/bench/qlbench/runs/20261230-230704-21dade
