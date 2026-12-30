@@ -1,0 +1,201 @@
+name: Dblp-medium
+description: Dblp-medium benchmark ran using qlever benchmark-queries
+queries:
+- name: sort-join-chain-count [Join of two large predicates, sorted by another column
+    for a third one]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?sig dblp:signatureCreator ?person .
+      ?sig dblp:signaturePublication ?pub .
+      ?pub dblp:title ?title .
+    }
+  runtime_info:
+    client_time: 1.6406025886535645
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '30796404'
+- name: sort-join-chain-two-sorts [Chain of joins that needs two large sorts by different
+    columns]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?sig dblp:signatureCreator ?person .
+      ?sig dblp:signaturePublication ?pub .
+      ?pub dblp:publishedAsPartOf ?part .
+      ?part dblp:title ?title .
+    }
+  runtime_info:
+    client_time: 0.9238636493682861
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '14139956'
+- name: sort-group-by-person [GROUP BY with COUNT for an object with many different
+    values, not sorted by it]
+  description: ''
+  query: |-
+    SELECT ?person (COUNT(?pub) AS ?count)
+    WHERE {
+      ?sig dblp:signatureCreator ?person .
+      ?sig dblp:signaturePublication ?pub .
+    }
+    GROUP BY ?person
+    ORDER BY DESC(?count)
+    LIMIT 10
+  runtime_info:
+    client_time: 2.7305941581726074
+  server_restarted: false
+  result_size: 10
+  headers:
+  - ?person
+  - ?count
+  results:
+  - - <https://dblp.org/pid/p/HVincentPoor>
+    - '3361'
+  - - <https://dblp.org/pid/76/440>
+    - '2852'
+  - - <https://dblp.org/pid/y/PhilipSYu>
+    - '2790'
+  - - <https://dblp.org/pid/83/514>
+    - '2664'
+  - - <https://dblp.org/pid/51/3710>
+    - '2623'
+- name: sort-group-by-person-year [GROUP BY person with an aggregate over the year,
+    needs a sort for the join and for the groups]
+  description: ''
+  query: |-
+    SELECT ?person (MIN(?year) AS ?first) (MAX(?year) AS ?last)
+    WHERE {
+      ?pub dblp:authoredBy ?person .
+      ?pub dblp:yearOfPublication ?year .
+    }
+    GROUP BY ?person
+    ORDER BY ?first
+    LIMIT 10
+  runtime_info:
+    client_time: 3.381917715072632
+  server_restarted: false
+  result_size: 10
+  headers:
+  - ?person
+  - ?first
+  - ?last
+  results:
+  - - <https://dblp.org/pid/19/1648>
+    - '1936'
+    - '1984'
+  - - <https://dblp.org/pid/78/1037>
+    - '1936'
+    - '1994'
+  - - <https://dblp.org/pid/19/2688>
+    - '1936'
+    - '1937'
+  - - <https://dblp.org/pid/77/4493>
+    - '1936'
+    - '1963'
+  - - <https://dblp.org/pid/22/2861>
+    - '1936'
+    - '1984'
+- name: sort-join-five-columns [Join result with five columns, sorted by the publication]
+  description: ''
+  query: |-
+    SELECT ?person ?name ?ordinal ?pub ?title
+    WHERE {
+      ?sig dblp:signatureCreator ?person .
+      ?sig dblp:signatureDblpName ?name .
+      ?sig dblp:signatureOrdinal ?ordinal .
+      ?sig dblp:signaturePublication ?pub .
+      ?pub dblp:title ?title .
+    }
+    LIMIT 10
+  runtime_info:
+    client_time: 4.92719841003418
+  server_restarted: false
+  result_size: 10
+  headers:
+  - ?person
+  - ?name
+  - ?ordinal
+  - ?pub
+  - ?title
+  results:
+  - - <https://dblp.org/pid/34/1441>
+    - Marc Rettig
+    - '1'
+    - <https://dblp.org/rec/books/acm/0082477>
+    - The no-nonsense guide to computing careers.
+  - - <https://dblp.org/pid/o/SharonLOviatt>
+    - Sharon L. Oviatt
+    - '2'
+    - <https://dblp.org/rec/books/acm/17/CohenO17>
+    - Multimodal speech and pen interfaces.
+  - - <https://dblp.org/pid/69/1786>
+    - Philip R. Cohen
+    - '1'
+    - <https://dblp.org/rec/books/acm/17/CohenO17>
+    - Multimodal speech and pen interfaces.
+  - - <https://dblp.org/pid/b/StephenABrewster>
+    - Stephen A. Brewster
+    - '6'
+    - <https://dblp.org/rec/books/acm/17/FreemanWVNPB17>
+    - 'Multimodal feedback in HCI: haptics, non-speech audio, and their applications.'
+  - - <https://dblp.org/pid/29/7444>
+    - Dong-Bach Vo
+    - '3'
+    - <https://dblp.org/rec/books/acm/17/FreemanWVNPB17>
+    - 'Multimodal feedback in HCI: haptics, non-speech audio, and their applications.'
+- name: sort-group-by-person-four-columns [GROUP BY person with four columns, not
+    sorted by it]
+  description: ''
+  query: |-
+    SELECT ?person (SAMPLE(?name) AS ?any_name) (MIN(?ordinal) AS ?min_ordinal) (COUNT(?pub) AS ?count)
+    WHERE {
+      ?sig dblp:signatureCreator ?person .
+      ?sig dblp:signatureDblpName ?name .
+      ?sig dblp:signatureOrdinal ?ordinal .
+      ?sig dblp:signaturePublication ?pub .
+    }
+    GROUP BY ?person
+    ORDER BY DESC(?count)
+    LIMIT 10
+  runtime_info:
+    client_time: 6.890010118484497
+  server_restarted: false
+  result_size: 10
+  headers:
+  - ?person
+  - ?any_name
+  - ?min_ordinal
+  - ?count
+  results:
+  - - <https://dblp.org/pid/p/HVincentPoor>
+    - H. Vincent Poor
+    - '1'
+    - '3361'
+  - - <https://dblp.org/pid/76/440>
+    - Dusit Niyato
+    - '1'
+    - '2852'
+  - - <https://dblp.org/pid/y/PhilipSYu>
+    - Philip S. Yu
+    - '1'
+    - '2790'
+  - - <https://dblp.org/pid/83/514>
+    - Zhu Han 0001
+    - '1'
+    - '2664'
+  - - <https://dblp.org/pid/51/3710>
+    - Yang Liu
+    - '1'
+    - '2623'
+timeout: 180
+index_time: null
+index_size: null
