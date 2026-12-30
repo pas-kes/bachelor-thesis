@@ -1,0 +1,115 @@
+name: Dblp-medium
+description: Dblp-medium benchmark ran using qlever benchmark-queries
+queries:
+- name: optional-join-large-large [OPTIONAL JOIN of two large predicates]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s rdf:type ?o1 .
+      OPTIONAL {
+        ?s dblp:hasSignature ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 1.0803742408752441
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '176541624'
+- name: optional-join-2-large-large-with-large-result [OPTIONAL JOIN of two large
+    predicates with a reasonably large join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:hasSignature ?o1 .
+      OPTIONAL {
+        ?s dblp:createdBy ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 1.1936581134796143
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '160312350'
+- name: optional-join-3-star-1 [OPTIONAL JOIN star of three large predicates with
+    the largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:signatureOrdinal ?o1 .
+      ?s rdf:type ?o2 .
+      OPTIONAL {
+        ?s dblp:signatureDblpName ?o3 .
+      }
+    }
+  runtime_info:
+    client_time: 2.0595591068267822
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '61592808'
+- name: optional-join-3-star-2 [OPTIONAL JOIN star of three large predicates with
+    the largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:signatureOrdinal ?o1 .
+      OPTIONAL {
+        ?s rdf:type ?o2 .
+        ?s dblp:signatureDblpName ?o3 .
+      }
+    }
+  runtime_info:
+    client_time: 1.3657965660095215
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '61592808'
+- name: number-of-literals [Total number of literals]
+  description: ''
+  query: |-
+    SELECT (COUNT(?o) AS ?count)
+    WHERE {
+      ?s ?p ?o .
+      FILTER isLiteral(?o)
+    }
+  runtime_info:
+    client_time: 3.014120101928711
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '169967004'
+- name: number-of-blank-nodes [Total number of blank nodes]
+  description: ''
+  query: |-
+    SELECT (COUNT(?s) AS ?count)
+    WHERE {
+      ?s ?p ?o .
+      FILTER isBlank(?s)
+    }
+  runtime_info:
+    client_time: 1.2481815814971924
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '305274690'
+timeout: 180
+index_time: null
+index_size: null
