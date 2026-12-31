@@ -1,0 +1,157 @@
+{
+  "reps": 3,
+  "cpus": "6,8,10",
+  "memory": "13g",
+  "cpu_state": {
+    "boost": "0",
+    "smt": "off",
+    "governor": "performance"
+  },
+  "quiet": true,
+  "load_min": 1.04,
+  "load_max": 1.73,
+  "environment": {
+    "kernel": "6.12.121+deb13-amd64",
+    "qlever_cli": "qlever 0.7.0",
+    "docker": "26.1.5+dfsg1",
+    "cpu": "AMD Ryzen 5 2600 Six-Core Processor"
+  },
+  "entries": {
+    "local-datatype-word-base-bench-868dcb43-3ba1dc23b541-legacy": {
+      "key": "local-datatype-word-base-bench-868dcb43-3ba1dc23b541",
+      "layout": "legacy",
+      "benchmarks": {
+        "IndexNestedLoopJoinBenchmark": {
+          "Index nested loop join (OPTIONAL, MINUS, and EXISTS with one unsorted input) / OPTIONAL, 100 thousand and 1 million rows x 10 / no match": 0.9867330193519592,
+          "Index nested loop join (OPTIONAL, MINUS, and EXISTS with one unsorted input) / OPTIONAL, 100 thousand and 1 million rows x 10 / one match": 1.1324219703674316,
+          "Index nested loop join (OPTIONAL, MINUS, and EXISTS with one unsorted input) / OPTIONAL, 100 thousand and 1 million rows x 10 / one match, 1 % LocalVocabIndex": 1.2734880447387695,
+          "Index nested loop join (OPTIONAL, MINUS, and EXISTS with one unsorted input) / MINUS and EXISTS, 100 thousand and 1 million rows x 10 / no match": 0.990792989730835,
+          "Index nested loop join (OPTIONAL, MINUS, and EXISTS with one unsorted input) / MINUS and EXISTS, 100 thousand and 1 million rows x 10 / one match": 1.0203709602355957,
+          "Index nested loop join (OPTIONAL, MINUS, and EXISTS with one unsorted input) / MINUS and EXISTS, 100 thousand and 1 million rows x 10 / 100 matches": 1.0565210580825806,
+          "Index nested loop join (OPTIONAL, MINUS, and EXISTS with one unsorted input) / MINUS and EXISTS, 100 thousand and 1 million rows x 10 / one match, 1 % LocalVocabIndex": 1.151021957397461
+        },
+        "SparqlExpressionIdBenchmark": {
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / ?int < 500, 1 million rows x 20": 0.19697000086307526,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / ?int = ?int2, 1 million rows x 20": 0.17519600689411163,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / isLiteral(?mixed), 1 million rows x 20": 0.13813599944114685,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / isBlank(?mixed), 1 million rows x 20": 0.08398500084877014,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / YEAR(?date), 1 million rows x 20": 0.11543700098991394,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / ?int + ?int2, 1 million rows x 20": 0.07840300351381302,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / MIN(?int), 1 million rows x 20": 0.12065400183200836,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / MIN(?double), 1 million rows x 20": 0.13024699687957764,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / MIN(?numeric), 1 million rows x 20": 0.13073399662971497,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / MIN(?date), 1 million rows x 20": 0.10582499951124191,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / MAX(?int), 1 million rows x 20": 0.12501899898052216,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / SUM(?int), 1 million rows x 20": 0.34366899728775024,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / COUNT(DISTINCT ?int), 1 million rows x 20": 0.14545999467372894,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / ORDER BY ints, 1 million rows x 3": 0.8251349925994873,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / ORDER BY doubles, 1 million rows x 3": 0.8368930220603943,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / ORDER BY ints and doubles, 1 million rows x 3": 1.1287349462509155,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / ORDER BY vocab indices, 1 million rows x 3": 0.818123996257782
+        }
+      }
+    },
+    "local-datatype-word-base-bench-868dcb43-3ba1dc23b541-split": {
+      "key": "local-datatype-word-base-bench-868dcb43-3ba1dc23b541",
+      "layout": "split",
+      "benchmarks": {
+        "IndexNestedLoopJoinBenchmark": {
+          "Index nested loop join (OPTIONAL, MINUS, and EXISTS with one unsorted input) / OPTIONAL, 100 thousand and 1 million rows x 10 / no match": 1.0216840505599976,
+          "Index nested loop join (OPTIONAL, MINUS, and EXISTS with one unsorted input) / OPTIONAL, 100 thousand and 1 million rows x 10 / one match": 1.1709680557250977,
+          "Index nested loop join (OPTIONAL, MINUS, and EXISTS with one unsorted input) / OPTIONAL, 100 thousand and 1 million rows x 10 / one match, 1 % LocalVocabIndex": 1.5041970014572144,
+          "Index nested loop join (OPTIONAL, MINUS, and EXISTS with one unsorted input) / MINUS and EXISTS, 100 thousand and 1 million rows x 10 / no match": 1.080381989479065,
+          "Index nested loop join (OPTIONAL, MINUS, and EXISTS with one unsorted input) / MINUS and EXISTS, 100 thousand and 1 million rows x 10 / one match": 1.1166210174560547,
+          "Index nested loop join (OPTIONAL, MINUS, and EXISTS with one unsorted input) / MINUS and EXISTS, 100 thousand and 1 million rows x 10 / 100 matches": 1.2075059413909912,
+          "Index nested loop join (OPTIONAL, MINUS, and EXISTS with one unsorted input) / MINUS and EXISTS, 100 thousand and 1 million rows x 10 / one match, 1 % LocalVocabIndex": 1.457947015762329
+        },
+        "SparqlExpressionIdBenchmark": {
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / ?int < 500, 1 million rows x 20": 0.968966007232666,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / ?int = ?int2, 1 million rows x 20": 1.3303580284118652,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / isLiteral(?mixed), 1 million rows x 20": 0.9437050223350525,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / isBlank(?mixed), 1 million rows x 20": 0.5586159825325012,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / YEAR(?date), 1 million rows x 20": 0.5692279934883118,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / ?int + ?int2, 1 million rows x 20": 0.34035900235176086,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / MIN(?int), 1 million rows x 20": 0.5204100012779236,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / MIN(?double), 1 million rows x 20": 0.5203959941864014,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / MIN(?numeric), 1 million rows x 20": 0.5296450257301331,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / MIN(?date), 1 million rows x 20": 0.5202230215072632,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / MAX(?int), 1 million rows x 20": 0.5328680276870728,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / SUM(?int), 1 million rows x 20": 0.6990140080451965,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / COUNT(DISTINCT ?int), 1 million rows x 20": 0.43026599287986755,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / ORDER BY ints, 1 million rows x 3": 1.9381539821624756,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / ORDER BY doubles, 1 million rows x 3": 1.9491499662399292,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / ORDER BY ints and doubles, 1 million rows x 3": 2.070013999938965,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / ORDER BY vocab indices, 1 million rows x 3": 1.8907619714736938
+        }
+      }
+    },
+    "local-datatype-word-pr-b9f34fcd-874cfbb6db96-legacy": {
+      "key": "local-datatype-word-pr-b9f34fcd-874cfbb6db96",
+      "layout": "legacy",
+      "benchmarks": {
+        "IndexNestedLoopJoinBenchmark": {
+          "Index nested loop join (OPTIONAL, MINUS, and EXISTS with one unsorted input) / OPTIONAL, 100 thousand and 1 million rows x 10 / no match": 0.9713490009307861,
+          "Index nested loop join (OPTIONAL, MINUS, and EXISTS with one unsorted input) / OPTIONAL, 100 thousand and 1 million rows x 10 / one match": 1.1469190120697021,
+          "Index nested loop join (OPTIONAL, MINUS, and EXISTS with one unsorted input) / OPTIONAL, 100 thousand and 1 million rows x 10 / one match, 1 % LocalVocabIndex": 1.2870700359344482,
+          "Index nested loop join (OPTIONAL, MINUS, and EXISTS with one unsorted input) / MINUS and EXISTS, 100 thousand and 1 million rows x 10 / no match": 0.9529179930686951,
+          "Index nested loop join (OPTIONAL, MINUS, and EXISTS with one unsorted input) / MINUS and EXISTS, 100 thousand and 1 million rows x 10 / one match": 1.0174529552459717,
+          "Index nested loop join (OPTIONAL, MINUS, and EXISTS with one unsorted input) / MINUS and EXISTS, 100 thousand and 1 million rows x 10 / 100 matches": 1.0772370100021362,
+          "Index nested loop join (OPTIONAL, MINUS, and EXISTS with one unsorted input) / MINUS and EXISTS, 100 thousand and 1 million rows x 10 / one match, 1 % LocalVocabIndex": 1.1697590351104736
+        },
+        "SparqlExpressionIdBenchmark": {
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / ?int < 500, 1 million rows x 20": 0.1963450014591217,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / ?int = ?int2, 1 million rows x 20": 0.1606380045413971,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / isLiteral(?mixed), 1 million rows x 20": 0.15643399953842163,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / isBlank(?mixed), 1 million rows x 20": 0.08361800014972687,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / YEAR(?date), 1 million rows x 20": 0.11768700182437897,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / ?int + ?int2, 1 million rows x 20": 0.07892700284719467,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / MIN(?int), 1 million rows x 20": 0.12069399654865265,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / MIN(?double), 1 million rows x 20": 0.12747900187969208,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / MIN(?numeric), 1 million rows x 20": 0.127577006816864,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / MIN(?date), 1 million rows x 20": 0.1027040034532547,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / MAX(?int), 1 million rows x 20": 0.12028399854898453,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / SUM(?int), 1 million rows x 20": 0.3437579870223999,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / COUNT(DISTINCT ?int), 1 million rows x 20": 0.14568500220775604,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / ORDER BY ints, 1 million rows x 3": 0.8229730129241943,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / ORDER BY doubles, 1 million rows x 3": 0.8310009837150574,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / ORDER BY ints and doubles, 1 million rows x 3": 1.1318600177764893,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / ORDER BY vocab indices, 1 million rows x 3": 0.8149970173835754
+        }
+      }
+    },
+    "local-datatype-word-pr-b9f34fcd-874cfbb6db96-split": {
+      "key": "local-datatype-word-pr-b9f34fcd-874cfbb6db96",
+      "layout": "split",
+      "benchmarks": {
+        "IndexNestedLoopJoinBenchmark": {
+          "Index nested loop join (OPTIONAL, MINUS, and EXISTS with one unsorted input) / OPTIONAL, 100 thousand and 1 million rows x 10 / no match": 1.051095962524414,
+          "Index nested loop join (OPTIONAL, MINUS, and EXISTS with one unsorted input) / OPTIONAL, 100 thousand and 1 million rows x 10 / one match": 1.1619750261306763,
+          "Index nested loop join (OPTIONAL, MINUS, and EXISTS with one unsorted input) / OPTIONAL, 100 thousand and 1 million rows x 10 / one match, 1 % LocalVocabIndex": 1.365327000617981,
+          "Index nested loop join (OPTIONAL, MINUS, and EXISTS with one unsorted input) / MINUS and EXISTS, 100 thousand and 1 million rows x 10 / no match": 0.955731987953186,
+          "Index nested loop join (OPTIONAL, MINUS, and EXISTS with one unsorted input) / MINUS and EXISTS, 100 thousand and 1 million rows x 10 / one match": 0.9793710112571716,
+          "Index nested loop join (OPTIONAL, MINUS, and EXISTS with one unsorted input) / MINUS and EXISTS, 100 thousand and 1 million rows x 10 / 100 matches": 1.0646979808807373,
+          "Index nested loop join (OPTIONAL, MINUS, and EXISTS with one unsorted input) / MINUS and EXISTS, 100 thousand and 1 million rows x 10 / one match, 1 % LocalVocabIndex": 1.2402759790420532
+        },
+        "SparqlExpressionIdBenchmark": {
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / ?int < 500, 1 million rows x 20": 0.30949199199676514,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / ?int = ?int2, 1 million rows x 20": 0.2877100110054016,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / isLiteral(?mixed), 1 million rows x 20": 0.1840759962797165,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / isBlank(?mixed), 1 million rows x 20": 0.10679999738931656,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / YEAR(?date), 1 million rows x 20": 0.13739700615406036,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / ?int + ?int2, 1 million rows x 20": 0.09691700339317322,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / MIN(?int), 1 million rows x 20": 0.10707099735736847,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / MIN(?double), 1 million rows x 20": 0.11474999785423279,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / MIN(?numeric), 1 million rows x 20": 0.12010099738836288,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / MIN(?date), 1 million rows x 20": 0.10485800355672836,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / MAX(?int), 1 million rows x 20": 0.11483799666166306,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / SUM(?int), 1 million rows x 20": 0.3357410132884979,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / COUNT(DISTINCT ?int), 1 million rows x 20": 0.2173839956521988,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / ORDER BY ints, 1 million rows x 3": 1.0444550514221191,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / ORDER BY doubles, 1 million rows x 3": 0.9886990189552307,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / ORDER BY ints and doubles, 1 million rows x 3": 1.310920000076294,
+          "SPARQL expressions that pass Ids by value (filters, type checks, dates, arithmetic, and aggregates), and ORDER BY / ORDER BY vocab indices, 1 million rows x 3": 1.00859797000885
+        }
+      }
+    }
+  }
+}
