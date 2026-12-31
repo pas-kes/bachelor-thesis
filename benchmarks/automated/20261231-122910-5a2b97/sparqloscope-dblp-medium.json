@@ -1,0 +1,1384 @@
+{
+  "dataset": "dblp-medium",
+  "rounds": 3,
+  "fixed_rounds": true,
+  "timeout": "180s",
+  "accept": "text/tab-separated-values",
+  "server_args": [
+    "-i",
+    "dblp-medium",
+    "-j",
+    "3",
+    "-p",
+    "7099",
+    "-m",
+    "11G",
+    "-c",
+    "1G",
+    "-e",
+    "1G",
+    "-k",
+    "200",
+    "-s",
+    "180s",
+    "--index-description",
+    "DBLP computer science bibliography + citations from OpenCitations, data from https://sparql.dblp.org/download/dblp_KG_with_associated_data.tar, version 24.11.2026 17:19"
+  ],
+  "cpus": "6,8,10",
+  "client_cpus": "0,2,4",
+  "memory": "13g",
+  "cpu_state": {
+    "boost": "0",
+    "smt": "off",
+    "governor": "performance"
+  },
+  "quiet": true,
+  "environment": {
+    "kernel": "6.12.121+deb13-amd64",
+    "qlever_cli": "qlever 0.7.0",
+    "docker": "26.1.5+dfsg1",
+    "cpu": "AMD Ryzen 5 2600 Six-Core Processor"
+  },
+  "entries": {
+    "local-word-sort-base-5550e164-ff0a56542b58-legacy": {
+      "key": "local-word-sort-base-5550e164-ff0a56542b58",
+      "layout": "legacy",
+      "index_key": "local-align64-word-fixes2-fa1f3f84-20261227104514",
+      "index": {
+        "dataset": "dblp-medium",
+        "key": "local-align64-word-fixes2-fa1f3f84-20261227104514",
+        "layout": "legacy",
+        "date": "2026-12-27 13:16",
+        "seconds": 1016,
+        "wall_seconds": 1017,
+        "peak_rss_mb": 6510,
+        "size_mb": 10484,
+        "cpus": "6,8,10",
+        "memory": "13g",
+        "cpu_state": {
+          "boost": "0",
+          "smt": "off",
+          "governor": "performance"
+        },
+        "quiet": true,
+        "dropped_caches": true,
+        "load_before": 5.03
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "load_before": 2.96,
+          "dropped_caches": true,
+          "peak_rss_mb": 2929,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "sort-join-chain-count [Join of two large predicates, sorted by another column for a third one]",
+              "client_s": 1.7990553379058838,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "sort-join-chain-two-sorts [Chain of joins that needs two large sorts by different columns]",
+              "client_s": 1.0485823154449463,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person [GROUP BY with COUNT for an object with many different values, not sorted by it]",
+              "client_s": 3.157127618789673,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person-year [GROUP BY person with an aggregate over the year, needs a sort for the join and for the groups]",
+              "client_s": 3.585900068283081,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-join-five-columns [Join result with five columns, sorted by the publication]",
+              "client_s": 4.636710166931152,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person-four-columns [GROUP BY person with four columns, not sorted by it]",
+              "client_s": 6.532835483551025,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-one-new-word [GROUP BY with one new word between the words of the index]",
+              "client_s": 1.1611747741699219,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-few-new-words [GROUP BY a computed string with few different values]",
+              "client_s": 5.8096537590026855,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-many-new-words [GROUP BY a computed string with many different values]",
+              "client_s": 43.82824444770813,
+              "size": 10,
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "load_before": 2.17,
+          "dropped_caches": true,
+          "peak_rss_mb": 2923,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "sort-join-chain-count [Join of two large predicates, sorted by another column for a third one]",
+              "client_s": 1.8171510696411133,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "sort-join-chain-two-sorts [Chain of joins that needs two large sorts by different columns]",
+              "client_s": 1.0239593982696533,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person [GROUP BY with COUNT for an object with many different values, not sorted by it]",
+              "client_s": 3.132439136505127,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person-year [GROUP BY person with an aggregate over the year, needs a sort for the join and for the groups]",
+              "client_s": 3.594942569732666,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-join-five-columns [Join result with five columns, sorted by the publication]",
+              "client_s": 4.649091482162476,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person-four-columns [GROUP BY person with four columns, not sorted by it]",
+              "client_s": 6.575899600982666,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-one-new-word [GROUP BY with one new word between the words of the index]",
+              "client_s": 1.1668102741241455,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-few-new-words [GROUP BY a computed string with few different values]",
+              "client_s": 5.7383811473846436,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-many-new-words [GROUP BY a computed string with many different values]",
+              "client_s": 44.30065035820007,
+              "size": 10,
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "load_before": 2.17,
+          "dropped_caches": true,
+          "peak_rss_mb": 2936,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "sort-join-chain-count [Join of two large predicates, sorted by another column for a third one]",
+              "client_s": 1.8160462379455566,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "sort-join-chain-two-sorts [Chain of joins that needs two large sorts by different columns]",
+              "client_s": 1.0335299968719482,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person [GROUP BY with COUNT for an object with many different values, not sorted by it]",
+              "client_s": 3.1471962928771973,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person-year [GROUP BY person with an aggregate over the year, needs a sort for the join and for the groups]",
+              "client_s": 3.606271266937256,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-join-five-columns [Join result with five columns, sorted by the publication]",
+              "client_s": 4.643460750579834,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person-four-columns [GROUP BY person with four columns, not sorted by it]",
+              "client_s": 6.602590084075928,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-one-new-word [GROUP BY with one new word between the words of the index]",
+              "client_s": 1.1630141735076904,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-few-new-words [GROUP BY a computed string with few different values]",
+              "client_s": 5.819002866744995,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-many-new-words [GROUP BY a computed string with many different values]",
+              "client_s": 43.181458473205566,
+              "size": 10,
+              "error": null
+            }
+          ]
+        }
+      ],
+      "reused_from": {
+        "job": "20261230-220823-032139",
+        "date": "2026-12-31T00:12:53"
+      }
+    },
+    "local-word-sort-base-5550e164-ff0a56542b58-split": {
+      "key": "local-word-sort-base-5550e164-ff0a56542b58",
+      "layout": "split",
+      "index_key": "local-align64-word-fixes2-fa1f3f84-20261227104514",
+      "index": {
+        "dataset": "dblp-medium",
+        "key": "local-align64-word-fixes2-fa1f3f84-20261227104514",
+        "layout": "split",
+        "date": "2026-12-27 12:59",
+        "seconds": 1193,
+        "wall_seconds": 1194,
+        "peak_rss_mb": 6111,
+        "size_mb": 10628,
+        "cpus": "6,8,10",
+        "memory": "13g",
+        "cpu_state": {
+          "boost": "0",
+          "smt": "off",
+          "governor": "performance"
+        },
+        "quiet": true,
+        "dropped_caches": true,
+        "load_before": 4.08
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "load_before": 5.48,
+          "dropped_caches": true,
+          "peak_rss_mb": 3655,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "sort-join-chain-count [Join of two large predicates, sorted by another column for a third one]",
+              "client_s": 2.2842934131622314,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "sort-join-chain-two-sorts [Chain of joins that needs two large sorts by different columns]",
+              "client_s": 1.2553215026855469,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person [GROUP BY with COUNT for an object with many different values, not sorted by it]",
+              "client_s": 3.680370807647705,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person-year [GROUP BY person with an aggregate over the year, needs a sort for the join and for the groups]",
+              "client_s": 4.2561354637146,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-join-five-columns [Join result with five columns, sorted by the publication]",
+              "client_s": 6.249262571334839,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person-four-columns [GROUP BY person with four columns, not sorted by it]",
+              "client_s": 7.9282965660095215,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-one-new-word [GROUP BY with one new word between the words of the index]",
+              "client_s": 1.4594779014587402,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-few-new-words [GROUP BY a computed string with few different values]",
+              "client_s": 6.976207971572876,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-many-new-words [GROUP BY a computed string with many different values]",
+              "client_s": 44.95021867752075,
+              "size": 10,
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "load_before": 2.23,
+          "dropped_caches": true,
+          "peak_rss_mb": 3557,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "sort-join-chain-count [Join of two large predicates, sorted by another column for a third one]",
+              "client_s": 2.2969627380371094,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "sort-join-chain-two-sorts [Chain of joins that needs two large sorts by different columns]",
+              "client_s": 1.2684924602508545,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person [GROUP BY with COUNT for an object with many different values, not sorted by it]",
+              "client_s": 3.679203987121582,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person-year [GROUP BY person with an aggregate over the year, needs a sort for the join and for the groups]",
+              "client_s": 4.2347023487091064,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-join-five-columns [Join result with five columns, sorted by the publication]",
+              "client_s": 6.233285665512085,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person-four-columns [GROUP BY person with four columns, not sorted by it]",
+              "client_s": 7.819805145263672,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-one-new-word [GROUP BY with one new word between the words of the index]",
+              "client_s": 1.4665579795837402,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-few-new-words [GROUP BY a computed string with few different values]",
+              "client_s": 7.219964027404785,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-many-new-words [GROUP BY a computed string with many different values]",
+              "client_s": 45.52468490600586,
+              "size": 10,
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "load_before": 2.2,
+          "dropped_caches": true,
+          "peak_rss_mb": 3554,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "sort-join-chain-count [Join of two large predicates, sorted by another column for a third one]",
+              "client_s": 2.280407667160034,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "sort-join-chain-two-sorts [Chain of joins that needs two large sorts by different columns]",
+              "client_s": 1.2727696895599365,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person [GROUP BY with COUNT for an object with many different values, not sorted by it]",
+              "client_s": 3.6718242168426514,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person-year [GROUP BY person with an aggregate over the year, needs a sort for the join and for the groups]",
+              "client_s": 4.233525991439819,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-join-five-columns [Join result with five columns, sorted by the publication]",
+              "client_s": 6.3610594272613525,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person-four-columns [GROUP BY person with four columns, not sorted by it]",
+              "client_s": 7.847816228866577,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-one-new-word [GROUP BY with one new word between the words of the index]",
+              "client_s": 1.4524543285369873,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-few-new-words [GROUP BY a computed string with few different values]",
+              "client_s": 7.094968318939209,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-many-new-words [GROUP BY a computed string with many different values]",
+              "client_s": 45.334548473358154,
+              "size": 10,
+              "error": null
+            }
+          ]
+        }
+      ],
+      "reused_from": {
+        "job": "20261230-220823-032139",
+        "date": "2026-12-31T00:12:53"
+      }
+    },
+    "local-word-sort-no-push-back-5550e164-55807d765e98-legacy": {
+      "key": "local-word-sort-no-push-back-5550e164-55807d765e98",
+      "layout": "legacy",
+      "index_key": "local-align64-word-fixes2-fa1f3f84-20261227104514",
+      "index": {
+        "dataset": "dblp-medium",
+        "key": "local-align64-word-fixes2-fa1f3f84-20261227104514",
+        "layout": "legacy",
+        "date": "2026-12-27 13:16",
+        "seconds": 1016,
+        "wall_seconds": 1017,
+        "peak_rss_mb": 6510,
+        "size_mb": 10484,
+        "cpus": "6,8,10",
+        "memory": "13g",
+        "cpu_state": {
+          "boost": "0",
+          "smt": "off",
+          "governor": "performance"
+        },
+        "quiet": true,
+        "dropped_caches": true,
+        "load_before": 5.03
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "load_before": 5.17,
+          "dropped_caches": true,
+          "peak_rss_mb": 2928,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "sort-join-chain-count [Join of two large predicates, sorted by another column for a third one]",
+              "client_s": 1.787505865097046,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "sort-join-chain-two-sorts [Chain of joins that needs two large sorts by different columns]",
+              "client_s": 1.0301258563995361,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person [GROUP BY with COUNT for an object with many different values, not sorted by it]",
+              "client_s": 3.1597466468811035,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person-year [GROUP BY person with an aggregate over the year, needs a sort for the join and for the groups]",
+              "client_s": 3.7293365001678467,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-join-five-columns [Join result with five columns, sorted by the publication]",
+              "client_s": 4.6482274532318115,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person-four-columns [GROUP BY person with four columns, not sorted by it]",
+              "client_s": 6.845223903656006,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-one-new-word [GROUP BY with one new word between the words of the index]",
+              "client_s": 1.1444237232208252,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-few-new-words [GROUP BY a computed string with few different values]",
+              "client_s": 5.929193496704102,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-many-new-words [GROUP BY a computed string with many different values]",
+              "client_s": 43.332828998565674,
+              "size": 10,
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "load_before": 2.14,
+          "dropped_caches": true,
+          "peak_rss_mb": 2932,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "sort-join-chain-count [Join of two large predicates, sorted by another column for a third one]",
+              "client_s": 1.7905783653259277,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "sort-join-chain-two-sorts [Chain of joins that needs two large sorts by different columns]",
+              "client_s": 1.0412378311157227,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person [GROUP BY with COUNT for an object with many different values, not sorted by it]",
+              "client_s": 3.1257059574127197,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person-year [GROUP BY person with an aggregate over the year, needs a sort for the join and for the groups]",
+              "client_s": 3.5831141471862793,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-join-five-columns [Join result with five columns, sorted by the publication]",
+              "client_s": 4.717452764511108,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person-four-columns [GROUP BY person with four columns, not sorted by it]",
+              "client_s": 6.57049036026001,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-one-new-word [GROUP BY with one new word between the words of the index]",
+              "client_s": 1.1533994674682617,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-few-new-words [GROUP BY a computed string with few different values]",
+              "client_s": 5.906962871551514,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-many-new-words [GROUP BY a computed string with many different values]",
+              "client_s": 43.868266582489014,
+              "size": 10,
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "load_before": 2.4,
+          "dropped_caches": true,
+          "peak_rss_mb": 2912,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "sort-join-chain-count [Join of two large predicates, sorted by another column for a third one]",
+              "client_s": 1.8207504749298096,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "sort-join-chain-two-sorts [Chain of joins that needs two large sorts by different columns]",
+              "client_s": 1.036195993423462,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person [GROUP BY with COUNT for an object with many different values, not sorted by it]",
+              "client_s": 3.1615655422210693,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person-year [GROUP BY person with an aggregate over the year, needs a sort for the join and for the groups]",
+              "client_s": 3.590902090072632,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-join-five-columns [Join result with five columns, sorted by the publication]",
+              "client_s": 4.664553880691528,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person-four-columns [GROUP BY person with four columns, not sorted by it]",
+              "client_s": 6.650439977645874,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-one-new-word [GROUP BY with one new word between the words of the index]",
+              "client_s": 1.1840150356292725,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-few-new-words [GROUP BY a computed string with few different values]",
+              "client_s": 5.923099994659424,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-many-new-words [GROUP BY a computed string with many different values]",
+              "client_s": 43.41170859336853,
+              "size": 10,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    "local-word-sort-no-push-back-5550e164-55807d765e98-split": {
+      "key": "local-word-sort-no-push-back-5550e164-55807d765e98",
+      "layout": "split",
+      "index_key": "local-align64-word-fixes2-fa1f3f84-20261227104514",
+      "index": {
+        "dataset": "dblp-medium",
+        "key": "local-align64-word-fixes2-fa1f3f84-20261227104514",
+        "layout": "split",
+        "date": "2026-12-27 12:59",
+        "seconds": 1193,
+        "wall_seconds": 1194,
+        "peak_rss_mb": 6111,
+        "size_mb": 10628,
+        "cpus": "6,8,10",
+        "memory": "13g",
+        "cpu_state": {
+          "boost": "0",
+          "smt": "off",
+          "governor": "performance"
+        },
+        "quiet": true,
+        "dropped_caches": true,
+        "load_before": 4.08
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "load_before": 3.54,
+          "dropped_caches": true,
+          "peak_rss_mb": 3860,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "sort-join-chain-count [Join of two large predicates, sorted by another column for a third one]",
+              "client_s": 1.6134881973266602,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "sort-join-chain-two-sorts [Chain of joins that needs two large sorts by different columns]",
+              "client_s": 0.9245359897613525,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person [GROUP BY with COUNT for an object with many different values, not sorted by it]",
+              "client_s": 2.724332094192505,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person-year [GROUP BY person with an aggregate over the year, needs a sort for the join and for the groups]",
+              "client_s": 3.3390913009643555,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-join-five-columns [Join result with five columns, sorted by the publication]",
+              "client_s": 4.989688873291016,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person-four-columns [GROUP BY person with four columns, not sorted by it]",
+              "client_s": 6.931321382522583,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-one-new-word [GROUP BY with one new word between the words of the index]",
+              "client_s": 1.5230283737182617,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-few-new-words [GROUP BY a computed string with few different values]",
+              "client_s": 4.748509168624878,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-many-new-words [GROUP BY a computed string with many different values]",
+              "client_s": 44.856040239334106,
+              "size": 10,
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "load_before": 2.16,
+          "dropped_caches": true,
+          "peak_rss_mb": 3866,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "sort-join-chain-count [Join of two large predicates, sorted by another column for a third one]",
+              "client_s": 1.6301491260528564,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "sort-join-chain-two-sorts [Chain of joins that needs two large sorts by different columns]",
+              "client_s": 0.9265894889831543,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person [GROUP BY with COUNT for an object with many different values, not sorted by it]",
+              "client_s": 2.739872932434082,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person-year [GROUP BY person with an aggregate over the year, needs a sort for the join and for the groups]",
+              "client_s": 3.344667911529541,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-join-five-columns [Join result with five columns, sorted by the publication]",
+              "client_s": 5.012396574020386,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person-four-columns [GROUP BY person with four columns, not sorted by it]",
+              "client_s": 6.943645000457764,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-one-new-word [GROUP BY with one new word between the words of the index]",
+              "client_s": 1.523557186126709,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-few-new-words [GROUP BY a computed string with few different values]",
+              "client_s": 4.701612710952759,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-many-new-words [GROUP BY a computed string with many different values]",
+              "client_s": 44.87452983856201,
+              "size": 10,
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "load_before": 2.49,
+          "dropped_caches": true,
+          "peak_rss_mb": 3604,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "sort-join-chain-count [Join of two large predicates, sorted by another column for a third one]",
+              "client_s": 1.6318669319152832,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "sort-join-chain-two-sorts [Chain of joins that needs two large sorts by different columns]",
+              "client_s": 0.9215264320373535,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person [GROUP BY with COUNT for an object with many different values, not sorted by it]",
+              "client_s": 2.9401533603668213,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person-year [GROUP BY person with an aggregate over the year, needs a sort for the join and for the groups]",
+              "client_s": 3.3434090614318848,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-join-five-columns [Join result with five columns, sorted by the publication]",
+              "client_s": 6.018596887588501,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person-four-columns [GROUP BY person with four columns, not sorted by it]",
+              "client_s": 7.891909837722778,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-one-new-word [GROUP BY with one new word between the words of the index]",
+              "client_s": 1.5081746578216553,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-few-new-words [GROUP BY a computed string with few different values]",
+              "client_s": 4.683016061782837,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-many-new-words [GROUP BY a computed string with many different values]",
+              "client_s": 44.36568784713745,
+              "size": 10,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    "local-word-sort-both-layouts-5550e164-b34891ba771d-legacy": {
+      "key": "local-word-sort-both-layouts-5550e164-b34891ba771d",
+      "layout": "legacy",
+      "index_key": "local-align64-word-fixes2-fa1f3f84-20261227104514",
+      "index": {
+        "dataset": "dblp-medium",
+        "key": "local-align64-word-fixes2-fa1f3f84-20261227104514",
+        "layout": "legacy",
+        "date": "2026-12-27 13:16",
+        "seconds": 1016,
+        "wall_seconds": 1017,
+        "peak_rss_mb": 6510,
+        "size_mb": 10484,
+        "cpus": "6,8,10",
+        "memory": "13g",
+        "cpu_state": {
+          "boost": "0",
+          "smt": "off",
+          "governor": "performance"
+        },
+        "quiet": true,
+        "dropped_caches": true,
+        "load_before": 5.03
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "load_before": 2.88,
+          "dropped_caches": true,
+          "peak_rss_mb": 2970,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "sort-join-chain-count [Join of two large predicates, sorted by another column for a third one]",
+              "client_s": 1.3568460941314697,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "sort-join-chain-two-sorts [Chain of joins that needs two large sorts by different columns]",
+              "client_s": 0.8126769065856934,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person [GROUP BY with COUNT for an object with many different values, not sorted by it]",
+              "client_s": 2.4318196773529053,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person-year [GROUP BY person with an aggregate over the year, needs a sort for the join and for the groups]",
+              "client_s": 2.9435954093933105,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-join-five-columns [Join result with five columns, sorted by the publication]",
+              "client_s": 4.273219585418701,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person-four-columns [GROUP BY person with four columns, not sorted by it]",
+              "client_s": 6.133491277694702,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-one-new-word [GROUP BY with one new word between the words of the index]",
+              "client_s": 1.170762300491333,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-few-new-words [GROUP BY a computed string with few different values]",
+              "client_s": 3.881364107131958,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-many-new-words [GROUP BY a computed string with many different values]",
+              "client_s": 43.4241623878479,
+              "size": 10,
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "load_before": 2.5,
+          "dropped_caches": true,
+          "peak_rss_mb": 2967,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "sort-join-chain-count [Join of two large predicates, sorted by another column for a third one]",
+              "client_s": 1.3404324054718018,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "sort-join-chain-two-sorts [Chain of joins that needs two large sorts by different columns]",
+              "client_s": 0.8095822334289551,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person [GROUP BY with COUNT for an object with many different values, not sorted by it]",
+              "client_s": 2.4424784183502197,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person-year [GROUP BY person with an aggregate over the year, needs a sort for the join and for the groups]",
+              "client_s": 2.930203914642334,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-join-five-columns [Join result with five columns, sorted by the publication]",
+              "client_s": 4.247361898422241,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person-four-columns [GROUP BY person with four columns, not sorted by it]",
+              "client_s": 6.202046155929565,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-one-new-word [GROUP BY with one new word between the words of the index]",
+              "client_s": 1.1939444541931152,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-few-new-words [GROUP BY a computed string with few different values]",
+              "client_s": 3.7678868770599365,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-many-new-words [GROUP BY a computed string with many different values]",
+              "client_s": 43.369460105895996,
+              "size": 10,
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "load_before": 2.29,
+          "dropped_caches": true,
+          "peak_rss_mb": 2927,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "sort-join-chain-count [Join of two large predicates, sorted by another column for a third one]",
+              "client_s": 1.3561344146728516,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "sort-join-chain-two-sorts [Chain of joins that needs two large sorts by different columns]",
+              "client_s": 0.8140881061553955,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person [GROUP BY with COUNT for an object with many different values, not sorted by it]",
+              "client_s": 2.460415840148926,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person-year [GROUP BY person with an aggregate over the year, needs a sort for the join and for the groups]",
+              "client_s": 2.954678535461426,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-join-five-columns [Join result with five columns, sorted by the publication]",
+              "client_s": 4.278543472290039,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person-four-columns [GROUP BY person with four columns, not sorted by it]",
+              "client_s": 6.15790319442749,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-one-new-word [GROUP BY with one new word between the words of the index]",
+              "client_s": 1.186788558959961,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-few-new-words [GROUP BY a computed string with few different values]",
+              "client_s": 3.853313446044922,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-many-new-words [GROUP BY a computed string with many different values]",
+              "client_s": 43.3218195438385,
+              "size": 10,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    "local-word-sort-both-layouts-5550e164-b34891ba771d-split": {
+      "key": "local-word-sort-both-layouts-5550e164-b34891ba771d",
+      "layout": "split",
+      "index_key": "local-align64-word-fixes2-fa1f3f84-20261227104514",
+      "index": {
+        "dataset": "dblp-medium",
+        "key": "local-align64-word-fixes2-fa1f3f84-20261227104514",
+        "layout": "split",
+        "date": "2026-12-27 12:59",
+        "seconds": 1193,
+        "wall_seconds": 1194,
+        "peak_rss_mb": 6111,
+        "size_mb": 10628,
+        "cpus": "6,8,10",
+        "memory": "13g",
+        "cpu_state": {
+          "boost": "0",
+          "smt": "off",
+          "governor": "performance"
+        },
+        "quiet": true,
+        "dropped_caches": true,
+        "load_before": 4.08
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "load_before": 2.63,
+          "dropped_caches": true,
+          "peak_rss_mb": 3861,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "sort-join-chain-count [Join of two large predicates, sorted by another column for a third one]",
+              "client_s": 1.6312994956970215,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "sort-join-chain-two-sorts [Chain of joins that needs two large sorts by different columns]",
+              "client_s": 0.9208889007568359,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person [GROUP BY with COUNT for an object with many different values, not sorted by it]",
+              "client_s": 2.701503276824951,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person-year [GROUP BY person with an aggregate over the year, needs a sort for the join and for the groups]",
+              "client_s": 3.3472394943237305,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-join-five-columns [Join result with five columns, sorted by the publication]",
+              "client_s": 4.995354413986206,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person-four-columns [GROUP BY person with four columns, not sorted by it]",
+              "client_s": 6.899288892745972,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-one-new-word [GROUP BY with one new word between the words of the index]",
+              "client_s": 1.5297107696533203,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-few-new-words [GROUP BY a computed string with few different values]",
+              "client_s": 4.665106534957886,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-many-new-words [GROUP BY a computed string with many different values]",
+              "client_s": 44.57092499732971,
+              "size": 10,
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "load_before": 2.23,
+          "dropped_caches": true,
+          "peak_rss_mb": 3928,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "sort-join-chain-count [Join of two large predicates, sorted by another column for a third one]",
+              "client_s": 1.6269505023956299,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "sort-join-chain-two-sorts [Chain of joins that needs two large sorts by different columns]",
+              "client_s": 0.9250426292419434,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person [GROUP BY with COUNT for an object with many different values, not sorted by it]",
+              "client_s": 2.6934924125671387,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person-year [GROUP BY person with an aggregate over the year, needs a sort for the join and for the groups]",
+              "client_s": 3.3564653396606445,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-join-five-columns [Join result with five columns, sorted by the publication]",
+              "client_s": 5.003974676132202,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person-four-columns [GROUP BY person with four columns, not sorted by it]",
+              "client_s": 6.930373191833496,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-one-new-word [GROUP BY with one new word between the words of the index]",
+              "client_s": 1.5212042331695557,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-few-new-words [GROUP BY a computed string with few different values]",
+              "client_s": 4.703165531158447,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-many-new-words [GROUP BY a computed string with many different values]",
+              "client_s": 44.52443838119507,
+              "size": 10,
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "load_before": 2.24,
+          "dropped_caches": true,
+          "peak_rss_mb": 3607,
+          "server_died": false,
+          "oom": false,
+          "io_uring": true,
+          "queries": [
+            {
+              "name": "sort-join-chain-count [Join of two large predicates, sorted by another column for a third one]",
+              "client_s": 1.631068468093872,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "sort-join-chain-two-sorts [Chain of joins that needs two large sorts by different columns]",
+              "client_s": 0.9143216609954834,
+              "size": 1,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person [GROUP BY with COUNT for an object with many different values, not sorted by it]",
+              "client_s": 2.704408645629883,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person-year [GROUP BY person with an aggregate over the year, needs a sort for the join and for the groups]",
+              "client_s": 3.3931403160095215,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-join-five-columns [Join result with five columns, sorted by the publication]",
+              "client_s": 5.014983654022217,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-group-by-person-four-columns [GROUP BY person with four columns, not sorted by it]",
+              "client_s": 6.915251970291138,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-one-new-word [GROUP BY with one new word between the words of the index]",
+              "client_s": 1.528991460800171,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-few-new-words [GROUP BY a computed string with few different values]",
+              "client_s": 4.729804754257202,
+              "size": 10,
+              "error": null
+            },
+            {
+              "name": "sort-local-vocab-many-new-words [GROUP BY a computed string with many different values]",
+              "client_s": 44.08525371551514,
+              "size": 10,
+              "error": null
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
