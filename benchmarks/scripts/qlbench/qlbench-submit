@@ -31,9 +31,11 @@
 #                          differed too much between the rounds before (see
 #                          qlbench-measure and qlbench-update). For the final
 #                          numbers of the thesis
-#   --align                build the base and the targets with
-#                          -falign-functions=64, to check whether a surprising
-#                          difference only comes from the position of the code
+#   --no-align             build with the normal flags. By default the base and
+#                          the targets are built with -falign-functions=64, so
+#                          that less of a difference comes from the position of
+#                          the code (not with C++17 builds and checks). The
+#                          final numbers of the thesis need both
 #   --reps N               repetitions of a micro benchmark [3]
 #   --fresh-base           measure the base again instead of taking its stored
 #                          Sparqloscope and update times of the last 14 days
@@ -55,7 +57,8 @@
 #   --tests A,B            tests for asan-ubsan, e.g. JoinTest,FilterTest
 #
 # The job form of Home Assistant has no field for profiles, query filters,
-# update rounds, checks, --fresh-base, --fixed-rounds, --align, and --micro-stat.
+# update rounds, checks, --fresh-base, --fixed-rounds, aligned builds, and
+# --micro-stat.
 # With one of them, HA only wakes the PC and the job goes directly over ssh to
 # qlbench-enqueue.
 #
@@ -78,7 +81,7 @@ HA_WAIT="${QLBENCH_HA_WAIT:-90}"
 ENQUEUE='~/qlbench/thesis/benchmarks/scripts/qlbench/qlbench-enqueue'
 base=master layouts=legacy cpp=20 datasets="" micro="" priority=5 rounds=3 reps=3
 profile="" queries="" skip_queries="" profile_event="" profile_reps="" profile_addresses=""
-update_rounds="" update_query_checkpoints="" micro_stat="" fresh_base="" fixed_rounds="" align="" checks="" tests=""
+update_rounds="" update_query_checkpoints="" micro_stat="" fresh_base="" fixed_rounds="" align=auto checks="" tests=""
 targets=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -94,6 +97,7 @@ while [[ $# -gt 0 ]]; do
     --fresh-base) fresh_base=1; shift ;;
     --fixed-rounds) fixed_rounds=1; shift ;;
     --align) align=1; shift ;;
+    --no-align) align=""; shift ;;
     --checks) checks="$2"; shift 2 ;;
     --tests) tests="$2"; shift 2 ;;
     --profile) profile="$2"; shift 2 ;;
@@ -104,12 +108,16 @@ while [[ $# -gt 0 ]]; do
     --skip-queries) skip_queries="$2"; shift 2 ;;
     --update-rounds) update_rounds="$2"; shift 2 ;;
     --update-query-checkpoints) update_query_checkpoints="$2"; shift 2 ;;
-    -h|--help) sed -n '2,60p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,63p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     -*) echo "unknown option $1" >&2; exit 2 ;;
     *) targets+=("$1"); shift ;;
   esac
 done
 [[ ${#targets[@]} -gt 0 ]] || { echo "give at least one target" >&2; exit 2; }
+if [[ "$align" == auto ]]; then
+  align=1
+  [[ "$cpp" != *17* && -z "$checks" ]] || align=""
+fi
 token="$(security find-generic-password -s qlbench-ha-token -w)"
 
 ha() {  # ha <service path> <json>

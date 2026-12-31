@@ -9,7 +9,7 @@ How I benchmark a local, possibly uncommitted state on the qlbench PC. Q is this
      --micro IdRefCompareBenchmark,IdCompareThreeWayBenchmark <path>
    # Sparqloscope instead: --datasets dblp-medium --rounds 3
    # All rounds for every build, for final numbers: --fixed-rounds
-   # Check a surprising difference again with aligned functions: --align
+   # The normal flags instead of aligned functions (-falign-functions=64): --no-align
    # Without the slow string queries (about 80 % of the query time): --skip-queries 'regex-*,str*,group-by-string-*,result-size-xlarge'
    # Only perf profiles of some queries: --datasets dblp-medium --rounds 0 --profile optional-join-large-small
    # Only check like the CI, C++17 build and sanitizers: --layouts legacy,split --checks cpp17,asan-ubsan --tests JoinTest,FilterTest
@@ -25,6 +25,7 @@ How I benchmark a local, possibly uncommitted state on the qlbench PC. Q is this
    ```
 
 Pitfalls:
+- Jobs from `qlbench-submit` build with `-falign-functions=64` by default (`legacy-align64`, `split-align64` in the report). The first job with a commit builds it again and measures the base again. I never compare these times with the ones of normal builds. For the numbers in the thesis I submit the job once with `--no-align` and once without it.
 - Without `--fixed-rounds` a build only gets a third round if its first two differ too much (see `README.md`). For differences below 1 % and for numbers in the thesis I add `--fixed-rounds`.
 - The report matches measurements by name. A measurement that only one side has gets no ratio, the report lists it under its table and warns at the top of the micro section. For a new benchmark the base needs it too (old code plus the new benchmark file).
 - A micro benchmark runs 3 times per build. In six jobs with 9 repetitions, the ratio of 3 of them was within 1.4 % of the ratio of all 9 for 95 % of the measurements. Single measurements of `BlockZipperJoinBenchmark` and `SparqlExpressionIdBenchmark` were up to 23 % and 11 % off, so I check a surprising one with `--reps 9`.
