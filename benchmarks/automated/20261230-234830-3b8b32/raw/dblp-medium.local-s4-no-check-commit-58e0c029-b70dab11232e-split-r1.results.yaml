@@ -1,0 +1,754 @@
+name: Dblp-medium
+description: Dblp-medium benchmark ran using qlever benchmark-queries
+queries:
+- name: optional-join-small-large [OPTIONAL JOIN of a small and a large predicate]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:formerStreamTitle ?o1 .
+      OPTIONAL {
+        ?s rdf:type ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.0251314640045166
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '2068'
+- name: optional-join-large-small [OPTIONAL JOIN of a large and a small predicate]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s rdf:type ?o1 .
+      OPTIONAL {
+        ?s dblp:formerStreamTitle ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.4746737480163574
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '132411646'
+- name: optional-join-large-large [OPTIONAL JOIN of two large predicates]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s rdf:type ?o1 .
+      OPTIONAL {
+        ?s dblp:hasSignature ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 1.2077200412750244
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '176541624'
+- name: optional-join-2-large-large-with-large-result [OPTIONAL JOIN of two large
+    predicates with a reasonably large join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:hasSignature ?o1 .
+      OPTIONAL {
+        ?s dblp:createdBy ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 1.3119091987609863
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '160312350'
+- name: optional-join-2-large-large-with-small-join-result-1 [OPTIONAL JOIN of two
+    large predicates with a small join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:publishedAsPartOf ?o1 .
+      OPTIONAL {
+        ?s dblp:publishedInJournalVolume ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.050415754318237305
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '4072573'
+- name: optional-join-2-large-large-with-small-join-result-2 [OPTIONAL JOIN of two
+    large predicates with a small join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:publishedInJournalVolume ?o1 .
+      OPTIONAL {
+        ?s dblp:publishedAsPartOf ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.047568321228027344
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '4529421'
+- name: optional-join-3-star-1 [OPTIONAL JOIN star of three large predicates with
+    the largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:signatureOrdinal ?o1 .
+      ?s rdf:type ?o2 .
+      OPTIONAL {
+        ?s dblp:signatureDblpName ?o3 .
+      }
+    }
+  runtime_info:
+    client_time: 2.562056064605713
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '61592808'
+- name: optional-join-3-star-2 [OPTIONAL JOIN star of three large predicates with
+    the largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:signatureOrdinal ?o1 .
+      OPTIONAL {
+        ?s rdf:type ?o2 .
+        ?s dblp:signatureDblpName ?o3 .
+      }
+    }
+  runtime_info:
+    client_time: 1.776676893234253
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '61592808'
+- name: optional-join-3-chain-1 [OPTIONAL JOIN chain of three large predicates with
+    the largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?a dblp:signaturePublication ?b .
+      ?b rdf:type ?c .
+      OPTIONAL {
+        ?c rdfs:subClassOf ?d .
+      }
+    }
+  runtime_info:
+    client_time: 1.8641159534454346
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '324233028'
+- name: optional-join-3-chain-2 [OPTIONAL JOIN chain of three large predicates with
+    the largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?a dblp:signaturePublication ?b .
+      OPTIONAL {
+        ?b rdf:type ?c .
+        ?c rdfs:subClassOf ?d .
+      }
+    }
+  runtime_info:
+    client_time: 7.564284324645996
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '324233028'
+- name: minus-join-small-large [MINUS JOIN of a small and a large predicate]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:formerStreamTitle ?o1 .
+      MINUS {
+        ?s rdf:type ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.08496308326721191
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '0'
+- name: minus-join-large-small [MINUS JOIN of a large and a small predicate]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s rdf:type ?o1 .
+      MINUS {
+        ?s dblp:formerStreamTitle ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.620448112487793
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '132409578'
+- name: minus-join-large-large [MINUS JOIN of two large predicates]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s rdf:type ?o1 .
+      MINUS {
+        ?s dblp:hasSignature ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.8051919937133789
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '114948816'
+- name: minus-join-2-large-large-with-large-result [MINUS JOIN of two large predicates
+    with a reasonably large join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:hasSignature ?o1 .
+      MINUS {
+        ?s dblp:createdBy ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.45438289642333984
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '0'
+- name: minus-join-2-large-large-with-small-join-result-1 [MINUS JOIN of two large
+    predicates with a small join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:publishedAsPartOf ?o1 .
+      MINUS {
+        ?s dblp:publishedInJournalVolume ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.06923103332519531
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '4070423'
+- name: minus-join-2-large-large-with-small-join-result-2 [MINUS JOIN of two large
+    predicates with a small join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:publishedInJournalVolume ?o1 .
+      MINUS {
+        ?s dblp:publishedAsPartOf ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.07253026962280273
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '4527271'
+- name: minus-join-3-star-1 [MINUS JOIN star of three large predicates with the largest
+    sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:signatureOrdinal ?o1 .
+      ?s rdf:type ?o2 .
+      MINUS {
+        ?s dblp:signatureDblpName ?o3 .
+      }
+    }
+  runtime_info:
+    client_time: 1.7563717365264893
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '0'
+- name: minus-join-3-star-2 [MINUS JOIN star of three large predicates with the largest
+    sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:signatureOrdinal ?o1 .
+      MINUS {
+        ?s rdf:type ?o2 .
+        ?s dblp:signatureDblpName ?o3 .
+      }
+    }
+  runtime_info:
+    client_time: 1.6325504779815674
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '0'
+- name: minus-join-3-chain-1 [MINUS JOIN chain of three large predicates with the
+    largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?a dblp:signaturePublication ?b .
+      ?b rdf:type ?c .
+      MINUS {
+        ?c rdfs:subClassOf ?d .
+      }
+    }
+  runtime_info:
+    client_time: 1.6891798973083496
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '0'
+- name: minus-join-3-chain-2 [MINUS JOIN chain of three large predicates with the
+    largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?a dblp:signaturePublication ?b .
+      MINUS {
+        ?b rdf:type ?c .
+        ?c rdfs:subClassOf ?d .
+      }
+    }
+  runtime_info:
+    client_time: 7.120201826095581
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '0'
+- name: union-constraint-filter-restrictive [UNION of two large predicates, constraint
+    by restrictive FILTER]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      {
+        ?s rdf:type ?o .
+      }
+      UNION
+      {
+        ?s dblp:hasSignature ?o .
+      }
+      FILTER (?s = ?o)
+    }
+  runtime_info:
+    client_time: 2.1252102851867676
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '0'
+- name: group-by-complex-aggregate [GROUP BY with COUNT and MIN and MAX and SAMPLE]
+  description: ''
+  query: |-
+    SELECT ?o1 (COUNT(?s) AS ?count) (MIN(?s) AS ?min) (MAX(?s) AS ?max) (SAMPLE(?s) AS ?sample)
+    WHERE {
+      ?s dblp:bibtexType ?o1 .
+      ?s dblp:hasSignature ?o2 .
+    }
+    GROUP BY ?o1
+    ORDER BY DESC(?count)
+    LIMIT 10
+  runtime_info:
+    client_time: 1.4364793300628662
+  server_restarted: false
+  result_size: 8
+  headers:
+  - ?o1
+  - ?count
+  - ?min
+  - ?max
+  - ?sample
+  results:
+  - - <http://purl.org/net/nknouf/ns/bibtex#Article>
+    - '16235322'
+    - <https://dblp.org/rec/conf/mobiquitous/AlamPR15>
+    - <https://dblp.org/rec/journals/zmp/Zwier06>
+    - <https://dblp.org/rec/journals/artmed/HarandiSSRMARHRS25>
+  - - <http://purl.org/net/nknouf/ns/bibtex#Inproceedings>
+    - '14003525'
+    - <https://dblp.org/rec/books/daglib/p/0001MWK11>
+    - <https://dblp.org/rec/www/org/mitre/future>
+    - <https://dblp.org/rec/conf/gi/KuikkaniemiS09>
+  - - <http://purl.org/net/nknouf/ns/bibtex#Proceedings>
+    - '165478'
+    - <https://dblp.org/rec/books/daglib/0028528>
+    - <https://dblp.org/rec/series/ssw/49>
+    - <https://dblp.org/rec/conf/pods/2020>
+  - - <http://purl.org/net/nknouf/ns/bibtex#Incollection>
+    - '142909'
+    - <https://dblp.org/rec/books/acm/17/CohenO17>
+    - <https://dblp.org/rec/series/xmedia/WieserS09>
+    - <https://dblp.org/rec/books/idea/encyclopedia2005/DeryS05>
+  - - <http://purl.org/net/nknouf/ns/bibtex#Misc>
+    - '133956'
+    - <https://dblp.org/rec/data/10/90623>
+    - <https://dblp.org/rec/www/org/w3/TR/xquery>
+    - <https://dblp.org/rec/data/12/LiuCS26>
+- name: numeric-baseline [Baseline for numeric queries]
+  description: ''
+  query: |-
+    SELECT (sum(?o) AS ?sum)
+    WHERE {
+      ?s dblp:numberOfCreators ?o .
+    }
+  runtime_info:
+    client_time: 0.09679365158081055
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?sum
+  results:
+  - - '30796404'
+- name: numeric-abs [ABS function]
+  description: ''
+  query: |-
+    SELECT (sum(abs(?o)) AS ?sum)
+    WHERE {
+      ?s dblp:numberOfCreators ?o .
+    }
+  runtime_info:
+    client_time: 0.10612773895263672
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?sum
+  results:
+  - - '30796404'
+- name: numeric-ceil [CEIL function]
+  description: ''
+  query: |-
+    SELECT (sum(ceil(?o)) AS ?sum)
+    WHERE {
+      ?s dblp:numberOfCreators ?o .
+    }
+  runtime_info:
+    client_time: 0.10489153861999512
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?sum
+  results:
+  - - '30796404'
+- name: numeric-floor [FLOOR function]
+  description: ''
+  query: |-
+    SELECT (sum(floor(?o)) AS ?sum)
+    WHERE {
+      ?s dblp:numberOfCreators ?o .
+    }
+  runtime_info:
+    client_time: 0.10482954978942871
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?sum
+  results:
+  - - '30796404'
+- name: numeric-round [ROUND function]
+  description: ''
+  query: |-
+    SELECT (sum(round(?o)) AS ?sum)
+    WHERE {
+      ?s dblp:numberOfCreators ?o .
+    }
+  runtime_info:
+    client_time: 0.10502219200134277
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?sum
+  results:
+  - - '30796404'
+- name: numeric-add [Addition]
+  description: ''
+  query: |-
+    SELECT (sum(?o + ?o) AS ?sum)
+    WHERE {
+      ?s dblp:numberOfCreators ?o .
+    }
+  runtime_info:
+    client_time: 0.10598492622375488
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?sum
+  results:
+  - - '61592808'
+- name: numeric-greater [Greater than]
+  description: ''
+  query: |-
+    SELECT (sum(?o > 0) AS ?sum)
+    WHERE {
+      ?s dblp:numberOfCreators ?o .
+    }
+  runtime_info:
+    client_time: 0.14664387702941895
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?sum
+  results:
+  - - '8731226'
+- name: numeric-filter-bin-search-fifty-fifty [Numeric FILTER that filters out 50
+    percent of the values]
+  description: ''
+  query: |-
+    SELECT (COUNT(?s) AS ?count)
+    WHERE {
+      ?s dblp:numberOfCreators ?o .
+      FILTER (?o >= 2)
+    }
+  runtime_info:
+    client_time: 0.08748006820678711
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '7619701'
+- name: numeric-filter-bin-search-seventy-thirty [Numeric FILTER that filters out
+    70 percent of the values]
+  description: ''
+  query: |-
+    SELECT (COUNT(?s) AS ?count)
+    WHERE {
+      ?s dblp:numberOfCreators ?o .
+      FILTER (?o >= 3)
+    }
+  runtime_info:
+    client_time: 0.06772041320800781
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '5636362'
+- name: numeric-filter-bin-search-ninetyfive-five [Numeric FILTER that filters out
+    95 percent of the values]
+  description: ''
+  query: |-
+    SELECT (COUNT(?s) AS ?count)
+    WHERE {
+      ?s dblp:numberOfCreators ?o .
+      FILTER (?o >= 7)
+    }
+  runtime_info:
+    client_time: 0.021068096160888672
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '648986'
+- name: filter-few-results [FILTER that filters out most rows and has few results]
+  description: ''
+  query: |-
+    SELECT (COUNT(?s) AS ?count)
+    WHERE {
+      ?s rdf:type ?o .
+      FILTER (?s = ?o)
+    }
+  runtime_info:
+    client_time: 1.7268660068511963
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '0'
+- name: filter-many-results [FILTER that filters out few rows and has many results]
+  description: ''
+  query: |-
+    SELECT (COUNT(?s) AS ?count)
+    WHERE {
+      ?s rdf:type ?o .
+      FILTER (?s != ?o)
+    }
+  runtime_info:
+    client_time: 2.048217535018921
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '26122311'
+- name: filter-language-en [FILTER on string predicate for only English literals]
+  description: ''
+  query: |-
+    SELECT (COUNT(?s) AS ?count)
+    WHERE {
+      ?s dblp:signatureDblpName ?o .
+      FILTER (lang(?o) = "en")
+    }
+  runtime_info:
+    client_time: 0.011760473251342773
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '0'
+- name: number-of-triples [Total number of triples]
+  description: ''
+  query: |-
+    SELECT (COUNT(?s) AS ?count)
+    WHERE {
+      ?s ?p ?o .
+    }
+  runtime_info:
+    client_time: 0.008770465850830078
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '608894429'
+- name: number-of-subjects [Total number of distinct subjects]
+  description: ''
+  query: |-
+    SELECT (COUNT(DISTINCT ?s) AS ?count)
+    WHERE {
+      ?s ?p ?o .
+    }
+  runtime_info:
+    client_time: 0.008896350860595703
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '66785324'
+- name: number-of-predicates [Total number of distinct predicates]
+  description: ''
+  query: |-
+    SELECT (COUNT(DISTINCT ?p) AS ?count)
+    WHERE {
+      ?s ?p ?o .
+    }
+  runtime_info:
+    client_time: 0.008797883987426758
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '116'
+- name: number-of-objects [Total number of distinct objects]
+  description: ''
+  query: |-
+    SELECT (COUNT(DISTINCT ?o) AS ?count)
+    WHERE {
+      ?s ?p ?o .
+    }
+  runtime_info:
+    client_time: 0.008723020553588867
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '133006281'
+- name: number-of-literals [Total number of literals]
+  description: ''
+  query: |-
+    SELECT (COUNT(?o) AS ?count)
+    WHERE {
+      ?s ?p ?o .
+      FILTER isLiteral(?o)
+    }
+  runtime_info:
+    client_time: 4.01419997215271
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '169967004'
+- name: number-of-blank-nodes [Total number of blank nodes]
+  description: ''
+  query: |-
+    SELECT (COUNT(?s) AS ?count)
+    WHERE {
+      ?s ?p ?o .
+      FILTER isBlank(?s)
+    }
+  runtime_info:
+    client_time: 2.0151264667510986
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '305274690'
+timeout: 180
+index_time: null
+index_size: null
