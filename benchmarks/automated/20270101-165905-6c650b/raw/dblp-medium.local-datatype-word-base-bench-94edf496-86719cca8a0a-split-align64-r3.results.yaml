@@ -1,0 +1,579 @@
+name: Dblp-medium
+description: Dblp-medium benchmark ran using qlever benchmark-queries
+queries:
+- name: optional-join-small-large [OPTIONAL JOIN of a small and a large predicate]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:formerStreamTitle ?o1 .
+      OPTIONAL {
+        ?s rdf:type ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.02526402473449707
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '2068'
+- name: optional-join-large-small [OPTIONAL JOIN of a large and a small predicate]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s rdf:type ?o1 .
+      OPTIONAL {
+        ?s dblp:formerStreamTitle ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.459331750869751
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '132411646'
+- name: optional-join-large-large [OPTIONAL JOIN of two large predicates]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s rdf:type ?o1 .
+      OPTIONAL {
+        ?s dblp:hasSignature ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 1.1312828063964844
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '176541624'
+- name: optional-join-2-large-large-with-large-result [OPTIONAL JOIN of two large
+    predicates with a reasonably large join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:hasSignature ?o1 .
+      OPTIONAL {
+        ?s dblp:createdBy ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 1.2390038967132568
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '160312350'
+- name: optional-join-2-large-large-with-small-join-result-1 [OPTIONAL JOIN of two
+    large predicates with a small join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:publishedAsPartOf ?o1 .
+      OPTIONAL {
+        ?s dblp:publishedInJournalVolume ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.05187821388244629
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '4072573'
+- name: optional-join-2-large-large-with-small-join-result-2 [OPTIONAL JOIN of two
+    large predicates with a small join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:publishedInJournalVolume ?o1 .
+      OPTIONAL {
+        ?s dblp:publishedAsPartOf ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.04873943328857422
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '4529421'
+- name: optional-join-3-star-1 [OPTIONAL JOIN star of three large predicates with
+    the largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:signatureOrdinal ?o1 .
+      ?s rdf:type ?o2 .
+      OPTIONAL {
+        ?s dblp:signatureDblpName ?o3 .
+      }
+    }
+  runtime_info:
+    client_time: 2.383127450942993
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '61592808'
+- name: optional-join-3-star-2 [OPTIONAL JOIN star of three large predicates with
+    the largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:signatureOrdinal ?o1 .
+      OPTIONAL {
+        ?s rdf:type ?o2 .
+        ?s dblp:signatureDblpName ?o3 .
+      }
+    }
+  runtime_info:
+    client_time: 1.7071430683135986
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '61592808'
+- name: optional-join-3-chain-1 [OPTIONAL JOIN chain of three large predicates with
+    the largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?a dblp:signaturePublication ?b .
+      ?b rdf:type ?c .
+      OPTIONAL {
+        ?c rdfs:subClassOf ?d .
+      }
+    }
+  runtime_info:
+    client_time: 1.8712353706359863
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '324233028'
+- name: optional-join-3-chain-2 [OPTIONAL JOIN chain of three large predicates with
+    the largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?a dblp:signaturePublication ?b .
+      OPTIONAL {
+        ?b rdf:type ?c .
+        ?c rdfs:subClassOf ?d .
+      }
+    }
+  runtime_info:
+    client_time: 7.546743869781494
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '324233028'
+- name: minus-join-small-large [MINUS JOIN of a small and a large predicate]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:formerStreamTitle ?o1 .
+      MINUS {
+        ?s rdf:type ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.08256840705871582
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '0'
+- name: minus-join-large-small [MINUS JOIN of a large and a small predicate]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s rdf:type ?o1 .
+      MINUS {
+        ?s dblp:formerStreamTitle ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.6235907077789307
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '132409578'
+- name: minus-join-large-large [MINUS JOIN of two large predicates]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s rdf:type ?o1 .
+      MINUS {
+        ?s dblp:hasSignature ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.7818281650543213
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '114948816'
+- name: minus-join-2-large-large-with-large-result [MINUS JOIN of two large predicates
+    with a reasonably large join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:hasSignature ?o1 .
+      MINUS {
+        ?s dblp:createdBy ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.415128231048584
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '0'
+- name: minus-join-2-large-large-with-small-join-result-1 [MINUS JOIN of two large
+    predicates with a small join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:publishedAsPartOf ?o1 .
+      MINUS {
+        ?s dblp:publishedInJournalVolume ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.06972360610961914
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '4070423'
+- name: minus-join-2-large-large-with-small-join-result-2 [MINUS JOIN of two large
+    predicates with a small join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:publishedInJournalVolume ?o1 .
+      MINUS {
+        ?s dblp:publishedAsPartOf ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.07225894927978516
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '4527271'
+- name: minus-join-3-star-1 [MINUS JOIN star of three large predicates with the largest
+    sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:signatureOrdinal ?o1 .
+      ?s rdf:type ?o2 .
+      MINUS {
+        ?s dblp:signatureDblpName ?o3 .
+      }
+    }
+  runtime_info:
+    client_time: 1.7029287815093994
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '0'
+- name: minus-join-3-star-2 [MINUS JOIN star of three large predicates with the largest
+    sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:signatureOrdinal ?o1 .
+      MINUS {
+        ?s rdf:type ?o2 .
+        ?s dblp:signatureDblpName ?o3 .
+      }
+    }
+  runtime_info:
+    client_time: 1.594149112701416
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '0'
+- name: minus-join-3-chain-1 [MINUS JOIN chain of three large predicates with the
+    largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?a dblp:signaturePublication ?b .
+      ?b rdf:type ?c .
+      MINUS {
+        ?c rdfs:subClassOf ?d .
+      }
+    }
+  runtime_info:
+    client_time: 1.6465232372283936
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '0'
+- name: minus-join-3-chain-2 [MINUS JOIN chain of three large predicates with the
+    largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?a dblp:signaturePublication ?b .
+      MINUS {
+        ?b rdf:type ?c .
+        ?c rdfs:subClassOf ?d .
+      }
+    }
+  runtime_info:
+    client_time: 7.158529758453369
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '0'
+- name: exists-join-small-large [EXISTS JOIN of a small and a large predicate]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:formerStreamTitle ?o1 .
+      FILTER EXISTS {
+        ?s rdf:type ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.16907715797424316
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '1034'
+- name: exists-join-large-small [EXISTS JOIN of a large and a small predicate]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s rdf:type ?o1 .
+      FILTER EXISTS {
+        ?s dblp:formerStreamTitle ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 1.3441927433013916
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '1690'
+- name: exists-join-large-large [EXISTS JOIN of two large predicates]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s rdf:type ?o1 .
+      FILTER EXISTS {
+        ?s dblp:hasSignature ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 1.676795244216919
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '17462452'
+- name: exists-join-2-large-large-with-large-result [EXISTS JOIN of two large predicates
+    with a reasonably large join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:hasSignature ?o1 .
+      FILTER EXISTS {
+        ?s dblp:createdBy ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.8562617301940918
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '30796404'
+- name: exists-join-2-large-large-with-small-join-result-1 [EXISTS JOIN of two large
+    predicates with a small join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:publishedAsPartOf ?o1 .
+      FILTER EXISTS {
+        ?s dblp:publishedInJournalVolume ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.10193443298339844
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '2150'
+- name: exists-join-2-large-large-with-small-join-result-2 [EXISTS JOIN of two large
+    predicates with a small join result]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:publishedInJournalVolume ?o1 .
+      FILTER EXISTS {
+        ?s dblp:publishedAsPartOf ?o2 .
+      }
+    }
+  runtime_info:
+    client_time: 0.1102447509765625
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '2150'
+- name: exists-join-3-star-1 [EXISTS JOIN star of three large predicates with the
+    largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:signatureOrdinal ?o1 .
+      ?s rdf:type ?o2 .
+      FILTER EXISTS {
+        ?s dblp:signatureDblpName ?o3 .
+      }
+    }
+  runtime_info:
+    client_time: 3.05869197845459
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '61592808'
+- name: exists-join-3-star-2 [EXISTS JOIN star of three large predicates with the
+    largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?s dblp:signatureOrdinal ?o1 .
+      FILTER EXISTS {
+        ?s rdf:type ?o2 .
+        ?s dblp:signatureDblpName ?o3 .
+      }
+    }
+  runtime_info:
+    client_time: 2.5127525329589844
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '30796404'
+- name: exists-join-3-chain-1 [EXISTS JOIN chain of three large predicates with the
+    largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?a dblp:signaturePublication ?b .
+      ?b rdf:type ?c .
+      FILTER EXISTS {
+        ?c rdfs:subClassOf ?d .
+      }
+    }
+  runtime_info:
+    client_time: 3.1706271171569824
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '61592808'
+- name: exists-join-3-chain-2 [EXISTS JOIN chain of three large predicates with the
+    largest sum of join sizes]
+  description: ''
+  query: |-
+    SELECT (COUNT(*) AS ?count)
+    WHERE {
+      ?a dblp:signaturePublication ?b .
+      FILTER EXISTS {
+        ?b rdf:type ?c .
+        ?c rdfs:subClassOf ?d .
+      }
+    }
+  runtime_info:
+    client_time: 9.480411291122437
+  server_restarted: false
+  result_size: 1
+  headers:
+  - ?count
+  results:
+  - - '30796404'
+timeout: 180
+index_time: null
+index_size: null
